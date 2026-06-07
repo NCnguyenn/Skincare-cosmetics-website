@@ -1,0 +1,28 @@
+NAME: The Ordinary Niacinamide 10% + Zinc 1%
+PRICE: 
+TYPE: Skincare
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+A high-strength vitamin and mineral blemish formula that targets breakouts, minimizes dark spots, and regulates sebum activity. Featuring 10% Niacinamide and 1% Zinc PCA, this daily serum works effectively to soothe the skin, brighten the complexion, and stimulate collagen production for a smoother, more radiant appearance.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types.
+Target concerns:
+- Acne & Breakouts
+- Dark Spots & Hyperpigmentation
+- Excess Oil & Sebum
+- Redness & Inflammation
+Scent: Fragrance-free.
+Texture: Lightweight fluid serum.
+Features: Suitable for daily use, antioxidant and anti-aging properties, controls oil production.
+
+[BENEFITS]
+- Blemish Control & Brightening: 10% Niacinamide (Vitamin B3) minimizes dark spots, blemishes, acne scars, reduces redness, and brightens skin tone.
+- Sebum Regulation: 1% Zinc PCA provides anti-inflammatory benefits, repairs the skin, and significantly decreases excess oil secretion to prevent acne.
+- Hydration & Protection: Tamarindus Indica Seed Gum and Pentylene Glycol intensely hydrate and smooth the skin while shielding it against UV environmental factors.
+
+[HOW_TO_USE]
+Apply 2 times a day, in the morning and evening, after cleansing and toning. Dispense a suitable amount into your palm or apply directly to key points on the face. Gently smooth across the face and pat lightly to aid fast absorption before applying other skincare products.

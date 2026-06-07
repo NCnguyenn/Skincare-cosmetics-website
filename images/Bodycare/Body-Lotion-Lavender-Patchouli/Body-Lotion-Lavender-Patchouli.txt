@@ -1,0 +1,31 @@
+NAME: Body Lotion Lavender Patchouli
+PRICE: 42.00
+TYPE: Body Care
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+Daily body moisturizer that feels like butter on your skin. Fast absorbing and effective; made with minerals and nutrient rich oils that repair and restore skin's elasticity providing intense hydration.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types.
+Target concerns:
+- Dryness
+- Loss of Firmness
+- Dullness
+Scent: An earthy blend of lavender, patchouli and warm notes of vanilla with a hint of sweet marshmallow. Effortlessly indulgent.
+Texture: Light and fluffy, with a rich buttery feel.
+Color: White.
+Cruelty Free and free from parabens and phthalates.
+
+[BENEFITS]
+- Deep Hydration: Borage Seed Oil (rich in GLA) and Jojoba Oil restore moisture, mimic skin's natural oils, and improve elasticity.
+- Skin Repair & Protection: Dead Sea Salt infuses essential minerals (magnesium, potassium) to strengthen skin barrier and promote healing; Aloe Vera Extract calms irritation.
+- Soothing & Anti-Inflammatory: Reduces inflammation and soothes sensitive or irritated skin.
+- Detoxifying & Mineralizing: Dead Sea salt helps detoxify pores and replenish vital minerals for a healthy glow.
+- Silky Smooth Texture: Lightweight, non-greasy formula absorbs quickly, leaving skin soft, supple, and refreshed.
+- Daily Use Essential: Delivers long-lasting hydration while addressing dryness, irritation, and uneven texture.
+
+[HOW_TO_USE]
+Massage liberally onto the body, focusing on any areas that need firming and moisturizing benefits.

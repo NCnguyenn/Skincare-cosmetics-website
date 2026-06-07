@@ -1,0 +1,26 @@
+NAME: Birch Moisturizing Soothing Gel
+PRICE: 15.00
+TYPE: Skincare
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+A moisturizing soothing gel that provides skin with deep hydration, cooling skin temperature, and instant radiance. Featuring a non-sticky, water jelly formula, it is great for calming skin post-sun exposure, addressing skin irritations, and providing instant hydration to dehydrated, stressed, and reactive skin.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types, including irritated and sensitive skin.
+Target concerns:
+- Skin Irritation
+- High Skin Temperature
+- Dehydration
+Texture: Non-sticky water jelly gel.
+Features: Contains 520,000ppm Betula Platyphylla Japonica Juice (Birch Tree Sap) and a patented Soothing Cooler complex.
+
+[BENEFITS]
+- Anti-Inflammatory & Purifying: Birch Tree Sap, rich in 17 amino acids, minerals, and vitamins, works to decrease inflammation, purify, and deeply hydrate the skin.
+- Heat Relief & Calming: Patented Soothing Cooler ingredient (made of 5 plant extracts including Aloe and Kelp) effectively removes excess heat from the skin.
+- Moisture Lock Barrier: Vita Hyaluronic Acid and Glyceryl Glucoside form a moisture defense barrier to seal in hydration, leading to plumper, smoother, and long-lasting water retention.
+
+[HOW_TO_USE]
+Apply a moderate amount to face, hair, nails, or any part of the body that needs extra care. Store in the fridge for an extra cooling effect.

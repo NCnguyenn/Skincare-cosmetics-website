@@ -1,0 +1,27 @@
+NAME: Rice Water Bright Foaming Cleanser
+PRICE: 
+TYPE: Skincare
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+A hydrating Korean face wash enriched with rice water and ceramides for a deep pore cleansing experience. The creamy formula lathers up into a rich foam to wash away waterproof makeup, SPF, and 99.9% of pore-clogging impurities after just one use, all while keeping the skin deeply moisturized and radiant.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types.
+Target concerns:
+- Clogged Pores
+- Dullness
+- Makeup & SPF Residue
+Texture: Creamy formula that lathers into a rich foam.
+Size: 5.0 fl. oz.
+Features: Gentle vegan formula, dermatologist tested, manufactured and imported directly from Korea, from the global best-selling Rice Water Bright collection.
+
+[BENEFITS]
+- Ultimate Pore Cleansing: Removes 99.9% of pore-clogging impurities, waterproof makeup, and sunscreens effectively in one step.
+- Brightening & Radiance: Enriched with Rice Water containing Vitamins A, B, and E to clarify the complexion and help the skin look radiant.
+- Moisture & Barrier Support: Formulated with Ceramides to ensure the skin feels moisturized and its natural barrier stays protected after cleansing.
+
+[HOW_TO_USE]
+Take an appropriate amount into wet hands and lather up into a rich foam. Gently massage onto the entire face in circular motions, then rinse thoroughly with lukewarm water.

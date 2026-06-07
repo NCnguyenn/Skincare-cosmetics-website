@@ -1,0 +1,29 @@
+NAME: MOOYAM Advanced Snail Mucin 96% Power Repairing Essence Serum 100ml
+PRICE: 18.50
+TYPE: Skincare
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+This highly concentrated essence protects the skin from moisture loss while keeping the skin texture smooth, healthy, and illuminated all day. Formulated with 96% nutritious, low-stimulation filtered snail mucin, this lightweight serum brings a natural glow to the skin without leaving any heavy residue.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types, including damaged and sensitive skin.
+Target concerns:
+- Dehydration
+- Damaged Skin Barrier
+- Uneven Skin Tone
+- Dullness
+Scent: Unscented.
+Texture: Lightweight, high-concentrated fast-absorbing fluid.
+Size: 100ml.
+Features: Eco-friendly certified, cruelty-free snail mucin extraction process, premium Korean skincare product.
+
+[BENEFITS]
+- Optimum Hydration & Glow: Locks in deep moisture to prevent hydration loss, leaving the skin plump, radiant, and glowing without stickiness.
+- Skin Repair & Healing: Highly effective at soothing, calming, and accelerating the healing process of damaged skin.
+- Tone Correction & Antioxidants: Rich in antioxidants that defend the skin from environmental stressors while promoting a brighter and more even skin tone.
+
+[HOW_TO_USE]
+After cleansing and toning, apply a small amount onto your entire face. Gently pat using fingertips to aid absorption, and then proceed with your moisturizers.

@@ -1,0 +1,27 @@
+NAME: Nourishing Shea Body Butter
+PRICE: 6.00
+TYPE: Body Care
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+Rich in Vitamin A & K, our Nourishing Shea body butter is a luxurious, moisturising, and all-natural body butter made from the finest quality shea butter and pure oils like almond oil. This product is a healthy alternative to other lotions.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types, including Indian skin tones.
+Target concerns:
+- Dryness
+- Cracked Skin
+- Rough Skin
+- Flaking
+Texture: Luxurious and rich.
+Cruelty Free and 100% natural.
+
+[BENEFITS]
+- Intense Moisturization: Made from the finest quality shea butter and pure oils like almond oil to deeply hydrate the skin.
+- Skin Healing: Effectively heals dry, cracked skin while preventing flaking.
+- Softens & Smooths: Transforms rough patches into smooth, soft, and healthy-looking skin.
+
+[HOW_TO_USE]
+Scoop a generous amount of body butter and massage it gently onto clean skin, focusing on dry, rough, or cracked areas.

@@ -1,0 +1,29 @@
+NAME: Eucalyptus Nourishing Body Cleanser
+PRICE: 34.00
+TYPE: Body Care
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+Elevate your daily shower with this gentle, skin-loving body cleanser. Infused with niacinamide, sodium hyaluronate, and panthenol, it helps refresh and replenish your skin. The silky lather envelopes you in the fresh, spa-like scent of eucalyptus, lemon, fir, petitgrain, and lemongrass.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types.
+Target concerns:
+- Dullness
+- Dryness
+- Daily impurities
+Scent: Invigorating and spa-like blend of eucalyptus, lemon, fir, petitgrain, and lemongrass.
+Texture: Silky lather.
+Size: 16 fl oz.
+Packaging: Soft-touch plastic bottle with an easy-to-use pump.
+Formulated without parabens, sulfates, dyes, and phthalates.
+
+[BENEFITS]
+- Refresh & Replenish: Infused with niacinamide, sodium hyaluronate, and panthenol to leave skin feeling refreshed and replenished.
+- Benefit-Driven & Skin-Loving: Clean formula designed for a daily, gentle cleanse without harsh chemicals.
+- Spa-Like Experience: Elevates your daily shower routine with a revitalizing experience to awaken your senses.
+
+[HOW_TO_USE]
+Apply onto wet skin, work into a silky lather, and massage over the body. Rinse thoroughly. Pairs perfectly with our Eucalyptus Replenishing Body Lotion.

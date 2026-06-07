@@ -1,0 +1,29 @@
+NAME: Volcanic Sea Clay Detox Masque
+PRICE: 54.00
+TYPE: Skincare
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+A deep cleansing exfoliating facial mask to decongest clogged pores, remove toxins, and improve skin clarity. Made with a blend of four natural clays and infrared-infused volcanic ash, this ultimate treatment smooths and clarifies your complexion without drying out the skin, leaving it refreshed and revitalized.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types.
+Target concerns:
+- Clogged Pores & Decongestion
+- Excess Oil & Sebum
+- Blemishes
+- Stressed Skin
+Scent: No synthetic fragrance.
+Texture: Rich, smooth clay masque.
+Size: 50ml.
+Features: Gluten-free, cruelty-free, alcohol-free, paraben-free, silicone-free, Leaping Bunny Certified, clinically and dermatologist tested.
+
+[BENEFITS]
+- Deep Pore Detox: Formulated with Mediterranean sea clay, purifying kaolin, and bentonite clays to gently exfoliate, absorb excess oil, and unclog pores.
+- Blemish & Sebum Defense: Infrared-infused volcanic ash from Jeju Island contains active enzymes that help ward off blemishes and tighten skin appearance.
+- Soothe & Revitalize: Ashwagandha, green tea, and ethically-sourced honey calm stressed skin, while MARA's signature algae blend delivers vital nutrients.
+
+[HOW_TO_USE]
+Apply a thin layer to clean skin. Leave on for 10-15 minutes, then rinse off thoroughly to reveal a natural glow. Follow with MARA Universal Face Oil or your favorite moisturizer.

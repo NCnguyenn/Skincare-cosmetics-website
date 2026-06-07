@@ -1,0 +1,28 @@
+NAME: Mugwort Calming Cream
+PRICE: 38.50
+TYPE: Skincare
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+Achieve dewy and healthy skin with Sea Breeze Artemisia Extract and Madecassoside. This cream relieves and soothes skin impacted by stress and environmental factors, packing Vitamin A, B, and Beta Carotene to calm and restore optimal balance for the skin.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types, including sensitive and acne-prone skin.
+Target concerns:
+- Skin Irritation
+- Redness
+- Acne & Breakouts
+- Dryness
+Texture: Creamy and soothing texture.
+Size: 2.7 fl.oz (80ml).
+Features: Potent anti-inflammatory properties, builds up skin resilience and strength.
+
+[BENEFITS]
+- Calming & Redness Reduction: Artemisia Vulgaris (Mugwort) Extract helps calm irritated skin, reduces redness, and effectively tackles acne or breakouts.
+- Intense Hydration & Barrier: Panthenol and Allantoin prevent moisture loss and rapidly hydrate the skin, resulting in a more supple feel and appearance.
+- Inflammation & Condition Relief: Madecassoside smooths skin over by reducing inflammation, dryness, and helps soothe skin conditions such as acne or rosacea.
+
+[HOW_TO_USE]
+Apply an appropriate amount unto skin, gently spread across face as if creating a moisture barrier.

@@ -1,0 +1,29 @@
+NAME: Papa Recipe Real Centella Cica Soothing Toner 150ml
+PRICE: 
+TYPE: Skincare
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+Gently soothes sensitive skin with Super Centella, providing a calming effect on irritated skin without causing any irritation. Formulated with 2% PHA, it acts as a gentle exfoliant to remove dead skin cells and smooth the skin's texture. Enhanced with Dexpanthenol and 8 types of Hyaluronic Acid, this toner offers deep, multi-layer hydration while strengthening the skin barrier.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types, including sensitive skin.
+Target concerns:
+- Skin Irritation
+- Damaged Skin Barrier
+- Rough Skin Texture
+- Dehydration
+Scent: Fragrance-free.
+Texture: Lightweight fluid.
+Size: 150ml.
+Features: EWG Green Grade certified, Made in Korea, utilizes Delasome (Cica Liposome) technology for enhanced absorption.
+
+[BENEFITS]
+- Advanced Calming & Soothing: Super Centella (Madecassoside, Asiaticoside, Madecassic Acid, Asiatic Acid) and Centella Asiatica Leaf Extract quickly calm irritated skin.
+- Gentle Texture Refinement: 2% PHA safely removes dead skin cells and smooths skin texture without causing redness.
+- Multi-Layer Hydration & Barrier Support: 8 types of Hyaluronic Acid deliver long-lasting moisture to multiple skin layers, while D-Panthenol strengthens the skin barrier.
+
+[HOW_TO_USE]
+After cleansing, dispense an appropriate amount onto a cotton pad and gently wipe along the skin's texture.

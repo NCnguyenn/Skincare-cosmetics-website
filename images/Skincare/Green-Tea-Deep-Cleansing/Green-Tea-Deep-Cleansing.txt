@@ -1,0 +1,28 @@
+NAME: Green Tea Deep Cleansing
+PRICE: 
+TYPE: Skincare
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+Healthy skin starts with removing makeup and dirt, and this cleanser does it in one easy step! Green Tea Deep Cleansing from Santa Marche is a make-up remover and green tea serum cleanser in one. It thoroughly removes even stubborn makeup and impurities while plenty of natural moisturizing ingredients wrap around the entire face to lock the moisture in.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types.
+Target concerns:
+- Stubborn Makeup
+- Clogged Pores
+- Dullness
+Scent: Refreshing green tea scent.
+Texture: Cleansing gel with ultra-fine konjac particles.
+Size: 70g.
+Features: 100% Oil-free, paraben-free, mineral oil free, petroleum-based surfactant free, formulated with premium Kyoto Uji Tea.
+
+[BENEFITS]
+- Anti-Aging & Antioxidant: Rich in Green Tea Polyphenols, Vitamin C, Hatomugi, and Hamamelis to protect skin from UV damage and combat premature aging.
+- Deep Pore Cleansing: Ultra-fine konjac particles and natural AHA provide gentle exfoliation, washing away impurities and promoting skin metabolism.
+- Soothing Hydration: Contains Chamomile essence and Osmotic Collagen to reduce inflammation, soothe the skin, and keep it deeply moisturized post-cleanse.
+
+[HOW_TO_USE]
+Take an appropriate amount (quarter size) and apply it to the entire face. Gently massage in a circular motion to remove makeup and dirt. Rinse with lukewarm water and continue on to your next skincare step.

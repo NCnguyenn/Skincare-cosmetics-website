@@ -1,0 +1,27 @@
+NAME: Solero Soothing Aloe Vera Aftersun Gel 200ml
+PRICE: 3.80
+TYPE: Suncare
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+Solero Soothing Aloe Vera Aftersun Gel is a cooling, fast-absorbing gel formulated to refresh and hydrate skin after sun exposure. Enriched with aloe vera, it helps to soothe and calm sun-stressed skin while restoring essential moisture. The lightweight, non-sticky texture absorbs quickly, leaving skin feeling soft, comfortable and revitalised after time in the sun.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types.
+Target concerns:
+- Sun-stressed Skin
+- Dehydration
+- Dryness
+Texture: Lightweight, non-sticky, fast-absorbing gel.
+Size: 200ml.
+Key Ingredient: Aloe Vera.
+
+[BENEFITS]
+- Soothing & Cooling: Helps to instantly cool, calm, and soothe skin after sun exposure.
+- Deep Hydration: Enriched with aloe vera to effectively restore essential moisture and prevent dryness.
+- Weightless Comfort: Lightweight gel formula absorbs quickly into the skin without leaving a sticky residue.
+
+[HOW_TO_USE]
+Apply generously to clean, dry skin after sun exposure. Gently massage into the skin until fully absorbed. Reapply as needed to maintain a cooling and hydrating effect.

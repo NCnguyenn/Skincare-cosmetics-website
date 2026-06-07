@@ -1,0 +1,27 @@
+NAME: Bare Republic Sport Mineral Sunscreen SPF 50 Sunblock Body Lotion
+PRICE: 
+TYPE: Suncare
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+A powerful mineral sport lotion designed for the eco-conscious adventurer. Formulated with Zinc Oxide and Titanium Dioxide to protect physically, not chemically, providing broad-spectrum UVA/UVB coverage with 80 minutes of water resistance. This lightweight formula helps you keep your cool even in the most extreme conditions.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types, ideal for active and sport use.
+Target concerns:
+- Sunburn
+- Sun Damage
+Scent: Natural coconut vanilla scent.
+Texture: Lightweight lotion, non-whitening formula.
+Size: 5 Fl Oz.
+Features: 80 minutes water resistant, Hawaii Reef Compliant (Act 104), vegan, free of chemical actives, synthetic fragrances, and parabens.
+
+[BENEFITS]
+- Physical Sun Protection: Uses Zinc Oxide and Titanium Dioxide for chemical-free, broad-spectrum UVA/UVB protection.
+- Sport & Water Resistant: Offers up to 80 minutes of water and sweat resistance, perfect for outdoor activities.
+- Eco-Friendly & Clean: Reef-safe and vegan formula that helps preserve marine ecosystems while remaining safe for the entire family.
+
+[HOW_TO_USE]
+Apply liberally and evenly to the body 15 minutes before sun exposure. Reapply after 80 minutes of swimming or sweating, immediately after towel drying, and at least every 2 hours.

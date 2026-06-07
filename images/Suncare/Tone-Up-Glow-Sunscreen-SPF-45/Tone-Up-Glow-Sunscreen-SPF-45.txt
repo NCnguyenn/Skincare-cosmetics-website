@@ -1,0 +1,29 @@
+NAME: Dr. G Bright Toning Up Tinted Sunscreen
+PRICE: 
+TYPE: Suncare
+SKIN_TYPE: All Skin Types
+BEST_SELLER: false
+NEW_ARRIVAL: true
+
+[DESCRIPTION]
+Dr. G's Bright Toning Up Tinted Sunscreen is a lightweight, silky matte tinted sunscreen that is safe even for acne-prone skin. As a skin-brightening SPF cream, this everyday sunscreen helps brighten the complexion, supports dull skin, and targets hyperpigmentation while providing high UVA/UVB protection.
+
+[PRODUCT_DETAIL]
+Recommended for all skin types, including acne-prone and normal skin.
+Target concerns:
+- Dullness
+- Hyperpigmentation
+- Excess Sebum
+Scent: Unscented.
+Texture: Silky matte finish, non-sticky cream.
+Sun Protection Factor: SPF 50.
+Size: 50ml / 1.69 fl oz.
+Features: Water resistant, mild tone-up effect, paraben-free, contains Tannin Complex for pore refinement.
+
+[BENEFITS]
+- Brightening & Even Skin Tone: Infused with Vitamin C and Niacinamide to help brighten dull skin and support hyperpigmentation.
+- High UV & Antioxidant Protection: Provides strong broad-spectrum protection along with Pycnogenol benefits to safeguard the skin.
+- Sebum & Pore Control: Features a Tannin Complex that offers all-day sebum support and pore refinement for a clean, matte look.
+
+[HOW_TO_USE]
+Apply an index finger-length amount evenly to the face, neck, and other areas exposed to sunlight as the last step of your skincare routine.
