@@ -72,7 +72,7 @@ $newArrivals = getNewArrivals(4);
       <div class="row row-cols-2 row-cols-md-4 g-4 justify-content-center">
         <?php 
         $categories = [
-          ['name' => 'Cleansers', 'key' => 'cleansers', 'img' => 'https://images.unsplash.com/photo-1556228720-192a6af4e86e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'],
+          ['name' => 'Cleansers', 'key' => 'cleansers', 'img' => 'images/Skincare/Rice-Water-Bright/Rice-Water-Bright-1.png'],
           ['name' => 'Serums', 'key' => 'serums', 'img' => 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'],
           ['name' => 'Moisturizers', 'key' => 'moisturizers', 'img' => 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'],
           ['name' => 'Sunscreens', 'key' => 'sunscreens', 'img' => 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80']
@@ -90,7 +90,6 @@ $newArrivals = getNewArrivals(4);
                   loading="lazy" 
                   class="category-img"
                 />
-                <div class="position-absolute top-0 start-0 w-100 h-100 bg-charcoal bg-opacity-10 group-hover-opacity transition-opacity"></div>
               </div>
               <span class="text-xs text-uppercase tracking-widest fw-semibold text-charcoal" style="letter-spacing: 0.15em !important; font-size: 12px;"><?php echo $cat['name']; ?></span>
             </a>

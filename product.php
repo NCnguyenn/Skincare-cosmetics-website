@@ -72,7 +72,7 @@ if ($stock > 5) {
             $rating = floor($product['rating']);
             for ($i = 0; $i < 5; $i++): 
             ?>
-              <i class="fa-solid fa-star <?php echo ($i < $rating) ? 'text-charcoal' : 'text-secondary-custom text-opacity-25'; ?>" style="font-size: 14px;"></i>
+              <i class="<?php echo ($i < $rating) ? 'fa-solid' : 'fa-regular'; ?> fa-star <?php echo ($i < $rating) ? 'text-secondary-custom' : 'text-charcoal text-opacity-25'; ?>" style="font-size: 14px;"></i>
             <?php endfor; ?>
           </div>
           <span class="text-xs text-uppercase tracking-widest text-charcoal-60 fw-bold"><?php echo $product['rating']; ?> (<?php echo $product['reviews']; ?> reviews)</span>
@@ -144,16 +144,30 @@ if ($stock > 5) {
            </ul>
            
            <div class="tab-content border-top border-bottom border-charcoal-10 mb-4" id="productTabContent">
-             <div class="tab-pane fade show active py-4 text-charcoal-70" id="desc-pane" role="tabpanel" aria-labelledby="desc-tab" style="font-size: 14px; line-height: 1.6;">
-               <p><?php echo htmlspecialchars($product['description']); ?> Plus, it is vegan, cruelty-free, and packaged sustainably ensuring you get the most authentic luxury experience.</p>
-             </div>
-             <div class="tab-pane fade py-4 text-charcoal-70" id="ingredients-pane" role="tabpanel" aria-labelledby="ingredients-tab" style="font-size: 14px; line-height: 1.6;">
-               <p>Aqua (Water), Glycerin, Butylene Glycol, Caprylic/Capric Triglyceride, Sodium Hyaluronate, Niacinamide, Centella Asiatica Extract, Tocopherol, Chamomilla Recutita (Matricaria) Flower Extract, Glycyrrhiza Glabra (Licorice) Root Extract.</p>
-             </div>
-             <div class="tab-pane fade py-4 text-charcoal-70" id="usage-pane" role="tabpanel" aria-labelledby="usage-tab" style="font-size: 14px; line-height: 1.6;">
-               <p>Apply 2-3 drops to clean, dry skin morning and evening. Gently press into face and neck until fully absorbed. Follow with moisturizer. Always use sun protection during the day.</p>
-             </div>
-           </div>
+              <div class="tab-pane fade show active py-4 text-charcoal-70" id="desc-pane" role="tabpanel" aria-labelledby="desc-tab" style="font-size: 14px; line-height: 1.6;">
+                <p class="mb-4"><?php echo htmlspecialchars($product['description']); ?></p>
+                <?php if (!empty($product['productDetail'])): ?>
+                  <div class="product-details-specs text-xs text-uppercase tracking-wider font-bold text-charcoal-60 mt-3 pt-3 border-top border-charcoal-10">
+                    <h4 class="text-charcoal mb-2" style="font-size: 11px;">Product Specifications</h4>
+                    <?php echo nl2br(htmlspecialchars($product['productDetail'])); ?>
+                  </div>
+                <?php endif; ?>
+              </div>
+              <div class="tab-pane fade py-4 text-charcoal-70" id="ingredients-pane" role="tabpanel" aria-labelledby="ingredients-tab" style="font-size: 14px; line-height: 1.6;">
+                <?php if (!empty($product['benefits'])): ?>
+                  <?php echo nl2br(htmlspecialchars($product['benefits'])); ?>
+                <?php else: ?>
+                  <p>Aqua (Water), Glycerin, Butylene Glycol, Caprylic/Capric Triglyceride, Sodium Hyaluronate, Niacinamide, Centella Asiatica Extract, Tocopherol, Chamomilla Recutita (Matricaria) Flower Extract, Glycyrrhiza Glabra (Licorice) Root Extract.</p>
+                <?php endif; ?>
+              </div>
+              <div class="tab-pane fade py-4 text-charcoal-70" id="usage-pane" role="tabpanel" aria-labelledby="usage-tab" style="font-size: 14px; line-height: 1.6;">
+                <?php if (!empty($product['howToUse'])): ?>
+                  <p><?php echo nl2br(htmlspecialchars($product['howToUse'])); ?></p>
+                <?php else: ?>
+                  <p>Apply 2-3 drops to clean, dry skin morning and evening. Gently press into face and neck until fully absorbed. Follow with moisturizer. Always use sun protection during the day.</p>
+                <?php endif; ?>
+              </div>
+            </div>
         </div>
 
       </div>

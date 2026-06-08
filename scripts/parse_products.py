@@ -102,6 +102,30 @@ def main():
             # Parse the text file
             product_data = parse_product_file(txt_file)
             
+            # Map generic type to specific subcategory for shop filters compatibility
+            type_mapping = {
+                "Body-Lotion-Lavender-Patchouli": "Moisturizers",
+                "Ceramides-Restore-Hand-Cream": "Moisturizers",
+                "Eucalyptus-Purifying-Body-Wash": "Cleansers",
+                "Nourishing-Shea-Body-Butter": "Moisturizers",
+                "Bamboo-Ultra-Hydrating-Toner": "Toners",
+                "Birch-Moisturizing-Soothing-Gel": "Moisturizers",
+                "Centella-Cica-Calming-Toner": "Toners",
+                "Green-Tea-Deep-Cleansing": "Cleansers",
+                "Mugwort-Calming-Cream": "Moisturizers",
+                "Rice-Water-Bright": "Cleansers",
+                "Snail-Mucin-96%-Repair-Essence": "Serums",
+                "The-Ordinary-Niacinamide-10%": "Serums",
+                "Vitamin-C-15%-Brightening-Ampoule": "Serums",
+                "Volcanic-Sea-Clay-Detox-Masque": "Masks",
+                "Invisible-Shield-Daily-UV-Sunscreen-SPF-50": "Sunscreens",
+                "Mineral-Sport-Protection-Sunscreen-SPF-50": "Sunscreens",
+                "Soothing-Aloe-Vera-After-Sun-Gel": "Moisturizers",
+                "Tone-Up-Glow-Sunscreen-SPF-45": "Sunscreens"
+            }
+            if product_folder in type_mapping:
+                product_data["type"] = type_mapping[product_folder]
+            
             # Add defaults and dynamic IDs
             product_data["id"] = product_folder
             product_data["category"] = category
@@ -120,6 +144,10 @@ def main():
                 if ext in valid_exts:
                     # Construct relative path suitable for web rendering
                     rel_path = f"images/{category}/{product_folder}/{file}"
+                    
+                    # URL-encode path segments to handle special characters (+, %, spaces) in browsers
+                    import urllib.parse
+                    rel_path = "/".join(urllib.parse.quote(part) for part in rel_path.split("/"))
                     
                     # Identify primary vs gallery
                     if file.endswith(f"-1{ext}"):

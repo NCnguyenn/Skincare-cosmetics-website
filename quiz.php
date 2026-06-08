@@ -112,28 +112,28 @@ const quizQuestions = [
 // O(1) Decision-Tree Recommendation Matrix (concern x skinType -> product IDs)
 const recommendationMatrix = {
   aging: {
-    oily: ['p4', 'p7', 'p6'],
-    combo: ['p4', 'p7', 'p6'],
-    dry: ['p1', 'p2', 'p6'],
-    normal: ['p1', 'p2', 'p6']
+    oily: ['Rice-Water-Bright', 'The-Ordinary-Niacinamide-10%', 'Mugwort-Calming-Cream'],
+    combo: ['Rice-Water-Bright', 'The-Ordinary-Niacinamide-10%', 'Mugwort-Calming-Cream'],
+    dry: ['Bamboo-Ultra-Hydrating-Toner', 'Snail-Mucin-96%-Repair-Essence', 'Mugwort-Calming-Cream'],
+    normal: ['Bamboo-Ultra-Hydrating-Toner', 'Snail-Mucin-96%-Repair-Essence', 'Mugwort-Calming-Cream']
   },
   dryness: {
-    oily: ['p4', 'p1', 'p6'],
-    combo: ['p4', 'p1', 'p6'],
-    dry: ['p1', 'p2', 'p5'],
-    normal: ['p1', 'p2', 'p5']
+    oily: ['Rice-Water-Bright', 'Snail-Mucin-96%-Repair-Essence', 'Ceramides-Restore-Hand-Cream'],
+    combo: ['Rice-Water-Bright', 'Snail-Mucin-96%-Repair-Essence', 'Ceramides-Restore-Hand-Cream'],
+    dry: ['Bamboo-Ultra-Hydrating-Toner', 'Snail-Mucin-96%-Repair-Essence', 'Nourishing-Shea-Body-Butter'],
+    normal: ['Bamboo-Ultra-Hydrating-Toner', 'Snail-Mucin-96%-Repair-Essence', 'Nourishing-Shea-Body-Butter']
   },
   acne: {
-    oily: ['p4', 'p8', 'p3'],
-    combo: ['p4', 'p8', 'p3'],
-    dry: ['p4', 'p8', 'p6'],
-    normal: ['p4', 'p8', 'p6']
+    oily: ['Green-Tea-Deep-Cleansing', 'The-Ordinary-Niacinamide-10%', 'Volcanic-Sea-Clay-Detox-Masque'],
+    combo: ['Green-Tea-Deep-Cleansing', 'The-Ordinary-Niacinamide-10%', 'Volcanic-Sea-Clay-Detox-Masque'],
+    dry: ['Green-Tea-Deep-Cleansing', 'The-Ordinary-Niacinamide-10%', 'Birch-Moisturizing-Soothing-Gel'],
+    normal: ['Green-Tea-Deep-Cleansing', 'The-Ordinary-Niacinamide-10%', 'Birch-Moisturizing-Soothing-Gel']
   },
   dullness: {
-    oily: ['p4', 'p2', 'p3'],
-    combo: ['p4', 'p2', 'p3'],
-    dry: ['p1', 'p2', 'p6'],
-    normal: ['p1', 'p2', 'p6']
+    oily: ['Rice-Water-Bright', 'Vitamin-C-15%-Brightening-Ampoule', 'Invisible-Shield-Daily-UV-Sunscreen-SPF-50'],
+    combo: ['Rice-Water-Bright', 'Vitamin-C-15%-Brightening-Ampoule', 'Invisible-Shield-Daily-UV-Sunscreen-SPF-50'],
+    dry: ['Centella-Cica-Calming-Toner', 'Vitamin-C-15%-Brightening-Ampoule', 'Tone-Up-Glow-Sunscreen-SPF-45'],
+    normal: ['Centella-Cica-Calming-Toner', 'Vitamin-C-15%-Brightening-Ampoule', 'Tone-Up-Glow-Sunscreen-SPF-45']
   }
 };
 
@@ -143,7 +143,7 @@ const recommendationMatrix = {
 function getRecommendedIds(answers) {
     const concern = answers.concern || 'dullness';
     const type = answers.type || 'normal';
-    return recommendationMatrix[concern]?.[type] || ['p4', 'p2', 'p6'];
+    return recommendationMatrix[concern]?.[type] || ['Rice-Water-Bright', 'The-Ordinary-Niacinamide-10%', 'Mugwort-Calming-Cream'];
 }
 
 // Inject all products dynamically from PHP
@@ -194,21 +194,26 @@ document.addEventListener('DOMContentLoaded', () => {
             const btn = document.createElement('button');
             const isSelected = answers[currentQ.id] === opt.id;
             
-            btn.className = `w-100 d-flex align-items-center p-4 border transition-all text-start group border-0 border-bottom rounded-0 bg-transparent ${
+            btn.className = `w-100 d-flex align-items-center p-4 border transition-all text-start group border-0 border-bottom rounded-0 ${
                 isSelected 
-                ? 'border-dark bg-charcoal bg-opacity-5' 
-                : 'border-charcoal-10 hover-border-charcoal'
+                ? 'border-secondary-custom text-secondary-custom' 
+                : 'bg-transparent border-charcoal-10 hover-border-charcoal'
             }`;
             
             btn.style.transition = 'all 0.3s ease';
+            if (isSelected) {
+                btn.style.backgroundColor = 'rgba(232, 180, 184, 0.12)';
+            } else {
+                btn.style.backgroundColor = 'transparent';
+            }
             
             btn.innerHTML = `
               <div class="rounded-circle d-flex align-items-center justify-content-center me-4 transition-colors ${
-                  isSelected ? 'bg-charcoal text-white' : 'bg-background border border-charcoal-10 text-charcoal group-hover:bg-charcoal/5'
+                  isSelected ? 'bg-secondary-custom text-white' : 'bg-background border border-charcoal-10 text-charcoal group-hover:bg-charcoal/5'
               }" style="width: 40px; height: 40px; flex-shrink: 0; display: inline-flex;">
                 <i class="fa-solid fa-${opt.icon}" style="font-size: 14px;"></i>
               </div>
-              <span class="font-serif fs-5 ${isSelected ? 'text-charcoal' : 'text-charcoal-80'}">
+              <span class="font-serif fs-5 ${isSelected ? 'text-secondary-custom' : 'text-charcoal-80'}">
                 ${opt.label}
               </span>
             `;
@@ -285,9 +290,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.createElement('div');
             card.className = 'col d-flex flex-column group text-start';
             card.innerHTML = `
-                <div class="position-relative overflow-hidden border border-charcoal-10 mb-3" style="aspect-ratio: 1/1;">
+                <div class="position-relative overflow-hidden border border-charcoal-10 mb-3 rounded" style="aspect-ratio: 1/1;">
                   <img src="${item.image}" alt="${item.name}" width="300" height="300" loading="lazy" class="w-100 h-100 object-fit-cover transition-transform duration-700" style="transition: transform 0.7s ease;" />
-                  <div class="position-absolute top-0 start-0 m-2 bg-charcoal text-white text-[10px] text-uppercase tracking-widest px-2 py-1 font-bold">${item.step}</div>
+                  <div class="position-absolute top-0 start-0 m-2 px-3 py-1 text-uppercase tracking-widest fw-bold rounded-pill shadow-sm" style="font-size: 10px; background-color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); color: var(--color-secondary-hover); border: 1px solid rgba(232, 180, 184, 0.2);">${item.step}</div>
                 </div>
                 <h3 class="font-serif text-charcoal mb-1" style="font-size: 16px; line-height: 1.25;">${item.name}</h3>
                 <p class="text-[11px] text-charcoal-50 uppercase tracking-widest mb-2 font-bold">$${item.price.toFixed(2)}</p>

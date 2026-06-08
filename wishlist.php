@@ -48,20 +48,84 @@ require_once 'header.php';
 </div>
 
 <script>
-const debouncedSearch = debounce(searchWishlist, 220);
+let debouncedSearch = () => {};
 
 document.addEventListener('DOMContentLoaded', () => {
+    if (typeof debounce === 'function') {
+        debouncedSearch = debounce(searchWishlist, 220);
+    }
     renderWishlistPage();
     window.addEventListener('wishlistUpdated', renderWishlistPage);
 });
 
 function renderWishlistPage() {
-    const wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
+    let wishlist = [];
+    try {
+        wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
+        if (!Array.isArray(wishlist)) wishlist = [];
+    } catch(e) {
+        wishlist = [];
+    }
+    
+    // Auto-clean invalid IDs and hydrate legacy formats (like strings or missing name/price)
+    if (window.PRODUCT_MAP && typeof window.PRODUCT_MAP === 'object') {
+        let needsSave = false;
+        const cleanedWishlist = [];
+        
+        wishlist.forEach(item => {
+            if (!item) {
+                needsSave = true;
+                return;
+            }
+            const id = typeof item === 'string' ? item : item.id;
+            if (id && window.PRODUCT_MAP[id]) {
+                const dbProduct = window.PRODUCT_MAP[id];
+                // Hydrate if it's a string, or is missing critical properties
+                if (typeof item === 'string' || !item.name || item.price === undefined || !item.image) {
+                    cleanedWishlist.push({
+                        id: dbProduct.id,
+                        name: dbProduct.name,
+                        price: dbProduct.price,
+                        image: dbProduct.image
+                    });
+                    needsSave = true;
+                } else {
+                    cleanedWishlist.push(item);
+                }
+            } else {
+                needsSave = true; // Invalid or legacy ID not in DB
+            }
+        });
+        
+        if (needsSave) {
+            wishlist = cleanedWishlist;
+            localStorage.setItem('glowcare_wishlist', JSON.stringify(wishlist));
+            // Update navbar badge count
+            const wishlistCountEl = document.getElementById('wishlistCount');
+            if (wishlistCountEl) {
+                wishlistCountEl.innerText = wishlist.length;
+            }
+        }
+    }
     
     const emptyState = document.getElementById('emptyWishlistState');
     const contentState = document.getElementById('wishlistContent');
+    const grid = document.getElementById('wishlistGrid');
+    
+    // Filter out items missing critical render properties (double check)
+    const validItems = wishlist.filter(item => item && item.id && item.name);
+    
+    if (wishlist.length !== validItems.length) {
+        wishlist = validItems;
+        localStorage.setItem('glowcare_wishlist', JSON.stringify(wishlist));
+        const wishlistCountEl = document.getElementById('wishlistCount');
+        if (wishlistCountEl) {
+            wishlistCountEl.innerText = wishlist.length;
+        }
+    }
     
     if (wishlist.length === 0) {
+        if (grid) grid.innerHTML = ''; // Clear skeleton loaders
         emptyState.classList.remove('d-none');
         contentState.classList.add('d-none');
         return;
@@ -70,29 +134,45 @@ function renderWishlistPage() {
     emptyState.classList.add('d-none');
     contentState.classList.remove('d-none');
     
-    document.getElementById('wishlistHeaderQty').innerText = `(${wishlist.length})`;
+    const headerQtyEl = document.getElementById('wishlistHeaderQty');
+    if (headerQtyEl) {
+        headerQtyEl.innerText = `(${wishlist.length})`;
+    }
     
-    populateGrid(wishlist);
+    try {
+        populateGrid(wishlist);
+    } catch (err) {
+        console.error("Error populating wishlist grid:", err);
+        if (grid) grid.innerHTML = ''; // Clear skeletons on error
+        emptyState.classList.remove('d-none');
+        contentState.classList.add('d-none');
+    }
 }
 
 function populateGrid(items) {
     const grid = document.getElementById('wishlistGrid');
+    if (!grid) return;
     grid.innerHTML = '';
     
     items.forEach(product => {
+        if (!product || !product.id || !product.name) return; // Skip invalid products
         const card = document.createElement('div');
         card.className = 'col group d-flex flex-column wishlist-item-card mb-4';
         card.setAttribute('data-name', product.name.toLowerCase());
         
+        const safeName = product.name.replace(/'/g, "\\'");
+        const safePrice = parseFloat(product.price) || 0;
+        const safeImage = product.image || '';
+        
         card.innerHTML = `
           <div class="position-relative bg-white overflow-hidden border border-charcoal-10 mb-3" style="aspect-ratio: 4/5;">
             <a href="product.php?id=${product.id}">
-              <img src="${product.image}" alt="${product.name}" width="300" height="375" loading="lazy" class="w-100 h-100 object-fit-cover transition-transform duration-700" style="transition: transform 0.7s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+              <img src="${safeImage}" alt="${product.name}" width="300" height="375" loading="lazy" class="w-100 h-100 object-fit-cover transition-transform duration-700" style="transition: transform 0.7s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
             </a>
             
             <!-- Remove from wishlist button -->
             <button 
-              onclick="toggleWishlist('${product.id}', '${product.name.replace(/'/g, "\\'")}', ${product.price}, '${product.image}')"
+              onclick="toggleWishlist('${product.id}', '${safeName}', ${safePrice}, '${safeImage}')"
               class="wishlist-btn position-absolute top-0 end-0 m-3 p-2 bg-white rounded-circle shadow-sm border-0 z-3 text-secondary-custom active"
               style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
             >
@@ -101,7 +181,7 @@ function populateGrid(items) {
             
             <!-- Hover Move to Cart Button -->
             <div class="cart-hover-btn">
-              <button onclick="moveToCart('${product.id}', '${product.name.replace(/'/g, "\\'")}', ${product.price}, '${product.image}')" class="btn-premium w-100 py-3 border-0">
+              <button onclick="moveToCart('${product.id}', '${safeName}', ${safePrice}, '${safeImage}')" class="btn-premium w-100 py-3 border-0">
                 <i class="fa-solid fa-cart-shopping me-1" style="font-size: 12px;"></i> Move to Cart
               </button>
             </div>
@@ -112,7 +192,7 @@ function populateGrid(items) {
             <a href="product.php?id=${product.id}" class="font-serif text-charcoal text-decoration-none mb-1 fs-5" style="line-height: 1.25;">
               ${product.name}
             </a>
-            <span class="fw-semibold text-charcoal text-xs mt-auto" style="font-size: 13px;">$${product.price.toFixed(2)}</span>
+            <span class="fw-semibold text-charcoal text-xs mt-auto" style="font-size: 13px;">$${safePrice.toFixed(2)}</span>
           </div>
         `;
         grid.appendChild(card);

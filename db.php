@@ -4,176 +4,14 @@
  * Mimics a database using PHP Arrays
  */
 
-$products = [
-    [
-        "id" => "p1",
-        "name" => "Hydrating Rose Petal Toner",
-        "brand" => "GlowCare",
-        "price" => 32.00,
-        "rating" => 4.8,
-        "reviews" => 124,
-        "category" => "Skincare",
-        "type" => "Toners",
-        "skinType" => "All Skin Types",
-        "image" => "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "gallery" => [
-            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1556228720-192a6af4e86e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-        ],
-        "description" => "A deeply hydrating, gentle toner formulated with real rose petals to soothe and refresh skin while balancing pH levels.",
-        "isBestSeller" => true,
-        "isNewArrival" => false,
-        "stock" => 15
-    ],
-    [
-        "id" => "p2",
-        "name" => "Vitamin C Brightening Serum",
-        "brand" => "GlowCare",
-        "price" => 48.00,
-        "rating" => 4.9,
-        "reviews" => 312,
-        "category" => "Skincare",
-        "type" => "Serums",
-        "skinType" => "Dull Skin",
-        "image" => "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "gallery" => [
-            "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1571781550435-67fb2b15c929?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-        ],
-        "description" => "A potent 15% Vitamin C serum packed with antioxidants to visibly brighten tone, firm skin, and reduce the appearance of dark spots.",
-        "isBestSeller" => true,
-        "isNewArrival" => false,
-        "stock" => 4
-    ],
-    [
-        "id" => "p3",
-        "name" => "Mineral Daily Suncare SPF 50",
-        "brand" => "GlowCare",
-        "price" => 36.00,
-        "rating" => 4.6,
-        "reviews" => 89,
-        "category" => "Suncare",
-        "type" => "Sunscreens",
-        "skinType" => "Sensitive",
-        "image" => "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "gallery" => [
-            "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1556228720-192a6af4e86e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-        ],
-        "description" => "A lightweight, zero white-cast mineral sunscreen offering broad-spectrum UVA/UVB protection.",
-        "isBestSeller" => false,
-        "isNewArrival" => true,
-        "stock" => 25
-    ],
-    [
-        "id" => "p4",
-        "name" => "Gentle Matcha Cleanser",
-        "brand" => "GlowCare",
-        "price" => 28.00,
-        "rating" => 4.7,
-        "reviews" => 145,
-        "category" => "Skincare",
-        "type" => "Cleansers",
-        "skinType" => "Oily",
-        "image" => "https://images.unsplash.com/photo-1556228720-192a6af4e86e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "gallery" => [
-            "https://images.unsplash.com/photo-1556228720-192a6af4e86e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1571781550435-67fb2b15c929?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-        ],
-        "description" => "An antioxidant-rich gel cleanser that effortlessly melts away makeup and impurities without stripping natural moisture.",
-        "isBestSeller" => true,
-        "isNewArrival" => true,
-        "stock" => 0
-    ],
-    [
-        "id" => "p5",
-        "name" => "Nourishing Body Butter",
-        "brand" => "GlowCare",
-        "price" => 42.00,
-        "rating" => 4.8,
-        "reviews" => 210,
-        "category" => "Bodycare",
-        "type" => "Moisturizers",
-        "skinType" => "Dry",
-        "image" => "https://images.unsplash.com/photo-1617897903246-719242758050?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "gallery" => [
-            "https://images.unsplash.com/photo-1617897903246-719242758050?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-        ],
-        "description" => "Whipped shea and cocoa body butter that locks in moisture for 24 hours, leaving skin incredibly soft.",
-        "isBestSeller" => false,
-        "isNewArrival" => true,
-        "stock" => 8
-    ],
-    [
-        "id" => "p6",
-        "name" => "Peptide Rescue Cream",
-        "brand" => "GlowCare",
-        "price" => 55.00,
-        "rating" => 4.9,
-        "reviews" => 420,
-        "category" => "Skincare",
-        "type" => "Moisturizers",
-        "skinType" => "Dry",
-        "image" => "https://images.unsplash.com/photo-1571781550435-67fb2b15c929?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "gallery" => [
-            "https://images.unsplash.com/photo-1571781550435-67fb2b15c929?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-        ],
-        "description" => "A deeply hydrating cream rich in peptides and ceramides to repair the skin barrier overnight.",
-        "isBestSeller" => true,
-        "isNewArrival" => false,
-        "stock" => 3
-    ],
-    [
-        "id" => "p7",
-        "name" => "Rose Quartz Facial Roller",
-        "brand" => "GlowTools",
-        "price" => 24.00,
-        "rating" => 4.5,
-        "reviews" => 75,
-        "category" => "Skincare",
-        "type" => "Tools",
-        "skinType" => "All Skin Types",
-        "image" => "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "gallery" => [
-            "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1556228720-192a6af4e86e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-        ],
-        "description" => "A cooling, authentic rose quartz roller to depuff, soothe, and enhance serum absorption.",
-        "isBestSeller" => false,
-        "isNewArrival" => false,
-        "stock" => 12
-    ],
-    [
-        "id" => "p8",
-        "name" => "Clarifying Clay Mask",
-        "brand" => "GlowCare",
-        "price" => 34.00,
-        "rating" => 4.6,
-        "reviews" => 142,
-        "category" => "Skincare",
-        "type" => "Masks",
-        "skinType" => "Oily",
-        "image" => "https://images.unsplash.com/photo-1549482199-bc1ca6f58502?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "gallery" => [
-            "https://images.unsplash.com/photo-1549482199-bc1ca6f58502?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1556228720-192a6af4e86e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-        ],
-        "description" => "A purifying clay mask that draws out impurities and refines pores without over-drying.",
-        "isBestSeller" => false,
-        "isNewArrival" => true,
-        "stock" => 0
-    ]
-];
+$productsJsonPath = __DIR__ . '/products.json';
+$products = [];
+if (file_exists($productsJsonPath)) {
+    $products = json_decode(file_get_contents($productsJsonPath), true);
+    if (!is_array($products)) {
+        $products = [];
+    }
+}
 
 $blogPosts = [
     [
@@ -318,9 +156,12 @@ function getBestSellers($limit = 4) {
     global $products;
     $res = [];
     foreach ($products as $p) {
-        if ($p['isBestSeller']) {
+        if (!empty($p['isBestSeller'])) {
             $res[] = $p;
         }
+    }
+    if (empty($res)) {
+        return array_slice($products, 0, $limit);
     }
     return array_slice($res, 0, $limit);
 }

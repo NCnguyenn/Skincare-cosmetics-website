@@ -128,12 +128,52 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function renderCartPage() {
-    const cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
+    let cart = [];
+    try {
+        cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
+        if (!Array.isArray(cart)) cart = [];
+    } catch(e) {
+        cart = [];
+    }
+    
+    // Auto-clean invalid IDs
+    if (window.VALID_PRODUCT_IDS && Array.isArray(window.VALID_PRODUCT_IDS)) {
+        const cleanedCart = cart.filter(item => {
+            if (!item) return false;
+            const id = typeof item === 'string' ? item : item.id;
+            return id && window.VALID_PRODUCT_IDS.includes(id);
+        });
+        if (cart.length !== cleanedCart.length) {
+            cart = cleanedCart;
+            localStorage.setItem('glowcare_cart', JSON.stringify(cart));
+            // Update navbar badge count
+            const cartCountEl = document.getElementById('cartCount');
+            if (cartCountEl) {
+                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+                cartCountEl.innerText = totalItems;
+            }
+        }
+    }
     
     const emptyState = document.getElementById('emptyCartState');
     const cartContent = document.getElementById('cartContent');
+    const cartList = document.getElementById('cartList');
+    
+    // Filter out items missing critical render properties
+    const validItems = cart.filter(item => item && item.id && item.name && typeof item.price !== 'undefined');
+    
+    if (cart.length !== validItems.length) {
+        cart = validItems;
+        localStorage.setItem('glowcare_cart', JSON.stringify(cart));
+        const cartCountEl = document.getElementById('cartCount');
+        if (cartCountEl) {
+            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+            cartCountEl.innerText = totalItems;
+        }
+    }
     
     if (cart.length === 0) {
+        if (cartList) cartList.innerHTML = '';
         emptyState.classList.remove('d-none');
         cartContent.classList.add('d-none');
         return;
@@ -144,62 +184,73 @@ function renderCartPage() {
     
     // Set quantities in navbar and header
     const cartHeaderQty = document.getElementById('cartHeaderQty');
-    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-    cartHeaderQty.innerText = `(${totalItems})`;
+    const totalItems = cart.reduce((sum, item) => sum + (parseInt(item.quantity) || 0), 0);
+    if (cartHeaderQty) {
+        cartHeaderQty.innerText = `(${totalItems})`;
+    }
     
-    const cartList = document.getElementById('cartList');
-    cartList.innerHTML = '';
+    if (cartList) cartList.innerHTML = '';
     
     let subtotal = 0;
     
-    cart.forEach(item => {
-        const itemTotal = item.price * item.quantity;
-        subtotal += itemTotal;
-        
-        const row = document.createElement('div');
-        row.className = 'row g-0 p-3 p-md-4 align-items-center border-bottom border-charcoal-10';
-        row.innerHTML = `
-          <!-- Image & Name -->
-          <div class="col-12 col-md-6 d-flex align-items-center gap-3">
-            <img src="${item.image}" alt="${item.name}" width="80" height="100" loading="lazy" class="object-fit-cover border border-charcoal-10" style="width: 80px; height: 100px;" />
-            <div class="d-flex flex-column">
-              <div class="text-charcoal-50 fw-bold text-uppercase tracking-wider mb-1" style="font-size: 10px;">GLOWCARE</div>
-              <a href="product.php?id=${item.id}" class="font-serif text-charcoal text-decoration-none mb-1 fs-5" style="line-height: 1.25;">
-                ${item.name}
-              </a>
-              <button onclick="removeFromCart('${item.id}')" class="btn btn-link p-0 text-decoration-none text-charcoal-50 hover:text-charcoal mt-1 d-flex align-items-center transition-colors text-uppercase fw-bold border-0" style="font-size: 11px; letter-spacing: 0.05em; width: fit-content; height: auto;">
-                <i class="fa-regular fa-trash-can me-1 text-danger" style="font-size: 12px;"></i> Remove
-              </button>
-            </div>
-          </div>
-
-          <!-- Price -->
-          <div class="d-none d-md-block col-md-2 text-center text-charcoal-70" style="font-size: 13px;">
-            $${item.price.toFixed(2)}
-          </div>
-
-          <!-- Quantity -->
-          <div class="col-6 col-md-2 d-flex align-items-center justify-content-between justify-content-md-center mt-3 mt-md-0">
-            <span class="d-md-none text-charcoal-50 fw-bold text-uppercase" style="font-size: 10px; letter-spacing: 0.05em;">Quantity:</span>
-            <div class="d-flex align-items-center border border-charcoal-20" style="width: 90px; height: 36px;">
-              <button onclick="updateCartQuantity('${item.id}', ${item.quantity - 1})" class="btn btn-link text-decoration-none text-charcoal-50 hover:text-charcoal p-0 w-25 h-100 d-flex align-items-center justify-content-center border-0">
-                <i class="fa-solid fa-minus" style="font-size: 10px;"></i>
-              </button>
-              <div class="flex-grow-1 text-center text-xs fw-bold" style="font-size: 12px;">${item.quantity}</div>
-              <button onclick="updateCartQuantity('${item.id}', ${item.quantity + 1})" class="btn btn-link text-decoration-none text-charcoal-50 hover:text-charcoal p-0 w-25 h-100 d-flex align-items-center justify-content-center border-0">
-                <i class="fa-solid fa-plus" style="font-size: 10px;"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Item Total -->
-          <div class="col-6 col-md-2 text-end text-charcoal d-flex justify-content-between d-md-block mt-3 mt-md-0" style="font-size: 13px;">
-            <span class="d-md-none text-charcoal-50 fw-bold text-uppercase" style="font-size: 10px; letter-spacing: 0.05em;">Total:</span>
-            <span class="fw-bold">$${itemTotal.toFixed(2)}</span>
-          </div>
-        `;
-        cartList.appendChild(row);
-    });
+    try {
+        cart.forEach(item => {
+            const safePrice = parseFloat(item.price) || 0;
+            const safeQty = parseInt(item.quantity) || 0;
+            const itemTotal = safePrice * safeQty;
+            subtotal += itemTotal;
+            
+            const row = document.createElement('div');
+            row.className = 'row g-0 p-3 p-md-4 align-items-center border-bottom border-charcoal-10';
+            row.innerHTML = `
+              <!-- Image & Name -->
+              <div class="col-12 col-md-6 d-flex align-items-center gap-3">
+                <img src="${item.image || ''}" alt="${item.name || ''}" width="80" height="100" loading="lazy" class="object-fit-cover border border-charcoal-10" style="width: 80px; height: 100px;" />
+                <div class="d-flex flex-column">
+                  <div class="text-charcoal-50 fw-bold text-uppercase tracking-wider mb-1" style="font-size: 10px;">GLOWCARE</div>
+                  <a href="product.php?id=${item.id}" class="font-serif text-charcoal text-decoration-none mb-1 fs-5" style="line-height: 1.25;">
+                    ${item.name || ''}
+                  </a>
+                  <button onclick="removeFromCart('${item.id}')" class="btn btn-link p-0 text-decoration-none text-charcoal-50 hover:text-charcoal mt-1 d-flex align-items-center transition-colors text-uppercase fw-bold border-0" style="font-size: 11px; letter-spacing: 0.05em; width: fit-content; height: auto;">
+                    <i class="fa-regular fa-trash-can me-1 text-danger" style="font-size: 12px;"></i> Remove
+                  </button>
+                </div>
+              </div>
+    
+              <!-- Price -->
+              <div class="d-none d-md-block col-md-2 text-center text-charcoal-70" style="font-size: 13px;">
+                $${safePrice.toFixed(2)}
+              </div>
+    
+              <!-- Quantity -->
+              <div class="col-6 col-md-2 d-flex align-items-center justify-content-between justify-content-md-center mt-3 mt-md-0">
+                <span class="d-md-none text-charcoal-50 fw-bold text-uppercase" style="font-size: 10px; letter-spacing: 0.05em;">Quantity:</span>
+                <div class="d-flex align-items-center border border-charcoal-20" style="width: 90px; height: 36px;">
+                  <button onclick="updateCartQuantity('${item.id}', ${safeQty - 1})" class="btn btn-link text-decoration-none text-charcoal-50 hover:text-charcoal p-0 w-25 h-100 d-flex align-items-center justify-content-center border-0">
+                    <i class="fa-solid fa-minus" style="font-size: 10px;"></i>
+                  </button>
+                  <div class="flex-grow-1 text-center text-xs fw-bold" style="font-size: 12px;">${safeQty}</div>
+                  <button onclick="updateCartQuantity('${item.id}', ${safeQty + 1})" class="btn btn-link text-decoration-none text-charcoal-50 hover:text-charcoal p-0 w-25 h-100 d-flex align-items-center justify-content-center border-0">
+                    <i class="fa-solid fa-plus" style="font-size: 10px;"></i>
+                  </button>
+                </div>
+              </div>
+    
+              <!-- Item Total -->
+              <div class="col-6 col-md-2 text-end text-charcoal d-flex justify-content-between d-md-block mt-3 mt-md-0" style="font-size: 13px;">
+                <span class="d-md-none text-charcoal-50 fw-bold text-uppercase" style="font-size: 10px; letter-spacing: 0.05em;">Total:</span>
+                <span class="fw-bold">$${itemTotal.toFixed(2)}</span>
+              </div>
+            `;
+            if (cartList) cartList.appendChild(row);
+        });
+    } catch (err) {
+        console.error("Error populating cart list:", err);
+        if (cartList) cartList.innerHTML = '';
+        emptyState.classList.remove('d-none');
+        cartContent.classList.add('d-none');
+        return;
+    }
     
     // Summary Calculations
     let discount = 0;
@@ -211,7 +262,7 @@ function renderCartPage() {
     const summaryDiscount = document.getElementById('summaryDiscount');
     const promoInput = document.getElementById('promoInput');
     const promoFeedback = document.getElementById('promoFeedback');
-
+    
     if (appliedPromoCode && PROMO_CODES[appliedPromoCode.toUpperCase()]) {
         const promo = PROMO_CODES[appliedPromoCode.toUpperCase()];
         if (promo.type === 'percent') {
@@ -244,14 +295,19 @@ function renderCartPage() {
             promoFeedback.innerText = '';
         }
     }
-
+    
     const tax = Math.max(0, (subtotal - discount) * 0.08);
     const total = Math.max(0, subtotal - discount + shipping + tax);
     
-    document.getElementById('summarySubtotal').innerText = `$${subtotal.toFixed(2)}`;
-    document.getElementById('summaryShipping').innerText = shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`;
-    document.getElementById('summaryTax').innerText = `$${tax.toFixed(2)}`;
-    document.getElementById('summaryTotal').innerText = `$${total.toFixed(2)}`;
+    const subtotalEl = document.getElementById('summarySubtotal');
+    const shippingEl = document.getElementById('summaryShipping');
+    const taxEl = document.getElementById('summaryTax');
+    const totalEl = document.getElementById('summaryTotal');
+    
+    if (subtotalEl) subtotalEl.innerText = `$${subtotal.toFixed(2)}`;
+    if (shippingEl) shippingEl.innerText = shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`;
+    if (taxEl) taxEl.innerText = `$${tax.toFixed(2)}`;
+    if (totalEl) totalEl.innerText = `$${total.toFixed(2)}`;
 }
 
 function applyPromoCode() {

@@ -18,6 +18,64 @@ function initApp() {
         localStorage.setItem('glowcare_wishlist', JSON.stringify([]));
     }
     
+    // Auto-clean ghost items with legacy/invalid IDs
+    if ((window.VALID_PRODUCT_IDS && Array.isArray(window.VALID_PRODUCT_IDS)) || (window.PRODUCT_MAP && typeof window.PRODUCT_MAP === 'object')) {
+        try {
+            const cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
+            const wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
+            
+            if (Array.isArray(cart)) {
+                const cleanedCart = cart.filter(item => {
+                    if (!item) return false;
+                    const id = typeof item === 'string' ? item : item.id;
+                    return id && window.VALID_PRODUCT_IDS && window.VALID_PRODUCT_IDS.includes(id);
+                });
+                if (cart.length !== cleanedCart.length) {
+                    localStorage.setItem('glowcare_cart', JSON.stringify(cleanedCart));
+                }
+            } else {
+                localStorage.setItem('glowcare_cart', JSON.stringify([]));
+            }
+            
+            if (Array.isArray(wishlist)) {
+                let needsSave = false;
+                const cleanedWishlist = [];
+                wishlist.forEach(item => {
+                    if (!item) {
+                        needsSave = true;
+                        return;
+                    }
+                    const id = typeof item === 'string' ? item : item.id;
+                    if (id && window.PRODUCT_MAP && window.PRODUCT_MAP[id]) {
+                        const dbProduct = window.PRODUCT_MAP[id];
+                        if (typeof item === 'string' || !item.name || item.price === undefined || !item.image) {
+                            cleanedWishlist.push({
+                                id: dbProduct.id,
+                                name: dbProduct.name,
+                                price: dbProduct.price,
+                                image: dbProduct.image
+                            });
+                            needsSave = true;
+                        } else {
+                            cleanedWishlist.push(item);
+                        }
+                    } else if (id && window.VALID_PRODUCT_IDS && window.VALID_PRODUCT_IDS.includes(id)) {
+                        cleanedWishlist.push(item);
+                    } else {
+                        needsSave = true;
+                    }
+                });
+                if (needsSave) {
+                    localStorage.setItem('glowcare_wishlist', JSON.stringify(cleanedWishlist));
+                }
+            } else {
+                localStorage.setItem('glowcare_wishlist', JSON.stringify([]));
+            }
+        } catch (e) {
+            console.error("Error cleaning localStorage:", e);
+        }
+    }
+    
     // Theme management
     const savedTheme = localStorage.getItem('glowcare_theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
@@ -47,6 +105,7 @@ function initApp() {
 
     updateCounters();
     syncWishlistUI();
+    initSearchModal();
     initBackToTop();
 }
 
@@ -56,7 +115,7 @@ function initApp() {
 function updateThemeIcon(theme) {
     const icon = document.getElementById('themeIcon');
     if (icon) {
-        icon.className = theme === 'dark' ? 'fa-regular fa-sun fs-5' : 'fa-regular fa-moon fs-5';
+        icon.className = theme === 'dark' ? 'fa-regular fa-sun fs-4' : 'fa-regular fa-moon fs-4';
     }
 }
 
@@ -87,11 +146,26 @@ function initBackToTop() {
  * Updates cart and wishlist counters on Navbar
  */
 function updateCounters() {
-    const cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
-    const wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
+    let cart = [];
+    let wishlist = [];
+    try {
+        cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
+        if (!Array.isArray(cart)) cart = [];
+    } catch(e) {
+        cart = [];
+    }
+    try {
+        wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
+        if (!Array.isArray(wishlist)) wishlist = [];
+    } catch(e) {
+        wishlist = [];
+    }
     
     // Sum total quantities in cart
-    const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const totalCartItems = cart.reduce((sum, item) => {
+        const qty = item && typeof item === 'object' ? parseInt(item.quantity) || 0 : 0;
+        return sum + qty;
+    }, 0);
     
     const cartCountEl = document.getElementById('cartCount');
     const wishlistCountEl = document.getElementById('wishlistCount');
@@ -134,13 +208,19 @@ function pulseBadge(el) {
  * @param {number} quantity - Quantity to add
  */
 function addToCart(id, name, price, image, quantity = 1) {
-    let cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
+    let cart = [];
+    try {
+        cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
+        if (!Array.isArray(cart)) cart = [];
+    } catch(e) {
+        cart = [];
+    }
     
-    const existingIndex = cart.findIndex(item => item.id === id);
+    const existingIndex = cart.findIndex(item => item && item.id === id);
     if (existingIndex > -1) {
-        cart[existingIndex].quantity += quantity;
+        cart[existingIndex].quantity = (cart[existingIndex].quantity || 0) + quantity;
     } else {
-        cart.push({ id, name, price: parseFloat(price), image, quantity });
+        cart.push({ id, name, price: parseFloat(price) || 0, image, quantity });
     }
     
     localStorage.setItem('glowcare_cart', JSON.stringify(cart));
@@ -157,8 +237,14 @@ function addToCart(id, name, price, image, quantity = 1) {
  * @param {string} id - Product ID
  */
 function removeFromCart(id) {
-    let cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
-    cart = cart.filter(item => item.id !== id);
+    let cart = [];
+    try {
+        cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
+        if (!Array.isArray(cart)) cart = [];
+    } catch(e) {
+        cart = [];
+    }
+    cart = cart.filter(item => item && item.id !== id);
     localStorage.setItem('glowcare_cart', JSON.stringify(cart));
     updateCounters();
     window.dispatchEvent(new CustomEvent('cartUpdated'));
@@ -174,8 +260,14 @@ function updateCartQuantity(id, newQty) {
         removeFromCart(id);
         return;
     }
-    let cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
-    const index = cart.findIndex(item => item.id === id);
+    let cart = [];
+    try {
+        cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
+        if (!Array.isArray(cart)) cart = [];
+    } catch(e) {
+        cart = [];
+    }
+    const index = cart.findIndex(item => item && item.id === id);
     if (index > -1) {
         cart[index].quantity = parseInt(newQty);
         localStorage.setItem('glowcare_cart', JSON.stringify(cart));
@@ -197,14 +289,20 @@ function clearCart() {
  * Toggles a product in/out of the wishlist
  */
 function toggleWishlist(id, name, price, image) {
-    let wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
-    const existingIndex = wishlist.findIndex(item => item.id === id);
+    let wishlist = [];
+    try {
+        wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
+        if (!Array.isArray(wishlist)) wishlist = [];
+    } catch(e) {
+        wishlist = [];
+    }
+    const existingIndex = wishlist.findIndex(item => item && item.id === id);
     
     if (existingIndex > -1) {
-        wishlist = wishlist.filter(item => item.id !== id);
+        wishlist = wishlist.filter(item => item && item.id !== id);
         showToast(`Removed "${name}" from wishlist.`);
     } else {
-        wishlist.push({ id, name, price: parseFloat(price), image });
+        wishlist.push({ id, name, price: parseFloat(price) || 0, image });
         showToast(`Added "${name}" to wishlist!`);
     }
     
@@ -218,8 +316,14 @@ function toggleWishlist(id, name, price, image) {
  * Synchronizes heart buttons color state on the page with current wishlist status
  */
 function syncWishlistUI() {
-    const wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
-    const wishlistIds = wishlist.map(item => item.id);
+    let wishlist = [];
+    try {
+        wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
+        if (!Array.isArray(wishlist)) wishlist = [];
+    } catch(e) {
+        wishlist = [];
+    }
+    const wishlistIds = wishlist.map(item => item && (typeof item === 'string' ? item : item.id)).filter(Boolean);
     
     const wishlistBtns = document.querySelectorAll('[data-wishlist-id]');
     wishlistBtns.forEach(btn => {
@@ -315,4 +419,58 @@ function debounce(fn, delay) {
             fn.apply(this, args);
         }, delay);
     };
+}
+
+/**
+ * Initializes the Search Mega-Menu Modal
+ */
+function initSearchModal() {
+    const searchModalTrigger = document.getElementById('searchModalTrigger');
+    const searchModal = document.getElementById('searchModal');
+    const closeSearchModal = document.getElementById('closeSearchModal');
+    const megaSearchInput = document.getElementById('megaSearchInput');
+
+    if (!searchModal || !searchModalTrigger || !closeSearchModal) return;
+
+    // Open Modal
+    searchModalTrigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        searchModal.classList.add('active');
+        // Prevent body scrolling
+        document.body.style.overflow = 'hidden';
+        
+        // Focus the input slightly after animation starts
+        setTimeout(() => {
+            if (megaSearchInput) megaSearchInput.focus();
+        }, 100);
+    });
+
+    // Close Modal via X button
+    closeSearchModal.addEventListener('click', () => {
+        closeModal();
+    });
+
+    // Close Modal via overlay click
+    searchModal.addEventListener('click', (e) => {
+        if (e.target === searchModal || e.target.closest('.container-fluid') === searchModal.firstElementChild && !e.target.closest('.row')) {
+            // Adjust condition depending on padding clicks vs inner content
+            // The simplest is checking if target is the modal backdrop itself
+            if (e.target === searchModal) {
+                 closeModal();
+            }
+        }
+    });
+
+    // Close via Esc key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && searchModal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    function closeModal() {
+        searchModal.classList.remove('active');
+        document.body.style.overflow = '';
+        if (megaSearchInput) megaSearchInput.value = ''; // Optional clear on close
+    }
 }
