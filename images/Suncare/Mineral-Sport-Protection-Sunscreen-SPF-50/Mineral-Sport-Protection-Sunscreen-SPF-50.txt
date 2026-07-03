@@ -1,5 +1,5 @@
 NAME: Bare Republic Sport Mineral Sunscreen SPF 50 Sunblock Body Lotion
-PRICE: 
+PRICE: 14.99
 TYPE: Suncare
 SKIN_TYPE: All Skin Types
 BEST_SELLER: false

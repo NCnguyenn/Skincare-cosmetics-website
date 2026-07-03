@@ -1,5 +1,46 @@
 <?php
 require_once 'db.php';
+
+$blog_id = isset($_GET['id']) ? trim($_GET['id']) : '';
+if (!empty($blog_id)) {
+    $post = getBlogPostById($blog_id);
+    if (!$post) {
+        header("Location: blog.php");
+        exit();
+    }
+    require_once 'header.php';
+    ?>
+    <div class="w-100 bg-background py-5">
+      <div class="container px-4 py-5 my-3">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 col-md-10">
+            <a href="blog.php" class="text-decoration-none text-charcoal-50 hover-text-charcoal text-xs text-uppercase tracking-wider fw-bold mb-4 d-inline-flex align-items-center gap-2" style="font-size: 11px; letter-spacing: 0.15em;">
+              <i class="fa-solid fa-arrow-left"></i> Back to Blog
+            </a>
+            <div class="d-flex align-items-center text-xs text-charcoal-50 mb-3 text-uppercase tracking-wider fw-bold mt-4" style="font-size: 10px; letter-spacing: 0.15em;">
+               <span class="text-primary-custom fw-bold"><?php echo htmlspecialchars($post['category']); ?></span>
+               <span class="mx-3">•</span>
+               <span><?php echo htmlspecialchars($post['date']); ?></span>
+            </div>
+            <h1 class="font-serif text-charcoal mb-4" style="line-height: 1.25; font-size: clamp(2rem, 5vw, 2.75rem);"><?php echo htmlspecialchars($post['title']); ?></h1>
+            <p class="lead text-charcoal-80 mb-5 font-serif border-start border-primary-custom ps-4 py-2 shadow-sm bg-white-50" style="font-size: 1.2rem; font-style: italic; border-width: 3px !important; line-height: 1.6;">
+              <?php echo htmlspecialchars($post['summary']); ?>
+            </p>
+            <div class="mb-5 overflow-hidden border border-charcoal-10" style="aspect-ratio: 16/9;">
+              <img src="<?php echo htmlspecialchars($post['image']); ?>" alt="<?php echo htmlspecialchars($post['title']); ?>" class="w-100 h-100 object-fit-cover" />
+            </div>
+            <div class="blog-content text-charcoal-80 leading-relaxed font-serif" style="font-size: 16px; line-height: 1.8;">
+              <?php echo $post['content']; ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <?php
+    require_once 'footer.php';
+    exit();
+}
+
 require_once 'header.php';
 
 $selected_category = isset($_GET['category']) ? trim($_GET['category']) : '';
@@ -44,26 +85,7 @@ $categories = [
   <section class="py-5 bg-background">
     <div class="container px-4">
       
-      <!-- Featured Post -->
-      <div class="row g-5 mb-5 align-items-center group reveal">
-        <div class="col-lg-7">
-          <a href="blog.php?id=featured" class="d-block overflow-hidden border border-charcoal-10" style="aspect-ratio: 16/9;" aria-label="Read featured article: The Future of Clean Beauty">
-             <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6ece?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Clean skincare ingredients" width="700" height="394" class="w-100 h-100 object-fit-cover transition-transform duration-700" style="transition: transform 0.7s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          </a>
-        </div>
-        <div class="col-lg-5">
-           <div class="d-flex align-items-center text-xs text-charcoal-50 mb-3 text-uppercase tracking-wider fw-bold" style="font-size: 10px; letter-spacing: 0.15em !important;">
-             <span class="text-primary-custom text-xs fw-bold text-uppercase tracking-widest">Editor's Pick</span>
-             <span class="mx-3">•</span>
-             <span>Oct 15, 2023</span>
-           </div>
-           <a href="blog.php?id=featured" class="text-decoration-none"><h2 class="fs-2 font-serif text-charcoal mb-3 group-hover-opacity" style="line-height: 1.2;">The Future of Clean Beauty: What to Expect</h2></a>
-           <p class="small text-charcoal-70 mb-4 leading-relaxed" style="font-size: 13px;">As the movement for transparency grows, we dive into the next wave of sustainable packaging and bio-engineered ingredients shaping your vanity.</p>
-           <a href="blog.php?id=featured" class="inline-flex align-items-center text-charcoal fw-bold text-xs text-uppercase tracking-wider pb-1 transition-all border-bottom border-charcoal-30 text-decoration-none" style="font-size: 11px; letter-spacing: 0.1em !important;" aria-label="Read featured article">
-             Read Full Article <i class="fa-solid fa-arrow-right ms-2" style="font-size: 11px;"></i>
-           </a>
-        </div>
-      </div>
+
 
       <!-- Regular Posts Grid -->
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 reveal-stagger">

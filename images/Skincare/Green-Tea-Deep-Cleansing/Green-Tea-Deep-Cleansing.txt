@@ -1,5 +1,5 @@
 NAME: Green Tea Deep Cleansing
-PRICE: 
+PRICE: 9.50
 TYPE: Skincare
 SKIN_TYPE: All Skin Types
 BEST_SELLER: false

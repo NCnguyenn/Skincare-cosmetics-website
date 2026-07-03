@@ -1,8 +1,8 @@
 NAME: The Ordinary Niacinamide 10% + Zinc 1%
-PRICE: 
+PRICE: 8.00
 TYPE: Skincare
 SKIN_TYPE: All Skin Types
-BEST_SELLER: false
+BEST_SELLER: true
 NEW_ARRIVAL: true
 
 [DESCRIPTION]

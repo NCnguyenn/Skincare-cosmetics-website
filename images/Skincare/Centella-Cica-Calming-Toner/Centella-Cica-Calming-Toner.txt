@@ -1,5 +1,5 @@
 NAME: Papa Recipe Real Centella Cica Soothing Toner 150ml
-PRICE: 
+PRICE: 22.00
 TYPE: Skincare
 SKIN_TYPE: All Skin Types
 BEST_SELLER: false

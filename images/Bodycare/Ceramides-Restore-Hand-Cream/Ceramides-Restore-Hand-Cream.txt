@@ -2,7 +2,7 @@ NAME: Gentle Genius™ Barrier Care Rapid Rescue Hand Cream
 PRICE: 25.50
 TYPE: Body Care
 SKIN_TYPE: All Skin Types
-BEST_SELLER: false
+BEST_SELLER: true
 NEW_ARRIVAL: true
 
 [DESCRIPTION]

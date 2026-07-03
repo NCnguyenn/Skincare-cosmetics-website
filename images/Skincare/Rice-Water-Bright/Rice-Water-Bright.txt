@@ -1,8 +1,8 @@
 NAME: Rice Water Bright Foaming Cleanser
-PRICE: 
+PRICE: 11.00
 TYPE: Skincare
 SKIN_TYPE: All Skin Types
-BEST_SELLER: false
+BEST_SELLER: true
 NEW_ARRIVAL: true
 
 [DESCRIPTION]

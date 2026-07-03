@@ -1,5 +1,5 @@
 NAME: Dr. G Bright Toning Up Tinted Sunscreen
-PRICE: 
+PRICE: 25.00
 TYPE: Suncare
 SKIN_TYPE: All Skin Types
 BEST_SELLER: false
