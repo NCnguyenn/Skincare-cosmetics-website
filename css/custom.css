@@ -2779,6 +2779,261 @@ input[type="range"]::-moz-range-thumb {
   line-height: 1.35;
 }
 
+.qam-still-life-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.qam-still-life-overlay {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  right: 2rem;
+  z-index: 10;
+  padding: 2rem;
+  background: rgba(251, 247, 239, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(23, 20, 17, 0.08);
+  border-radius: 2px;
+  opacity: 0.95;
+  transform: translateY(0);
+  transition: opacity var(--dur-slow) var(--ease-spring), transform var(--dur-slow) var(--ease-spring);
+}
+
+.qam-still-life-wrapper:hover .qam-still-life-overlay {
+  background: rgba(251, 247, 239, 0.96);
+}
+
+.qam-overlay-kicker {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--qam-muted);
+  margin-bottom: 0.5rem;
+}
+
+.qam-overlay-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--qam-ink);
+}
+
+.qam-overlay-sub {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--qam-clay);
+}
+
+/* ── Summer Sale Banner ─────────────────────────── */
+.qam-sale-banner {
+  margin-bottom: 1rem;
+}
+
+.qam-sale-banner-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 20px 60px -20px rgba(23, 20, 17, 0.18);
+  transition: box-shadow var(--dur-normal) var(--ease-spring), transform var(--dur-normal) var(--ease-spring);
+}
+
+.qam-sale-banner-link:hover {
+  box-shadow: 0 28px 80px -20px rgba(23, 20, 17, 0.25);
+  transform: translateY(-2px);
+}
+
+.qam-sale-banner-link > img {
+  width: 100%;
+  height: clamp(280px, 32vw, 480px);
+  object-fit: cover;
+  display: block;
+  transition: transform 800ms var(--ease-spring);
+}
+
+.qam-sale-banner-link:hover > img {
+  transform: scale(1.03);
+}
+
+.qam-sale-banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 4rem;
+  background: linear-gradient(
+    90deg,
+    rgba(23, 20, 17, 0.72) 0%,
+    rgba(23, 20, 17, 0.45) 55%,
+    transparent 100%
+  );
+  color: #fff;
+}
+
+.qam-sale-banner-overlay .qam-overlay-kicker {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.7rem;
+  font-size: 0.7rem;
+}
+
+.qam-banner-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.qam-banner-sub {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.qam-banner-sub strong {
+  color: #f4c87a;
+  font-weight: 600;
+}
+
+.qam-banner-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
+
+.qam-banner-tags span {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 100px;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.qam-banner-cta {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.8rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background var(--dur-normal) var(--ease-spring), border-color var(--dur-normal) var(--ease-spring);
+  width: fit-content;
+}
+
+.qam-sale-banner-link:hover .qam-banner-cta {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Sale Products Grid ─────────────────────────── */
+.qam-sale-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.qam-sale-card-v2 {
+  background: var(--qam-paper);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--qam-rule);
+  transition: box-shadow var(--dur-normal) var(--ease-spring), transform var(--dur-normal) var(--ease-spring);
+}
+
+.qam-sale-card-v2:hover {
+  box-shadow: 0 16px 48px -12px rgba(23, 20, 17, 0.14);
+  transform: translateY(-3px);
+}
+
+.qam-sale-card-v2 .qam-sale-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--qam-paper);
+}
+
+.qam-sale-card-v2 .qam-sale-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-spring);
+}
+
+.qam-sale-card-v2 .qam-sale-image:hover img {
+  transform: scale(1.04);
+}
+
+.qam-discount-tag {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: var(--qam-clay);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(159, 103, 89, 0.35);
+}
+
+.qam-sale-card-v2 .qam-product-copy {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.qam-sale-card-v2 .qam-sale-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.qam-sale-card-v2 .qam-sale-price strong {
+  color: var(--qam-clay);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.qam-sale-card-v2 .qam-sale-price del {
+  color: var(--qam-muted);
+  font-size: 0.85rem;
+}
+
 .qam-product-stack {
   display: grid;
   gap: 0;
@@ -2809,19 +3064,12 @@ input[type="range"]::-moz-range-thumb {
   background: var(--qam-paper);
 }
 
-.qam-sale-image span {
-  position: absolute;
-  left: 0.65rem;
-  top: 0.65rem;
-  z-index: 2;
-  padding: 0.35rem 0.48rem;
-  background: rgba(251, 247, 239, 0.86);
-  color: var(--qam-ink);
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  line-height: 1;
+.qam-sale-badge {
+  color: var(--qam-clay) !important;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  margin-left: 0.5rem;
 }
 
 .qam-product-frame {
@@ -2902,14 +3150,15 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .qam-sale-price strong {
-  color: var(--qam-ink);
-  font-size: 0.98rem;
-  font-weight: 800;
+  color: var(--qam-clay);
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .qam-sale-price del {
   color: var(--qam-muted);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
+  margin-left: 0.2rem;
 }
 
 .qam-product-actions,
@@ -3615,6 +3864,40 @@ input[type="range"]::-moz-range-thumb {
   .qam-sale-card {
     grid-template-columns: 108px minmax(0, 1fr);
     gap: 1rem;
+  }
+
+  .qam-sale-banner-overlay {
+    padding: 1.5rem;
+  }
+
+  .qam-banner-title {
+    font-size: 1.8rem;
+  }
+
+  .qam-banner-tags {
+    gap: 0.4rem;
+  }
+
+  .qam-banner-tags span {
+    font-size: 0.62rem;
+    padding: 0.35rem 0.65rem;
+  }
+
+  .qam-banner-cta {
+    margin-top: 1rem;
+    padding: 0.55rem 1.2rem;
+    font-size: 0.65rem;
+  }
+
+  .qam-sale-products-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .qam-discount-tag {
+    width: 44px;
+    height: 44px;
+    font-size: 0.65rem;
   }
 
   .qam-product-name {

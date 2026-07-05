@@ -52,7 +52,7 @@ $requiredIndexStrings = [
     'Why Choose Lumenora',
     'Objects of Light',
     'Summer Skin Event',
-    'qam-sale-card',
+    'qam-sale-card-v2',
     'Best Sellers',
     'The Proven Edit',
     'qam-products',
@@ -66,7 +66,7 @@ $requiredIndexStrings = [
     'getBestSellers(3)',
     'The Lumenora Letter',
     'quiet-cover.png',
-    'objects-of-light.png',
+    'summer-sale-banner.png',
     'ritual-edit.png',
     'data-action="add-cart"',
     'data-action="toggle-wish"',
@@ -160,7 +160,7 @@ if ($bestSellerCount < 3) {
 }
 
 assertFileExistsAt($root . '/images/Editorial/quiet-cover.png', 'Quiet cover image should exist.');
-assertFileExistsAt($root . '/images/Editorial/objects-of-light.png', 'Objects of Light image should exist.');
+assertFileExistsAt($root . '/images/Editorial/summer-sale-banner.png', 'Summer sale banner image should exist.');
 assertFileExistsAt($root . '/images/Editorial/ritual-edit.png', 'Ritual Edit image should exist.');
 
 echo "Quiet Art Magazine homepage checks passed.\n";

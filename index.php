@@ -162,94 +162,98 @@ function qamSalePrice(array $product, array $details) {
   </section>
 
   <section class="qam-objects" aria-labelledby="qam-objects-title">
-    <div class="qam-section-head qam-section-head-split reveal">
+    <!-- Summer Sale Banner -->
+    <div class="qam-sale-banner reveal">
+      <a href="shop.php" class="qam-sale-banner-link">
+        <img
+          src="images/Editorial/summer-sale-banner.png"
+          alt="Summer Skin Event — Up to 20% Off on Sunscreen, Cleansing, and Moisturizing products"
+          width="1920"
+          height="600"
+          loading="lazy"
+        />
+        <div class="qam-sale-banner-overlay">
+          <span class="qam-overlay-kicker">Objects of Light</span>
+          <h2 id="qam-objects-title" class="qam-banner-title">Summer Skin Event.</h2>
+          <p class="qam-banner-sub">Up to <strong>20% Off</strong> on selected summer essentials</p>
+          <div class="qam-banner-tags">
+            <span>☀️ Sunscreen SPF 50 — 18% Off</span>
+            <span>🍃 Deep Cleansing — 20% Off</span>
+            <span>💧 Moisturizing Gel — 15% Off</span>
+          </div>
+          <span class="qam-banner-cta">Shop The Event →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Sale Products -->
+    <div class="qam-section-head qam-section-head-split reveal" style="margin-top: 3rem;">
       <div>
-        <span>Objects of Light</span>
-        <h2 id="qam-objects-title">Summer Skin Event.</h2>
+        <span>The Summer Edit</span>
         <p>Sun, sweat, and city heat ask for lighter textures. This seasonal edit brings selected summer essentials into softer reach.</p>
       </div>
       <a href="shop.php" class="qam-link-secondary">Shop The Event</a>
     </div>
 
-    <div class="qam-object-grid">
-      <figure class="qam-still-life reveal">
-        <div class="qam-still-life-wrapper">
-          <img
-            src="images/Editorial/objects-of-light.png"
-            alt="Minimal Lumenora skincare objects arranged on stone and silk"
-            width="2048"
-            height="1365"
-            loading="lazy"
-          />
-          <div class="qam-still-life-overlay">
-            <span class="qam-overlay-kicker">The Summer Edit</span>
-            <h3 class="qam-overlay-title">Selected Essentials</h3>
-            <p class="qam-overlay-sub">Up to 20% Off</p>
-          </div>
-        </div>
-        <figcaption>Summer textures: water-light cleansing, cooling hydration, and daily protection.</figcaption>
-      </figure>
+    <div class="qam-sale-products-grid reveal-stagger">
+      <?php foreach ($saleProducts as $index => $product): ?>
+        <?php
+          $saleDetail = qamSaleDetail($product, $saleDetails);
+          $salePrice = qamSalePrice($product, $saleDetails);
+        ?>
+        <article class="qam-sale-card-v2 reveal">
+          <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-sale-image">
+            <img
+              src="<?php echo htmlspecialchars($product['image']); ?>"
+              alt="<?php echo htmlspecialchars($product['name']); ?>"
+              width="420"
+              height="520"
+              loading="lazy"
+            />
+            <span class="qam-discount-tag">-<?php echo htmlspecialchars((string) $saleDetail['discount']); ?>%</span>
+          </a>
 
-      <div class="qam-sale-stack reveal-stagger">
-        <?php foreach ($saleProducts as $index => $product): ?>
-          <?php
-            $saleDetail = qamSaleDetail($product, $saleDetails);
-            $salePrice = qamSalePrice($product, $saleDetails);
-          ?>
-          <article class="qam-sale-card reveal">
-            <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-sale-image">
-              <img
-                src="<?php echo htmlspecialchars($product['image']); ?>"
-                alt="<?php echo htmlspecialchars($product['name']); ?>"
-                width="420"
-                height="520"
-                loading="lazy"
-              />
+          <div class="qam-product-copy">
+            <span>
+              <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($saleDetail['label']); ?>
+            </span>
+            <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-product-name">
+              <?php echo htmlspecialchars($product['name']); ?>
             </a>
-
-            <div class="qam-product-copy">
-              <span>
-                <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($saleDetail['label']); ?>
-                <span class="qam-sale-badge">— <?php echo htmlspecialchars((string) $saleDetail['discount']); ?>% Off</span>
-              </span>
-              <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-product-name">
-                <?php echo htmlspecialchars($product['name']); ?>
-              </a>
-              <p><?php echo htmlspecialchars(qamProductNote($product, $productNotes)); ?></p>
-              <div class="qam-sale-price">
-                <strong>$<?php echo number_format($salePrice, 2); ?></strong>
-                <del>$<?php echo number_format((float) $product['price'], 2); ?></del>
-              </div>
-              <div class="qam-product-actions">
-                <button
-                  data-action="add-cart"
-                  data-id="<?php echo htmlspecialchars($product['id']); ?>"
-                  data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                  data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
-                  data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                  class="qam-text-button"
-                  type="button"
-                >
-                  Add
-                </button>
-                <button
-                  data-wishlist-id="<?php echo htmlspecialchars($product['id']); ?>"
-                  data-action="toggle-wish"
-                  data-id="<?php echo htmlspecialchars($product['id']); ?>"
-                  data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                  data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
-                  data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                  class="qam-icon-button wishlist-btn"
-                  type="button"
-                  aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to wishlist"
-                >
-                  <i class="fa-regular fa-heart"></i>
-                </button>
-              </div>
+            <p><?php echo htmlspecialchars(qamProductNote($product, $productNotes)); ?></p>
+            <div class="qam-sale-price">
+              <strong>$<?php echo number_format($salePrice, 2); ?></strong>
+              <del>$<?php echo number_format((float) $product['price'], 2); ?></del>
             </div>
-          </article>
-        <?php endforeach; ?>
-      </div>
+            <div class="qam-product-actions">
+              <button
+                data-action="add-cart"
+                data-id="<?php echo htmlspecialchars($product['id']); ?>"
+                data-name="<?php echo htmlspecialchars($product['name']); ?>"
+                data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
+                data-image="<?php echo htmlspecialchars($product['image']); ?>"
+                class="qam-text-button"
+                type="button"
+              >
+                Add
+              </button>
+              <button
+                data-wishlist-id="<?php echo htmlspecialchars($product['id']); ?>"
+                data-action="toggle-wish"
+                data-id="<?php echo htmlspecialchars($product['id']); ?>"
+                data-name="<?php echo htmlspecialchars($product['name']); ?>"
+                data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
+                data-image="<?php echo htmlspecialchars($product['image']); ?>"
+                class="qam-icon-button wishlist-btn"
+                type="button"
+                aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to wishlist"
+              >
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      <?php endforeach; ?>
     </div>
   </section>
 
