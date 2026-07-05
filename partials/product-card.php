@@ -1,5 +1,5 @@
 <div class="col tilt-wrapper d-flex flex-column text-sm reveal">
-  <div class="tilt-card position-relative bg-white overflow-hidden border border-charcoal-10" style="aspect-ratio: 4/5; margin-bottom: 1rem;">
+  <div class="tilt-card position-relative bg-white overflow-hidden group" style="aspect-ratio: 4/5; margin-bottom: 1rem;">
     <a href="product.php?id=<?php echo $product['id']; ?>">
       <img 
         src="<?php echo htmlspecialchars($product['image']); ?>" 
@@ -7,9 +7,9 @@
         width="300"
         height="375"
         loading="lazy"
-        class="w-100 h-100 object-fit-cover transition-transform duration-700" 
-        style="transition: transform 0.7s ease;"
-        onmouseover="this.style.transform='scale(1.05)'"
+        class="w-100 h-100 object-fit-cover" 
+        style="transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1);"
+        onmouseover="this.style.transform='scale(1.04)'"
         onmouseout="this.style.transform='scale(1)'"
       />
     </a>
@@ -43,11 +43,11 @@
     </div>
   </div>
   
-  <div class="d-flex flex-column flex-grow-1 text-center">
-    <p class="text-charcoal-50 text-uppercase tracking-widest fw-bold mb-1" style="font-size: 11px; letter-spacing: 0.15em !important;"><?php echo htmlspecialchars($product['category']); ?></p>
-    <a href="product.php?id=<?php echo $product['id']; ?>" class="font-serif text-charcoal text-decoration-none mb-1 fs-5" style="line-height: 1.25;">
+  <div class="d-flex flex-column flex-grow-1">
+    <p class="product-category-label"><?php echo htmlspecialchars($product['category']); ?></p>
+    <a href="product.php?id=<?php echo $product['id']; ?>" class="product-name">
       <?php echo htmlspecialchars($product['name']); ?>
     </a>
-    <span class="fw-semibold text-charcoal text-xs mt-1" style="font-size: 13px;">$<?php echo number_format($product['price'], 2); ?></span>
+    <span class="product-price">$<?php echo number_format($product['price'], 2); ?></span>
   </div>
 </div>

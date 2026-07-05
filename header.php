@@ -11,7 +11,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GlowCare - Premium Skincare & Cosmetics</title>
+    <title>Lumenora — Premium Botanical Skincare</title>
     
     <!-- Preconnect CDNs -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,8 +19,8 @@ $current_page = basename($_SERVER['PHP_SELF']);
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts — Editorial Luxury Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -67,8 +67,8 @@ $current_page = basename($_SERVER['PHP_SELF']);
 
           <!-- Column 2: Center (Logo) -->
           <div class="d-flex justify-content-center" style="flex: 1;">
-            <a href="index.php" class="font-serif fs-2 fw-bold text-charcoal text-decoration-none text-uppercase tracking-wider">
-              GlowCare
+            <a href="index.php" class="font-serif fs-2 fw-bold text-charcoal text-decoration-none text-uppercase" style="letter-spacing: 0.25em;">
+              Lumenora
             </a>
           </div>
 

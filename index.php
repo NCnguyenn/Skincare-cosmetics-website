@@ -2,96 +2,125 @@
 require_once 'db.php';
 require_once 'header.php';
 
-$bestSellers = getBestSellers(4);
-$newArrivals = getNewArrivals(4);
+$bestSellers = getBestSellers(5);
+$newArrivals = getNewArrivals(6);
 ?>
 
 <div class="w-100">
-  <!-- Hero Section -->
-  <section class="position-relative w-100 d-flex align-items-center bg-hero-bg" style="height: 80vh; overflow: hidden;">
-    <!-- Floating Decorative Shapes in Background -->
-    <div class="position-absolute rounded-circle opacity-25 d-none d-md-block" style="width: 350px; height: 350px; background-color: var(--color-secondary); top: 15%; right: 10%; z-index: 0; filter: blur(90px); animation: float-slow 12s ease-in-out infinite;"></div>
-    <div class="position-absolute rounded-circle opacity-20 d-none d-md-block" style="width: 450px; height: 450px; background-color: var(--color-primary); bottom: 10%; left: 5%; z-index: 0; filter: blur(110px); animation: float-slow-reverse 15s ease-in-out infinite;"></div>
 
+  <!-- ═══════════════════════════════════════════════════════════════
+       HERO SECTION — Editorial Split Layout
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="hero-editorial">
+    <div class="container-xxl px-4 w-100">
+      <div class="row align-items-center g-5" style="min-height: 80vh;">
+        <!-- Left: Content -->
+        <div class="col-12 col-lg-5 py-5 py-lg-0">
+          <span class="eyebrow-tag fade-in-up delay-1">Spring Edit 2026</span>
 
-    <div class="position-absolute top-0 start-0 w-100 h-100 z-0" style="mix-blend-mode: multiply; background: linear-gradient(135deg, #fbf3ed, #f2e8df);">
-      <img 
-        src="https://images.unsplash.com/photo-1615397323214-72782b52479e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2400&q=80" 
-        alt="GlowCare skincare products lifestyle" 
-        width="1920" 
-        height="960" 
-        class="w-100 h-100 object-fit-cover animate-slow-zoom"
-        onerror="this.style.display='none'"
-      />
-      <div class="position-absolute top-0 start-0 w-100 h-100 bg-hero-bg bg-opacity-50" style="backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);"></div>
-    </div>
-    
-    <div class="position-relative z-1 container-xxl px-4 w-100 d-flex flex-column align-items-center align-items-lg-start text-center text-lg-start">
-      <span class="text-uppercase text-xs tracking-widest text-primary-custom fw-bold mb-3 fade-in-up delay-1" style="letter-spacing: 0.3em !important;">Spring Collection 2024</span>
-      
-      
-      <!-- Parent handles slide-up and fade-in, child slogan-3d handles 3D floating without override conflict -->
-      <div class="fade-in-up delay-2">
-        <h1 class="slogan-3d" style="perspective: 1000px;">
-          Embrace Your Natural Glow
-        </h1>
-      </div>
-      <p class="mb-4 text-charcoal-70 fade-in-up delay-3" style="font-size: 14px; max-width: 450px; line-height: 1.6;">
-        Dermatologist-tested skincare designed for modern longevity. Shop our newest Botanical Elixir line.
-      </p>
-      <div class="d-flex gap-3 fade-in-up delay-4">
-        <a href="shop.php" class="btn-premium px-4 py-3">
-          Shop The Routine
-        </a>
-        <a href="quiz.php" class="btn-premium px-4 py-3 bg-transparent text-charcoal hover:bg-charcoal hover:text-white" style="border: 1px solid var(--color-charcoal);">
-          Discovery Set
-        </a>
+          <h1 class="hero-display fade-in-up delay-2">
+            Embrace Your<br>Natural <em>Glow</em>
+          </h1>
+
+          <p class="hero-body fade-in-up delay-3">
+            Dermatologist-tested botanicals meet modern science. Discover skincare that honours your skin's natural rhythm.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 fade-in-up delay-4">
+            <a href="shop.php" class="btn-editorial">
+              Explore Collection
+              <span class="btn-icon"><i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></span>
+            </a>
+            <a href="quiz.php" class="btn-editorial-outline">
+              Take The Quiz
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Hero Image -->
+        <div class="col-12 col-lg-7 fade-in-up delay-3">
+          <div class="hero-img-wrapper animate-slow-zoom">
+            <img
+              src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+              alt="Lumenora botanical skincare editorial"
+              width="1200"
+              height="1600"
+              class="w-100 h-100"
+              style="object-fit: cover;"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </section>
-  <!-- Trust Badges -->
-  <section class="bg-white py-4 border-bottom border-light-subtle">
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TRUST BAR — Credential Strip
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="trust-bar bg-background">
     <div class="container-xxl px-4">
-      <div class="d-flex flex-wrap justify-content-center gap-4 gap-md-5">
-        <div class="d-flex align-items-center gap-2 text-secondary">
-          <i class="fa-solid fa-shield-halved text-primary-custom fs-5"></i>
-          <span class="text-xs fw-semibold tracking-wider text-uppercase text-charcoal-70" style="letter-spacing: 0.1em !important;">100% Authentic Guaranteed</span>
-        </div>
-        <div class="d-flex align-items-center gap-2 text-secondary">
-          <i class="fa-solid fa-truck text-primary-custom fs-5"></i>
-          <span class="text-xs fw-semibold tracking-wider text-uppercase text-charcoal-70" style="letter-spacing: 0.1em !important;">Free Shipping over $50</span>
-        </div>
+      <div class="row g-3 justify-content-center">
+        <?php
+        $trustItems = [
+          ['icon' => 'fa-solid fa-leaf', 'text' => 'Clean Ingredients'],
+          ['icon' => 'fa-solid fa-shield-halved', 'text' => '100% Authentic'],
+          ['icon' => 'fa-solid fa-truck', 'text' => 'Free Shipping $50+'],
+          ['icon' => 'fa-solid fa-hand-holding-heart', 'text' => 'Cruelty Free'],
+        ];
+        foreach ($trustItems as $item): ?>
+          <div class="col-6 col-md-3">
+            <div class="trust-item reveal">
+              <i class="<?php echo $item['icon']; ?>"></i>
+              <span><?php echo $item['text']; ?></span>
+            </div>
+          </div>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
 
-  <!-- Category Grid -->
-  <section class="py-5 bg-background">
-    <div class="container-xxl px-4 text-center">
-      <h2 class="fs-2 font-serif mb-4 text-charcoal">Essentials by Category</h2>
-      <div class="row row-cols-2 row-cols-md-4 g-4 justify-content-center">
-        <?php 
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       ESSENTIALS BY CATEGORY — Editorial Portrait Cards
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="section-gap bg-background">
+    <div class="container-xxl px-4">
+      <div class="text-center mb-5 reveal">
+        <p class="section-eyebrow">Shop by Category</p>
+        <h2 class="section-title">Essentials</h2>
+        <p class="section-subtitle">Curated by ritual</p>
+      </div>
+
+      <div class="row g-4 reveal-stagger">
+        <?php
         $categories = [
-          ['name' => 'Cleansers', 'key' => 'cleansers', 'img' => 'images/Skincare/Rice-Water-Bright/Rice-Water-Bright-1.png'],
-          ['name' => 'Serums', 'key' => 'serums', 'img' => 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'],
-          ['name' => 'Moisturizers', 'key' => 'moisturizers', 'img' => 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'],
-          ['name' => 'Sunscreens', 'key' => 'sunscreens', 'img' => 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80']
+          ['name' => 'Cleansers', 'key' => 'cleansers', 'img' => 'images/Skincare/Rice-Water-Bright/Rice-Water-Bright-1.png', 'count' => '12 Products'],
+          ['name' => 'Serums', 'key' => 'serums', 'img' => 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', 'count' => '8 Products'],
+          ['name' => 'Moisturizers', 'key' => 'moisturizers', 'img' => 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', 'count' => '15 Products'],
+          ['name' => 'Sunscreens', 'key' => 'sunscreens', 'img' => 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', 'count' => '6 Products'],
         ];
-        foreach ($categories as $i => $cat): 
+        foreach ($categories as $i => $cat):
+          // First 2 are col-6, last 2 are col-6 col-md-4 to create asymmetry
+          $colClass = $i < 2 ? 'col-6 col-md-3' : 'col-6 col-md-3';
         ?>
-          <div class="col">
-            <a href="shop.php?type=<?php echo $cat['key']; ?>" class="group d-flex flex-column align-items-center text-decoration-none text-center">
-              <div class="category-circle position-relative">
-                <img 
-                  src="<?php echo $cat['img']; ?>" 
-                  alt="<?php echo $cat['name']; ?>" 
-                  width="150" 
-                  height="150" 
-                  loading="lazy" 
-                  class="category-img"
-                />
+          <div class="<?php echo $colClass; ?> reveal">
+            <a href="shop.php?type=<?php echo $cat['key']; ?>" class="text-decoration-none d-block">
+              <div class="editorial-card">
+                <div class="card-img-wrap">
+                  <img
+                    src="<?php echo $cat['img']; ?>"
+                    alt="<?php echo $cat['name']; ?>"
+                    width="400"
+                    height="533"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-overlay">
+                  <div class="card-title"><?php echo $cat['name']; ?></div>
+                  <div class="card-count"><?php echo $cat['count']; ?></div>
+                </div>
               </div>
-              <span class="text-xs text-uppercase tracking-widest fw-semibold text-charcoal" style="letter-spacing: 0.15em !important; font-size: 12px;"><?php echo $cat['name']; ?></span>
             </a>
           </div>
         <?php endforeach; ?>
@@ -99,78 +128,347 @@ $newArrivals = getNewArrivals(4);
     </div>
   </section>
 
-  <!-- Best Sellers -->
-  <section class="py-5">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       BEST SELLERS — Asymmetrical Bento Grid
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="section-gap">
     <div class="container-xxl px-4">
-      <div class="d-flex justify-content-between align-items-end mb-4">
-        <div class="d-flex flex-column">
-          <h2 class="fs-2 font-serif text-charcoal mb-0">Best Sellers</h2>
-          <div class="bg-secondary-custom mt-1" style="height: 2px; width: 48px;"></div>
+      <div class="d-flex justify-content-between align-items-end mb-5 reveal">
+        <div>
+          <p class="section-eyebrow mb-1">Most Loved</p>
+          <h2 class="section-title">Best Sellers</h2>
         </div>
-        <a href="shop.php" class="text-xs text-uppercase fw-bold border-bottom border-dark pb-1 tracking-widest text-charcoal text-decoration-none transition-colors" style="letter-spacing: 0.15em !important;">Explore All</a>
+        <a href="shop.php" class="section-link d-none d-md-inline-flex">
+          View Collection <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
-      
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 reveal-stagger">
-        <?php foreach ($bestSellers as $product): ?>
-          <?php include 'partials/product-card.php'; ?>
+
+      <!-- Bento Grid: 1 hero (col-6) + 4 standard (col-3 each, 2x2) -->
+      <div class="row g-4 reveal-stagger">
+        <?php foreach ($bestSellers as $index => $product): ?>
+          <?php if ($index === 0): ?>
+            <!-- Hero Product Card (Large) -->
+            <div class="col-12 col-md-6 tilt-wrapper d-flex flex-column reveal">
+              <div class="tilt-card position-relative bg-white overflow-hidden group" style="aspect-ratio: 4/5; margin-bottom: 1rem; border-radius: var(--radius-lg); border: var(--hairline);">
+                <a href="product.php?id=<?php echo $product['id']; ?>">
+                  <img
+                    src="<?php echo htmlspecialchars($product['image']); ?>"
+                    alt="<?php echo htmlspecialchars($product['name']); ?>"
+                    width="600"
+                    height="750"
+                    loading="lazy"
+                    class="w-100 h-100 object-fit-cover"
+                    style="transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1);"
+                    onmouseover="this.style.transform='scale(1.04)'"
+                    onmouseout="this.style.transform='scale(1)'"
+                  />
+                </a>
+
+                <!-- Wishlist -->
+                <button
+                  data-wishlist-id="<?php echo $product['id']; ?>"
+                  data-action="toggle-wish"
+                  data-id="<?php echo htmlspecialchars($product['id']); ?>"
+                  data-name="<?php echo htmlspecialchars($product['name']); ?>"
+                  data-price="<?php echo htmlspecialchars($product['price']); ?>"
+                  data-image="<?php echo htmlspecialchars($product['image']); ?>"
+                  class="wishlist-btn group-hover-opacity position-absolute top-0 end-0 m-3 p-2 bg-white rounded-circle shadow-sm border-0 z-3 text-charcoal"
+                  style="width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;"
+                >
+                  <i class="fa-regular fa-heart" style="font-size: 14px;"></i>
+                </button>
+
+                <!-- Hover Add to Cart -->
+                <div class="cart-hover-btn">
+                  <button
+                    data-action="add-cart"
+                    data-id="<?php echo htmlspecialchars($product['id']); ?>"
+                    data-name="<?php echo htmlspecialchars($product['name']); ?>"
+                    data-price="<?php echo htmlspecialchars($product['price']); ?>"
+                    data-image="<?php echo htmlspecialchars($product['image']); ?>"
+                    class="btn-premium w-100 py-3"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+
+              <div class="d-flex flex-column">
+                <p class="product-category-label"><?php echo htmlspecialchars($product['category']); ?></p>
+                <a href="product.php?id=<?php echo $product['id']; ?>" class="product-name">
+                  <?php echo htmlspecialchars($product['name']); ?>
+                </a>
+                <span class="product-price">$<?php echo number_format($product['price'], 2); ?></span>
+              </div>
+            </div>
+          <?php else: ?>
+            <!-- Standard Product Cards (Smaller, 2x2 grid) -->
+            <div class="col-6 col-md-3 tilt-wrapper d-flex flex-column reveal">
+              <?php include 'partials/product-card.php'; ?>
+            </div>
+          <?php endif; ?>
         <?php endforeach; ?>
+      </div>
+
+      <!-- Mobile "View All" link -->
+      <div class="text-center mt-4 d-md-none">
+        <a href="shop.php" class="section-link">
+          View Collection <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
     </div>
   </section>
-  
-  <!-- Shop by Skin Type Banner (Harmonized Pastel Redesign) -->
-  <section class="py-5 bg-white">
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SHOP BY SKIN TYPE — Double-Bezel Dark Section
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="section-gap bg-background">
     <div class="container-xxl px-4">
-      <div class="rounded-2 overflow-hidden d-flex flex-column flex-md-row shadow-sm border border-charcoal-10" style="background-color: #f7eae1;">
-        <div class="col-12 col-md-6 p-4 p-md-5 d-flex flex-column justify-content-center">
-          <span class="text-primary-custom tracking-wider text-xs text-uppercase mb-2 fw-bold" style="letter-spacing: 0.15em !important;">Skin Type Guide</span>
-          <h2 class="fs-1 font-serif text-charcoal mb-3">Shop by Skin Type</h2>
-          <p class="text-charcoal-70 mb-4" style="font-size: 14px; line-height: 1.6;">Not sure what your skin needs? Discover products formulated specifically for your unique skin concerns.</p>
-          
-          <div class="row g-3">
-            <?php foreach (['Oily', 'Dry', 'Sensitive', 'Combination'] as $type): ?>
-              <div class="col-6">
-                <a href="shop.php?skinType=<?php echo strtolower($type); ?>" class="border border-charcoal-30 text-center py-3 text-charcoal text-decoration-none d-block text-xs fw-semibold text-uppercase tracking-wider" style="transition: all 0.3s ease; letter-spacing: 0.15em;" onmouseover="this.style.borderColor='var(--color-primary)'; this.style.backgroundColor='rgba(168, 195, 160, 0.15)'" onmouseout="this.style.borderColor='rgba(46, 46, 46, 0.3)'; this.style.backgroundColor='transparent'">
-                  <?php echo $type; ?>
-                </a>
+      <div class="skin-type-section reveal">
+        <div class="skin-type-inner">
+          <div class="row align-items-center g-5">
+
+            <!-- Left: Content -->
+            <div class="col-12 col-md-6">
+              <span class="eyebrow-tag fade-in-up" style="background-color: rgba(250,247,242,0.1); color: rgba(250,247,242,0.7);">Skin Type Guide</span>
+
+              <h2 class="font-serif mb-3" style="font-size: var(--fs-h2); font-weight: 400; line-height: 1.15;">
+                Find Your<br><em style="font-style: italic;">Ritual</em>
+              </h2>
+
+              <p class="hero-body">
+                Let your skin speak. Discover products formulated specifically for your unique concerns.
+              </p>
+
+              <div class="d-flex flex-wrap gap-3 mb-4">
+                <?php foreach (['Oily', 'Dry', 'Sensitive', 'Combination'] as $type): ?>
+                  <a href="shop.php?skinType=<?php echo strtolower($type); ?>" class="skin-type-btn">
+                    <?php echo $type; ?>
+                  </a>
+                <?php endforeach; ?>
               </div>
-            <?php endforeach; ?>
+
+              <a href="quiz.php" class="btn-editorial" style="background-color: var(--color-cream); color: var(--color-dark-surface);">
+                Take The Quiz
+                <span class="btn-icon" style="background-color: rgba(28,26,23,0.1);"><i class="fa-solid fa-arrow-right" style="font-size:11px; color: var(--color-dark-surface);"></i></span>
+              </a>
+            </div>
+
+            <!-- Right: Image -->
+            <div class="col-12 col-md-6">
+              <div style="border-radius: calc(var(--radius-xl) - 0.5rem); overflow: hidden; aspect-ratio: 4/5;">
+                <img
+                  src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6ece?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Skincare ritual for your skin type"
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                  class="w-100 h-100 object-fit-cover"
+                  style="transition: transform 6s cubic-bezier(0.25, 0.46, 0.45, 0.94);"
+                  onmouseover="this.style.transform='scale(1.03)'"
+                  onmouseout="this.style.transform='scale(1)'"
+                />
+              </div>
+            </div>
+
           </div>
-        </div>
-        <div class="col-12 col-md-6 h-auto position-relative" style="min-height: 300px; background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));">
-          <img 
-            src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6ece?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
-            alt="GlowCare skincare formulation model" 
-            width="600" 
-            height="400" 
-            loading="lazy" 
-            class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
-            onerror="this.style.display='none'"
-          />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- New Arrivals -->
-  <section class="py-5 mb-4">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       OUR PHILOSOPHY — Brand Story Moment
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="philosophy-section">
     <div class="container-xxl px-4">
-      <div class="d-flex justify-content-between align-items-end mb-4">
-        <div class="d-flex flex-column">
-          <h2 class="fs-2 font-serif text-charcoal mb-0">New Arrivals</h2>
-          <div class="bg-secondary-custom mt-1" style="height: 2px; width: 48px;"></div>
-        </div>
-        <a href="shop.php" class="text-xs text-uppercase fw-bold border-bottom border-dark pb-1 tracking-widest text-charcoal text-decoration-none transition-colors" style="letter-spacing: 0.15em !important;">Explore All</a>
+      <div class="reveal">
+        <p class="section-eyebrow">Our Philosophy</p>
+        <blockquote class="philosophy-quote">
+          "We believe beauty is not about perfection.<br>It's about intention."
+        </blockquote>
       </div>
-      
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 reveal-stagger">
-        <?php foreach ($newArrivals as $product): ?>
-          <?php include 'partials/product-card.php'; ?>
-        <?php endforeach; ?>
+
+      <div class="row g-4 justify-content-center mt-4 reveal-stagger">
+        <div class="col-6 col-md-4 col-lg-3 reveal">
+          <div class="philosophy-stat-card">
+            <div class="philosophy-stat-number" data-count="97">0</div>
+            <div class="philosophy-stat-label">% Natural Ingredients</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 reveal">
+          <div class="philosophy-stat-card">
+            <div class="philosophy-stat-number" data-count="100">0</div>
+            <div class="philosophy-stat-label">% Cruelty Free</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 reveal">
+          <div class="philosophy-stat-card">
+            <div class="philosophy-stat-number" data-count="85">0</div>
+            <div class="philosophy-stat-label">% Recycled Packaging</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 reveal">
+        <a href="about.php" class="section-link">
+          Our Story <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
     </div>
   </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       NEW ARRIVALS — Horizontal Scroll Carousel
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="section-gap bg-background">
+    <div class="container-xxl px-4">
+      <div class="d-flex justify-content-between align-items-end mb-5 reveal">
+        <div>
+          <p class="section-eyebrow mb-1">Just Landed</p>
+          <h2 class="section-title">New Arrivals</h2>
+        </div>
+        <a href="shop.php" class="section-link d-none d-md-inline-flex">
+          See All <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="arrivals-carousel reveal">
+        <?php foreach ($newArrivals as $product): ?>
+          <div class="arrival-card tilt-wrapper d-flex flex-column">
+            <div class="tilt-card position-relative bg-white overflow-hidden group" style="aspect-ratio: 4/5; margin-bottom: 1rem; border-radius: var(--radius-lg); border: var(--hairline);">
+              <a href="product.php?id=<?php echo $product['id']; ?>">
+                <img
+                  src="<?php echo htmlspecialchars($product['image']); ?>"
+                  alt="<?php echo htmlspecialchars($product['name']); ?>"
+                  width="300"
+                  height="375"
+                  loading="lazy"
+                  class="w-100 h-100 object-fit-cover"
+                  style="transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1);"
+                  onmouseover="this.style.transform='scale(1.04)'"
+                  onmouseout="this.style.transform='scale(1)'"
+                />
+              </a>
+
+              <!-- NEW badge -->
+              <span style="position: absolute; top: 0.75rem; left: 0.75rem; background-color: var(--color-primary); color: #FDFBF7; font-size: 9px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.3rem 0.6rem; border-radius: var(--radius-pill); z-index: 3;">New</span>
+
+              <!-- Wishlist -->
+              <button
+                data-wishlist-id="<?php echo $product['id']; ?>"
+                data-action="toggle-wish"
+                data-id="<?php echo htmlspecialchars($product['id']); ?>"
+                data-name="<?php echo htmlspecialchars($product['name']); ?>"
+                data-price="<?php echo htmlspecialchars($product['price']); ?>"
+                data-image="<?php echo htmlspecialchars($product['image']); ?>"
+                class="wishlist-btn group-hover-opacity position-absolute top-0 end-0 m-3 p-2 bg-white rounded-circle shadow-sm border-0 z-3 text-charcoal"
+                style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;"
+              >
+                <i class="fa-regular fa-heart" style="font-size: 14px;"></i>
+              </button>
+
+              <!-- Hover Add to Cart -->
+              <div class="cart-hover-btn">
+                <button
+                  data-action="add-cart"
+                  data-id="<?php echo htmlspecialchars($product['id']); ?>"
+                  data-name="<?php echo htmlspecialchars($product['name']); ?>"
+                  data-price="<?php echo htmlspecialchars($product['price']); ?>"
+                  data-image="<?php echo htmlspecialchars($product['image']); ?>"
+                  class="btn-premium w-100 py-3"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+
+            <div class="d-flex flex-column">
+              <p class="product-category-label"><?php echo htmlspecialchars($product['category']); ?></p>
+              <a href="product.php?id=<?php echo $product['id']; ?>" class="product-name">
+                <?php echo htmlspecialchars($product['name']); ?>
+              </a>
+              <span class="product-price">$<?php echo number_format($product['price'], 2); ?></span>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+
+      <!-- Mobile "See All" -->
+      <div class="text-center mt-4 d-md-none">
+        <a href="shop.php" class="section-link">
+          See All <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       NEWSLETTER — Standalone Double-Bezel Section
+       ═══════════════════════════════════════════════════════════════ -->
+  <section class="py-5 bg-background">
+    <div class="container-xxl px-4">
+      <div class="newsletter-section reveal">
+        <h2>Stay in the <em>glow</em>.</h2>
+        <p>Receive curated skincare advice, exclusive launches, and 10% off your first order.</p>
+        <form action="subscribe.php" method="POST" class="newsletter-input-group">
+          <input
+            type="email"
+            name="email"
+            placeholder="your@email.com"
+            required
+            aria-label="Email address for newsletter"
+          />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
 </div>
+
+<!-- Counter animation for Philosophy stats -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const counters = document.querySelectorAll('[data-count]');
+  if (!counters.length) return;
+
+  const animateCounter = (el) => {
+    const target = parseInt(el.getAttribute('data-count'));
+    const duration = 1800;
+    const startTime = performance.now();
+
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target);
+
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      }
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(el => observer.observe(el));
+});
+</script>
 
 <?php
 require_once 'footer.php';
