@@ -173,13 +173,20 @@ function qamSalePrice(array $product, array $details) {
 
     <div class="qam-object-grid">
       <figure class="qam-still-life reveal">
-        <img
-          src="images/Editorial/objects-of-light.png"
-          alt="Minimal Lumenora skincare objects arranged on stone and silk"
-          width="2048"
-          height="1365"
-          loading="lazy"
-        />
+        <div class="qam-still-life-wrapper">
+          <img
+            src="images/Editorial/objects-of-light.png"
+            alt="Minimal Lumenora skincare objects arranged on stone and silk"
+            width="2048"
+            height="1365"
+            loading="lazy"
+          />
+          <div class="qam-still-life-overlay">
+            <span class="qam-overlay-kicker">The Summer Edit</span>
+            <h3 class="qam-overlay-title">Selected Essentials</h3>
+            <p class="qam-overlay-sub">Up to 20% Off</p>
+          </div>
+        </div>
         <figcaption>Summer textures: water-light cleansing, cooling hydration, and daily protection.</figcaption>
       </figure>
 
@@ -198,11 +205,13 @@ function qamSalePrice(array $product, array $details) {
                 height="520"
                 loading="lazy"
               />
-              <span>Save <?php echo htmlspecialchars((string) $saleDetail['discount']); ?>%</span>
             </a>
 
             <div class="qam-product-copy">
-              <span><?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($saleDetail['label']); ?></span>
+              <span>
+                <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($saleDetail['label']); ?>
+                <span class="qam-sale-badge">— <?php echo htmlspecialchars((string) $saleDetail['discount']); ?>% Off</span>
+              </span>
               <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-product-name">
                 <?php echo htmlspecialchars($product['name']); ?>
               </a>
