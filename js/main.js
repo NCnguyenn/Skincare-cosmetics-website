@@ -107,6 +107,7 @@ function initApp() {
     syncWishlistUI();
     initSearchModal();
     initBackToTop();
+    initKineticRunway();
 }
 
 /**
@@ -125,13 +126,22 @@ function updateThemeIcon(theme) {
 function initBackToTop() {
     const backToTopBtn = document.getElementById('backToTop');
     if (backToTopBtn) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                backToTopBtn.classList.add('show');
-            } else {
-                backToTopBtn.classList.remove('show');
-            }
+        const sentinel = document.createElement('div');
+        sentinel.setAttribute('aria-hidden', 'true');
+        sentinel.style.position = 'absolute';
+        sentinel.style.top = '320px';
+        sentinel.style.width = '1px';
+        sentinel.style.height = '1px';
+        sentinel.style.pointerEvents = 'none';
+        document.body.prepend(sentinel);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                backToTopBtn.classList.toggle('show', !entry.isIntersecting);
+            });
         });
+
+        observer.observe(sentinel);
         
         backToTopBtn.addEventListener('click', () => {
             window.scrollTo({
@@ -140,6 +150,22 @@ function initBackToTop() {
             });
         });
     }
+}
+
+/**
+ * Pauses kinetic product runways while users interact with them.
+ */
+function initKineticRunway() {
+    const runways = document.querySelectorAll('[data-kinetic-runway]');
+    runways.forEach(runway => {
+        const pause = () => runway.classList.add('is-paused');
+        const resume = () => runway.classList.remove('is-paused');
+
+        runway.addEventListener('mouseenter', pause);
+        runway.addEventListener('mouseleave', resume);
+        runway.addEventListener('focusin', pause);
+        runway.addEventListener('focusout', resume);
+    });
 }
 
 /**

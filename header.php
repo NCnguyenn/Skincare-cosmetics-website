@@ -20,7 +20,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
     <!-- Google Fonts — Editorial Luxury Typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -39,10 +39,10 @@ $current_page = basename($_SERVER['PHP_SELF']);
 <body class="d-flex flex-column min-h-screen">
 
     <!-- Header / Navbar -->
-    <header class="sticky-top w-100 bg-white bg-opacity-75" style="backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1030;">
+    <header class="site-header sticky-top w-100">
       <!-- Top Row -->
       <div class="container-fluid px-lg-5 px-4">
-        <div class="d-flex justify-content-between align-items-center py-3">
+        <div class="masthead-shell d-flex justify-content-between align-items-center">
           
           <!-- Column 1: Left (Language Selector / Mobile Menu) -->
           <div class="d-flex align-items-center gap-3" style="flex: 1;">
@@ -67,7 +67,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
 
           <!-- Column 2: Center (Logo) -->
           <div class="d-flex justify-content-center" style="flex: 1;">
-            <a href="index.php" class="font-serif fs-2 fw-bold text-charcoal text-decoration-none text-uppercase" style="letter-spacing: 0.25em;">
+            <a href="index.php" class="brand-mark font-serif text-charcoal text-decoration-none text-uppercase">
               Lumenora
             </a>
           </div>
@@ -114,7 +114,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
       </div>
 
       <!-- Bottom Row: Navigation Links -->
-      <div class="container-fluid px-lg-5 px-4 border-bottom border-charcoal-15 d-none d-lg-block">
+      <div class="site-nav-row container-fluid px-lg-5 px-4 d-none d-lg-block">
         <nav class="d-flex justify-content-center align-items-center gap-5 pb-2 pt-1" aria-label="Primary Desktop Navigation">
           <a href="index.php" class="nav-link-custom <?php echo ($current_page == 'index.php') ? 'active' : ''; ?>">Home</a>
           <a href="shop.php?category=skincare" class="nav-link-custom <?php echo (isset($_GET['category']) && $_GET['category'] == 'skincare') ? 'active' : ''; ?>">Skincare</a>
@@ -263,7 +263,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
     }
 
     .search-modal-title {
-      font-family: 'Playfair Display', serif;
+      font-family: var(--font-display);
       font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: 0.1em;
@@ -285,10 +285,10 @@ $current_page = basename($_SERVER['PHP_SELF']);
       background-color: transparent;
       text-align: center;
       font-size: 1.75rem;
-      font-family: 'Playfair Display', serif;
+      font-family: var(--font-display);
       color: var(--color-charcoal);
       padding: 0.5rem 0;
-      transition: border-color 0.3s ease;
+      transition: border-color var(--dur-normal) var(--ease-spring);
     }
 
     .search-modal-input:focus {
