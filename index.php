@@ -2,22 +2,25 @@
 require_once 'db.php';
 require_once 'header.php';
 
-$editorProductIds = [
-  'Bamboo-Ultra-Hydrating-Toner',
+$saleProductIds = [
+  'Invisible-Shield-Daily-UV-Sunscreen-SPF-50',
+  'Green-Tea-Deep-Cleansing',
   'Birch-Moisturizing-Soothing-Gel',
+];
+
+$previewProductIds = [
+  'Bamboo-Ultra-Hydrating-Toner',
   'Rice-Water-Bright',
   'Mugwort-Calming-Cream',
+  'Vitamin-C-15%-Brightening-Ampoule',
+  'Snail-Mucin-96%-Repair-Essence',
+  'Mineral-Sport-Protection-Sunscreen-SPF-50',
 ];
 
-$selectionProductIds = [
-  'Green-Tea-Deep-Cleansing',
-  'Volcanic-Sea-Clay-Detox-Masque',
-  'Body-Lotion-Lavender-Patchouli',
-];
-
-$editorProducts = array_values(array_filter(array_map('getProductById', $editorProductIds)));
-$selectionProducts = array_values(array_filter(array_map('getProductById', $selectionProductIds)));
-$leadProduct = $editorProducts[0] ?? null;
+$saleProducts = getProductsByIds($saleProductIds);
+$previewProducts = getProductsByIds($previewProductIds);
+$bestProducts = getBestSellers(3);
+$bestLeadProduct = $bestProducts[0] ?? null;
 
 $productNotes = [
   'Bamboo-Ultra-Hydrating-Toner' => 'A fluid veil for skin that wants water, not weight.',
@@ -27,6 +30,50 @@ $productNotes = [
   'Green-Tea-Deep-Cleansing' => 'A fresh reset with a polished, never-stripped finish.',
   'Volcanic-Sea-Clay-Detox-Masque' => 'A clay edit for texture, pores, and Sunday stillness.',
   'Body-Lotion-Lavender-Patchouli' => 'Body care with the hush of linen and warm skin.',
+  'Invisible-Shield-Daily-UV-Sunscreen-SPF-50' => 'Weightless daily SPF for summer light, city glare, and polished bare skin.',
+  'Vitamin-C-15%-Brightening-Ampoule' => 'A brightening ampoule for dull mornings and uneven-looking tone.',
+  'Snail-Mucin-96%-Repair-Essence' => 'A cushiony essence for bounce, barrier comfort, and post-cleanse glow.',
+  'Mineral-Sport-Protection-Sunscreen-SPF-50' => 'A mineral shield made for outdoor days without a heavy finish.',
+];
+
+$bestSellerNotes = [
+  'Bamboo-Ultra-Hydrating-Toner' => 'The water-light reset readers return to when skin feels tight, tired, or overworked.',
+  'Birch-Moisturizing-Soothing-Gel' => 'A cooling gel texture with the kind of calm finish that photographs beautifully.',
+  'Mugwort-Calming-Cream' => 'The comfort cream for redness-prone days, edited down to exactly what the barrier wants.',
+];
+
+$saleDetails = [
+  'Invisible-Shield-Daily-UV-Sunscreen-SPF-50' => ['label' => 'Summer SPF', 'discount' => 18],
+  'Green-Tea-Deep-Cleansing' => ['label' => 'Fresh Cleanse', 'discount' => 20],
+  'Birch-Moisturizing-Soothing-Gel' => ['label' => 'Cooling Hydration', 'discount' => 15],
+];
+
+$whyNotes = [
+  ['number' => '01', 'title' => 'Barrier-first care', 'copy' => 'Every edit starts with moisture, comfort, and a calm-looking skin barrier.'],
+  ['number' => '02', 'title' => 'Botanical restraint', 'copy' => 'Plant-led formulas are chosen for purpose, not noise, so routines stay gentle and clear.'],
+  ['number' => '03', 'title' => 'Routine clarity', 'copy' => 'Shop by skin type, concern, or ritual step without losing the quiet luxury feeling.'],
+  ['number' => '04', 'title' => 'Made to be used', 'copy' => 'Textures stay light, wearable, and easy to repeat from morning shelf to evening reset.'],
+];
+
+$customerReviews = [
+  [
+    'rating' => '5.0',
+    'quote' => 'The toner feels like water but leaves my skin calmer by the time I finish the rest of my routine.',
+    'name' => 'Mai Tran',
+    'detail' => 'Combination skin / Bamboo Toner',
+  ],
+  [
+    'rating' => '4.9',
+    'quote' => 'I bought the mugwort cream for redness days. It looks beautiful on the shelf, but more importantly it actually feels quiet.',
+    'name' => 'An Nguyen',
+    'detail' => 'Sensitive skin / Mugwort Cream',
+  ],
+  [
+    'rating' => '4.8',
+    'quote' => 'The sunscreen is the first SPF I keep in my bag because it does not fight with makeup or summer humidity.',
+    'name' => 'Linh Pham',
+    'detail' => 'Daily SPF / Invisible Shield',
+  ],
 ];
 
 $ritualSteps = [
@@ -44,6 +91,20 @@ $issueNotes = [
 
 function qamProductNote(array $product, array $notes) {
   return $notes[$product['id']] ?? 'A composed essential for the edited routine.';
+}
+
+function qamBestSellerNote(array $product, array $notes) {
+  return $notes[$product['id']] ?? 'A reader favorite selected for texture, finish, and repeat ritual value.';
+}
+
+function qamSaleDetail(array $product, array $details) {
+  return $details[$product['id']] ?? ['label' => 'Summer Edit', 'discount' => 10];
+}
+
+function qamSalePrice(array $product, array $details) {
+  $detail = qamSaleDetail($product, $details);
+  $discount = max(0, min(90, (int) $detail['discount']));
+  return round((float) $product['price'] * (100 - $discount) / 100, 2);
 }
 ?>
 
@@ -82,11 +143,32 @@ function qamProductNote(array $product, array $notes) {
     </div>
   </section>
 
-  <section class="qam-objects" aria-labelledby="qam-objects-title">
+  <section class="qam-why" aria-labelledby="qam-why-title">
     <div class="qam-section-head reveal">
-      <span>Objects of Light</span>
-      <h2 id="qam-objects-title">Skincare as quiet sculpture.</h2>
-      <p>Four edited essentials, composed like objects on a beauty editor's desk.</p>
+      <span>Why Choose Lumenora</span>
+      <h2 id="qam-why-title">Reasons to let us live on your shelf.</h2>
+      <p>Clear routines, gentle formulas, and a quieter way to choose skincare without losing the feeling of beauty.</p>
+    </div>
+
+    <div class="qam-why-grid reveal-stagger">
+      <?php foreach ($whyNotes as $note): ?>
+        <article class="qam-why-item reveal">
+          <span><?php echo htmlspecialchars($note['number']); ?></span>
+          <h3><?php echo htmlspecialchars($note['title']); ?></h3>
+          <p><?php echo htmlspecialchars($note['copy']); ?></p>
+        </article>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
+  <section class="qam-objects" aria-labelledby="qam-objects-title">
+    <div class="qam-section-head qam-section-head-split reveal">
+      <div>
+        <span>Objects of Light</span>
+        <h2 id="qam-objects-title">Summer Skin Event.</h2>
+        <p>Sun, sweat, and city heat ask for lighter textures. This seasonal edit brings selected summer essentials into softer reach.</p>
+      </div>
+      <a href="shop.php" class="qam-link-secondary">Shop The Event</a>
     </div>
 
     <div class="qam-object-grid">
@@ -98,13 +180,17 @@ function qamProductNote(array $product, array $notes) {
           height="1365"
           loading="lazy"
         />
-        <figcaption>Frosted glass, warm stone, and formulas that leave room for skin.</figcaption>
+        <figcaption>Summer textures: water-light cleansing, cooling hydration, and daily protection.</figcaption>
       </figure>
 
-      <div class="qam-product-stack reveal-stagger">
-        <?php foreach ($editorProducts as $index => $product): ?>
-          <article class="qam-product-frame reveal">
-            <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-product-image">
+      <div class="qam-sale-stack reveal-stagger">
+        <?php foreach ($saleProducts as $index => $product): ?>
+          <?php
+            $saleDetail = qamSaleDetail($product, $saleDetails);
+            $salePrice = qamSalePrice($product, $saleDetails);
+          ?>
+          <article class="qam-sale-card reveal">
+            <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-sale-image">
               <img
                 src="<?php echo htmlspecialchars($product['image']); ?>"
                 alt="<?php echo htmlspecialchars($product['name']); ?>"
@@ -112,21 +198,25 @@ function qamProductNote(array $product, array $notes) {
                 height="520"
                 loading="lazy"
               />
+              <span>Save <?php echo htmlspecialchars((string) $saleDetail['discount']); ?>%</span>
             </a>
 
             <div class="qam-product-copy">
-              <span><?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($product['category']); ?></span>
+              <span><?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($saleDetail['label']); ?></span>
               <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-product-name">
                 <?php echo htmlspecialchars($product['name']); ?>
               </a>
               <p><?php echo htmlspecialchars(qamProductNote($product, $productNotes)); ?></p>
+              <div class="qam-sale-price">
+                <strong>$<?php echo number_format($salePrice, 2); ?></strong>
+                <del>$<?php echo number_format((float) $product['price'], 2); ?></del>
+              </div>
               <div class="qam-product-actions">
-                <strong>$<?php echo number_format((float) $product['price'], 2); ?></strong>
                 <button
                   data-action="add-cart"
                   data-id="<?php echo htmlspecialchars($product['id']); ?>"
                   data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                  data-price="<?php echo htmlspecialchars($product['price']); ?>"
+                  data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
                   data-image="<?php echo htmlspecialchars($product['image']); ?>"
                   class="qam-text-button"
                   type="button"
@@ -138,7 +228,7 @@ function qamProductNote(array $product, array $notes) {
                   data-action="toggle-wish"
                   data-id="<?php echo htmlspecialchars($product['id']); ?>"
                   data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                  data-price="<?php echo htmlspecialchars($product['price']); ?>"
+                  data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
                   data-image="<?php echo htmlspecialchars($product['image']); ?>"
                   class="qam-icon-button wishlist-btn"
                   type="button"
@@ -151,6 +241,136 @@ function qamProductNote(array $product, array $notes) {
           </article>
         <?php endforeach; ?>
       </div>
+    </div>
+  </section>
+
+  <section class="qam-best" aria-labelledby="qam-best-title">
+    <div class="qam-best-layout">
+      <figure class="qam-best-cover reveal">
+        <div class="qam-best-plate">
+          <span>Best Sellers</span>
+          <strong>01</strong>
+          <?php if ($bestLeadProduct): ?>
+            <a href="product.php?id=<?php echo urlencode($bestLeadProduct['id']); ?>">
+              <img
+                src="<?php echo htmlspecialchars($bestLeadProduct['image']); ?>"
+                alt="<?php echo htmlspecialchars($bestLeadProduct['name']); ?>"
+                width="520"
+                height="650"
+                loading="lazy"
+              />
+            </a>
+          <?php endif; ?>
+        </div>
+        <figcaption>
+          <span>Best Sellers</span>
+          The products readers keep on the shelf after the first bottle is finished.
+        </figcaption>
+      </figure>
+
+      <div class="qam-best-copy reveal">
+        <span class="qam-issue-kicker">The Proven Edit</span>
+        <h2 id="qam-best-title">Best sellers, treated like cover stars.</h2>
+        <p>
+          A ranked beauty desk edit of the formulas with the strongest repeat ritual energy: tactile, calm, and made for skin that catches light.
+        </p>
+
+        <div class="qam-best-list reveal-stagger">
+          <?php foreach ($bestProducts as $index => $product): ?>
+            <article class="qam-best-card reveal">
+              <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-best-rank" aria-label="Read more about <?php echo htmlspecialchars($product['name']); ?>">
+                <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?>
+              </a>
+
+              <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-best-thumb">
+                <img
+                  src="<?php echo htmlspecialchars($product['image']); ?>"
+                  alt="<?php echo htmlspecialchars($product['name']); ?>"
+                  width="220"
+                  height="280"
+                  loading="lazy"
+                />
+              </a>
+
+              <div class="qam-best-body">
+                <span><?php echo htmlspecialchars($product['type']); ?> / <?php echo htmlspecialchars($product['skinType']); ?></span>
+                <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-product-name">
+                  <?php echo htmlspecialchars($product['name']); ?>
+                </a>
+                <p><?php echo htmlspecialchars(qamBestSellerNote($product, $bestSellerNotes)); ?></p>
+
+                <div class="qam-best-meta">
+                  <span><?php echo number_format((float) $product['rating'], 1); ?> rating</span>
+                  <strong>$<?php echo number_format((float) $product['price'], 2); ?></strong>
+                  <button
+                    data-action="add-cart"
+                    data-id="<?php echo htmlspecialchars($product['id']); ?>"
+                    data-name="<?php echo htmlspecialchars($product['name']); ?>"
+                    data-price="<?php echo htmlspecialchars($product['price']); ?>"
+                    data-image="<?php echo htmlspecialchars($product['image']); ?>"
+                    class="qam-icon-button"
+                    type="button"
+                    aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to cart"
+                  >
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="qam-products" aria-labelledby="qam-products-title">
+    <div class="qam-section-head qam-section-head-split reveal">
+      <div>
+        <span>Lumenora Products</span>
+        <h2 id="qam-products-title">A composed shelf, edited for skin.</h2>
+        <p>Six essentials from the Lumenora catalog, previewed like a beauty desk spread before the full shop opens.</p>
+      </div>
+      <a href="shop.php" class="qam-link-secondary">Show More</a>
+    </div>
+
+    <div class="qam-product-gallery reveal-stagger">
+      <?php foreach ($previewProducts as $product): ?>
+        <article class="qam-gallery-card reveal">
+          <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-gallery-image">
+            <img
+              src="<?php echo htmlspecialchars($product['image']); ?>"
+              alt="<?php echo htmlspecialchars($product['name']); ?>"
+              width="420"
+              height="520"
+              loading="lazy"
+            />
+          </a>
+
+          <div class="qam-gallery-copy">
+            <span><?php echo htmlspecialchars($product['type']); ?> / <?php echo htmlspecialchars($product['skinType']); ?></span>
+            <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-product-name">
+              <?php echo htmlspecialchars($product['name']); ?>
+            </a>
+            <p><?php echo htmlspecialchars(qamProductNote($product, $productNotes)); ?></p>
+          </div>
+
+          <div class="qam-row-actions">
+            <strong>$<?php echo number_format((float) $product['price'], 2); ?></strong>
+            <button
+              data-action="add-cart"
+              data-id="<?php echo htmlspecialchars($product['id']); ?>"
+              data-name="<?php echo htmlspecialchars($product['name']); ?>"
+              data-price="<?php echo htmlspecialchars($product['price']); ?>"
+              data-image="<?php echo htmlspecialchars($product['image']); ?>"
+              class="qam-icon-button"
+              type="button"
+              aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to cart"
+            >
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </article>
+      <?php endforeach; ?>
     </div>
   </section>
 
@@ -184,84 +404,21 @@ function qamProductNote(array $product, array $notes) {
     </div>
   </section>
 
-  <section class="qam-selection" aria-labelledby="qam-selection-title">
-    <div class="qam-section-head qam-section-head-split reveal">
-      <div>
-        <span>Editor's Selection</span>
-        <h2 id="qam-selection-title">Chosen for texture, finish, and restraint.</h2>
-      </div>
-      <a href="shop.php" class="qam-link-secondary">View All</a>
+  <section class="qam-reviews" aria-labelledby="qam-reviews-title">
+    <div class="qam-section-head reveal">
+      <span>Customer Reviews</span>
+      <h2 id="qam-reviews-title">Notes from routines already in motion.</h2>
+      <p>Real shelf notes, rewritten with the same quiet editorial voice as the rest of the issue.</p>
     </div>
 
-    <?php if ($leadProduct): ?>
-      <article class="qam-selection-lead reveal">
-        <div class="qam-selection-image">
-          <img
-            src="<?php echo htmlspecialchars($leadProduct['image']); ?>"
-            alt="<?php echo htmlspecialchars($leadProduct['name']); ?>"
-            width="560"
-            height="700"
-            loading="lazy"
-          />
-        </div>
-        <div class="qam-selection-copy">
-          <span>Lead object</span>
-          <h3><?php echo htmlspecialchars($leadProduct['name']); ?></h3>
-          <p><?php echo htmlspecialchars(qamProductNote($leadProduct, $productNotes)); ?></p>
-          <div class="qam-product-actions">
-            <strong>$<?php echo number_format((float) $leadProduct['price'], 2); ?></strong>
-            <a href="product.php?id=<?php echo urlencode($leadProduct['id']); ?>" class="qam-text-link">Read More</a>
-            <button
-              data-action="add-cart"
-              data-id="<?php echo htmlspecialchars($leadProduct['id']); ?>"
-              data-name="<?php echo htmlspecialchars($leadProduct['name']); ?>"
-              data-price="<?php echo htmlspecialchars($leadProduct['price']); ?>"
-              data-image="<?php echo htmlspecialchars($leadProduct['image']); ?>"
-              class="qam-text-button"
-              type="button"
-            >
-              Add
-            </button>
-          </div>
-        </div>
-      </article>
-    <?php endif; ?>
-
-    <div class="qam-selection-list reveal-stagger">
-      <?php foreach ($selectionProducts as $product): ?>
-        <article class="qam-selection-row reveal">
-          <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-selection-thumb">
-            <img
-              src="<?php echo htmlspecialchars($product['image']); ?>"
-              alt="<?php echo htmlspecialchars($product['name']); ?>"
-              width="180"
-              height="220"
-              loading="lazy"
-            />
-          </a>
-
+    <div class="qam-review-grid reveal-stagger">
+      <?php foreach ($customerReviews as $review): ?>
+        <article class="qam-review-card reveal">
+          <span><?php echo htmlspecialchars($review['rating']); ?> rating</span>
+          <blockquote><?php echo htmlspecialchars($review['quote']); ?></blockquote>
           <div>
-            <span><?php echo htmlspecialchars($product['type']); ?></span>
-            <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-product-name">
-              <?php echo htmlspecialchars($product['name']); ?>
-            </a>
-            <p><?php echo htmlspecialchars(qamProductNote($product, $productNotes)); ?></p>
-          </div>
-
-          <div class="qam-row-actions">
-            <strong>$<?php echo number_format((float) $product['price'], 2); ?></strong>
-            <button
-              data-action="add-cart"
-              data-id="<?php echo htmlspecialchars($product['id']); ?>"
-              data-name="<?php echo htmlspecialchars($product['name']); ?>"
-              data-price="<?php echo htmlspecialchars($product['price']); ?>"
-              data-image="<?php echo htmlspecialchars($product['image']); ?>"
-              class="qam-icon-button"
-              type="button"
-              aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to cart"
-            >
-              <i class="fa-solid fa-plus"></i>
-            </button>
+            <strong><?php echo htmlspecialchars($review['name']); ?></strong>
+            <small><?php echo htmlspecialchars($review['detail']); ?></small>
           </div>
         </article>
       <?php endforeach; ?>
