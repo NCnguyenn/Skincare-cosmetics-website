@@ -92,8 +92,6 @@ function groupProductsByChapter(array $products): array {
         $normalizedCat = ucfirst(strtolower(trim($cat)));
         if (array_key_exists($normalizedCat, $chapters)) {
             $chapters[$normalizedCat][] = $product;
-        } else {
-            $chapters[$normalizedCat][] = $product;
         }
     }
     return array_filter($chapters, function($items) {
@@ -150,7 +148,11 @@ if (isset($_GET['skinType']) && $_GET['skinType'] !== '') {
 $selected_skinTypes = normalizeShopValues($raw_skinTypes, array_keys($legacySkinTypeOptions));
 
 $max_price = isset($_GET['maxPrice']) && $_GET['maxPrice'] !== '' ? floatval($_GET['maxPrice']) : 150.0;
+$max_price = max(10.0, min(150.0, $max_price));
 $sort_by = isset($_GET['sort']) ? $_GET['sort'] : 'best';
+if (!in_array($sort_by, ['best', 'price_low', 'price_high', 'new', 'rating'], true)) {
+    $sort_by = 'best';
+}
 $search_query = isset($_GET['search']) ? trim(strtolower((string)$_GET['search'])) : '';
 
 // For legacy HTML markup compatibility:
