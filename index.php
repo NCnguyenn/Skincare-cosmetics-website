@@ -264,7 +264,7 @@ function qamSalePrice(array $product, array $details) {
     <div class="qam-best-heading reveal">
       <div class="qam-best-intro">
         <span class="qam-issue-kicker">The Proven Edit</span>
-        <h2 id="qam-best-title">Best sellers, treated like cover stars.</h2>
+        <h2 id="qam-best-title">Best Sellers, treated like cover stars.</h2>
       </div>
       <p class="qam-best-description">
         A ranked beauty desk edit of the formulas with the strongest repeat ritual energy: tactile, calm, and made for skin that catches light. The products readers keep on the shelf after the first bottle is finished.
