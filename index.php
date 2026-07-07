@@ -201,42 +201,17 @@ function qamSalePrice(array $product, array $details) {
           $saleDetail = qamSaleDetail($product, $saleDetails);
           $salePrice = qamSalePrice($product, $saleDetails);
         ?>
-        <article class="qam-sale-card-v2 reveal">
-          <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-sale-image">
-            <img
-              src="<?php echo htmlspecialchars($product['image']); ?>"
-              alt="<?php echo htmlspecialchars($product['name']); ?>"
-              width="420"
-              height="520"
-              loading="lazy"
-            />
-            <span class="qam-discount-tag">-<?php echo htmlspecialchars((string) $saleDetail['discount']); ?>%</span>
-          </a>
-
-          <div class="qam-product-copy">
-            <span>
-              <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($saleDetail['label']); ?>
-            </span>
-            <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-product-name">
-              <?php echo htmlspecialchars($product['name']); ?>
-            </a>
-            <p><?php echo htmlspecialchars(qamProductNote($product, $productNotes)); ?></p>
-            <div class="qam-sale-price">
-              <strong>$<?php echo number_format($salePrice, 2); ?></strong>
-              <del>$<?php echo number_format((float) $product['price'], 2); ?></del>
-            </div>
-            <div class="qam-product-actions">
-              <button
-                data-action="add-cart"
-                data-id="<?php echo htmlspecialchars($product['id']); ?>"
-                data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
-                data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                class="qam-text-button"
-                type="button"
-              >
-                Add
-              </button>
+        <div style="max-width: 280px; width: 100%; margin: 0 auto;">
+          <article class="qam-unified-card">
+            <div class="qam-card-media">
+              <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-card-image-link">
+                <img
+                  src="<?php echo htmlspecialchars($product['image']); ?>"
+                  alt="<?php echo htmlspecialchars($product['name']); ?>"
+                  loading="lazy"
+                />
+              </a>
+              <span class="qam-card-badge">-<?php echo htmlspecialchars((string) $saleDetail['discount']); ?>%</span>
               <button
                 data-wishlist-id="<?php echo htmlspecialchars($product['id']); ?>"
                 data-action="toggle-wish"
@@ -244,15 +219,42 @@ function qamSalePrice(array $product, array $details) {
                 data-name="<?php echo htmlspecialchars($product['name']); ?>"
                 data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
                 data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                class="qam-icon-button wishlist-btn"
+                class="qam-card-wish-btn"
                 type="button"
                 aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to wishlist"
               >
                 <i class="fa-regular fa-heart"></i>
               </button>
             </div>
-          </div>
-        </article>
+
+            <div class="qam-card-info">
+              <span class="qam-card-category">
+                <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($saleDetail['label']); ?>
+              </span>
+              <h3 class="qam-card-title">
+                <a href="product.php?id=<?php echo urlencode($product['id']); ?>">
+                  <?php echo htmlspecialchars($product['name']); ?>
+                </a>
+              </h3>
+              <div class="qam-card-price">
+                <strong>$<?php echo number_format($salePrice, 2); ?></strong>
+                <del>$<?php echo number_format((float) $product['price'], 2); ?></del>
+              </div>
+            </div>
+
+            <button
+              data-action="add-cart"
+              data-id="<?php echo htmlspecialchars($product['id']); ?>"
+              data-name="<?php echo htmlspecialchars($product['name']); ?>"
+              data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
+              data-image="<?php echo htmlspecialchars($product['image']); ?>"
+              class="qam-card-add-btn"
+              type="button"
+            >
+              Add To Cart
+            </button>
+          </article>
+        </div>
       <?php endforeach; ?>
     </div>
   </section>
