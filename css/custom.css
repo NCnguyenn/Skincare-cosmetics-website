@@ -179,17 +179,17 @@ body::after {
   position: sticky;
   top: 0;
   z-index: 1030;
-  padding: 0.85rem 0 0.65rem;
+  padding: 0.95rem 0;
   background: transparent !important;
   transition: background var(--dur-normal) var(--ease-spring), box-shadow var(--dur-normal) var(--ease-spring), padding var(--dur-normal) var(--ease-spring);
 }
 
 .site-header.header-scrolled {
-  background: rgba(253, 251, 247, 0.95) !important;
+  background: rgba(253, 251, 247, 0.92) !important;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 1px 0 rgba(28, 26, 23, 0.06);
-  padding: 0.5rem 0 0.35rem;
+  box-shadow: 0 1px 0 rgba(28, 26, 23, 0.05);
+  padding: 0.45rem 0;
 }
 
 .site-header.header-scrolled .masthead-shell {
@@ -198,6 +198,9 @@ body::after {
   background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  padding-top: 0;
+  padding-bottom: 0;
+  min-height: 52px;
 }
 
 [data-theme="dark"] .site-header.header-scrolled {
@@ -224,10 +227,72 @@ body::after {
   letter-spacing: 0.3em !important;
   text-transform: uppercase !important;
   color: var(--color-charcoal) !important;
-  transition: letter-spacing 0.3s ease;
+  transition: font-size 0.4s var(--ease-spring), letter-spacing 0.4s var(--ease-spring);
 }
+
 .brand-mark:hover {
   letter-spacing: 0.35em !important;
+}
+
+.site-header.header-scrolled .brand-mark {
+  font-size: 1.7rem !important;
+  letter-spacing: 0.2em !important;
+}
+
+/* Language Selector Animation on scroll */
+.desktop-lang-selector {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.site-header.header-scrolled .desktop-lang-selector {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Scrolled links styles */
+.scrolled-center-nav {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.4s var(--ease-spring), transform 0.4s var(--ease-spring), visibility 0.4s var(--ease-spring);
+}
+
+.site-header.header-scrolled .scrolled-center-nav {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scrolled-nav-link {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  transition: color 0.3s ease;
+}
+
+.scrolled-nav-link:hover {
+  color: var(--qam-clay);
+}
+
+/* Main Navigation Row collapses on scroll */
+.site-nav-row {
+  max-height: 40px;
+  opacity: 1;
+  transition: max-height 0.4s var(--ease-spring), opacity 0.35s ease, margin-top 0.4s var(--ease-spring);
+}
+
+.site-header.header-scrolled .site-nav-row {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0 !important;
+  pointer-events: none;
 }
 
 .site-nav-row nav {

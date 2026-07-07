@@ -29,7 +29,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     
     <!-- Custom stylesheet -->
-    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="css/custom.css?v=<?php echo filemtime(__DIR__ . '/css/custom.css'); ?>">
     
     <script>
         window.VALID_PRODUCT_IDS = <?php require_once 'db.php'; echo json_encode(array_column(getProducts(), 'id')); ?>;
@@ -40,7 +40,6 @@ $current_page = basename($_SERVER['PHP_SELF']);
 
     <!-- Header / Navbar -->
     <header class="site-header sticky-top w-100">
-      <!-- Top Row -->
       <div class="container-fluid px-lg-5 px-4">
         <div class="masthead-shell d-flex justify-content-between align-items-center">
           
@@ -59,17 +58,23 @@ $current_page = basename($_SERVER['PHP_SELF']);
             </button>
             
             <!-- Desktop Language Selector -->
-            <div class="d-none d-lg-flex align-items-center gap-2">
+            <div class="desktop-lang-selector d-none d-lg-flex align-items-center gap-2">
               <img src="https://flagcdn.com/w20/vn.png" alt="Vietnam Flag" width="20" height="15" class="rounded-1" style="object-fit: cover;">
               <span class="text-charcoal-70 fw-medium" style="font-size: 13px;">Vietnam | English</span>
             </div>
           </div>
 
-          <!-- Column 2: Center (Logo) -->
-          <div class="d-flex justify-content-center" style="flex: 1;">
+          <!-- Column 2: Center (Logo & Scrolled Links) -->
+          <div class="d-flex justify-content-center align-items-center" style="flex: 1;">
             <a href="index.php" class="brand-mark font-serif text-charcoal text-decoration-none text-uppercase">
               Lumenora
             </a>
+            <nav class="scrolled-center-nav d-none d-lg-flex align-items-center gap-4 ms-4" aria-label="Scrolled Navigation">
+              <a href="index.php" class="scrolled-nav-link text-decoration-none">Home</a>
+              <a href="shop.php" class="scrolled-nav-link text-decoration-none">Shop All</a>
+              <a href="quiz.php" class="scrolled-nav-link text-decoration-none">Quiz</a>
+              <a href="blog.php" class="scrolled-nav-link text-decoration-none">Blog</a>
+            </nav>
           </div>
 
           <!-- Column 3: Right (Global Actions) -->
@@ -77,10 +82,6 @@ $current_page = basename($_SERVER['PHP_SELF']);
             <!-- Search Trigger -->
             <button id="searchModalTrigger" class="btn p-0 border-0 text-charcoal d-flex align-items-center" aria-label="Open search">
               <i class="fa-solid fa-magnifying-glass fs-4"></i>
-            </button>
-            
-            <button id="themeToggle" class="btn p-0 border-0 text-charcoal d-flex align-items-center me-1" aria-label="Toggle color theme">
-              <i id="themeIcon" class="fa-regular fa-moon fs-4"></i>
             </button>
             
             <a href="wishlist.php" class="position-relative text-charcoal text-decoration-none d-flex align-items-center justify-content-center" aria-label="View wishlist">
@@ -117,9 +118,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
       <div class="site-nav-row container-fluid px-lg-5 px-4 d-none d-lg-block">
         <nav class="d-flex justify-content-center align-items-center gap-5 pb-2 pt-1" aria-label="Primary Desktop Navigation">
           <a href="index.php" class="nav-link-custom <?php echo ($current_page == 'index.php') ? 'active' : ''; ?>">Home</a>
-          <a href="shop.php?category=skincare" class="nav-link-custom <?php echo (isset($_GET['category']) && $_GET['category'] == 'skincare') ? 'active' : ''; ?>">Skincare</a>
-          <a href="shop.php?category=bodycare" class="nav-link-custom <?php echo (isset($_GET['category']) && $_GET['category'] == 'bodycare') ? 'active' : ''; ?>">Bodycare</a>
-          <a href="shop.php?category=suncare" class="nav-link-custom <?php echo (isset($_GET['category']) && $_GET['category'] == 'suncare') ? 'active' : ''; ?>">Suncare</a>
+          <a href="shop.php" class="nav-link-custom <?php echo ($current_page == 'shop.php') ? 'active' : ''; ?>">Shop All</a>
           <a href="quiz.php" class="nav-link-custom <?php echo ($current_page == 'quiz.php') ? 'active' : ''; ?>">Quiz</a>
           <a href="blog.php" class="nav-link-custom <?php echo ($current_page == 'blog.php') ? 'active' : ''; ?>">Blog</a>
         </nav>
@@ -137,9 +136,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
           </form>
           <a href="index.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'index.php') ? 'text-primary-custom fw-bold' : ''; ?>">Home</a>
           <a href="shop.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'shop.php') ? 'text-primary-custom fw-bold' : ''; ?>">Shop All</a>
-          <a href="shop.php?category=skincare" class="fs-5 fw-medium text-dark text-decoration-none">Skincare</a>
-          <a href="shop.php?category=bodycare" class="fs-5 fw-medium text-dark text-decoration-none">Bodycare</a>
-          <a href="shop.php?category=suncare" class="fs-5 fw-medium text-dark text-decoration-none">Suncare</a>
+
           <a href="quiz.php" class="fs-5 fw-medium text-secondary-custom text-decoration-none <?php echo ($current_page == 'quiz.php') ? 'fw-bold' : ''; ?>">Skin Quiz</a>
           <a href="blog.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'blog.php') ? 'text-primary-custom fw-bold' : ''; ?>">Blog</a>
           <a href="about.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'about.php') ? 'text-primary-custom fw-bold' : ''; ?>">About Us</a>
@@ -199,14 +196,14 @@ $current_page = basename($_SERVER['PHP_SELF']);
             <h5 class="search-modal-section-title" id="searchResultTitle">Popular Products</h5>
             <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4" id="searchResultsGrid">
               <?php if (!empty($popularProducts)): ?>
-                <?php foreach ($popularProducts as $product): ?>
+                <?php foreach ($popularProducts as $popularProduct): ?>
                   <div class="col">
-                    <a href="product.php?id=<?php echo htmlspecialchars($product['id']); ?>" class="text-decoration-none text-charcoal group d-block text-center text-lg-start">
+                    <a href="product.php?id=<?php echo htmlspecialchars($popularProduct['id']); ?>" class="text-decoration-none text-charcoal group d-block text-center text-lg-start">
                       <div class="position-relative overflow-hidden mb-3 border border-charcoal-10 rounded" style="aspect-ratio: 1/1; background-color: #FFF;">
-                        <img src="<?php echo htmlspecialchars($product['image']); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" class="w-100 h-100 object-fit-cover search-product-img" style="transition: transform 0.3s ease;">
+                        <img src="<?php echo htmlspecialchars($popularProduct['image']); ?>" alt="<?php echo htmlspecialchars($popularProduct['name']); ?>" class="w-100 h-100 object-fit-cover search-product-img" style="transition: transform 0.3s ease;">
                       </div>
-                      <h6 class="font-serif fw-bold mb-1 text-truncate" style="font-size: 13px;"><?php echo htmlspecialchars($product['name']); ?></h6>
-                      <p class="text-charcoal-70 m-0" style="font-size: 12px;">$<?php echo number_format($product['price'], 2); ?></p>
+                      <h6 class="font-serif fw-bold mb-1 text-truncate" style="font-size: 13px;"><?php echo htmlspecialchars($popularProduct['name']); ?></h6>
+                      <p class="text-charcoal-70 m-0" style="font-size: 12px;">$<?php echo number_format($popularProduct['price'], 2); ?></p>
                     </a>
                   </div>
                 <?php endforeach; ?>
