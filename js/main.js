@@ -76,21 +76,8 @@ function initApp() {
         }
     }
     
-    // Theme management
-    const savedTheme = localStorage.getItem('glowcare_theme') || 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
-
-    const themeToggle = document.getElementById('themeToggle');
-    if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            const current = document.documentElement.getAttribute('data-theme');
-            const next = current === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', next);
-            localStorage.setItem('glowcare_theme', next);
-            updateThemeIcon(next);
-        });
-    }
+    // Default to light theme explicitly
+    document.documentElement.setAttribute('data-theme', 'light');
     
     // Scroll-reveal via IntersectionObserver
     const revealObserver = new IntersectionObserver((entries) => {
@@ -108,16 +95,9 @@ function initApp() {
     initSearchModal();
     initBackToTop();
     initKineticRunway();
-}
-
-/**
- * Updates the theme toggle icon depending on active theme
- */
-function updateThemeIcon(theme) {
-    const icon = document.getElementById('themeIcon');
-    if (icon) {
-        icon.className = theme === 'dark' ? 'fa-regular fa-sun fs-4' : 'fa-regular fa-moon fs-4';
-    }
+    initStickyHeader();
+    initEditorialConveyor();
+    initShopMagazine();
 }
 
 /**
@@ -165,6 +145,86 @@ function initKineticRunway() {
         runway.addEventListener('mouseleave', resume);
         runway.addEventListener('focusin', pause);
         runway.addEventListener('focusout', resume);
+    });
+}
+
+/**
+ * Adds/removes 'header-scrolled' class on the site header for scroll-aware styling.
+ */
+function initStickyHeader() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+
+    let ticking = false;
+    const threshold = 80;
+
+    const onScroll = () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                header.classList.toggle('header-scrolled', window.scrollY > threshold);
+                ticking = false;
+            });
+            ticking = true;
+        }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    // Set initial state
+    onScroll();
+}
+
+/**
+ * Initializes drag/touch scroll support for the editorial conveyor belt.
+ */
+function initEditorialConveyor() {
+    const conveyor = document.querySelector('[data-editorial-conveyor]');
+    if (!conveyor) return;
+
+    let isDown = false;
+    let startX = 0;
+    let scrollStart = 0;
+
+    // Mouse drag
+    conveyor.addEventListener('mousedown', (e) => {
+        isDown = true;
+        conveyor.classList.add('is-dragging');
+        startX = e.pageX;
+        scrollStart = conveyor.scrollLeft;
+        e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        const dx = e.pageX - startX;
+        conveyor.scrollLeft = scrollStart - dx;
+    });
+
+    document.addEventListener('mouseup', () => {
+        if (isDown) {
+            isDown = false;
+            conveyor.classList.remove('is-dragging');
+        }
+    });
+
+    // Touch support
+    conveyor.addEventListener('touchstart', (e) => {
+        isDown = true;
+        conveyor.classList.add('is-dragging');
+        startX = e.touches[0].pageX;
+        scrollStart = conveyor.scrollLeft;
+    }, { passive: true });
+
+    conveyor.addEventListener('touchmove', (e) => {
+        if (!isDown) return;
+        const dx = e.touches[0].pageX - startX;
+        conveyor.scrollLeft = scrollStart - dx;
+    }, { passive: true });
+
+    conveyor.addEventListener('touchend', () => {
+        if (isDown) {
+            isDown = false;
+            conveyor.classList.remove('is-dragging');
+        }
     });
 }
 
@@ -499,4 +559,199 @@ function initSearchModal() {
         document.body.style.overflow = '';
         if (megaSearchInput) megaSearchInput.value = ''; // Optional clear on close
     }
+}
+
+/**
+ * Shop Magazine Interactions
+ */
+function initShopMagazine() {
+    if (!document.querySelector('[data-shop-magazine]')) return;
+    initShopFilterDrawer();
+    initShopQuickView();
+    initShopPriceRanges();
+}
+
+function initShopFilterDrawer() {
+    const trigger = document.getElementById('filterDrawerTrigger');
+    const drawer = document.getElementById('filterDrawer');
+    const closeBtns = document.querySelectorAll('[data-filter-close]');
+
+    if (!trigger || !drawer) return;
+
+    function openDrawer() {
+        drawer.setAttribute('aria-hidden', 'false');
+        trigger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+        drawer.setAttribute('aria-hidden', 'true');
+        trigger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+
+    trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isOpen = drawer.getAttribute('aria-hidden') === 'false';
+        if (isOpen) {
+            closeDrawer();
+        } else {
+            openDrawer();
+        }
+    });
+
+    closeBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeDrawer();
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.getAttribute('aria-hidden') === 'false') {
+            closeDrawer();
+            trigger.focus();
+        }
+    });
+}
+
+function initShopQuickView() {
+    const quickView = document.getElementById('shopQuickView');
+    const closeBtns = document.querySelectorAll('[data-quick-view-close]');
+    
+    if (!quickView) return;
+    
+    let lastActiveTrigger = null;
+
+    function openQuickView(productData, triggerElement) {
+        lastActiveTrigger = triggerElement;
+        
+        const mediaContainer = quickView.querySelector('.qam-quick-view-media');
+        const copyContainer = quickView.querySelector('.qam-quick-view-copy');
+        
+        if (!mediaContainer || !copyContainer) return;
+        
+        let badgesHtml = '';
+        if (productData.isBestSeller === 'true' || productData.isBestSeller === true) {
+            badgesHtml += '<span class="qam-badge qam-badge-best">Best Seller</span>';
+        }
+        if (productData.isNewArrival === 'true' || productData.isNewArrival === true) {
+            badgesHtml += '<span class="qam-badge qam-badge-new">New</span>';
+        }
+        if (parseFloat(productData.rating) > 0) {
+            badgesHtml += `<span class="qam-badge qam-badge-rating"><i class="fa-solid fa-star"></i> ${productData.rating}</span>`;
+        }
+
+        mediaContainer.innerHTML = `
+            <img src="${productData.image}" alt="${productData.name}" />
+            <div class="qam-product-badges">${badgesHtml}</div>
+        `;
+        
+        copyContainer.innerHTML = `
+            <div class="qam-qv-badge-row">
+                <span class="product-category-label" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--shop-muted);">${productData.category || ''} / ${productData.type || ''}</span>
+            </div>
+            <h2 class="qam-qv-title" id="shopQuickViewTitle">${productData.name}</h2>
+            <div class="qam-qv-price">$${parseFloat(productData.price).toFixed(2)}</div>
+            
+            <div class="qam-qv-meta">
+                <span class="qam-qv-rating-stars">
+                    <i class="fa-solid fa-star" style="color: #ffc107;"></i> ${productData.rating}
+                    <span style="color: var(--shop-muted); font-weight: normal; margin-left: 0.25rem;">(${productData.reviews} reviews)</span>
+                </span>
+                ${productData.skinType ? `<span class="qam-qv-skin">• Compatible: ${productData.skinType}</span>` : ''}
+            </div>
+            
+            <p class="qam-qv-description">${productData.description}</p>
+            
+            <div class="qam-qv-actions">
+                <button
+                    data-action="add-cart"
+                    data-id="${productData.id}"
+                    data-name="${productData.name}"
+                    data-price="${productData.price}"
+                    data-image="${productData.image}"
+                    class="qam-btn qam-btn-primary"
+                    style="padding: 0.85rem 2rem; font-size: 11px; letter-spacing: 0.2em;"
+                >
+                    Add to Cart
+                </button>
+                <a href="product.php?id=${encodeURIComponent(productData.id)}" class="qam-qv-details-link">
+                    View Full Details &rarr;
+                </a>
+            </div>
+        `;
+        
+        quickView.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        
+        const closeBtn = quickView.querySelector('.qam-quick-view-close');
+        if (closeBtn) closeBtn.focus();
+    }
+
+    function closeQuickView() {
+        quickView.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        
+        if (lastActiveTrigger) {
+            lastActiveTrigger.focus();
+            lastActiveTrigger = null;
+        }
+    }
+
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.qam-quick-view-trigger');
+        if (!trigger) return;
+        
+        e.preventDefault();
+        
+        const cardContainer = trigger.closest('.qam-standard-card, .qam-feature-card');
+        let category = '';
+        if (cardContainer) {
+            const catLabel = cardContainer.querySelector('.product-category-label, .qam-feature-card-type');
+            if (catLabel) {
+                category = catLabel.textContent.split('/')[0].trim();
+            }
+        }
+        
+        const productData = {
+            id: trigger.getAttribute('data-product-id'),
+            name: trigger.getAttribute('data-product-name'),
+            price: trigger.getAttribute('data-product-price'),
+            image: trigger.getAttribute('data-product-image'),
+            description: trigger.getAttribute('data-product-description'),
+            rating: trigger.getAttribute('data-product-rating'),
+            reviews: trigger.getAttribute('data-product-reviews'),
+            type: trigger.getAttribute('data-product-type'),
+            skinType: trigger.getAttribute('data-product-skin-type'),
+            category: category
+        };
+        openQuickView(productData, trigger);
+    });
+
+    closeBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeQuickView();
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && quickView.getAttribute('aria-hidden') === 'false') {
+            closeQuickView();
+        }
+    });
+}
+
+function initShopPriceRanges() {
+    const sliders = document.querySelectorAll('.qam-price-range');
+    sliders.forEach(slider => {
+        slider.addEventListener('input', (e) => {
+            const valSpanId = e.target.id === 'desktop-max-price' ? 'desktop-price-val' : 'mobile-price-val';
+            const valSpan = document.getElementById(valSpanId);
+            if (valSpan) {
+                valSpan.textContent = '$' + e.target.value;
+            }
+        });
+    });
 }
