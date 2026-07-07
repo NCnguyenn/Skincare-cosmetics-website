@@ -572,6 +572,7 @@ function initShopMagazine() {
 }
 
 function initShopFilterDrawer() {
+    // Controls the qam-filter-drawer drawer panel open/close
     const trigger = document.getElementById('filterDrawerTrigger');
     const drawer = document.getElementById('filterDrawer');
     const closeBtns = document.querySelectorAll('[data-filter-close]');

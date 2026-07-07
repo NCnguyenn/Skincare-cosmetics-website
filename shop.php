@@ -440,6 +440,7 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
                       $isFeature = true;
                   }
               }
+              // Uses qam-feature-card styling for the featured product cards
               $productCardVariant = $isFeature ? 'feature' : 'standard';
               $cardIndex = $index;
             ?>
