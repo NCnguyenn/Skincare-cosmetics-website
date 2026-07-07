@@ -3528,36 +3528,36 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .qam-best-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: 100%;
-  border: 1px solid var(--qam-rule);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 250, 242, 0.78)), var(--qam-paper);
-  box-shadow: 0 28px 82px -64px rgba(23, 20, 17, 0.78);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: end;
+  border-bottom: 1px solid var(--qam-rule);
+  padding-bottom: 2rem;
   margin-bottom: 2rem;
 }
 
-.qam-best-heading > div:first-child {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 3rem 4rem 2.5rem;
-  border-right: 0;
-  border-bottom: 1px solid var(--qam-rule);
-  min-height: auto;
-  width: 100%;
+.qam-best-intro h2 {
+  font-size: 3.5rem;
+  line-height: 1.05;
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--qam-ink);
 }
 
-.qam-best-copy h2 {
-  max-width: none;
-  margin: 0.5rem 0 0;
-  color: var(--qam-ink);
-  font-family: var(--font-display);
-  font-size: 4rem;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0;
+.qam-best-description {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--qam-muted);
+  margin: 0;
+}
+
+@media (max-width: 991.98px) {
+  .qam-best-heading {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
 }
 
 .qam-best-deck {
@@ -3950,6 +3950,7 @@ input[type="range"]::-moz-range-thumb {
   color: var(--qam-ivory);
   box-shadow: 0 38px 100px -48px rgba(23, 20, 17, 0.9);
 }
+
 
 .qam-best-magazine .qam-best-issue-copy {
   padding: clamp(2.5rem, 5vw, 5rem);

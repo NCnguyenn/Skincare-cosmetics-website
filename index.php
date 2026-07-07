@@ -260,80 +260,68 @@ function qamSalePrice(array $product, array $details) {
   </section>
 
   <section class="qam-best" aria-labelledby="qam-best-title">
-    <div class="qam-best-layout">
-      <figure class="qam-best-cover reveal">
-        <div class="qam-best-plate">
-          <span>Best Sellers</span>
-          <strong>01</strong>
-          <?php if ($bestLeadProduct): ?>
-            <a href="product.php?id=<?php echo urlencode($bestLeadProduct['id']); ?>">
-              <img
-                src="<?php echo htmlspecialchars($bestLeadProduct['image']); ?>"
-                alt="<?php echo htmlspecialchars($bestLeadProduct['name']); ?>"
-                width="520"
-                height="650"
-                loading="lazy"
-              />
-            </a>
-          <?php endif; ?>
-        </div>
-        <figcaption>
-          <span>Best Sellers</span>
-          The products readers keep on the shelf after the first bottle is finished.
-        </figcaption>
-      </figure>
-
-      <div class="qam-best-copy reveal">
+    <!-- Top Introduction -->
+    <div class="qam-best-heading reveal">
+      <div class="qam-best-intro">
         <span class="qam-issue-kicker">The Proven Edit</span>
         <h2 id="qam-best-title">Best sellers, treated like cover stars.</h2>
-        <p>
-          A ranked beauty desk edit of the formulas with the strongest repeat ritual energy: tactile, calm, and made for skin that catches light.
-        </p>
+      </div>
+      <p class="qam-best-description">
+        A ranked beauty desk edit of the formulas with the strongest repeat ritual energy: tactile, calm, and made for skin that catches light. The products readers keep on the shelf after the first bottle is finished.
+      </p>
+    </div>
 
-        <div class="qam-best-list reveal-stagger">
-          <?php foreach ($bestProducts as $index => $product): ?>
-            <article class="qam-best-card reveal">
-              <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-best-rank" aria-label="Read more about <?php echo htmlspecialchars($product['name']); ?>">
-                <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?>
-              </a>
-
-              <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-best-thumb">
-                <img
-                  src="<?php echo htmlspecialchars($product['image']); ?>"
-                  alt="<?php echo htmlspecialchars($product['name']); ?>"
-                  width="220"
-                  height="280"
-                  loading="lazy"
-                />
-              </a>
-
-              <div class="qam-best-body">
-                <span><?php echo htmlspecialchars($product['type']); ?> / <?php echo htmlspecialchars($product['skinType']); ?></span>
-                <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-product-name">
-                  <?php echo htmlspecialchars($product['name']); ?>
+    <!-- Bottom Conveyor Belt -->
+    <div class="qam-best-conveyor reveal" data-editorial-conveyor>
+      <div class="qam-best-track">
+        <?php 
+        // Duplicate products to create seamless infinite scroll loop
+        $conveyorProducts = array_merge($bestProducts, $bestProducts); 
+        foreach ($conveyorProducts as $index => $product): 
+        ?>
+          <div class="qam-conveyor-card">
+            <article class="qam-unified-card">
+              <div class="qam-card-media">
+                <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-card-image-link">
+                  <img src="<?php echo htmlspecialchars($product['image']); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" loading="lazy" />
                 </a>
-                <p><?php echo htmlspecialchars(qamBestSellerNote($product, $bestSellerNotes)); ?></p>
-
-                <div class="qam-best-meta">
-                  <span><?php echo number_format((float) $product['rating'], 1); ?> rating</span>
+                <span class="qam-card-badge">BEST</span>
+                <button 
+                  data-wishlist-id="<?php echo htmlspecialchars($product['id']); ?>" 
+                  data-action="toggle-wish" 
+                  data-id="<?php echo htmlspecialchars($product['id']); ?>" 
+                  data-name="<?php echo htmlspecialchars($product['name']); ?>" 
+                  data-price="<?php echo htmlspecialchars($product['price']); ?>" 
+                  data-image="<?php echo htmlspecialchars($product['image']); ?>" 
+                  class="qam-card-wish-btn" 
+                  aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to wishlist"
+                >
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="qam-card-info">
+                <span class="qam-card-category"><?php echo htmlspecialchars($product['type']); ?> / <?php echo htmlspecialchars($product['skinType']); ?></span>
+                <h3 class="qam-card-title">
+                  <a href="product.php?id=<?php echo urlencode($product['id']); ?>"><?php echo htmlspecialchars($product['name']); ?></a>
+                </h3>
+                <div class="qam-card-price">
                   <strong>$<?php echo number_format((float) $product['price'], 2); ?></strong>
-                  <button
-                    data-action="add-cart"
-                    data-id="<?php echo htmlspecialchars($product['id']); ?>"
-                    data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                    data-price="<?php echo htmlspecialchars($product['price']); ?>"
-                    data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                    class="qam-icon-button"
-                    type="button"
-                    aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to cart"
-                  >
-                    <i class="fa-solid fa-plus"></i>
-                  </button>
                 </div>
               </div>
+              <button 
+                data-action="add-cart" 
+                data-id="<?php echo htmlspecialchars($product['id']); ?>" 
+                data-name="<?php echo htmlspecialchars($product['name']); ?>" 
+                data-price="<?php echo htmlspecialchars($product['price']); ?>" 
+                data-image="<?php echo htmlspecialchars($product['image']); ?>" 
+                class="qam-card-add-btn" 
+                type="button"
+              >
+                ADD TO CART
+              </button>
             </article>
-          <?php endforeach; ?>
-        </div>
+          </div>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
