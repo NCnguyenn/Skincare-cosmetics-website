@@ -432,11 +432,19 @@ function qamSalePrice(array $product, array $details) {
     <div class="qam-review-grid reveal-stagger">
       <?php foreach ($customerReviews as $review): ?>
         <article class="qam-review-card reveal">
-          <span><?php echo htmlspecialchars($review['rating']); ?> rating</span>
-          <blockquote><?php echo htmlspecialchars($review['quote']); ?></blockquote>
-          <div>
-            <strong><?php echo htmlspecialchars($review['name']); ?></strong>
-            <small><?php echo htmlspecialchars($review['detail']); ?></small>
+          <div class="qam-quote-wrapper">
+            <span class="qam-quote-bg">“</span>
+            <span class="qam-review-stars"><?php echo htmlspecialchars($review['rating']); ?> rating</span>
+            <blockquote><?php echo htmlspecialchars($review['quote']); ?></blockquote>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="qam-review-avatar">
+              <?php echo htmlspecialchars(substr($review['name'], 0, 1)); ?>
+            </div>
+            <div>
+              <strong><?php echo htmlspecialchars($review['name']); ?></strong>
+              <small><?php echo htmlspecialchars($review['detail']); ?></small>
+            </div>
           </div>
         </article>
       <?php endforeach; ?>

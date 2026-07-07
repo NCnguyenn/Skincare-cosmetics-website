@@ -5539,3 +5539,258 @@ input[type="range"]::-moz-range-thumb {
 }
 
 
+
+/* ── Task 6: Color Blocking, Contrast & Spacing Overrides ── */
+
+/* 1. Alternating Backgrounds */
+.qam-hero {
+  background: var(--qam-ivory) !important;
+}
+
+.qam-why {
+  background: linear-gradient(180deg, #f5f0e8, #ede7dd) !important;
+}
+
+.qam-objects {
+  background: var(--qam-paper) !important;
+}
+
+.qam-best {
+  background: #efe5d5 !important;
+  border-top: 1px solid var(--qam-rule) !important;
+  border-bottom: 1px solid var(--qam-rule) !important;
+}
+
+.qam-products {
+  background: var(--qam-paper) !important;
+}
+
+.qam-reviews {
+  background: #f9f2e7 !important;
+  border-top: 1px solid var(--qam-rule) !important;
+  border-bottom: 1px solid var(--qam-rule) !important;
+}
+
+.qam-letter {
+  background: var(--qam-ivory) !important;
+}
+
+/* 2. Why Choose Lumenora Contrast & Hover Effects */
+.qam-why-item {
+  min-height: 230px !important;
+  padding: 2.2rem 1.8rem !important;
+  border-right: 1px solid var(--qam-rule) !important;
+  border-bottom: 1px solid var(--qam-rule) !important;
+  background: rgba(255, 253, 248, 0.4) !important;
+  border-top: 3px solid transparent !important;
+  transition: all 0.4s var(--ease-spring) !important;
+}
+
+.qam-why-item span {
+  font-size: 3.2rem !important;
+  font-family: var(--font-display) !important;
+  font-weight: 500 !important;
+  line-height: 0.9 !important;
+  color: var(--qam-clay) !important;
+  opacity: 0.75 !important;
+  display: block !important;
+  transition: opacity 0.3s ease !important;
+}
+
+/* Specific color-themed hover effects */
+.qam-why-item:nth-child(1):hover {
+  background: rgba(123, 133, 109, 0.06) !important;
+  border-top-color: var(--qam-sage) !important;
+  transform: translateY(-2px) !important;
+}
+.qam-why-item:nth-child(1):hover span { color: var(--qam-sage) !important; opacity: 1 !important; }
+
+.qam-why-item:nth-child(2):hover {
+  background: rgba(159, 103, 89, 0.06) !important;
+  border-top-color: var(--qam-clay) !important;
+  transform: translateY(-2px) !important;
+}
+.qam-why-item:nth-child(2):hover span { color: var(--qam-clay) !important; opacity: 1 !important; }
+
+.qam-why-item:nth-child(3):hover {
+  background: rgba(183, 154, 99, 0.06) !important;
+  border-top-color: var(--qam-gold) !important;
+  transform: translateY(-2px) !important;
+}
+.qam-why-item:nth-child(3):hover span { color: var(--qam-gold) !important; opacity: 1 !important; }
+
+.qam-why-item:nth-child(4):hover {
+  background: rgba(159, 103, 89, 0.06) !important;
+  border-top-color: var(--qam-clay) !important;
+  transform: translateY(-2px) !important;
+}
+.qam-why-item:nth-child(4):hover span { color: var(--qam-clay) !important; opacity: 1 !important; }
+
+.qam-why-item p {
+  color: rgba(23, 20, 17, 0.85) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.65 !important;
+}
+
+/* 3. Customer Reviews Section */
+.qam-review-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  border-top: 1px solid var(--qam-rule) !important;
+}
+
+.qam-review-card {
+  min-height: 320px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 2.5rem 2rem !important;
+  border-right: 1px solid var(--qam-rule) !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-top: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  position: relative !important;
+}
+
+.qam-review-card:last-child {
+  border-right: none !important;
+}
+
+.qam-quote-bg {
+  position: absolute !important;
+  top: -2.5rem !important;
+  left: -1rem !important;
+  font-size: 8rem !important;
+  font-family: var(--font-display) !important;
+  color: var(--qam-clay) !important;
+  opacity: 0.08 !important;
+  line-height: 1 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.qam-review-stars {
+  font-family: var(--font-body) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  color: var(--qam-clay) !important;
+  text-transform: uppercase !important;
+}
+
+.qam-review-card blockquote {
+  margin: 1.5rem 0 2rem !important;
+  color: var(--qam-ink) !important;
+  font-family: var(--font-display) !important;
+  font-style: italic !important;
+  font-size: 1.45rem !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+}
+
+.qam-review-avatar {
+  width: 36px !important;
+  height: 36px !important;
+  border: 1px solid var(--qam-rule) !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: var(--font-display) !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  color: var(--qam-clay) !important;
+  background: rgba(255, 255, 255, 0.4) !important;
+}
+
+.qam-review-card strong {
+  color: var(--qam-ink) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+}
+
+.qam-review-card small {
+  color: rgba(23, 20, 17, 0.75) !important;
+  font-size: 0.8rem !important;
+}
+
+@media (max-width: 991.98px) {
+  .qam-review-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .qam-review-card {
+    border-right: none !important;
+    border-bottom: 1px solid var(--qam-rule) !important;
+    padding: 2.2rem 1rem !important;
+  }
+}
+
+/* 4. Footer Readability Overrides */
+.footer-editorial {
+  background-color: #171411 !important;
+  color: rgba(250, 247, 242, 0.85) !important;
+  border-top: 1px solid rgba(250, 247, 242, 0.08) !important;
+}
+
+.footer-editorial .footer-logo {
+  font-family: var(--font-display) !important;
+  font-size: 1.8rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.25em !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+}
+
+.footer-editorial .footer-tagline {
+  color: rgba(250, 247, 242, 0.6) !important;
+}
+
+.footer-heading {
+  color: rgba(250, 247, 242, 0.7) !important;
+}
+
+.footer-link {
+  color: rgba(250, 247, 242, 0.78) !important;
+  transition: color 0.3s ease !important;
+}
+
+.footer-link:hover {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+}
+
+.social-link {
+  width: auto !important;
+  height: auto !important;
+  border: none !important;
+  background: transparent !important;
+  color: rgba(250, 247, 242, 0.7) !important;
+  font-size: 1.15rem !important;
+  transition: color 0.3s ease, transform 0.3s ease !important;
+}
+
+.social-link:hover {
+  color: var(--qam-clay) !important;
+  transform: translateY(-2px) !important;
+  background: transparent !important;
+}
+
+/* 5. Standardized Section Paddings & Margins */
+.qam-why,
+.qam-objects,
+.qam-products,
+.qam-reviews,
+.qam-letter {
+  padding: 5.5rem max(1.5rem, calc((100% - 1320px) / 2)) !important;
+}
+
+@media (max-width: 767.98px) {
+  .qam-why,
+  .qam-objects,
+  .qam-products,
+  .qam-reviews,
+  .qam-letter {
+    padding: 3rem 1.5rem !important;
+  }
+}
