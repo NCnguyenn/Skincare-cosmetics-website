@@ -17,13 +17,13 @@ function initApp() {
     if (!localStorage.getItem('glowcare_wishlist')) {
         localStorage.setItem('glowcare_wishlist', JSON.stringify([]));
     }
-    
+
     // Auto-clean ghost items with legacy/invalid IDs
     if ((window.VALID_PRODUCT_IDS && Array.isArray(window.VALID_PRODUCT_IDS)) || (window.PRODUCT_MAP && typeof window.PRODUCT_MAP === 'object')) {
         try {
             const cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
             const wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
-            
+
             if (Array.isArray(cart)) {
                 const cleanedCart = cart.filter(item => {
                     if (!item) return false;
@@ -36,7 +36,7 @@ function initApp() {
             } else {
                 localStorage.setItem('glowcare_cart', JSON.stringify([]));
             }
-            
+
             if (Array.isArray(wishlist)) {
                 let needsSave = false;
                 const cleanedWishlist = [];
@@ -75,10 +75,10 @@ function initApp() {
             console.error("Error cleaning localStorage:", e);
         }
     }
-    
+
     // Default to light theme explicitly
     document.documentElement.setAttribute('data-theme', 'light');
-    
+
     // Scroll-reveal via IntersectionObserver
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -122,7 +122,7 @@ function initBackToTop() {
         });
 
         observer.observe(sentinel);
-        
+
         backToTopBtn.addEventListener('click', () => {
             window.scrollTo({
                 top: 0,
@@ -246,16 +246,16 @@ function updateCounters() {
     } catch(e) {
         wishlist = [];
     }
-    
+
     // Sum total quantities in cart
     const totalCartItems = cart.reduce((sum, item) => {
         const qty = item && typeof item === 'object' ? parseInt(item.quantity) || 0 : 0;
         return sum + qty;
     }, 0);
-    
+
     const cartCountEl = document.getElementById('cartCount');
     const wishlistCountEl = document.getElementById('wishlistCount');
-    
+
     if (cartCountEl) {
         const currentCartCount = parseInt(cartCountEl.innerText) || 0;
         if (currentCartCount !== totalCartItems) {
@@ -263,7 +263,7 @@ function updateCounters() {
             pulseBadge(cartCountEl);
         }
     }
-    
+
     if (wishlistCountEl) {
         const currentWishlistCount = parseInt(wishlistCountEl.innerText) || 0;
         if (currentWishlistCount !== wishlist.length) {
@@ -301,19 +301,19 @@ function addToCart(id, name, price, image, quantity = 1) {
     } catch(e) {
         cart = [];
     }
-    
+
     const existingIndex = cart.findIndex(item => item && item.id === id);
     if (existingIndex > -1) {
         cart[existingIndex].quantity = (cart[existingIndex].quantity || 0) + quantity;
     } else {
         cart.push({ id, name, price: parseFloat(price) || 0, image, quantity });
     }
-    
+
     localStorage.setItem('glowcare_cart', JSON.stringify(cart));
     updateCounters();
-    
+
     showToast(`Added "${name}" to cart!`);
-    
+
     // Dispatch custom event for pages that are listening (e.g. cart.php)
     window.dispatchEvent(new CustomEvent('cartUpdated'));
 }
@@ -383,7 +383,7 @@ function toggleWishlist(id, name, price, image) {
         wishlist = [];
     }
     const existingIndex = wishlist.findIndex(item => item && item.id === id);
-    
+
     if (existingIndex > -1) {
         wishlist = wishlist.filter(item => item && item.id !== id);
         showToast(`Removed "${name}" from wishlist.`);
@@ -391,7 +391,7 @@ function toggleWishlist(id, name, price, image) {
         wishlist.push({ id, name, price: parseFloat(price) || 0, image });
         showToast(`Added "${name}" to wishlist!`);
     }
-    
+
     localStorage.setItem('glowcare_wishlist', JSON.stringify(wishlist));
     updateCounters();
     syncWishlistUI();
@@ -410,12 +410,12 @@ function syncWishlistUI() {
         wishlist = [];
     }
     const wishlistIds = wishlist.map(item => item && (typeof item === 'string' ? item : item.id)).filter(Boolean);
-    
+
     const wishlistBtns = document.querySelectorAll('[data-wishlist-id]');
     wishlistBtns.forEach(btn => {
         const id = btn.getAttribute('data-wishlist-id');
         const icon = btn.querySelector('i');
-        
+
         if (wishlistIds.includes(id)) {
             btn.classList.add('active');
             if (icon) {
@@ -444,28 +444,28 @@ function showToast(message, type = 'success') {
         container.className = 'toast-container-custom';
         document.body.appendChild(container);
     }
-    
+
     const toast = document.createElement('div');
     toast.className = `toast-custom ${type === 'error' ? 'toast-error' : ''}`;
-    
-    const iconClass = type === 'error' 
-        ? 'fa-solid fa-circle-exclamation text-secondary-custom' 
+
+    const iconClass = type === 'error'
+        ? 'fa-solid fa-circle-exclamation text-secondary-custom'
         : 'fa-solid fa-circle-check text-primary-custom';
-        
+
     toast.innerHTML = `
         <i class="${iconClass}" style="font-size: 16px;"></i>
         <span class="text-charcoal" style="font-size: 12px; font-weight: 500;">${message}</span>
         <div class="toast-progress"></div>
     `;
-    
+
     container.appendChild(toast);
-    
+
     // Trigger slide-in animation smoothly using requestAnimationFrame
     requestAnimationFrame(() => {
         toast.style.opacity = '1';
         toast.style.transform = 'translateX(0)';
     });
-    
+
     // Dismiss after 3s (matches progress bar animation length)
     setTimeout(() => {
         toast.style.opacity = '0';
@@ -490,7 +490,7 @@ document.addEventListener('click', (e) => {
 /**
  * Creates and returns a debounced version of the passed function which delays
  * execution until after 'delay' milliseconds have elapsed since the last call.
- * 
+ *
  * @param {Function} fn - The function to debounce.
  * @param {number} delay - The delay in milliseconds.
  * @return {Function} The debounced function.
@@ -524,7 +524,7 @@ function initSearchModal() {
         searchModal.classList.add('active');
         // Prevent body scrolling
         document.body.style.overflow = 'hidden';
-        
+
         // Focus the input slightly after animation starts
         setTimeout(() => {
             if (megaSearchInput) megaSearchInput.focus();
@@ -619,19 +619,19 @@ function initShopFilterDrawer() {
 function initShopQuickView() {
     const quickView = document.getElementById('shopQuickView');
     const closeBtns = document.querySelectorAll('[data-quick-view-close]');
-    
+
     if (!quickView) return;
-    
+
     let lastActiveTrigger = null;
 
     function openQuickView(productData, triggerElement) {
         lastActiveTrigger = triggerElement;
-        
+
         const mediaContainer = quickView.querySelector('.qam-quick-view-media');
         const copyContainer = quickView.querySelector('.qam-quick-view-copy');
-        
+
         if (!mediaContainer || !copyContainer) return;
-        
+
         let badgesHtml = '';
         if (productData.isBestSeller === 'true' || productData.isBestSeller === true) {
             badgesHtml += '<span class="qam-badge qam-badge-best">Best Seller</span>';
@@ -647,14 +647,14 @@ function initShopQuickView() {
             <img src="${productData.image}" alt="${productData.name}" />
             <div class="qam-product-badges">${badgesHtml}</div>
         `;
-        
+
         copyContainer.innerHTML = `
             <div class="qam-qv-badge-row">
                 <span class="product-category-label" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--shop-muted);">${productData.category || ''} / ${productData.type || ''}</span>
             </div>
             <h2 class="qam-qv-title" id="shopQuickViewTitle">${productData.name}</h2>
             <div class="qam-qv-price">$${parseFloat(productData.price).toFixed(2)}</div>
-            
+
             <div class="qam-qv-meta">
                 <span class="qam-qv-rating-stars">
                     <i class="fa-solid fa-star" style="color: #ffc107;"></i> ${productData.rating}
@@ -662,9 +662,9 @@ function initShopQuickView() {
                 </span>
                 ${productData.skinType ? `<span class="qam-qv-skin">• Compatible: ${productData.skinType}</span>` : ''}
             </div>
-            
+
             <p class="qam-qv-description">${productData.description}</p>
-            
+
             <div class="qam-qv-actions">
                 <button
                     data-action="add-cart"
@@ -682,10 +682,10 @@ function initShopQuickView() {
                 </a>
             </div>
         `;
-        
+
         quickView.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-        
+
         const closeBtn = quickView.querySelector('.qam-quick-view-close');
         if (closeBtn) closeBtn.focus();
     }
@@ -693,7 +693,7 @@ function initShopQuickView() {
     function closeQuickView() {
         quickView.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
-        
+
         if (lastActiveTrigger) {
             lastActiveTrigger.focus();
             lastActiveTrigger = null;
@@ -703,9 +703,9 @@ function initShopQuickView() {
     document.addEventListener('click', (e) => {
         const trigger = e.target.closest('.qam-quick-view-trigger');
         if (!trigger) return;
-        
+
         e.preventDefault();
-        
+
         const cardContainer = trigger.closest('.qam-standard-card, .qam-feature-card');
         let category = '';
         if (cardContainer) {
@@ -714,7 +714,7 @@ function initShopQuickView() {
                 category = catLabel.textContent.split('/')[0].trim();
             }
         }
-        
+
         const productData = {
             id: trigger.getAttribute('data-product-id'),
             name: trigger.getAttribute('data-product-name'),

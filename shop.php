@@ -267,7 +267,7 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
 ?>
 
 <div class="qam-shop" data-shop-magazine>
-  
+
   <!-- Breadcrumb -->
   <?php
   $activeCategoryName = '';
@@ -319,7 +319,7 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
   ?>
   <section class="qam-shop-filter-bar" aria-label="Shop filters">
     <div class="qam-shop-filter-bar-container">
-      
+
       <!-- Category Tabs (Horizontal Scroll) -->
       <div class="qam-shop-category-tabs" role="tablist">
         <a href="<?php echo buildShopUrl(['categories' => []]); ?>" class="qam-category-tab <?php echo $isAllActive ? 'is-active' : ''; ?>">All</a>
@@ -333,9 +333,9 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
         <!-- Desktop Sort Select -->
         <div class="qam-sort-control desktop-only">
           <label for="desktop-sort-select" class="sr-only">Sort By</label>
-          <select 
-            id="desktop-sort-select" 
-            name="sort" 
+          <select
+            id="desktop-sort-select"
+            name="sort"
             form="filterForm"
             onchange="document.getElementById('filterForm').submit()"
             class="qam-sort-select"
@@ -351,9 +351,9 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
         <!-- Mobile Sort Select -->
         <div class="qam-sort-control mobile-only">
           <label for="mobile-sort-select" class="sr-only">Sort By</label>
-          <select 
-            id="mobile-sort-select" 
-            name="sort" 
+          <select
+            id="mobile-sort-select"
+            name="sort"
             form="mobileFilterForm"
             onchange="document.getElementById('mobileFilterForm').submit()"
             class="qam-sort-select"
@@ -460,16 +460,16 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
 <div class="qam-filter-drawer" id="filterDrawer" aria-hidden="true">
   <div class="qam-filter-drawer-backdrop" data-filter-close></div>
   <div class="qam-filter-drawer-panel">
-    
+
     <!-- Close Button -->
     <button type="button" class="qam-filter-drawer-close" data-filter-close aria-label="Close filters">
       <i class="fa-solid fa-xmark"></i>
     </button>
-    
+
     <!-- Desktop Filter Form -->
     <form action="shop.php" method="GET" id="filterForm" class="qam-filter-form-desktop">
       <h2 class="qam-filter-drawer-title">Refine The Edit</h2>
-      
+
       <!-- Search Input -->
       <div class="qam-filter-section">
         <label for="desktop-search" class="qam-filter-label">Search Formulas</label>
@@ -523,14 +523,14 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
       <!-- Max Price -->
       <div class="qam-filter-section">
         <label for="desktop-max-price" class="qam-filter-label">Max Price</label>
-        <input 
-          type="range" 
-          name="maxPrice" 
-          min="10" 
-          max="150" 
-          value="<?php echo $max_price; ?>" 
-          id="desktop-max-price" 
-          class="qam-price-range" 
+        <input
+          type="range"
+          name="maxPrice"
+          min="10"
+          max="150"
+          value="<?php echo $max_price; ?>"
+          id="desktop-max-price"
+          class="qam-price-range"
           oninput="document.getElementById('desktop-price-val').innerText = '$' + this.value"
         />
         <div class="qam-price-labels">
@@ -604,13 +604,13 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
       <!-- Max Price -->
       <div class="qam-filter-section">
         <label for="mobile-max-price" class="qam-filter-label">Max Price</label>
-        <input 
-          type="range" 
-          name="maxPrice" 
-          min="10" 
-          max="150" 
-          value="<?php echo $max_price; ?>" 
-          id="mobile-max-price" 
+        <input
+          type="range"
+          name="maxPrice"
+          min="10"
+          max="150"
+          value="<?php echo $max_price; ?>"
+          id="mobile-max-price"
           class="qam-price-range"
           oninput="document.getElementById('mobile-price-val').innerText = '$' + this.value"
         />

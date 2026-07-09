@@ -4873,7 +4873,7 @@ input[type="range"]::-moz-range-thumb {
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  
+
   /* Always visible but subtle — does not obscure image */
   opacity: 0.85 !important;
   transform: scale(1) !important;
@@ -5809,7 +5809,7 @@ input[type="range"]::-moz-range-thumb {
   --shop-sage: #7b856d;
   --shop-clay: #9f6759;
   --shop-gold: #b79a63;
-  
+
   background-color: var(--shop-paper);
   color: var(--shop-ink);
   font-family: 'Outfit', 'Inter', sans-serif;
