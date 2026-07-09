@@ -1,101 +1,74 @@
-### Task 2: Implement Summer Skin Event HTML Markup and Overlay
+## Task 2: Rebuild Shop State Without Changing Data Layer
 
-**Files:**
-- Modify: `index.php:174-244`
+**Purpose:** Clean up `shop.php` state so the new UI can render category chapters and filters without breaking old links.
 
-**Interfaces:**
-- Consumes: Product details array (`$saleProducts`), discount values, and the new still-life image path.
-- Produces: Revised HTML structure with overlay text and updated product card layout.
+**File:** `shop.php`
 
-- [ ] **Step 1: Edit the main container markup**
-  Replace lines 174-244 in `index.php` to:
-  1. Add `.qam-still-life-overlay` container inside the `<figure class="qam-still-life reveal">` block.
-  2. Remove the old absolute-positioned `<span>Save ...%</span>` from the product anchor `<a>` class `.qam-sale-image`.
-  3. Insert `<span class="qam-sale-badge">— <?php echo htmlspecialchars((string) $saleDetail['discount']); ?>% Off</span>` inside the product meta header `<span>` (next to the number and label).
+- [ ] Keep:
 
-  ```html
-  <div class="qam-object-grid">
-    <figure class="qam-still-life reveal">
-      <div class="qam-still-life-wrapper">
-        <img
-          src="images/Editorial/objects-of-light.png"
-          alt="Minimal Lumenora skincare objects arranged on stone and silk"
-          width="2048"
-          height="1365"
-          loading="lazy"
-        />
-        <div class="qam-still-life-overlay">
-          <span class="qam-overlay-kicker">The Summer Edit</span>
-          <h3 class="qam-overlay-title">Selected Essentials</h3>
-          <p class="qam-overlay-sub">Up to 20% Off</p>
-        </div>
-      </div>
-      <figcaption>Summer textures: water-light cleansing, cooling hydration, and daily protection.</figcaption>
-    </figure>
+```php
+require_once 'db.php';
+require_once 'header.php';
+```
 
-    <div class="qam-sale-stack reveal-stagger">
-      <?php foreach ($saleProducts as $index => $product): ?>
-        <?php
-          $saleDetail = qamSaleDetail($product, $saleDetails);
-          $salePrice = qamSalePrice($product, $saleDetails);
-        ?>
-        <article class="qam-sale-card reveal">
-          <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-sale-image">
-            <img
-              src="<?php echo htmlspecialchars($product['image']); ?>"
-              alt="<?php echo htmlspecialchars($product['name']); ?>"
-              width="420"
-              height="520"
-              loading="lazy"
-            />
-          </a>
+- [ ] Define option arrays near the top of `shop.php`:
 
-          <div class="qam-product-copy">
-            <span>
-              <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($saleDetail['label']); ?>
-              <span class="qam-sale-badge">— <?php echo htmlspecialchars((string) $saleDetail['discount']); ?>% Off</span>
-            </span>
-            <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-product-name">
-              <?php echo htmlspecialchars($product['name']); ?>
-            </a>
-            <p><?php echo htmlspecialchars(qamProductNote($product, $productNotes)); ?></p>
-            <div class="qam-sale-price">
-              <strong>$<?php echo number_format($salePrice, 2); ?></strong>
-              <del>$<?php echo number_format((float) $product['price'], 2); ?></del>
-            </div>
-            <div class="qam-product-actions">
-              <button
-                data-action="add-cart"
-                data-id="<?php echo htmlspecialchars($product['id']); ?>"
-                data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
-                data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                class="qam-text-button"
-                type="button"
-              >
-                Add
-              </button>
-              <button
-                data-wishlist-id="<?php echo htmlspecialchars($product['id']); ?>"
-                data-action="toggle-wish"
-                data-id="<?php echo htmlspecialchars($product['id']); ?>"
-                data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
-                data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                class="qam-icon-button wishlist-btn"
-                type="button"
-                aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to wishlist"
-              >
-                <i class="fa-regular fa-heart"></i>
-              </button>
-            </div>
-          </div>
-        </article>
-      <?php endforeach; ?>
-    </div>
-  </div>
-  ```
+```php
+$categoryOptions = [
+    'skincare' => 'Skincare',
+    'bodycare' => 'Bodycare',
+    'suncare' => 'Suncare',
+];
 
-- [ ] **Step 2: Run contract test**
-  Run: `php scripts/test_homepage_editorial.php`
-  Expected: PASS
+$typeOptions = [
+    'cleansers' => 'Cleansers',
+    'toners' => 'Toners',
+    'serums' => 'Serums',
+    'moisturizers' => 'Moisturizers',
+    'masks' => 'Masks',
+    'sunscreens' => 'Sunscreens',
+];
+
+$chapterCopy = [
+    'Skincare' => 'Where gentle precision meets daily ritual.',
+    'Bodycare' => 'Texture, scent, and skin-softening comfort beyond the face.',
+    'Suncare' => 'Light made wearable, polished, and quietly protective.',
+];
+```
+
+- [ ] Add helper `normalizeShopValues($value, array $allowedKeys): array`.
+- [ ] Add helper `buildShopUrl(array $overrides = [], array $remove = []): string`.
+- [ ] Add helper `groupProductsByChapter(array $products): array`.
+- [ ] Preserve legacy single params by mapping:
+
+```text
+category -> categories[]
+type -> types[]
+skinType -> skinTypes[]
+```
+
+- [ ] Filter order:
+
+```text
+category -> type -> skinType compatibility -> maxPrice -> search -> sort
+```
+
+- [ ] Sorting behavior:
+
+```text
+best: existing product order
+price_low: ascending price
+price_high: descending price
+new: isNewArrival first
+rating: highest rating first
+```
+
+- [ ] Run:
+
+```powershell
+D:\laragon\bin\php\php-8.3.30-Win32-vs16-x64\php.exe -l shop.php
+```
+
+Expected: no syntax errors.
+
+---

@@ -1,9 +1,21 @@
 # Subagent Progress Ledger
 
-BASE: 69c6ed1
+BASE: 3120d85
 
-Task 1: complete (commits 69c6ed1..4c58ae0, review clean)
+Task 1: complete (commits 3120d85..f286797, review clean)
 
-Task 2: complete (commits 4c58ae0..e548bc2, review clean)
+Task 2: complete (commits f286797..eb9b82d, review clean)
 
-- Task 3: Redesign CSS Styles for Summer Skin Event
+Task 3: complete (commits eb9b82d..f0dcac2, review clean)
+
+Task 4: complete (commits f0dcac2..14834f1, review clean)
+
+Task 5: complete (commits 14834f1..df3e993, review clean)
+
+Task 6: complete (commits 14834f1..df3e993, review clean)
+
+Task 7: complete (commits 14834f1..df3e993, review clean)
+
+Task 8: complete (commits 14834f1..df3e993, review clean)
+
+Task 9: complete (commits df3e993..ed11e3f, review clean)

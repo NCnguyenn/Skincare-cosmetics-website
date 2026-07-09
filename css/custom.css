@@ -254,6 +254,7 @@ body::after {
 
 /* Scrolled links styles */
 .scrolled-center-nav {
+  display: none !important;
   opacity: 0;
   visibility: hidden;
   transform: translateY(8px);
@@ -261,6 +262,7 @@ body::after {
 }
 
 .site-header.header-scrolled .scrolled-center-nav {
+  display: flex !important;
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -6989,4 +6991,31 @@ input[type="range"]::-moz-range-thumb {
 :focus-visible {
   outline: 2px solid var(--shop-clay) !important;
   outline-offset: 4px;
+}
+
+/* Homepage product cards: keep the cards grouped closer together. */
+.qam-home .qam-sale-products-grid,
+.qam-home .qam-product-gallery {
+  grid-template-columns: repeat(3, minmax(0, 280px)) !important;
+  justify-content: center;
+  gap: 1.1rem !important;
+}
+
+.qam-home .qam-sale-products-grid > div,
+.qam-home .qam-product-gallery > div {
+  margin-inline: 0 !important;
+}
+
+@media (max-width: 991.98px) {
+  .qam-home .qam-sale-products-grid,
+  .qam-home .qam-product-gallery {
+    grid-template-columns: repeat(2, minmax(0, 280px)) !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .qam-home .qam-sale-products-grid,
+  .qam-home .qam-product-gallery {
+    grid-template-columns: minmax(0, 280px) !important;
+  }
 }
