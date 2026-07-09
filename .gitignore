@@ -12,3 +12,4 @@ coverage/
 .antigravitycli/
 .vscode/
 metadata.json
+.tmp/
