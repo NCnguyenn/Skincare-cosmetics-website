@@ -305,7 +305,7 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
         </div>
       </div>
       <div class="qam-shop-hero-image-wrap">
-        <img src="images/Editorial/quiet-cover.png" alt="Lumenora The Full Edit Editorial Cover" class="qam-shop-hero-image" />
+        <img src="images/Editorial/shop-all-cover.webp" alt="Editorial skincare vessels arranged for the Lumenora Shop All collection" class="qam-shop-hero-image" />
       </div>
     </div>
   </section>
@@ -330,32 +330,13 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
 
       <!-- Actions -->
       <div class="qam-shop-filter-actions">
-        <!-- Desktop Sort Select -->
-        <div class="qam-sort-control desktop-only">
-          <label for="desktop-sort-select" class="sr-only">Sort By</label>
+        <div class="qam-sort-control">
+          <label for="desktop-sort-select" class="visually-hidden">Sort By</label>
           <select 
             id="desktop-sort-select" 
             name="sort" 
             form="filterForm"
             onchange="document.getElementById('filterForm').submit()"
-            class="qam-sort-select"
-          >
-            <option value="best" <?php echo ($sort_by == 'best') ? 'selected' : ''; ?>>Best Sellers</option>
-            <option value="price_low" <?php echo ($sort_by == 'price_low') ? 'selected' : ''; ?>>Price: Low to High</option>
-            <option value="price_high" <?php echo ($sort_by == 'price_high') ? 'selected' : ''; ?>>Price: High to Low</option>
-            <option value="new" <?php echo ($sort_by == 'new') ? 'selected' : ''; ?>>New Arrivals</option>
-            <option value="rating" <?php echo ($sort_by == 'rating') ? 'selected' : ''; ?>>Top Rated</option>
-          </select>
-        </div>
-
-        <!-- Mobile Sort Select -->
-        <div class="qam-sort-control mobile-only">
-          <label for="mobile-sort-select" class="sr-only">Sort By</label>
-          <select 
-            id="mobile-sort-select" 
-            name="sort" 
-            form="mobileFilterForm"
-            onchange="document.getElementById('mobileFilterForm').submit()"
             class="qam-sort-select"
           >
             <option value="best" <?php echo ($sort_by == 'best') ? 'selected' : ''; ?>>Best Sellers</option>
@@ -429,19 +410,7 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
         <div class="qam-shop-grid">
           <?php foreach ($chapterProducts as $index => $product): ?>
             <?php
-              $isFeature = false;
-              $chapterCount = count($chapterProducts);
-              if ($chapterCount <= 3) {
-                  if ($index === 0) {
-                      $isFeature = true;
-                  }
-              } else {
-                  if ($index === 3) {
-                      $isFeature = true;
-                  }
-              }
-              // Uses qam-feature-card styling for the featured product cards
-              $productCardVariant = $isFeature ? 'feature' : 'standard';
+              $productCardVariant = 'standard';
               $cardIndex = $index;
             ?>
             <?php include 'partials/product-card.php'; ?>
@@ -456,178 +425,83 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
 
 </div>
 
-<!-- Filter Drawer and bottom sheet container -->
+<!-- Compact filter drawer -->
 <div class="qam-filter-drawer" id="filterDrawer" aria-hidden="true">
   <div class="qam-filter-drawer-backdrop" data-filter-close></div>
-  <div class="qam-filter-drawer-panel">
-    
-    <!-- Close Button -->
-    <button type="button" class="qam-filter-drawer-close" data-filter-close aria-label="Close filters">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-    
-    <!-- Desktop Filter Form -->
-    <form action="shop.php" method="GET" id="filterForm" class="qam-filter-form-desktop">
-      <h2 class="qam-filter-drawer-title">Refine The Edit</h2>
-      
-      <!-- Search Input -->
-      <div class="qam-filter-section">
-        <label for="desktop-search" class="qam-filter-label">Search Formulas</label>
-        <div class="qam-search-input-wrapper">
-          <input type="search" id="desktop-search" name="search" value="<?php echo htmlspecialchars($search_query); ?>" placeholder="Search..." class="qam-search-input" />
+  <div class="qam-filter-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="filterDrawerTitle">
+    <form action="shop.php" method="GET" id="filterForm" class="qam-filter-form" data-shop-filter-form>
+      <header class="qam-filter-drawer-header">
+        <div>
+          <span class="qam-filter-drawer-kicker">Refine the collection</span>
+          <h2 class="qam-filter-drawer-title" id="filterDrawerTitle">Filter products</h2>
         </div>
+        <button type="button" class="qam-filter-drawer-close" data-filter-close aria-label="Close filters">
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <div class="qam-filter-drawer-body">
+        <div class="qam-filter-search">
+          <label for="shop-filter-search" class="qam-filter-label">Search formulas</label>
+          <div class="qam-search-input-wrapper">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="shop-filter-search" name="search" value="<?php echo htmlspecialchars($search_query); ?>" placeholder="Product, formula, concern..." class="qam-search-input" data-shop-filter-auto-submit />
+          </div>
+        </div>
+
+        <details class="qam-filter-accordion" data-filter-accordion open>
+          <summary><span>Categories</span><span class="qam-filter-summary-count"><?php echo count($selected_categories); ?> selected</span></summary>
+          <div class="qam-filter-options">
+            <?php foreach ($categoryOptions as $key => $label): ?>
+              <?php $checked = in_array($key, $selected_categories, true) ? 'checked' : ''; ?>
+              <div class="qam-checkbox-group">
+                <input type="checkbox" name="categories[]" value="<?php echo $key; ?>" id="filter-cat-<?php echo $key; ?>" <?php echo $checked; ?> data-shop-filter-auto-submit />
+                <label for="filter-cat-<?php echo $key; ?>"><?php echo $label; ?></label>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        </details>
+
+        <details class="qam-filter-accordion" data-filter-accordion <?php echo !empty($selected_types) ? 'open' : ''; ?>>
+          <summary><span>Formula types</span><span class="qam-filter-summary-count"><?php echo count($selected_types); ?> selected</span></summary>
+          <div class="qam-filter-options">
+            <?php foreach ($typeOptions as $key => $label): ?>
+              <?php $checked = in_array($key, $selected_types, true) ? 'checked' : ''; ?>
+              <div class="qam-checkbox-group">
+                <input type="checkbox" name="types[]" value="<?php echo $key; ?>" id="filter-type-<?php echo $key; ?>" <?php echo $checked; ?> data-shop-filter-auto-submit />
+                <label for="filter-type-<?php echo $key; ?>"><?php echo $label; ?></label>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        </details>
+
+        <details class="qam-filter-accordion" data-filter-accordion <?php echo !empty($selected_skinTypes) ? 'open' : ''; ?>>
+          <summary><span>Skin compatibility</span><span class="qam-filter-summary-count"><?php echo count($selected_skinTypes); ?> selected</span></summary>
+          <div class="qam-filter-options">
+            <?php foreach ($legacySkinTypeOptions as $key => $label): ?>
+              <?php $checked = in_array($key, $selected_skinTypes, true) ? 'checked' : ''; ?>
+              <div class="qam-checkbox-group">
+                <input type="checkbox" name="skinTypes[]" value="<?php echo $key; ?>" id="filter-skin-<?php echo $key; ?>" <?php echo $checked; ?> data-shop-filter-auto-submit />
+                <label for="filter-skin-<?php echo $key; ?>"><?php echo $label; ?></label>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        </details>
+
+        <details class="qam-filter-accordion" data-filter-accordion <?php echo $max_price < 150 ? 'open' : ''; ?>>
+          <summary><span>Maximum price</span><span class="qam-filter-summary-count" data-price-output>$<?php echo number_format($max_price, 0); ?></span></summary>
+          <div class="qam-filter-range-wrap">
+            <input type="range" name="maxPrice" min="10" max="150" value="<?php echo $max_price; ?>" id="shop-filter-max-price" class="qam-price-range" data-shop-filter-auto-submit />
+            <div class="qam-price-labels"><span>$10</span><span>$150+</span></div>
+          </div>
+        </details>
       </div>
 
-      <!-- Categories -->
-      <div class="qam-filter-section">
-        <span class="qam-filter-label">Categories</span>
-        <div class="qam-filter-options">
-          <?php foreach ($categoryOptions as $key => $label): ?>
-            <?php $checked = in_array($key, $selected_categories) ? 'checked' : ''; ?>
-            <div class="qam-checkbox-group">
-              <input type="checkbox" name="categories[]" value="<?php echo $key; ?>" id="desktop-cat-<?php echo $key; ?>" <?php echo $checked; ?> />
-              <label for="desktop-cat-<?php echo $key; ?>"><?php echo $label; ?></label>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      </div>
-
-      <!-- Formula Types -->
-      <div class="qam-filter-section">
-        <span class="qam-filter-label">Formula Types</span>
-        <div class="qam-filter-options">
-          <?php foreach ($typeOptions as $key => $label): ?>
-            <?php $checked = in_array($key, $selected_types) ? 'checked' : ''; ?>
-            <div class="qam-checkbox-group">
-              <input type="checkbox" name="types[]" value="<?php echo $key; ?>" id="desktop-type-<?php echo $key; ?>" <?php echo $checked; ?> />
-              <label for="desktop-type-<?php echo $key; ?>"><?php echo $label; ?></label>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      </div>
-
-      <!-- Skin Type Compatibility -->
-      <div class="qam-filter-section">
-        <span class="qam-filter-label">Skin Compatibility</span>
-        <div class="qam-filter-options">
-          <?php foreach ($legacySkinTypeOptions as $key => $label): ?>
-            <?php $checked = in_array($key, $selected_skinTypes) ? 'checked' : ''; ?>
-            <div class="qam-checkbox-group">
-              <input type="checkbox" name="skinTypes[]" value="<?php echo $key; ?>" id="desktop-skin-<?php echo $key; ?>" <?php echo $checked; ?> />
-              <label for="desktop-skin-<?php echo $key; ?>"><?php echo $label; ?></label>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      </div>
-
-      <!-- Max Price -->
-      <div class="qam-filter-section">
-        <label for="desktop-max-price" class="qam-filter-label">Max Price</label>
-        <input 
-          type="range" 
-          name="maxPrice" 
-          min="10" 
-          max="150" 
-          value="<?php echo $max_price; ?>" 
-          id="desktop-max-price" 
-          class="qam-price-range" 
-          oninput="document.getElementById('desktop-price-val').innerText = '$' + this.value"
-        />
-        <div class="qam-price-labels">
-          <span>$10</span>
-          <span class="qam-price-current" id="desktop-price-val">$<?php echo $max_price; ?></span>
-          <span>$150</span>
-        </div>
-      </div>
-
-      <!-- Form Actions -->
-      <div class="qam-filter-actions-group">
-        <button type="submit" class="qam-btn-apply">Apply Edit</button>
-        <a href="shop.php" class="qam-btn-reset">Reset</a>
-      </div>
+      <footer class="qam-filter-drawer-footer">
+        <span class="qam-filter-result-count"><?php echo count($filtered_products); ?> results</span>
+        <a href="shop.php" class="qam-btn-reset">Clear filters</a>
+      </footer>
     </form>
-
-    <!-- Mobile Filter Form -->
-    <form action="shop.php" method="GET" id="mobileFilterForm" class="qam-filter-form-mobile">
-      <h2 class="qam-filter-drawer-title">Refine The Edit</h2>
-
-      <!-- Search Input -->
-      <div class="qam-filter-section">
-        <label for="mobile-search" class="qam-filter-label">Search Formulas</label>
-        <div class="qam-search-input-wrapper">
-          <input type="search" id="mobile-search" name="search" value="<?php echo htmlspecialchars($search_query); ?>" placeholder="Search..." class="qam-search-input" />
-        </div>
-      </div>
-
-      <!-- Categories -->
-      <div class="qam-filter-section">
-        <span class="qam-filter-label">Categories</span>
-        <div class="qam-filter-options">
-          <?php foreach ($categoryOptions as $key => $label): ?>
-            <?php $checked = in_array($key, $selected_categories) ? 'checked' : ''; ?>
-            <div class="qam-checkbox-group">
-              <input type="checkbox" name="categories[]" value="<?php echo $key; ?>" id="mobile-cat-<?php echo $key; ?>" <?php echo $checked; ?> />
-              <label for="mobile-cat-<?php echo $key; ?>"><?php echo $label; ?></label>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      </div>
-
-      <!-- Formula Types -->
-      <div class="qam-filter-section">
-        <span class="qam-filter-label">Formula Types</span>
-        <div class="qam-filter-options">
-          <?php foreach ($typeOptions as $key => $label): ?>
-            <?php $checked = in_array($key, $selected_types) ? 'checked' : ''; ?>
-            <div class="qam-checkbox-group">
-              <input type="checkbox" name="types[]" value="<?php echo $key; ?>" id="mobile-type-<?php echo $key; ?>" <?php echo $checked; ?> />
-              <label for="mobile-type-<?php echo $key; ?>"><?php echo $label; ?></label>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      </div>
-
-      <!-- Skin Type Compatibility -->
-      <div class="qam-filter-section">
-        <span class="qam-filter-label">Skin Compatibility</span>
-        <div class="qam-filter-options">
-          <?php foreach ($legacySkinTypeOptions as $key => $label): ?>
-            <?php $checked = in_array($key, $selected_skinTypes) ? 'checked' : ''; ?>
-            <div class="qam-checkbox-group">
-              <input type="checkbox" name="skinTypes[]" value="<?php echo $key; ?>" id="mobile-skin-<?php echo $key; ?>" <?php echo $checked; ?> />
-              <label for="mobile-skin-<?php echo $key; ?>"><?php echo $label; ?></label>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      </div>
-
-      <!-- Max Price -->
-      <div class="qam-filter-section">
-        <label for="mobile-max-price" class="qam-filter-label">Max Price</label>
-        <input 
-          type="range" 
-          name="maxPrice" 
-          min="10" 
-          max="150" 
-          value="<?php echo $max_price; ?>" 
-          id="mobile-max-price" 
-          class="qam-price-range"
-          oninput="document.getElementById('mobile-price-val').innerText = '$' + this.value"
-        />
-        <div class="qam-price-labels">
-          <span>$10</span>
-          <span class="qam-price-current" id="mobile-price-val">$<?php echo $max_price; ?></span>
-          <span>$150</span>
-        </div>
-      </div>
-
-      <!-- Form Actions -->
-      <div class="qam-filter-actions-group">
-        <button type="submit" class="qam-btn-apply">Apply Edit</button>
-        <a href="shop.php" class="qam-btn-reset">Reset</a>
-      </div>
-    </form>
-
   </div>
 </div>
 
@@ -635,18 +509,6 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
 <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">
   <i class="fa-solid fa-arrow-up"></i>
 </button>
-
-<!-- Quick View Modal Placeholder Shell -->
-<div class="qam-quick-view" id="shopQuickView" aria-hidden="true">
-  <div class="qam-quick-view-backdrop" data-quick-view-close></div>
-  <section class="qam-quick-view-panel" role="dialog" aria-modal="true" aria-labelledby="shopQuickViewTitle">
-    <button type="button" class="qam-quick-view-close" data-quick-view-close aria-label="Close quick view">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-    <div class="qam-quick-view-media"></div>
-    <div class="qam-quick-view-copy"></div>
-  </section>
-</div>
 
 <?php
 require_once 'footer.php';

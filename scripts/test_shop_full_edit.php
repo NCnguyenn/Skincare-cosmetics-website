@@ -6,6 +6,7 @@ $files = [
     'css' => $root . '/css/custom.css',
     'js' => $root . '/js/main.js',
     'products' => $root . '/products.json',
+    'shopHero' => $root . '/images/Editorial/shop-all-cover.webp',
 ];
 
 foreach ($files as $label => $path) {
@@ -60,8 +61,12 @@ foreach ([
     'qam-shop-filter-bar',
     'qam-shop-chapter',
     'qam-shop-grid',
-    'qam-feature-card',
-    'qam-quick-view',
+    'images/Editorial/shop-all-cover.webp',
+    'qam-filter-result-count',
+    'data-shop-filter-form',
+    'data-shop-filter-auto-submit',
+    'data-filter-accordion',
+    "\$productCardVariant = 'standard';",
     'buildShopUrl',
     'groupProductsByChapter',
 ] as $needle) {
@@ -72,8 +77,7 @@ foreach ([
     'data-action="add-cart"',
     'data-action="toggle-wish"',
     'qam-product-badges',
-    'qam-quick-view-trigger',
-    '$productCardVariant',
+    'product-card-cart-action',
 ] as $needle) {
     mustContain($card, $needle, 'product-card.php');
 }
@@ -84,8 +88,9 @@ foreach ([
     '.qam-shop-filter-bar',
     '.qam-filter-drawer',
     '.qam-shop-chapter',
-    '.qam-feature-card',
-    '.qam-quick-view',
+    '.qam-standard-card .product-card-cart-action',
+    '.qam-filter-accordion',
+    'backdrop-filter: none',
     '.back-to-top-btn',
 ] as $needle) {
     mustContain($css, $needle, 'custom.css');
@@ -93,7 +98,9 @@ foreach ([
 
 foreach ([
     'initShopMagazine',
-    'qam-quick-view-trigger',
+    'initShopFilterAutoSubmit',
+    'data-shop-filter-form',
+    'data-filter-accordion',
     'qam-filter-drawer',
     'Escape',
 ] as $needle) {
@@ -101,5 +108,13 @@ foreach ([
 }
 
 mustNotContain($shop, '<main class="qam-shop"', 'shop.php');
+
+foreach ([
+    'qam-quick-view',
+    'qam-quick-view-trigger',
+    'qam-feature-card',
+] as $needle) {
+    mustNotContain($shop . $card, $needle, 'Shop All markup');
+}
 
 echo "PASS shop full edit contract\n";

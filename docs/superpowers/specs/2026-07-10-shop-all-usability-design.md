@@ -4,11 +4,30 @@
 
 Make the Shop All page easier to scan and shop by removing distracting card
 interactions, preventing image/content overlap, and replacing the oversized
-filter experience with a compact, usable panel.
+filter experience with a compact, usable panel. Give Shop All a distinct hero
+image and ensure the hero's art and copy remain in separate, stable regions.
+
+## Shop All hero
+
+- Replace the current Shop All hero image, which is shared with Home, with a
+  new AI-generated editorial still used only by Shop All.
+- The new image should feel like a quiet premium skincare collection: a styled
+  arrangement of unbranded glass skincare vessels, botanical shadows, warm
+  ivory and muted sage tones, no people, no legible packaging text, and room
+  for a crop at desktop and mobile widths.
+- Store the generated image in `images/Editorial/shop-all-cover.webp` and use
+  it only from `shop.php`.
+- Build the hero as a two-column grid on desktop: copy stays in the left
+  column and the image stays in the right column. Do not use absolute
+  positioning for either content block.
+- On narrow screens, stack copy above the image with a fixed, responsive image
+  frame. No copy may be clipped, layered under, or covered by the image.
 
 ## Product grid and cards
 
-- Use one consistent product-card layout on Shop All.
+- Use one consistent standard product-card layout on Shop All; disable the
+  oversized feature-card composition that currently lets product media crowd
+  the adjacent copy.
 - Keep the product image inside a fixed media frame with `overflow: hidden` and
   `object-fit: cover`; no image may overlap the card copy or a neighbouring card.
 - Keep product metadata, name, and price below the image frame.
