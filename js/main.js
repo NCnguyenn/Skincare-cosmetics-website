@@ -97,6 +97,9 @@ function initApp() {
     initKineticRunway();
     initStickyHeader();
     initEditorialConveyor();
+    initHomeQuickView();
+    initHomeConveyorToggle();
+    initHomeHeroParallax();
     initShopMagazine();
 }
 
@@ -226,6 +229,182 @@ function initEditorialConveyor() {
             conveyor.classList.remove('is-dragging');
         }
     });
+}
+
+function escapeHtml(value) {
+    return String(value || '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    }[char]));
+}
+
+/**
+ * Initializes home-page quick view cards without touching the shop modal.
+ */
+function initHomeQuickView() {
+    const modal = document.getElementById('quickViewModal');
+    const triggers = document.querySelectorAll('.qam-home .qam-quick-view-btn[data-qv-id]');
+    if (!modal || triggers.length === 0) return;
+
+    const imageSlot = modal.querySelector('[data-qv-image]');
+    const infoSlot = modal.querySelector('[data-qv-info]');
+    const closeButtons = modal.querySelectorAll('[data-qv-close]');
+    const closeButton = modal.querySelector('.qam-qv-close');
+    let lastActiveTrigger = null;
+
+    function productFromTrigger(trigger) {
+        return {
+            id: trigger.getAttribute('data-qv-id') || '',
+            name: trigger.getAttribute('data-qv-name') || '',
+            price: parseFloat(trigger.getAttribute('data-qv-price') || '0'),
+            image: trigger.getAttribute('data-qv-image') || '',
+            description: trigger.getAttribute('data-qv-description') || '',
+            type: trigger.getAttribute('data-qv-type') || '',
+            skinType: trigger.getAttribute('data-qv-skin-type') || '',
+            rating: trigger.getAttribute('data-qv-rating') || '',
+            reviews: trigger.getAttribute('data-qv-reviews') || '0',
+            url: trigger.getAttribute('data-qv-url') || '#'
+        };
+    }
+
+    function openQuickView(product, trigger) {
+        lastActiveTrigger = trigger;
+        const category = [product.type, product.skinType].filter(Boolean).join(' / ');
+        const price = Number.isFinite(product.price) ? product.price : 0;
+
+        if (imageSlot) {
+            imageSlot.innerHTML = `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" />`;
+        }
+
+        if (infoSlot) {
+            infoSlot.innerHTML = `
+                <span class="qam-qv-category">${escapeHtml(category)}</span>
+                <h2 class="qam-qv-title" id="quickViewTitle">${escapeHtml(product.name)}</h2>
+                <div class="qam-card-rating" aria-label="${escapeHtml(product.rating)} out of 5 from ${escapeHtml(product.reviews)} reviews">
+                    <span class="qam-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    <span class="qam-rating-text">${escapeHtml(product.rating)} (${escapeHtml(product.reviews)})</span>
+                </div>
+                <div class="qam-qv-price">$${price.toFixed(2)}</div>
+                <p class="qam-qv-description">${escapeHtml(product.description)}</p>
+                <div class="qam-qv-actions">
+                    <button
+                        class="qam-qv-cart"
+                        type="button"
+                        data-action="add-cart"
+                        data-id="${escapeHtml(product.id)}"
+                        data-name="${escapeHtml(product.name)}"
+                        data-price="${price.toFixed(2)}"
+                        data-image="${escapeHtml(product.image)}"
+                    >
+                        Add To Cart
+                    </button>
+                    <a class="qam-qv-link" href="${escapeHtml(product.url)}">View Details</a>
+                </div>
+            `;
+        }
+
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('qam-qv-open');
+        if (closeButton) closeButton.focus();
+    }
+
+    function closeQuickView() {
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('qam-qv-open');
+        if (lastActiveTrigger) {
+            lastActiveTrigger.focus();
+            lastActiveTrigger = null;
+        }
+    }
+
+    triggers.forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            openQuickView(productFromTrigger(trigger), trigger);
+        });
+    });
+
+    closeButtons.forEach((button) => {
+        button.addEventListener('click', (event) => {
+            event.preventDefault();
+            closeQuickView();
+        });
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') {
+            closeQuickView();
+        }
+    });
+}
+
+/**
+ * Adds a persistent pause/play control to the home best-seller conveyor.
+ */
+function initHomeConveyorToggle() {
+    const conveyor = document.querySelector('[data-editorial-conveyor]');
+    const toggle = document.querySelector('[data-conveyor-toggle]');
+    if (!conveyor || !toggle) return;
+
+    const icon = toggle.querySelector('i');
+    let paused = false;
+
+    function renderState() {
+        conveyor.classList.toggle('is-paused', paused);
+        toggle.setAttribute('aria-label', paused ? 'Play best seller carousel' : 'Pause best seller carousel');
+        if (icon) {
+            icon.classList.toggle('fa-pause', !paused);
+            icon.classList.toggle('fa-play', paused);
+        }
+    }
+
+    toggle.addEventListener('click', () => {
+        paused = !paused;
+        renderState();
+    });
+
+    renderState();
+}
+
+/**
+ * Adds a restrained hero media parallax that respects reduced motion.
+ */
+function initHomeHeroParallax() {
+    const media = document.querySelector('.qam-home .qam-hero-media');
+    if (!media || !('IntersectionObserver' in window)) return;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionQuery.matches) return;
+
+    let isVisible = false;
+    let ticking = false;
+
+    function updateParallax() {
+        const rect = media.getBoundingClientRect();
+        const offset = Math.max(-120, Math.min(120, -rect.top));
+        media.style.setProperty('--scroll-y', `${offset}px`);
+        ticking = false;
+    }
+
+    function requestUpdate() {
+        if (!isVisible || ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateParallax);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible) requestUpdate();
+        });
+    }, { threshold: 0 });
+
+    observer.observe(media);
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
 }
 
 /**
@@ -567,51 +746,76 @@ function initSearchModal() {
 function initShopMagazine() {
     if (!document.querySelector('[data-shop-magazine]')) return;
     initShopFilterDrawer();
-    initShopQuickView();
-    initShopPriceRanges();
+    initShopFilterAutoSubmit();
 }
 
 function initShopFilterDrawer() {
-    // Controls the qam-filter-drawer drawer panel open/close
     const trigger = document.getElementById('filterDrawerTrigger');
     const drawer = document.getElementById('filterDrawer');
-    const closeBtns = document.querySelectorAll('[data-filter-close]');
+    const panel = drawer?.querySelector('.qam-filter-drawer-panel');
+    const closeButton = drawer?.querySelector('.qam-filter-drawer-close');
+    const closeButtons = drawer?.querySelectorAll('[data-filter-close]') || [];
+    let lastActiveTrigger = null;
 
-    if (!trigger || !drawer) return;
+    if (!trigger || !drawer || !panel) return;
 
     function openDrawer() {
+        lastActiveTrigger = document.activeElement;
         drawer.setAttribute('aria-hidden', 'false');
         trigger.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
+        window.requestAnimationFrame(() => closeButton?.focus());
     }
 
     function closeDrawer() {
         drawer.setAttribute('aria-hidden', 'true');
         trigger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
+        if (lastActiveTrigger instanceof HTMLElement) {
+            lastActiveTrigger.focus();
+        } else {
+            trigger.focus();
+        }
+        lastActiveTrigger = null;
     }
 
-    trigger.addEventListener('click', (e) => {
-        e.preventDefault();
+    trigger.addEventListener('click', (event) => {
+        event.preventDefault();
         const isOpen = drawer.getAttribute('aria-hidden') === 'false';
-        if (isOpen) {
-            closeDrawer();
-        } else {
-            openDrawer();
-        }
+        isOpen ? closeDrawer() : openDrawer();
     });
 
-    closeBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
+    closeButtons.forEach((button) => {
+        button.addEventListener('click', (event) => {
+            event.preventDefault();
             closeDrawer();
         });
     });
 
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && drawer.getAttribute('aria-hidden') === 'false') {
+    document.addEventListener('keydown', (event) => {
+        if (drawer.getAttribute('aria-hidden') !== 'false') return;
+
+        if (event.key === 'Escape') {
+            event.preventDefault();
             closeDrawer();
-            trigger.focus();
+            return;
+        }
+
+        if (event.key === 'Tab') {
+            const focusable = [...panel.querySelectorAll(
+                'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
+            )].filter((element) => element.getClientRects().length > 0);
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         }
     });
 }
@@ -755,4 +959,41 @@ function initShopPriceRanges() {
             }
         });
     });
+}
+
+function initShopFilterAutoSubmit() {
+    const form = document.querySelector('[data-shop-filter-form]');
+    if (!form) return;
+
+    let searchTimer;
+    let rangeTimer;
+    const submit = () => form.requestSubmit();
+
+    form.querySelectorAll('[data-filter-accordion]').forEach((accordion) => {
+        accordion.addEventListener('toggle', () => {
+            accordion.dataset.open = accordion.open ? 'true' : 'false';
+        });
+    });
+
+    form.querySelectorAll('input[type="checkbox"][data-shop-filter-auto-submit]').forEach((input) => {
+        input.addEventListener('change', submit);
+    });
+
+    const search = form.querySelector('input[type="search"][data-shop-filter-auto-submit]');
+    if (search) {
+        search.addEventListener('input', () => {
+            window.clearTimeout(searchTimer);
+            searchTimer = window.setTimeout(submit, 350);
+        });
+    }
+
+    const range = form.querySelector('input[type="range"][data-shop-filter-auto-submit]');
+    if (range) {
+        const output = form.querySelector('[data-price-output]');
+        range.addEventListener('input', () => {
+            if (output) output.textContent = `$${range.value}`;
+            window.clearTimeout(rangeTimer);
+            rangeTimer = window.setTimeout(submit, 250);
+        });
+    }
 }

@@ -3,181 +3,388 @@ require_once 'db.php';
 require_once 'header.php';
 ?>
 
-<div class="bg-background min-h-[80vh] d-flex flex-column py-5">
+<style>
+/* Custom Animations & Styles for Quiz */
+.quiz-container {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+.intro-bg {
+    background: linear-gradient(135deg, rgba(248,245,242,1) 0%, rgba(232,180,184,0.15) 100%);
+}
+.option-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    cursor: pointer;
+    background-color: white;
+}
+.option-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    border-color: rgba(232, 180, 184, 0.5); /* Secondary custom with opacity */
+}
+.option-card.selected {
+    border-color: var(--color-secondary-custom);
+    background-color: rgba(232, 180, 184, 0.08);
+}
+.option-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    background-color: rgba(0,0,0,0.03);
+    color: var(--color-charcoal);
+}
+.option-card:hover .option-icon {
+    background-color: rgba(232, 180, 184, 0.2);
+    color: var(--color-secondary-custom);
+    transform: scale(1.05);
+}
+.option-card.selected .option-icon {
+    background-color: var(--color-secondary-custom);
+    color: white;
+}
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Radar Scan Animation for Processing */
+.scan-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 2px solid rgba(232, 180, 184, 0.3);
+    overflow: hidden;
+    margin: 0 auto;
+}
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background: var(--color-secondary-custom);
+    box-shadow: 0 0 15px 5px rgba(232, 180, 184, 0.5);
+    transform-origin: center center;
+    animation: radarScan 2s linear infinite;
+}
+@keyframes radarScan {
+    0% { transform: translateX(-50%) rotate(0deg); }
+    100% { transform: translateX(-50%) rotate(360deg); }
+}
+.scan-text {
+    animation: pulseText 1.5s infinite alternate;
+}
+@keyframes pulseText {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+</style>
+
+<div class="quiz-container bg-background">
   
-  <!-- QUIZ PLAY STATE -->
-  <div id="quizPlay" class="container-xxl px-4 d-flex flex-column flex-grow-1" style="max-width: 700px;">
-    <!-- Progress header -->
-    <div class="mb-5">
-      <div class="d-flex align-items-center justify-content-between mb-3">
-        <button id="quizBackBtn" class="btn btn-link p-0 text-decoration-none text-xs font-bold uppercase tracking-widest text-charcoal-50 hover-text-charcoal d-none">
-          <i class="fa-solid fa-chevron-left me-1" style="font-size: 11px;"></i> Back
+  <!-- INTRO STATE -->
+  <div id="quizIntro" class="flex-grow-1 d-flex flex-column align-items-center justify-content-center text-center py-5 intro-bg fade-in">
+    <div class="container-xxl px-4" style="max-width: 800px;">
+        <span class="text-xs uppercase font-bold tracking-[0.2em] text-secondary-custom mb-3 d-block">Personalized For You</span>
+        <h1 class="font-serif text-charcoal mb-4 leading-tight" style="font-size: clamp(2.5rem, 5vw, 4rem);">Discover Your Signature Routine</h1>
+        <p class="text-charcoal-70 mb-5 mx-auto" style="font-size: 1.1rem; max-width: 500px; line-height: 1.8;">
+            Answer a few quick questions about your skin type, concerns, and lifestyle. Our intelligent engine will curate a personalized 4-step regimen designed to deliver real results.
+        </p>
+        <button id="startQuizBtn" class="btn btn-premium px-5 py-3 text-uppercase tracking-widest font-bold" style="font-size: 13px;">
+            Begin Analysis
         </button>
-        <div id="quizBackPlaceholder"></div> <!-- Alignment helper -->
-        <span id="quizStepText" class="text-xs font-bold uppercase tracking-widest text-charcoal">
-          Step 1 of 3
+    </div>
+  </div>
+
+  <!-- QUIZ PLAY STATE -->
+  <div id="quizPlay" class="d-none container-xxl px-4 d-flex flex-column flex-grow-1 py-5" style="max-width: 850px;">
+    <!-- Progress header -->
+    <div class="mb-5 fade-in">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <button id="quizBackBtn" class="btn btn-link p-0 text-decoration-none text-xs font-bold uppercase tracking-widest text-charcoal-50 hover-text-charcoal transition-colors">
+          <i class="fa-solid fa-arrow-left me-2"></i> Back
+        </button>
+        <div id="quizBackPlaceholder" class="d-none"></div>
+        <span class="d-flex align-items-center gap-2">
+            <span class="spinner-grow spinner-grow-sm text-secondary-custom" role="status" style="width: 8px; height: 8px;"></span>
+            <span id="quizStepText" class="text-xs font-bold uppercase tracking-[0.15em] text-charcoal">
+                Step 1 of 5
+            </span>
         </span>
       </div>
       
-      <div class="w-100 bg-charcoal bg-opacity-10" style="height: 1px;">
+      <div class="w-100 bg-charcoal bg-opacity-10 rounded-pill overflow-hidden" style="height: 4px;">
         <div 
           id="quizProgressBar"
-          class="bg-charcoal h-100 transition-all"
-          style="width: 33.33%; transition: width 0.5s ease;"
+          class="bg-secondary-custom h-100"
+          style="width: 20%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);"
         ></div>
       </div>
     </div>
 
     <!-- Question Area -->
     <div class="flex-grow-1 d-flex flex-column justify-content-center">
-      <h2 id="quizQuestion" class="font-serif text-charcoal mb-5 text-center leading-tight" style="font-size: clamp(1.8rem, 4vw, 2.5rem);">
-        What is your primary skin concern?
+      <h2 id="quizQuestion" class="font-serif text-charcoal mb-3 text-center leading-tight fade-in" style="font-size: clamp(1.8rem, 4vw, 2.8rem);">
+        What is your primary goal?
       </h2>
+      <p id="quizSubtitle" class="text-center text-charcoal-60 mb-5 fade-in">Select the option that best describes your main focus.</p>
 
-      <div id="quizOptions" class="d-flex flex-column gap-3">
+      <div id="quizOptions" class="row row-cols-1 row-cols-sm-2 g-3 fade-in">
         <!-- Rendered by JS -->
       </div>
     </div>
   </div>
 
   <!-- QUIZ PROCESSING STATE -->
-  <div id="quizProcessing" class="d-none container-xxl px-4 d-flex flex-column flex-grow-1 align-items-center justify-content-center py-5">
-    <div class="spinner-border text-dark mb-4" role="status" style="width: 3rem; height: 3rem;"></div>
-    <h2 class="font-serif text-charcoal mb-2">Analyzing your skin profile...</h2>
-    <p class="text-xs uppercase tracking-widest font-bold text-charcoal-50">Formulating your custom routine</p>
+  <div id="quizProcessing" class="d-none container-xxl px-4 d-flex flex-column flex-grow-1 align-items-center justify-content-center py-5 intro-bg">
+    <div class="scan-container mb-5">
+        <div class="scan-line"></div>
+        <div class="w-100 h-100 d-flex align-items-center justify-content-center opacity-25">
+            <i class="fa-solid fa-fingerprint" style="font-size: 60px; color: var(--color-charcoal);"></i>
+        </div>
+    </div>
+    <h2 class="font-serif text-charcoal mb-3">Analyzing your profile</h2>
+    <p id="processingText" class="text-xs uppercase tracking-[0.2em] font-bold text-secondary-custom scan-text">Scanning skin characteristics...</p>
   </div>
 
   <!-- QUIZ RESULTS STATE -->
-  <div id="quizResults" class="d-none container-xxl px-4 text-center w-100" style="max-width: 900px;">
-    <span class="text-xs uppercase font-bold tracking-[0.15em] text-primary-custom mb-3 d-block">Your Custom Routine</span>
-    <h1 class="font-serif text-charcoal mb-4 leading-tight" style="font-size: clamp(2rem, 4vw, 3rem);">Your Skin Prescription</h1>
-    <p class="text-charcoal-70 mb-5 mx-auto" style="font-size: 14px; max-width: 480px; line-height: 1.6;">
-      Based on your answers, we've curated a personalized routine perfectly suited for your unique skin needs.
-    </p>
+  <div id="quizResults" class="d-none container-xxl px-4 py-5 flex-grow-1 d-flex flex-column align-items-center w-100">
+    <div class="text-center mb-5 fade-in" style="max-width: 600px;">
+        <span class="text-xs uppercase font-bold tracking-[0.15em] text-secondary-custom mb-3 d-block">Analysis Complete</span>
+        <h1 class="font-serif text-charcoal mb-4 leading-tight" style="font-size: clamp(2rem, 4vw, 3.5rem);">Your Prescription</h1>
+        <p class="text-charcoal-70 mx-auto" style="font-size: 1.1rem; line-height: 1.7;">
+          Based on your profile, we've formulated a targeted 4-step routine to optimize your skin health and achieve your goals.
+        </p>
+    </div>
 
-    <div class="bg-transparent border border-charcoal-10 p-4 p-md-5 mb-5">
-      <h2 class="fs-3 font-serif text-charcoal mb-4">The Essentials</h2>
+    <div class="bg-white p-4 p-md-5 mb-5 shadow-sm rounded w-100 fade-in border border-charcoal-10" style="max-width: 1000px;">
       
-      <div id="resultsGrid" class="row row-cols-1 row-cols-md-3 g-4 justify-content-center text-start">
+      <div id="resultsGrid" class="row row-cols-1 row-cols-md-4 g-4 text-start">
         <!-- JS will dynamically inject the recommended products here -->
       </div>
       
-      <div class="mt-4 pt-4 border-top border-charcoal-10">
-        <button id="addFullRoutineBtn" class="btn btn-premium w-100 py-3">
-          Add Full Routine to Cart
+      <div class="mt-5 pt-4 border-top border-charcoal-10 d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
+        <div>
+            <h3 class="font-serif fs-4 mb-1">Complete Routine</h3>
+            <p class="text-charcoal-60 text-sm mb-0">Experience the synergistic benefits of all 4 steps.</p>
+        </div>
+        <button id="addFullRoutineBtn" class="btn btn-premium px-5 py-3 text-uppercase tracking-widest font-bold" style="font-size: 13px; min-width: 250px;">
+          Add to Cart
         </button>
       </div>
     </div>
     
-    <button id="retakeQuizBtn" class="btn btn-link text-charcoal-50 text-decoration-none text-xs font-bold uppercase tracking-widest border-bottom border-charcoal border-opacity-25 pb-1 rounded-0" style="transition: all 0.3s ease;">
-      Retake Quiz
+    <button id="retakeQuizBtn" class="btn btn-link text-charcoal-50 text-decoration-none text-xs font-bold uppercase tracking-widest border-bottom border-charcoal border-opacity-25 pb-1 rounded-0 hover-text-charcoal transition-colors fade-in">
+      Retake Assessment
     </button>
   </div>
 
 </div>
 
 <script>
+// --- QUIZ DATA ---
 const quizQuestions = [
   {
-    id: 'concern',
-    question: 'What is your primary skin concern?',
+    id: 'goal',
+    question: 'What is your primary skin goal?',
+    subtitle: 'Choose the main concern you want to address.',
     options: [
-      { id: 'aging', label: 'Fine Lines & Aging', icon: 'wand-magic-sparkles' },
-      { id: 'dryness', label: 'Dryness & Dehydration', icon: 'droplet' },
-      { id: 'acne', label: 'Acne & Blemishes', icon: 'circle-exclamation' },
-      { id: 'dullness', label: 'Dullness & Uneven Tone', icon: 'sun' }
+      { id: 'acne', label: 'Clear Breakouts & Acne', icon: 'shield-virus' },
+      { id: 'aging', label: 'Reduce Fine Lines & Firm', icon: 'spa' },
+      { id: 'hydration', label: 'Deep Hydration & Repair', icon: 'droplet' },
+      { id: 'brighten', label: 'Brighten & Even Tone', icon: 'sun' }
     ]
   },
   {
     id: 'type',
     question: 'How does your skin feel midday?',
+    subtitle: 'This helps us determine your core skin type.',
     options: [
-      { id: 'oily', label: 'Shiny/Oily all over', icon: 'droplet' },
-      { id: 'combo', label: 'Oily only in the T-zone', icon: 'sun' },
+      { id: 'oily', label: 'Shiny or oily all over', icon: 'oil-can' },
       { id: 'dry', label: 'Tight, flaky, or dry', icon: 'wind' },
-      { id: 'normal', label: 'Comfortable, not too oily or dry', icon: 'wand-magic-sparkles' }
+      { id: 'combo', label: 'Oily T-zone, dry cheeks', icon: 'adjust' },
+      { id: 'normal', label: 'Comfortable & balanced', icon: 'leaf' }
     ]
   },
   {
     id: 'sensitivity',
-    question: 'Do you consider your skin sensitive?',
+    question: 'Is your skin easily irritated?',
+    subtitle: 'Do you experience redness or stinging from products?',
     options: [
-      { id: 'yes', label: 'Yes, it reacts to many products', icon: 'circle-exclamation' },
-      { id: 'sometimes', label: 'Sometimes, depending on active ingredients', icon: 'sun' },
-      { id: 'no', label: 'No, my skin is pretty resilient', icon: 'wand-magic-sparkles' }
+      { id: 'yes', label: 'Yes, very sensitive', icon: 'feather' },
+      { id: 'sometimes', label: 'Sometimes, occasionally', icon: 'balance-scale' },
+      { id: 'no', label: 'No, pretty resilient', icon: 'shield-halved' }
+    ]
+  },
+  {
+    id: 'age',
+    question: 'What is your age range?',
+    subtitle: 'Skin needs change throughout our lives.',
+    options: [
+      { id: 'under25', label: 'Under 25', icon: 'seedling' },
+      { id: '25-35', label: '25 - 35', icon: 'fan' },
+      { id: '36-45', label: '36 - 45', icon: 'clock' },
+      { id: 'over45', label: 'Over 45', icon: 'hourglass' }
+    ]
+  },
+  {
+    id: 'environment',
+    question: 'What is your typical environment?',
+    subtitle: 'External factors heavily impact skin health.',
+    options: [
+      { id: 'city', label: 'City / Urban (Pollution)', icon: 'city' },
+      { id: 'office', label: 'Indoors / Air Conditioned', icon: 'building' },
+      { id: 'outdoors', label: 'Outdoors / Sun Exposure', icon: 'tree' },
+      { id: 'humid', label: 'Hot & Humid', icon: 'temperature-high' }
     ]
   }
 ];
 
-// O(1) Decision-Tree Recommendation Matrix (concern x skinType -> product IDs)
-const recommendationMatrix = {
-  aging: {
-    oily: ['Rice-Water-Bright', 'The-Ordinary-Niacinamide-10%', 'Mugwort-Calming-Cream'],
-    combo: ['Rice-Water-Bright', 'The-Ordinary-Niacinamide-10%', 'Mugwort-Calming-Cream'],
-    dry: ['Bamboo-Ultra-Hydrating-Toner', 'Snail-Mucin-96%-Repair-Essence', 'Mugwort-Calming-Cream'],
-    normal: ['Bamboo-Ultra-Hydrating-Toner', 'Snail-Mucin-96%-Repair-Essence', 'Mugwort-Calming-Cream']
-  },
-  dryness: {
-    oily: ['Rice-Water-Bright', 'Snail-Mucin-96%-Repair-Essence', 'Ceramides-Restore-Hand-Cream'],
-    combo: ['Rice-Water-Bright', 'Snail-Mucin-96%-Repair-Essence', 'Ceramides-Restore-Hand-Cream'],
-    dry: ['Bamboo-Ultra-Hydrating-Toner', 'Snail-Mucin-96%-Repair-Essence', 'Nourishing-Shea-Body-Butter'],
-    normal: ['Bamboo-Ultra-Hydrating-Toner', 'Snail-Mucin-96%-Repair-Essence', 'Nourishing-Shea-Body-Butter']
-  },
-  acne: {
-    oily: ['Green-Tea-Deep-Cleansing', 'The-Ordinary-Niacinamide-10%', 'Volcanic-Sea-Clay-Detox-Masque'],
-    combo: ['Green-Tea-Deep-Cleansing', 'The-Ordinary-Niacinamide-10%', 'Volcanic-Sea-Clay-Detox-Masque'],
-    dry: ['Green-Tea-Deep-Cleansing', 'The-Ordinary-Niacinamide-10%', 'Birch-Moisturizing-Soothing-Gel'],
-    normal: ['Green-Tea-Deep-Cleansing', 'The-Ordinary-Niacinamide-10%', 'Birch-Moisturizing-Soothing-Gel']
-  },
-  dullness: {
-    oily: ['Rice-Water-Bright', 'Vitamin-C-15%-Brightening-Ampoule', 'Invisible-Shield-Daily-UV-Sunscreen-SPF-50'],
-    combo: ['Rice-Water-Bright', 'Vitamin-C-15%-Brightening-Ampoule', 'Invisible-Shield-Daily-UV-Sunscreen-SPF-50'],
-    dry: ['Centella-Cica-Calming-Toner', 'Vitamin-C-15%-Brightening-Ampoule', 'Tone-Up-Glow-Sunscreen-SPF-45'],
-    normal: ['Centella-Cica-Calming-Toner', 'Vitamin-C-15%-Brightening-Ampoule', 'Tone-Up-Glow-Sunscreen-SPF-45']
-  }
-};
-
-/**
- * Performs an O(1) lookup on the recommendation matrix.
- */
-function getRecommendedIds(answers) {
-    const concern = answers.concern || 'dullness';
-    const type = answers.type || 'normal';
-    return recommendationMatrix[concern]?.[type] || ['Rice-Water-Bright', 'The-Ordinary-Niacinamide-10%', 'Mugwort-Calming-Cream'];
-}
-
-// Inject all products dynamically from PHP
+// Load all products from DB via PHP
 const allProducts = <?php echo json_encode(getProducts()); ?>;
 
-// Build productsMap for O(1) lookups in JavaScript
-const productsMap = {};
-allProducts.forEach(p => {
-    productsMap[p.id] = p;
-});
+// --- SCORING ENGINE ---
+function calculateScore(product, answers) {
+    let score = 0;
+    const desc = (product.description + ' ' + product.productDetail + ' ' + product.benefits).toLowerCase();
+    
+    // Base checks based on skin type compatibility
+    const prodType = product.skinType.toLowerCase();
+    if (prodType.includes('all skin types')) score += 1;
+    if (answers.type === 'oily' && prodType.includes('oily')) score += 3;
+    if (answers.type === 'dry' && prodType.includes('dry')) score += 3;
+    if (answers.type === 'combo' && (prodType.includes('combination') || prodType.includes('all'))) score += 2;
+    
+    // Goal matching
+    if (answers.goal === 'acne') {
+        if (desc.includes('acne') || desc.includes('blemish') || desc.includes('pore') || desc.includes('sebum')) score += 4;
+        if (product.id === 'The-Ordinary-Niacinamide-10%' || product.id === 'Green-Tea-Deep-Cleansing' || product.id === 'Volcanic-Sea-Clay-Detox-Masque') score += 5;
+    }
+    if (answers.goal === 'aging') {
+        if (desc.includes('aging') || desc.includes('firm') || desc.includes('collagen') || desc.includes('wrinkle')) score += 4;
+        if (product.id === 'Vitamin-C-15%-Brightening-Ampoule' || product.id === 'Snail-Mucin-96%-Repair-Essence') score += 5;
+    }
+    if (answers.goal === 'hydration') {
+        if (desc.includes('hydrat') || desc.includes('moisture') || desc.includes('dryness')) score += 4;
+        if (product.id === 'Bamboo-Ultra-Hydrating-Toner' || product.id === 'Birch-Moisturizing-Soothing-Gel') score += 5;
+    }
+    if (answers.goal === 'brighten') {
+        if (desc.includes('bright') || desc.includes('dull') || desc.includes('glow') || desc.includes('vitamin c')) score += 4;
+        if (product.id === 'Vitamin-C-15%-Brightening-Ampoule' || product.id === 'Rice-Water-Bright') score += 5;
+    }
 
+    // Sensitivity matching
+    if (answers.sensitivity === 'yes') {
+        if (desc.includes('sensitiv') || desc.includes('calm') || desc.includes('sooth') || desc.includes('centella') || desc.includes('mugwort')) score += 4;
+        if (desc.includes('acid') && !desc.includes('hyaluronic')) score -= 3; // Penalize strong acids
+        if (product.id === 'Mugwort-Calming-Cream' || product.id === 'Centella-Cica-Calming-Toner') score += 5;
+    }
+
+    // Age matching
+    if ((answers.age === '36-45' || answers.age === 'over45')) {
+        if (desc.includes('anti-aging') || desc.includes('repair') || product.type === 'Serums') score += 2;
+    }
+    if (answers.age === 'under25' && answers.goal === 'acne') {
+        if (product.id === 'Green-Tea-Deep-Cleansing') score += 2;
+    }
+
+    // Environment matching
+    if (answers.environment === 'outdoors' && product.type === 'Sunscreens') {
+        score += 5;
+    }
+    if (answers.environment === 'office' && (desc.includes('hydration') || product.id === 'Bamboo-Ultra-Hydrating-Toner')) {
+        score += 3;
+    }
+    if (answers.environment === 'humid' && (desc.includes('lightweight') || desc.includes('gel'))) {
+        score += 2;
+    }
+    if (answers.environment === 'humid' && (desc.includes('rich') || desc.includes('butter'))) {
+        score -= 2;
+    }
+
+    return score;
+}
+
+function getRecommendedRoutine(answers) {
+    // Separate products into categories
+    const cleansers = allProducts.filter(p => p.type === 'Cleansers');
+    const treatments = allProducts.filter(p => p.type === 'Toners' || p.type === 'Serums');
+    const moisturizers = allProducts.filter(p => p.type === 'Moisturizers' && p.category !== 'Bodycare');
+    const protectors = allProducts.filter(p => p.type === 'Sunscreens' || p.type === 'Masks'); // Masks as alternative
+    
+    // Sort each category by score
+    const sortByScore = (a, b) => calculateScore(b, answers) - calculateScore(a, answers);
+    
+    cleansers.sort(sortByScore);
+    treatments.sort(sortByScore);
+    moisturizers.sort(sortByScore);
+    protectors.sort(sortByScore);
+
+    // Return top from each category for a 4-step routine
+    return [
+        cleansers[0] || allProducts.find(p => p.id === 'Rice-Water-Bright'),
+        treatments[0] || allProducts.find(p => p.id === 'Bamboo-Ultra-Hydrating-Toner'),
+        moisturizers[0] || allProducts.find(p => p.id === 'Mugwort-Calming-Cream'),
+        protectors[0] || allProducts.find(p => p.id === 'Invisible-Shield-Daily-UV-Sunscreen-SPF-50')
+    ];
+}
+
+// --- UI LOGIC ---
 document.addEventListener('DOMContentLoaded', () => {
     let currentStep = 0;
     const answers = {};
     
-    const quizPlay = document.getElementById('quizPlay');
-    const quizProcessing = document.getElementById('quizProcessing');
-    const quizResults = document.getElementById('quizResults');
+    // State Containers
+    const introState = document.getElementById('quizIntro');
+    const playState = document.getElementById('quizPlay');
+    const processingState = document.getElementById('quizProcessing');
+    const resultsState = document.getElementById('quizResults');
     
+    // Elements
+    const startBtn = document.getElementById('startQuizBtn');
     const backBtn = document.getElementById('quizBackBtn');
     const backPlaceholder = document.getElementById('quizBackPlaceholder');
     const stepText = document.getElementById('quizStepText');
     const progressBar = document.getElementById('quizProgressBar');
     const questionText = document.getElementById('quizQuestion');
+    const subtitleText = document.getElementById('quizSubtitle');
     const optionsContainer = document.getElementById('quizOptions');
+    const processingText = document.getElementById('processingText');
     
+    // Start Quiz
+    startBtn.addEventListener('click', () => {
+        introState.classList.add('d-none');
+        playState.classList.remove('d-none');
+        renderStep();
+    });
+
     function renderStep() {
         const currentQ = quizQuestions[currentStep];
         
-        // Render step info
+        // Re-trigger fade animation
+        questionText.classList.remove('fade-in');
+        subtitleText.classList.remove('fade-in');
+        optionsContainer.classList.remove('fade-in');
+        void questionText.offsetWidth; // trigger reflow
+        questionText.classList.add('fade-in');
+        subtitleText.classList.add('fade-in');
+        optionsContainer.classList.add('fade-in');
+        
+        // Update Header
         stepText.innerText = `Step ${currentStep + 1} of ${quizQuestions.length}`;
         progressBar.style.width = `${((currentStep + 1) / quizQuestions.length) * 100}%`;
         
-        // Show/hide back button
         if (currentStep > 0) {
             backBtn.classList.remove('d-none');
             backPlaceholder.classList.add('d-none');
@@ -186,58 +393,51 @@ document.addEventListener('DOMContentLoaded', () => {
             backPlaceholder.classList.remove('d-none');
         }
         
-        // Render Question and options
+        // Update Content
         questionText.innerText = currentQ.question;
+        subtitleText.innerText = currentQ.subtitle;
         optionsContainer.innerHTML = '';
         
         currentQ.options.forEach(opt => {
-            const btn = document.createElement('button');
             const isSelected = answers[currentQ.id] === opt.id;
+            const col = document.createElement('div');
+            col.className = 'col';
             
-            btn.className = `w-100 d-flex align-items-center p-4 border transition-all text-start group border-0 border-bottom rounded-0 ${
-                isSelected 
-                ? 'border-secondary-custom text-secondary-custom' 
-                : 'bg-transparent border-charcoal-10 hover-border-charcoal'
-            }`;
-            
-            btn.style.transition = 'all 0.3s ease';
-            if (isSelected) {
-                btn.style.backgroundColor = 'rgba(232, 180, 184, 0.12)';
-            } else {
-                btn.style.backgroundColor = 'transparent';
-            }
-            
-            btn.innerHTML = `
-              <div class="rounded-circle d-flex align-items-center justify-content-center me-4 transition-colors ${
-                  isSelected ? 'bg-secondary-custom text-white' : 'bg-background border border-charcoal-10 text-charcoal group-hover:bg-charcoal/5'
-              }" style="width: 40px; height: 40px; flex-shrink: 0; display: inline-flex;">
-                <i class="fa-solid fa-${opt.icon}" style="font-size: 14px;"></i>
-              </div>
-              <span class="font-serif fs-5 ${isSelected ? 'text-secondary-custom' : 'text-charcoal-80'}">
-                ${opt.label}
-              </span>
+            col.innerHTML = `
+                <div class="option-card h-100 rounded p-4 d-flex align-items-center ${isSelected ? 'selected' : ''}" data-id="${opt.id}">
+                    <div class="option-icon me-4 flex-shrink-0">
+                        <i class="fa-solid fa-${opt.icon}"></i>
+                    </div>
+                    <span class="font-serif fs-5 text-charcoal" style="line-height: 1.2;">
+                        ${opt.label}
+                    </span>
+                </div>
             `;
             
-            btn.addEventListener('click', () => {
-                answers[currentQ.id] = opt.id;
-                renderStep();
+            const card = col.querySelector('.option-card');
+            card.addEventListener('click', () => {
+                // Remove selected from others
+                optionsContainer.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
                 
-                // Auto-advance
+                answers[currentQ.id] = opt.id;
+                
+                // Auto advance after slight delay
                 setTimeout(() => {
                     if (currentStep < quizQuestions.length - 1) {
                         currentStep++;
                         renderStep();
                     } else {
-                        showLoaderAndResults();
+                        showProcessing();
                     }
                 }, 400);
             });
             
-            optionsContainer.appendChild(btn);
+            optionsContainer.appendChild(col);
         });
     }
     
-    // Back button listener
+    // Back Navigation
     backBtn.addEventListener('click', () => {
         if (currentStep > 0) {
             currentStep--;
@@ -245,76 +445,105 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     
-    // Retake button listener
+    // Retake Navigation
     document.getElementById('retakeQuizBtn').addEventListener('click', () => {
         currentStep = 0;
-        Object.keys(answers).forEach(k => delete answers[k]);
-        
-        quizResults.classList.add('d-none');
-        quizPlay.classList.remove('d-none');
-        renderStep();
+        for (let key in answers) delete answers[key];
+        resultsState.classList.add('d-none');
+        introState.classList.remove('d-none');
     });
     
-    function showLoaderAndResults() {
-        quizPlay.classList.add('d-none');
-        quizProcessing.classList.remove('d-none');
+    function showProcessing() {
+        playState.classList.add('d-none');
+        processingState.classList.remove('d-none');
+        
+        const texts = [
+            "Analyzing skin type...",
+            "Evaluating concerns...",
+            "Matching ingredients...",
+            "Formulating routine..."
+        ];
+        let tIndex = 0;
+        
+        const textInterval = setInterval(() => {
+            tIndex++;
+            if(tIndex < texts.length) {
+                processingText.innerText = texts[tIndex];
+            }
+        }, 800);
         
         setTimeout(() => {
-            quizProcessing.classList.add('d-none');
-            quizResults.classList.remove('d-none');
+            clearInterval(textInterval);
+            processingState.classList.add('d-none');
+            resultsState.classList.remove('d-none');
             renderResults();
-        }, 1500);
+        }, 3500); // 3.5 seconds of "processing"
     }
     
     function renderResults() {
         const resultsGrid = document.getElementById('resultsGrid');
         resultsGrid.innerHTML = '';
         
-        const recommendedIds = getRecommendedIds(answers);
-        const steps = ['Step 1: Prep', 'Step 2: Treat', 'Step 3: Hydrate'];
-        
-        const items = recommendedIds.map((id, index) => {
-            const product = productsMap[id];
-            return {
-                step: steps[index],
-                ...product
-            };
-        });
+        const routine = getRecommendedRoutine(answers);
+        const steps = [
+            { name: 'Step 1: Cleanse', desc: 'Removes impurities without stripping skin.' },
+            { name: 'Step 2: Treat', desc: 'Targeted action for your primary concerns.' },
+            { name: 'Step 3: Moisturize', desc: 'Locks in hydration and repairs barrier.' },
+            { name: 'Step 4: Protect', desc: 'Defends against environmental damage.' }
+        ];
         
         let totalVal = 0;
         
-        items.forEach(item => {
-            if (!item || !item.id) return;
+        routine.forEach((item, index) => {
+            if (!item) return;
             totalVal += item.price;
             
-            const card = document.createElement('div');
-            card.className = 'col d-flex flex-column group text-start';
-            card.innerHTML = `
-                <div class="position-relative overflow-hidden border border-charcoal-10 mb-3 rounded" style="aspect-ratio: 1/1;">
-                  <img src="${item.image}" alt="${item.name}" width="300" height="300" loading="lazy" class="w-100 h-100 object-fit-cover transition-transform duration-700" style="transition: transform 0.7s ease;" />
-                  <div class="position-absolute top-0 start-0 m-2 px-3 py-1 text-uppercase tracking-widest fw-bold rounded-pill shadow-sm" style="font-size: 10px; background-color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); color: var(--color-secondary-hover); border: 1px solid rgba(232, 180, 184, 0.2);">${item.step}</div>
-                </div>
-                <h3 class="font-serif text-charcoal mb-1" style="font-size: 16px; line-height: 1.25;">${item.name}</h3>
-                <p class="text-[11px] text-charcoal-50 uppercase tracking-widest mb-2 font-bold">$${item.price.toFixed(2)}</p>
-                <button onclick="addToCart('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.image}')" class="btn btn-link p-0 border-0 border-bottom border-charcoal text-charcoal text-xs uppercase tracking-widest font-bold pb-1 text-decoration-none d-block w-fit">Add to Cart</button>
-            `;
-            const img = card.querySelector('img');
-            card.addEventListener('mouseover', () => img.style.transform = 'scale(1.05)');
-            card.addEventListener('mouseout', () => img.style.transform = 'scale(1)');
+            const col = document.createElement('div');
+            col.className = 'col position-relative';
             
-            resultsGrid.appendChild(card);
+            // Generate a reason why
+            let reason = "Selected based on your profile.";
+            if(index === 0 && answers.goal === 'acne') reason = "Deep cleanses to prevent breakouts.";
+            if(index === 1 && answers.goal === 'aging') reason = "Boosts collagen and firmness.";
+            if(index === 2 && answers.sensitivity === 'yes') reason = "Soothes and calms irritation.";
+            if(index === 3 && answers.environment === 'outdoors') reason = "Maximum defense against UV rays.";
+            if(index === 1 && answers.goal === 'hydration') reason = "Provides a deep surge of moisture.";
+
+            col.innerHTML = `
+                <div class="h-100 d-flex flex-column group">
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-secondary-custom mb-1">${steps[index].name}</span>
+                    <p class="text-xs text-charcoal-50 mb-3 line-clamp-2" style="min-height: 36px;">${reason}</p>
+                    
+                    <div class="position-relative overflow-hidden border border-charcoal-10 mb-3 rounded flex-grow-1 d-flex align-items-center justify-content-center p-3 bg-white" style="aspect-ratio: 1/1;">
+                        <img src="${item.image}" alt="${item.name}" loading="lazy" class="img-fluid object-fit-contain transition-transform duration-700" style="max-height: 100%; transition: transform 0.7s ease;" />
+                    </div>
+                    
+                    <h3 class="font-serif text-charcoal mb-2" style="font-size: 15px; line-height: 1.3; min-height: 40px;">${item.name}</h3>
+                    <div class="mt-auto d-flex align-items-center justify-content-between">
+                        <p class="text-[12px] text-charcoal-70 mb-0 font-bold">$${item.price.toFixed(2)}</p>
+                        <button onclick="addToCart('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.image}')" class="btn btn-link p-0 text-secondary-custom hover-text-charcoal transition-colors">
+                            <i class="fa-solid fa-plus-circle fs-5"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            const img = col.querySelector('img');
+            col.addEventListener('mouseover', () => img.style.transform = 'scale(1.08)');
+            col.addEventListener('mouseout', () => img.style.transform = 'scale(1)');
+            
+            resultsGrid.appendChild(col);
         });
         
-        // Update add full routine button text and listener
+        // Update add full routine button
         const addAllBtn = document.getElementById('addFullRoutineBtn');
-        addAllBtn.innerText = `Add Full Routine to Cart — $${totalVal.toFixed(2)}`;
+        addAllBtn.innerText = `Add Routine to Cart — $${totalVal.toFixed(2)}`;
         
         addAllBtn.onclick = () => {
-            // Read once
             let cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
             
-            items.forEach(item => {
-                if (!item || !item.id) return;
+            routine.forEach(item => {
+                if (!item) return;
                 const existingIndex = cart.findIndex(c => c.id === item.id);
                 if (existingIndex > -1) {
                     cart[existingIndex].quantity += 1;
@@ -323,20 +552,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
             
-            // Write once
             localStorage.setItem('glowcare_cart', JSON.stringify(cart));
-            
             updateCounters();
-            showToast('Full skincare routine added to cart!', 'success');
+            showToast('Full signature routine added to cart!', 'success');
             
             setTimeout(() => {
                 window.location.href = 'cart.php';
             }, 1000);
         };
     }
-    
-    // Initial Render
-    renderStep();
 });
 </script>
 
