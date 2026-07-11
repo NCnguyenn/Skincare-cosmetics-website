@@ -1,0 +1,13 @@
+[
+  {
+    "code": "79",
+    "name": "Thành phố Hồ Chí Minh",
+    "districts": [
+      {
+        "code": "760",
+        "name": "Quận 1",
+        "wards": [{"code": "26740", "name": "Phường Bến Nghé"}]
+      }
+    ]
+  }
+]
