@@ -122,8 +122,7 @@ $editingAddress = ($addressValues['province_code'] !== '' || $addressValues['add
     'district_code' => $addressValues['district_code'],
     'ward_code' => $addressValues['ward_code'],
 ] : null;
-$nameParts = preg_split('/\s+/', trim((string) $user['full_name'])) ?: [];
-$initials = strtoupper(substr($nameParts[0] ?? 'U', 0, 1) . substr($nameParts[1] ?? '', 0, 1));
+$initials = profileInitials((string) $user['full_name']);
 $csrf = csrfToken();
 
 require_once __DIR__ . '/header.php';
@@ -297,7 +296,7 @@ require_once __DIR__ . '/header.php';
             </div>
             <div class="col-12 col-md-4">
               <label for="postal-code" class="form-label fw-semibold">Postal code <span class="fw-normal text-charcoal-50">(optional)</span></label>
-              <input id="postal-code" name="postal_code" type="text" class="form-control rounded-0" value="<?php echo htmlspecialchars($addressValues['postal_code'], ENT_QUOTES, 'UTF-8'); ?>">
+              <input id="postal-code" name="postal_code" type="text" maxlength="20" class="form-control rounded-0" value="<?php echo htmlspecialchars($addressValues['postal_code'], ENT_QUOTES, 'UTF-8'); ?>">
             </div>
             <div class="col-12 d-flex flex-wrap gap-2">
               <button type="submit" class="btn btn-dark rounded-0 px-4"><?php echo $addressValues['address_id'] !== '' ? 'Save address' : 'Add address'; ?></button>

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/location_service.php';
+require_once __DIR__ . '/text_service.php';
 
 function normalizeAddressInput(array $input, string $locationsPath): array {
     $location = resolveVietnamLocation(
@@ -17,21 +18,25 @@ function normalizeAddressInput(array $input, string $locationsPath): array {
     $recipient = trim((string) ($input['recipient_name'] ?? ''));
     $phone = trim((string) ($input['phone'] ?? ''));
     $line = trim((string) ($input['address_line'] ?? ''));
-    if ($recipient === '' || strlen($recipient) > 120) {
+    $postalCode = trim((string) ($input['postal_code'] ?? ''));
+    if ($recipient === '' || utf8CharacterLength($recipient) > 120) {
         return ['ok' => false, 'error' => 'Please enter the recipient name.'];
     }
     if (!preg_match('/^\+?[0-9][0-9 .-]{7,28}$/', $phone)) {
         return ['ok' => false, 'error' => 'Please enter a valid phone number.'];
     }
-    if ($line === '' || strlen($line) > 255) {
+    if ($line === '' || utf8CharacterLength($line) > 255) {
         return ['ok' => false, 'error' => 'Please enter the street address.'];
+    }
+    if (utf8CharacterLength($postalCode) > 20) {
+        return ['ok' => false, 'error' => 'Please enter a postal code with at most 20 characters.'];
     }
 
     return ['ok' => true, 'data' => $location + [
         'recipient_name' => $recipient,
         'phone' => $phone,
         'address_line' => $line,
-        'postal_code' => trim((string) ($input['postal_code'] ?? '')) ?: null,
+        'postal_code' => $postalCode !== '' ? $postalCode : null,
     ]];
 }
 
@@ -65,12 +70,13 @@ function createUserAddress(PDO $db, int $userId, array $input, string $locations
         return $normalized;
     }
 
-    $ownsTransaction = !$db->inTransaction();
-    if ($ownsTransaction) {
-        $db->beginTransaction();
-    }
-
+    $ownsTransaction = false;
     try {
+        $ownsTransaction = !$db->inTransaction();
+        if ($ownsTransaction) {
+            $db->beginTransaction();
+        }
+
         $lock = $db->prepare("SELECT default_address_id FROM users WHERE id = ? AND status = 'active' FOR UPDATE");
         $lock->execute([$userId]);
         $user = $lock->fetch();
@@ -172,12 +178,13 @@ function updateUserAddress(
 }
 
 function setDefaultAddress(PDO $db, int $userId, int $addressId): array {
-    $ownsTransaction = !$db->inTransaction();
-    if ($ownsTransaction) {
-        $db->beginTransaction();
-    }
-
+    $ownsTransaction = false;
     try {
+        $ownsTransaction = !$db->inTransaction();
+        if ($ownsTransaction) {
+            $db->beginTransaction();
+        }
+
         $lock = $db->prepare("SELECT default_address_id FROM users WHERE id = ? AND status = 'active' FOR UPDATE");
         $lock->execute([$userId]);
         if (!$lock->fetch()) {
@@ -209,12 +216,13 @@ function setDefaultAddress(PDO $db, int $userId, int $addressId): array {
 }
 
 function deleteUserAddress(PDO $db, int $userId, int $addressId): array {
-    $ownsTransaction = !$db->inTransaction();
-    if ($ownsTransaction) {
-        $db->beginTransaction();
-    }
-
+    $ownsTransaction = false;
     try {
+        $ownsTransaction = !$db->inTransaction();
+        if ($ownsTransaction) {
+            $db->beginTransaction();
+        }
+
         $lock = $db->prepare("SELECT default_address_id FROM users WHERE id = ? AND status = 'active' FOR UPDATE");
         $lock->execute([$userId]);
         $user = $lock->fetch();

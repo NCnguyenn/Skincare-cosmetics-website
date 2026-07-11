@@ -54,9 +54,61 @@ if (!file_exists($servicePath)) {
 }
 require_once $servicePath;
 
-$db = getDB();
 $fixture = __DIR__ . '/fixtures/vn-locations.json';
 $password = 'Correct horse battery staple';
+
+class FailingBeginTransactionPdo extends PDO {
+    public function __construct() {}
+
+    public function inTransaction(): bool {
+        return false;
+    }
+
+    public function beginTransaction(): bool {
+        throw new RuntimeException('sensitive transaction failure');
+    }
+}
+
+$failingTransactionDb = new FailingBeginTransactionPdo();
+foreach ([
+    createUserAddress($failingTransactionDb, 1, addressInput('Failure'), $fixture),
+    setDefaultAddress($failingTransactionDb, 1, 1),
+    deleteUserAddress($failingTransactionDb, 1, 1),
+] as $transactionFailure) {
+    assertAddressServiceSame(false, $transactionFailure['ok'] ?? null, 'Transaction acquisition failures must return a structured error.');
+    assertAddressServiceSame(
+        'The address could not be saved.',
+        $transactionFailure['error'] ?? null,
+        'Transaction acquisition failures must return the generic address error.'
+    );
+}
+
+$vietnameseInput = addressInput('Vietnamese');
+$vietnameseInput['recipient_name'] = str_repeat('Đ', 120);
+$vietnameseInput['address_line'] = str_repeat('ộ', 255);
+assertAddressServiceTrue(
+    normalizeAddressInput($vietnameseInput, $fixture)['ok'],
+    'Vietnamese recipient and street values at their character limits must be accepted.'
+);
+$vietnameseInput['recipient_name'] .= 'Đ';
+assertAddressServiceTrue(
+    !normalizeAddressInput($vietnameseInput, $fixture)['ok'],
+    'Vietnamese recipient names above 120 characters must be rejected.'
+);
+$vietnameseInput = addressInput('Vietnamese');
+$vietnameseInput['address_line'] = str_repeat('ộ', 256);
+assertAddressServiceTrue(
+    !normalizeAddressInput($vietnameseInput, $fixture)['ok'],
+    'Vietnamese street addresses above 255 characters must be rejected.'
+);
+$longPostalInput = addressInput('Postal');
+$longPostalInput['postal_code'] = str_repeat('1', 21);
+assertAddressServiceTrue(
+    !normalizeAddressInput($longPostalInput, $fixture)['ok'],
+    'Postal codes above the schema maximum of 20 characters must be rejected.'
+);
+
+$db = getDB();
 
 $db->beginTransaction();
 try {
@@ -90,9 +142,17 @@ try {
     assertAddressServiceTrue($second['ok'], 'Second address must be created.');
     assertAddressServiceSame($first['address_id'], currentDefaultId($db, $userA), 'Second address must remain secondary.');
 
+    $third = createUserAddress($db, $userA, addressInput('Studio'), $fixture);
+    assertAddressServiceTrue($third['ok'], 'Third address must be created.');
+    assertAddressServiceSame($first['address_id'], currentDefaultId($db, $userA), 'Third address must remain secondary.');
+
+    $fourth = createUserAddress($db, $userA, addressInput('Warehouse'), $fixture);
+    assertAddressServiceTrue($fourth['ok'], 'Fourth address must be created.');
+    assertAddressServiceSame($first['address_id'], currentDefaultId($db, $userA), 'Fourth address must remain secondary.');
+
     $listed = listUserAddresses($db, $userA);
     assertAddressServiceTrue($listed['ok'], 'Owned addresses must be listed.');
-    assertAddressServiceSame(2, count($listed['addresses']), 'Both active addresses must be listed.');
+    assertAddressServiceSame(4, count($listed['addresses']), 'All active addresses must be listed.');
 
     assertAddressServiceTrue(setDefaultAddress($db, $userA, $second['address_id'])['ok'], 'Owned secondary address must become default.');
     assertAddressServiceSame($second['address_id'], currentDefaultId($db, $userA), 'Selected owned address must be stored as default.');
@@ -111,13 +171,26 @@ try {
     $updated = updateUserAddress($db, $userA, $first['address_id'], addressInput('Parents'), $fixture);
     assertAddressServiceTrue($updated['ok'], 'Owned address update must succeed.');
 
+    $tieCompetitors = $db->prepare('UPDATE addresses SET updated_at = ? WHERE user_id = ? AND id IN (?, ?)');
+    $tieCompetitors->execute(['2026-01-01 00:00:00', $userA, $first['address_id'], $third['address_id']]);
+    $olderHigherId = $db->prepare('UPDATE addresses SET updated_at = ? WHERE user_id = ? AND id = ?');
+    $olderHigherId->execute(['2025-01-01 00:00:00', $userA, $fourth['address_id']]);
+
     assertAddressServiceTrue(deleteUserAddress($db, $userA, $second['address_id'])['ok'], 'Default address deletion must succeed.');
-    assertAddressServiceSame($first['address_id'], currentDefaultId($db, $userA), 'Most recently updated remaining address must become default.');
+    assertAddressServiceSame($third['address_id'], currentDefaultId($db, $userA), 'The greatest id must win when replacement timestamps tie.');
 
     $remaining = listUserAddresses($db, $userA);
     assertAddressServiceTrue($remaining['ok'], 'Remaining addresses must be listed after deletion.');
-    assertAddressServiceSame(1, count($remaining['addresses']), 'Soft-deleted addresses must not be listed.');
-    assertAddressServiceSame($first['address_id'], (int) $remaining['addresses'][0]['id'], 'Only the remaining owned address must be listed.');
+    assertAddressServiceSame(3, count($remaining['addresses']), 'Soft-deleted addresses must not be listed.');
+
+    assertAddressServiceTrue(deleteUserAddress($db, $userA, $third['address_id'])['ok'], 'Replacement default deletion must succeed.');
+    assertAddressServiceSame($first['address_id'], currentDefaultId($db, $userA), 'A newer timestamp must outrank a greater id.');
+    assertAddressServiceTrue(deleteUserAddress($db, $userA, $first['address_id'])['ok'], 'Next replacement deletion must succeed.');
+    assertAddressServiceSame($fourth['address_id'], currentDefaultId($db, $userA), 'The last remaining address must become default.');
+    assertAddressServiceTrue(deleteUserAddress($db, $userA, $fourth['address_id'])['ok'], 'Final address deletion must succeed.');
+    assertAddressServiceSame(null, currentDefaultId($db, $userA), 'Deleting the final address must clear the default address id.');
+    $afterFinalDelete = listUserAddresses($db, $userA);
+    assertAddressServiceSame(0, count($afterFinalDelete['addresses']), 'No active addresses may remain after final deletion.');
 
     echo "PASS: address service lifecycle, ownership, and default invariants\n";
 } finally {

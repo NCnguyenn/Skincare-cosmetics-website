@@ -34,6 +34,7 @@ assertPageContains($root . '/profile.php', "value=\"set_default_address\"");
 assertPageContains($root . '/profile.php', 'Mặc định');
 assertPageContains($root . '/profile.php', 'Địa chỉ phụ');
 assertPageContains($root . '/profile.php', 'js/profile-addresses.js');
+assertPageContains($root . '/profile.php', 'id="postal-code" name="postal_code" type="text" maxlength="20"');
 assertPageContains($root . '/profile.php', 'readonly');
 if (str_contains(file_get_contents($root . '/profile.php'), 'under development')) {
     failPageTest('Address UI must be implemented.');

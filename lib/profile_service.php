@@ -1,13 +1,15 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/text_service.php';
+
 function validateProfileData(string $fullName, string $dateOfBirth, string $gender, string $phone): array {
     $fullName = trim($fullName);
     $dateOfBirth = trim($dateOfBirth);
     $gender = trim($gender);
     $phone = trim($phone);
 
-    if ($fullName === '' || strlen($fullName) > 120) {
+    if ($fullName === '' || utf8CharacterLength($fullName) > 120) {
         return ['ok' => false, 'error' => 'Please enter your full name.'];
     }
 
@@ -63,10 +65,14 @@ function updateUserProfile(
     $sql = $markCompleted
         ? "UPDATE users SET full_name = ?, date_of_birth = ?, gender = ?, phone = ?, profile_completed = 1 WHERE id = ? AND status = 'active'"
         : "UPDATE users SET full_name = ?, date_of_birth = ?, gender = ?, phone = ? WHERE id = ? AND status = 'active'";
-    $statement = $db->prepare($sql);
-    $statement->execute([$data['full_name'], $data['date_of_birth'], $data['gender'], $data['phone'], $userId]);
+    try {
+        $statement = $db->prepare($sql);
+        $statement->execute([$data['full_name'], $data['date_of_birth'], $data['gender'], $data['phone'], $userId]);
 
-    return findUserByIdForProfileUpdate($db, $userId)
-        ? ['ok' => true]
-        : ['ok' => false, 'error' => 'Your account is not available.'];
+        return findUserByIdForProfileUpdate($db, $userId)
+            ? ['ok' => true]
+            : ['ok' => false, 'error' => 'Your account is not available.'];
+    } catch (Throwable $exception) {
+        return ['ok' => false, 'error' => 'The profile could not be saved. Please try again.'];
+    }
 }
