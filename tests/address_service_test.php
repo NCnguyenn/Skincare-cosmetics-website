@@ -41,6 +41,13 @@ function currentDefaultId(PDO $db, int $userId): ?int {
     return $value === null ? null : (int) $value;
 }
 
+function defaultAddressCount(array $addresses): int {
+    return count(array_filter(
+        $addresses,
+        static fn (array $address): bool => (bool) ($address['is_default'] ?? false)
+    ));
+}
+
 $servicePath = __DIR__ . '/../lib/address_service.php';
 if (!file_exists($servicePath)) {
     failAddressServiceTest('Expected lib/address_service.php to define address services.');
@@ -75,6 +82,9 @@ try {
     $first = createUserAddress($db, $userA, addressInput('Home'), $fixture);
     assertAddressServiceTrue($first['ok'], 'First address must be created.');
     assertAddressServiceSame($first['address_id'], currentDefaultId($db, $userA), 'First address must become default.');
+    $afterFirstCreate = listUserAddresses($db, $userA);
+    assertAddressServiceTrue($afterFirstCreate['ok'], 'First address must be listable.');
+    assertAddressServiceSame(1, defaultAddressCount($afterFirstCreate['addresses']), 'The initial list must identify exactly one default address.');
 
     $second = createUserAddress($db, $userA, addressInput('Office'), $fixture);
     assertAddressServiceTrue($second['ok'], 'Second address must be created.');
@@ -86,6 +96,14 @@ try {
 
     assertAddressServiceTrue(setDefaultAddress($db, $userA, $second['address_id'])['ok'], 'Owned secondary address must become default.');
     assertAddressServiceSame($second['address_id'], currentDefaultId($db, $userA), 'Selected owned address must be stored as default.');
+    $afterPromotion = listUserAddresses($db, $userA);
+    assertAddressServiceTrue($afterPromotion['ok'], 'Addresses must be listable after default promotion.');
+    assertAddressServiceSame(1, defaultAddressCount($afterPromotion['addresses']), 'The promoted list must identify exactly one default address.');
+    $promotedDefault = array_values(array_filter(
+        $afterPromotion['addresses'],
+        static fn (array $address): bool => (bool) ($address['is_default'] ?? false)
+    ));
+    assertAddressServiceSame($second['address_id'], (int) $promotedDefault[0]['id'], 'The promoted address must be returned as default.');
     assertAddressServiceTrue(!setDefaultAddress($db, $userB, $second['address_id'])['ok'], 'Cross-user default selection must fail.');
     assertAddressServiceTrue(!updateUserAddress($db, $userB, $second['address_id'], addressInput('Stolen'), $fixture)['ok'], 'Cross-user update must fail.');
     assertAddressServiceTrue(!deleteUserAddress($db, $userB, $second['address_id'])['ok'], 'Cross-user deletion must fail.');

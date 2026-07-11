@@ -1,0 +1,40 @@
+<?php
+declare(strict_types=1);
+
+function failPageTest(string $message): never {
+    fwrite(STDERR, "FAIL: {$message}\n");
+    exit(1);
+}
+
+function assertPageContains(string $path, string $expected): void {
+    if (!file_exists($path)) {
+        failPageTest(basename($path) . ' must exist.');
+    }
+    $contents = file_get_contents($path);
+    if ($contents === false || !str_contains($contents, $expected)) {
+        failPageTest(basename($path) . " must contain {$expected}.");
+    }
+}
+
+$root = dirname(__DIR__);
+
+assertPageContains($root . '/register.php', 'registerUser(');
+assertPageContains($root . '/register.php', 'profile-setup.php');
+assertPageContains($root . '/register.php', 'csrf_token');
+assertPageContains($root . '/login.php', 'authenticateUser(');
+assertPageContains($root . '/login.php', 'profile_completed');
+assertPageContains($root . '/logout.php', 'logoutUser()');
+assertPageContains($root . '/profile-setup.php', 'completeUserProfile(');
+assertPageContains($root . '/profile.php', 'findUserById(');
+assertPageContains($root . '/profile.php', "value=\"update_profile\"");
+assertPageContains($root . '/profile.php', "value=\"create_address\"");
+assertPageContains($root . '/profile.php', "value=\"set_default_address\"");
+assertPageContains($root . '/profile.php', 'js/profile-addresses.js');
+assertPageContains($root . '/profile.php', 'readonly');
+if (str_contains(file_get_contents($root . '/profile.php'), 'under development')) {
+    failPageTest('Address UI must be implemented.');
+}
+assertPageContains($root . '/header.php', 'findUserById(');
+assertPageContains($root . '/header.php', "redirectTo('profile-setup.php')");
+
+echo "PASS: auth page contract\n";

@@ -38,12 +38,14 @@ function normalizeAddressInput(array $input, string $locationsPath): array {
 function listUserAddresses(PDO $db, int $userId): array {
     try {
         $statement = $db->prepare(
-            'SELECT id, user_id, recipient_name, phone, country_code,
-                    province_code, province_name, district_code, district_name,
-                    ward_code, ward_name, address_line, postal_code, created_at, updated_at
-             FROM addresses
-             WHERE user_id = ? AND deleted_at IS NULL
-             ORDER BY updated_at DESC, id DESC'
+            'SELECT a.id, a.user_id, a.recipient_name, a.phone, a.country_code,
+                    a.province_code, a.province_name, a.district_code, a.district_name,
+                    a.ward_code, a.ward_name, a.address_line, a.postal_code, a.created_at, a.updated_at,
+                    (u.default_address_id = a.id) AS is_default
+             FROM addresses a
+             INNER JOIN users u ON u.id = a.user_id
+             WHERE a.user_id = ? AND a.deleted_at IS NULL
+             ORDER BY a.updated_at DESC, a.id DESC'
         );
         $statement->execute([$userId]);
 
