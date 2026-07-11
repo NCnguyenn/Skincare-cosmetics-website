@@ -4,8 +4,37 @@ declare(strict_types=1);
 require_once __DIR__ . '/../config/database.php';
 
 function apiFail(string $message): never {
-    fwrite(STDERR, "FAIL: {$message}\n");
-    exit(1);
+    throw new RuntimeException($message);
+}
+
+function apiPortIsOpen(int $port): bool {
+    $socket = @fsockopen('127.0.0.1', $port, $errno, $error, 0.05);
+    if ($socket === false) return false;
+    fclose($socket);
+    return true;
+}
+
+function apiStopServer($process, int $port): ?string {
+    @proc_terminate($process);
+    $deadline = microtime(true) + 5.0;
+    do {
+        $status = proc_get_status($process);
+        if (!$status['running'] && !apiPortIsOpen($port)) break;
+        usleep(50000);
+    } while (microtime(true) < $deadline);
+    $status = proc_get_status($process);
+    $stopped = !$status['running'] && !apiPortIsOpen($port);
+    proc_close($process);
+    return $stopped ? null : "PHP test server on port {$port} did not stop within 5 seconds.";
+}
+
+function apiRemoveArtifact(string $path): ?string {
+    $deadline = microtime(true) + 3.0;
+    while (is_file($path) && microtime(true) < $deadline) {
+        @unlink($path);
+        if (is_file($path)) usleep(50000);
+    }
+    return is_file($path) ? "Cleanup left test artifact: {$path}" : null;
 }
 
 function apiRequest(int $port, string $body, ?string $sessionId = null): array {
@@ -52,6 +81,8 @@ $log = $root . '/.tmp/checkout-api-server-' . $port . '.log';
 $process = null;
 $userIds = [];
 $sessionFiles = [];
+$failure = null;
+$cleanupFailures = [];
 
 try {
     $db = getDB();
@@ -93,13 +124,34 @@ try {
     $valid = apiAssertResponse(apiRequest($port, json_encode(['action' => 'quote', 'csrf_token' => $csrf, 'items' => [['id' => $product, 'quantity' => 1]], 'shipping_code' => 'standard']), $sessionFiles['valid'][0]), 200, 'valid quote');
     if (($valid['ok'] ?? false) !== true || !isset($valid['items'][0]['unit_price'], $valid['totals']['total'])) apiFail('Valid quote was not canonical.');
 
-    echo "PASS: checkout API HTTP contract\n";
+} catch (Throwable $error) {
+    $failure = $error;
 } finally {
-    if (is_resource($process)) { proc_terminate($process); proc_close($process); }
-    if (isset($db) && $userIds !== []) {
-        $delete = $db->prepare('DELETE FROM users WHERE id = ?');
-        foreach (array_reverse($userIds) as $userId) $delete->execute([$userId]);
+    if (is_resource($process)) {
+        $stopFailure = apiStopServer($process, $port);
+        if ($stopFailure !== null) $cleanupFailures[] = $stopFailure;
     }
-    foreach ($sessionFiles as [, $file]) if (is_file($file)) unlink($file);
-    if (is_file($log)) unlink($log);
+    if (isset($db) && $userIds !== []) {
+        try {
+            $delete = $db->prepare('DELETE FROM users WHERE id = ?');
+            foreach (array_reverse($userIds) as $userId) $delete->execute([$userId]);
+        } catch (Throwable $error) {
+            $cleanupFailures[] = 'Could not remove test users: ' . $error->getMessage();
+        }
+    }
+    foreach ($sessionFiles as [, $file]) {
+        $removeFailure = apiRemoveArtifact($file);
+        if ($removeFailure !== null) $cleanupFailures[] = $removeFailure;
+    }
+    $removeFailure = apiRemoveArtifact($log);
+    if ($removeFailure !== null) $cleanupFailures[] = $removeFailure;
 }
+
+if ($failure !== null || $cleanupFailures !== []) {
+    $messages = $cleanupFailures;
+    if ($failure !== null) array_unshift($messages, $failure->getMessage());
+    fwrite(STDERR, "FAIL: " . implode("\nFAIL: ", $messages) . "\n");
+    exit(1);
+}
+
+echo "PASS: checkout API HTTP contract\n";
