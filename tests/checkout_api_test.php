@@ -14,18 +14,47 @@ function apiPortIsOpen(int $port): bool {
     return true;
 }
 
-function apiStopServer($process, int $port): ?string {
-    @proc_terminate($process);
-    $deadline = microtime(true) + 5.0;
+function apiAssertShutdownIsBounded(): void {
+    $source = file_get_contents(__FILE__);
+    $stopSource = '';
+    $start = $source === false ? false : strrpos($source, 'function apiStopServer($process');
+    $end = $start === false ? false : strpos($source, 'function apiRemoveArtifact', $start);
+    if ($start !== false && $end !== false) $stopSource = substr($source, $start, $end - $start);
+    $guard = strrpos($stopSource, "if (\$status['running']) {");
+    $return = $guard === false ? false : strpos($stopSource, 'return ', $guard);
+    $close = strrpos($stopSource, 'proc_close($process);');
+    if ($stopSource === '' || substr_count($stopSource, 'proc_close($process);') !== 1
+        || $guard === false || $return === false || $close === false || $close < $return) {
+        apiFail('Server shutdown must return without proc_close while the child is still running.');
+    }
+}
+
+function apiPollServerProcess($process, float $seconds): array {
+    $deadline = microtime(true) + $seconds;
     do {
         $status = proc_get_status($process);
-        if (!$status['running'] && !apiPortIsOpen($port)) break;
+        if (!$status['running']) return $status;
         usleep(50000);
     } while (microtime(true) < $deadline);
-    $status = proc_get_status($process);
-    $stopped = !$status['running'] && !apiPortIsOpen($port);
+    return proc_get_status($process);
+}
+
+function apiStopServer($process, int $port): ?string {
+    @proc_terminate($process);
+    $status = apiPollServerProcess($process, 5.0);
+    if ($status['running']) {
+        $pid = filter_var($status['pid'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($pid === false) {
+            return "PHP test server on port {$port} remained running and reported an invalid PID.";
+        }
+        @proc_terminate($process, 9);
+        $status = apiPollServerProcess($process, 2.0);
+    }
+    if ($status['running']) {
+        return "PHP test server on port {$port} did not stop after bounded forced termination.";
+    }
     proc_close($process);
-    return $stopped ? null : "PHP test server on port {$port} did not stop within 5 seconds.";
+    return apiPortIsOpen($port) ? "PHP test server port {$port} remained open after its process stopped." : null;
 }
 
 function apiRemoveArtifact(string $path): ?string {
@@ -83,6 +112,8 @@ $userIds = [];
 $sessionFiles = [];
 $failure = null;
 $cleanupFailures = [];
+
+apiAssertShutdownIsBounded();
 
 try {
     $db = getDB();
