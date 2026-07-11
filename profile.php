@@ -6,6 +6,7 @@ require_once __DIR__ . '/lib/auth.php';
 require_once __DIR__ . '/lib/auth_service.php';
 require_once __DIR__ . '/lib/profile_service.php';
 require_once __DIR__ . '/lib/address_service.php';
+require_once __DIR__ . '/lib/order_service.php';
 
 $userId = requireAuthenticatedUser();
 $db = getDB();
@@ -19,7 +20,11 @@ if ((int) $user['profile_completed'] !== 1) {
 }
 
 $locationsPath = __DIR__ . '/assets/data/vn-locations.json';
-$activeTab = ($_GET['tab'] ?? '') === 'addresses' ? 'addresses' : 'profile';
+$requestedTab = (string) ($_GET['tab'] ?? 'profile');
+$activeTab = in_array($requestedTab, ['profile', 'addresses', 'orders'], true) ? $requestedTab : 'profile';
+$ordersResult = $activeTab === 'orders'
+    ? listUserOrders($db, $userId, max(1, (int) ($_GET['page'] ?? 1)), 10)
+    : ['ok' => true, 'orders' => [], 'pagination' => null];
 $result = null;
 $profileValues = [
     'full_name' => (string) $user['full_name'],
@@ -154,6 +159,7 @@ require_once __DIR__ . '/header.php';
     <nav class="nav nav-tabs border-charcoal-10 mb-4" aria-label="Account sections">
       <a class="nav-link rounded-0 <?php echo $activeTab === 'profile' ? 'active' : ''; ?>" href="profile.php?tab=profile">Personal information</a>
       <a class="nav-link rounded-0 <?php echo $activeTab === 'addresses' ? 'active' : ''; ?>" href="profile.php?tab=addresses">Address book</a>
+      <a class="nav-link rounded-0 <?php echo $activeTab === 'orders' ? 'active' : ''; ?>" href="profile.php?tab=orders">Orders</a>
     </nav>
 
     <?php if (isset($_GET['saved']) && $_GET['saved'] === '1'): ?>
@@ -200,7 +206,7 @@ require_once __DIR__ . '/header.php';
           <div class="col-12"><button type="submit" class="btn btn-dark rounded-0 px-4">Save profile</button></div>
         </form>
       </section>
-    <?php else: ?>
+    <?php elseif ($activeTab === 'addresses'): ?>
       <section aria-labelledby="addresses-heading">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
           <h2 id="addresses-heading" class="font-serif fs-3 mb-0">Saved addresses</h2>
@@ -304,6 +310,32 @@ require_once __DIR__ . '/header.php';
             </div>
           </form>
         </div>
+      </section>
+    <?php else: ?>
+      <section aria-labelledby="orders-heading">
+        <h2 id="orders-heading" class="font-serif fs-3 mb-4">Order history</h2>
+        <?php if (!$ordersResult['ok']): ?>
+          <div class="alert alert-danger rounded-0" role="alert"><?php echo htmlspecialchars((string) $ordersResult['error'], ENT_QUOTES, 'UTF-8'); ?></div>
+        <?php elseif ($ordersResult['orders'] === []): ?>
+          <div class="border border-charcoal-10 p-5 text-center"><h3 class="font-serif fs-4">No orders yet</h3><p class="text-charcoal-50">Your completed purchases will appear here.</p><a class="btn btn-dark rounded-0" href="shop.php">Shop now</a></div>
+        <?php else: ?>
+          <div class="d-flex flex-column gap-3">
+            <?php foreach ($ordersResult['orders'] as $order): ?>
+              <article class="border border-charcoal-10 p-4 d-flex flex-column flex-md-row justify-content-between gap-3">
+                <div><h3 class="font-serif fs-5 mb-1"><?php echo htmlspecialchars((string) $order['order_number'], ENT_QUOTES, 'UTF-8'); ?></h3><p class="text-charcoal-50 mb-0"><?php echo htmlspecialchars((string) ($order['placed_at'] ?? ''), ENT_QUOTES, 'UTF-8'); ?> · <?php echo (int) $order['item_count']; ?> item(s)</p></div>
+                <div class="text-md-end"><p class="mb-1"><?php echo htmlspecialchars((string) $order['currency'], ENT_QUOTES, 'UTF-8'); ?> <?php echo number_format((float) $order['total'], 2); ?></p><p class="text-charcoal-50 mb-2"><?php echo htmlspecialchars((string) ($order['payment']['method'] ?? 'Pending'), ENT_QUOTES, 'UTF-8'); ?> · <?php echo htmlspecialchars((string) $order['status'], ENT_QUOTES, 'UTF-8'); ?></p><a href="order-detail.php?order=<?php echo rawurlencode((string) $order['order_number']); ?>">View details</a></div>
+              </article>
+            <?php endforeach; ?>
+          </div>
+          <?php $pagination = $ordersResult['pagination']; if ($pagination !== null && (int) $pagination['total_pages'] > 1): ?>
+            <nav class="mt-4" aria-label="Order history pages"><ul class="pagination justify-content-center">
+              <?php $page = (int) $pagination['page']; $pages = (int) $pagination['total_pages']; ?>
+              <li class="page-item <?php echo $page <= 1 ? 'disabled' : ''; ?>"><a class="page-link" href="profile.php?tab=orders&amp;page=<?php echo max(1, $page - 1); ?>">Previous</a></li>
+              <?php for ($number = 1; $number <= $pages; $number++): ?><li class="page-item <?php echo $number === $page ? 'active' : ''; ?>"><a class="page-link" href="profile.php?tab=orders&amp;page=<?php echo $number; ?>"><?php echo $number; ?></a></li><?php endfor; ?>
+              <li class="page-item <?php echo $page >= $pages ? 'disabled' : ''; ?>"><a class="page-link" href="profile.php?tab=orders&amp;page=<?php echo min($pages, $page + 1); ?>">Next</a></li>
+            </ul></nav>
+          <?php endif; ?>
+        <?php endif; ?>
       </section>
     <?php endif; ?>
   </div>

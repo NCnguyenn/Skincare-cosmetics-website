@@ -11,6 +11,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    if (window.LUMENORA_ORDER_PLACED === true) {
+      localStorage.setItem('glowcare_cart', '[]');
+      localStorage.removeItem('glowcare_applied_promo');
+      document.querySelectorAll('#cartCount, [data-cart-count], .cart-count').forEach(node => { node.textContent = '0'; });
+    }
+
     const config = window.LUMENORA_CHECKOUT || {};
     const form = document.getElementById('checkoutForm');
     if (!form) return;

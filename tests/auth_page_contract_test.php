@@ -54,6 +54,19 @@ assertPageContains($root . '/checkout.php', 'name="cart_payload"');
 assertPageContains($root . '/checkout.php', 'js/checkout.js');
 assertPageContains($root . '/checkout.php', 'assets/data/vn-locations.json');
 assertPageContains($root . '/checkout.php', 'bank_transfer');
+assertPageContains($root . '/order-success.php', 'findUserOrder(');
+assertPageContains($root . '/order-success.php', 'window.LUMENORA_ORDER_PLACED = true');
+assertPageContains($root . '/order-detail.php', 'findUserOrder(');
+assertPageContains($root . '/profile.php', "'orders'");
+assertPageContains($root . '/profile.php', 'listUserOrders(');
+assertPageContains($root . '/profile.php', 'order-detail.php?order=');
+
+foreach (['order-success.php', 'order-detail.php'] as $orderPage) {
+    $orderPageContents = file_get_contents($root . '/' . $orderPage);
+    if ($orderPageContents !== false && preg_match('/\b(?:FROM|JOIN)\s+orders\b/i', $orderPageContents)) {
+        failPageTest("{$orderPage} must use findUserOrder() instead of querying orders directly.");
+    }
+}
 
 $checkoutContents = file_get_contents($root . '/checkout.php');
 foreach ([
