@@ -44,6 +44,8 @@ assertPageContains($root . '/header.php', "redirectTo('profile-setup.php')");
 
 assertPageContains($root . '/checkout-api.php', 'quoteCheckout(');
 assertPageContains($root . '/checkout-api.php', 'verifyCsrfToken(');
+assertPageContains($root . '/js/checkout.js', 'quotedCartSnapshot');
+assertPageContains($root . '/js/checkout.js', 'cartPayload.value = JSON.stringify(quotedCartSnapshot)');
 assertPageContains($root . '/checkout.php', 'requireAuthenticatedUser()');
 assertPageContains($root . '/checkout.php', 'createUserAddress(');
 assertPageContains($root . '/checkout.php', 'placeOrder(');
@@ -64,6 +66,11 @@ foreach ([
     if ($checkoutContents !== false && str_contains($checkoutContents, $forbiddenCheckoutContract)) {
         failPageTest("checkout.php must not contain {$forbiddenCheckoutContract}.");
     }
+}
+
+$checkoutScript = file_get_contents($root . '/js/checkout.js');
+if ($checkoutScript !== false && preg_match('/addEventListener\(\s*[\'\"]submit[\'\"][\s\S]*?readCheckoutCart\(\)/', $checkoutScript)) {
+    failPageTest('checkout.js must not replace the quoted cart snapshot during submit.');
 }
 
 echo "PASS: auth page contract\n";

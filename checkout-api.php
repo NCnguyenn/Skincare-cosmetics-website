@@ -25,13 +25,13 @@ try {
 } catch (JsonException) {
     checkoutJson(['ok' => false, 'code' => 'invalid_json', 'error' => 'The request body must be valid JSON.'], 400);
 }
-if (!is_array($input)) {
+if (!is_array($input) || array_is_list($input)) {
     checkoutJson(['ok' => false, 'code' => 'invalid_json', 'error' => 'The request body must be a JSON object.'], 400);
 }
 
 $userId = currentUserId();
 if ($userId === null) {
-    checkoutJson(['ok' => false, 'code' => 'authentication_required', 'error' => 'Please sign in to continue.'], 401);
+    checkoutJson(['ok' => false, 'code' => 'authentication_required', 'error' => 'Please sign in to continue.'], 403);
 }
 
 try {

@@ -22,6 +22,7 @@
     const placeOrder = document.getElementById('placeOrderButton');
     const errorMessage = document.getElementById('checkoutError');
     let quoteValid = false;
+    let quotedCartSnapshot = null;
     let requestSequence = 0;
 
     const selectedShipping = () => form.querySelector('[name="shipping_code"]:checked')?.value || '';
@@ -32,6 +33,7 @@
     };
     const setQuoting = quoting => {
       quoteValid = false;
+      quotedCartSnapshot = null;
       placeOrder.disabled = true;
       if (quoting) {
         ['summarySubtotal', 'summaryDiscount', 'summaryShipping', 'summaryTax', 'summaryTotal']
@@ -95,7 +97,7 @@
       const sequence = ++requestSequence;
       const cart = readCheckoutCart();
       setQuoting(true);
-      cartPayload.value = JSON.stringify(cart);
+      cartPayload.value = '';
       if (cart.length === 0) {
         summaryList.replaceChildren();
         const empty = document.createElement('p');
@@ -109,7 +111,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            action: 'quote', csrf_token: config.csrfToken, items: readCheckoutCart(),
+            action: 'quote', csrf_token: config.csrfToken, items: cart,
             shipping_code: selectedShipping(), promotion_code: promotionInput.value.trim()
           })
         });
@@ -117,8 +119,9 @@
         if (!response.ok || !body.ok) throw new Error(body.error || 'Checkout could not be updated.');
         if (sequence !== requestSequence) return;
         renderQuote(body);
-        cartPayload.value = JSON.stringify(readCheckoutCart());
-        quoteValid = cartPayload.value !== '[]' && Boolean(form.querySelector('[name="address_id"]:checked'));
+        quotedCartSnapshot = cart;
+        cartPayload.value = JSON.stringify(quotedCartSnapshot);
+        quoteValid = quotedCartSnapshot.length > 0 && Boolean(form.querySelector('[name="address_id"]:checked'));
         placeOrder.disabled = !quoteValid;
       } catch (error) {
         if (sequence !== requestSequence) return;
@@ -137,8 +140,11 @@
         requestQuote();
       }
     });
-    form.addEventListener('submit', () => {
-      cartPayload.value = JSON.stringify(readCheckoutCart());
+    form.addEventListener('submit', event => {
+      if (!quoteValid || quotedCartSnapshot === null) {
+        event.preventDefault();
+        showError('Update checkout before placing your order.');
+      }
     });
 
     const province = document.getElementById('province-code');
