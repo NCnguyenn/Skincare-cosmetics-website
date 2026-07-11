@@ -2,7 +2,7 @@
 
 ## Tổng Quan
 
-Quá trình chuyển đổi từ JSON mock sang cơ sở dữ liệu MySQL thật đã hoàn tất. Lumenora hiện tại hoạt động dựa trên PDO PHP để kết nối với CSDL MySQL 8.4 cục bộ (Laragon). 
+Quá trình chuyển đổi từ JSON mock sang cơ sở dữ liệu MySQL thật đã hoàn tất. Lumenora hiện tại hoạt động dựa trên PDO PHP để kết nối với CSDL MySQL 8.4 cục bộ (Laragon).
 
 Quá trình này giữ nguyên vẹn 100% logic UI và các thành phần giao diện hiện có của Shop, Blog, Wishlist, Cart và Quiz. Mọi thay đổi đều được thực hiện thông qua Data Access Layer (`db.php`) nhằm cô lập backend và frontend.
 
