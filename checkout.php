@@ -23,6 +23,7 @@ $result = null;
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $action = (string) ($_POST['action'] ?? '');
     if (!verifyCsrfToken(isset($_POST['csrf_token']) ? (string) $_POST['csrf_token'] : null)) {
+        http_response_code(403);
         $result = ['ok' => false, 'error' => 'Your session could not be verified. Please refresh and try again.'];
     } elseif ($action === 'create_checkout_address') {
         $result = createUserAddress($db, $userId, $_POST, $locationsPath);
@@ -42,7 +43,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         ], $checkoutToken);
         if ($result['ok']) {
             unset($_SESSION['checkout_token']);
+            $_SESSION['placed_order_number'] = (string) $result['order_number'];
             redirectTo('order-success.php?order=' . rawurlencode((string) $result['order_number']));
+        }
+        if (($result['code'] ?? '') !== 'invalid_checkout_token') {
+            http_response_code(($result['code'] ?? '') === 'order_failed' ? 500 : 422);
         }
     } else {
         $result = ['ok' => false, 'error' => 'The requested checkout action is not valid.'];

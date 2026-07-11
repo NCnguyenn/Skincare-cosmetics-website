@@ -14,6 +14,10 @@ $orderNumber = (string) ($_GET['order'] ?? '');
 $result = preg_match('/^LMN-[0-9]{8}-[A-F0-9]{8}$/', $orderNumber) === 1
     ? findUserOrder($db, $userId, $orderNumber) : ['ok' => false];
 if (!($result['ok'] ?? false)) { http_response_code(404); $order = null; } else { $order = $result['order']; }
+$authorizeCartCleanup = $order !== null
+    && is_string($_SESSION['placed_order_number'] ?? null)
+    && hash_equals($_SESSION['placed_order_number'], (string) $order['order_number']);
+if ($authorizeCartCleanup) unset($_SESSION['placed_order_number']);
 function successEscape(mixed $value): string { return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'); }
 require_once __DIR__ . '/header.php';
 ?>
@@ -24,6 +28,6 @@ require_once __DIR__ . '/header.php';
 <dl class="row mt-4"><dt class="col-sm-4">Order number</dt><dd class="col-sm-8"><?php echo successEscape($order['order_number']); ?></dd><dt class="col-sm-4">Date</dt><dd class="col-sm-8"><?php echo successEscape($order['placed_at']); ?></dd><dt class="col-sm-4">Total</dt><dd class="col-sm-8"><?php echo successEscape($order['currency']); ?> <?php echo number_format((float) $order['totals']['total'], 2); ?></dd><dt class="col-sm-4">Status</dt><dd class="col-sm-8"><?php echo successEscape($order['status']); ?></dd><dt class="col-sm-4">Payment</dt><dd class="col-sm-8"><?php echo successEscape($order['payment']['method'] ?? 'Pending'); ?></dd></dl>
 <?php if ($address !== null): ?><h2 class="font-serif fs-4">Delivery address</h2><address><?php echo successEscape($address['recipient_name']); ?> · <?php echo successEscape($address['phone']); ?><br><?php echo successEscape($address['address_line']); ?>, <?php echo successEscape($address['ward_name']); ?>, <?php echo successEscape($address['district_name']); ?>, <?php echo successEscape($address['province_name']); ?><?php if ($address['postal_code'] !== null): ?> <?php echo successEscape($address['postal_code']); ?><?php endif; ?></address><?php endif; ?>
 <div class="d-flex gap-2"><a class="btn btn-dark" href="order-detail.php?order=<?php echo rawurlencode((string) $order['order_number']); ?>">View order details</a><a class="btn btn-outline-dark" href="shop.php">Continue shopping</a></div></section>
-<script>window.LUMENORA_ORDER_PLACED = true;</script>
+<?php if ($authorizeCartCleanup): ?><script>window.LUMENORA_ORDER_PLACED = true;</script><?php endif; ?>
 <script src="js/checkout.js"></script>
 <?php endif; ?></div></main><?php require_once __DIR__ . '/footer.php'; ?>
