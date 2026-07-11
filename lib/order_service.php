@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 function listUserOrders(PDO $db, int $userId, int $page = 1, int $perPage = 10): array {
+    try {
     $page = max(1, $page);
     $perPage = max(1, min(50, $perPage));
 
@@ -60,9 +61,13 @@ function listUserOrders(PDO $db, int $userId, int $page = 1, int $perPage = 10):
         'total_items' => $total,
         'total_pages' => max(1, (int) ceil($total / $perPage)),
     ]];
+    } catch (Throwable) {
+        return ['ok' => false, 'code' => 'order_query_failed', 'error' => 'Unable to load orders.'];
+    }
 }
 
 function findUserOrder(PDO $db, int $userId, string $orderNumber): array {
+    try {
     $statement = $db->prepare(
         'SELECT o.id, o.order_number, o.status, o.currency, o.subtotal_amount,
                 o.discount_amount, o.shipping_amount, o.tax_rate, o.tax_amount,
@@ -193,4 +198,7 @@ function findUserOrder(PDO $db, int $userId, string $orderNumber): array {
         'payment' => $payment,
         'histories' => $histories,
     ]];
+    } catch (Throwable) {
+        return ['ok' => false, 'code' => 'order_query_failed', 'error' => 'Unable to load orders.'];
+    }
 }

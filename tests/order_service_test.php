@@ -90,6 +90,22 @@ if (!file_exists($service)) {
 }
 require_once $service;
 
+final class ThrowingOrderQueryPDO extends PDO {
+    public function __construct() {}
+
+    public function prepare(string $query, array $options = []): PDOStatement|false {
+        throw new PDOException('SENSITIVE order query database detail');
+    }
+}
+
+$throwingDb = new ThrowingOrderQueryPDO();
+$queryFailure = ['ok' => false, 'code' => 'order_query_failed', 'error' => 'Unable to load orders.'];
+$listFailure = listUserOrders($throwingDb, 123);
+$detailFailure = findUserOrder($throwingDb, 123, 'LMN-SENSITIVE');
+orderQuerySame($queryFailure, $listFailure, 'List database failures must use the generic structured response.');
+orderQuerySame($queryFailure, $detailFailure, 'Detail database failures must use the generic structured response.');
+orderQueryTrue(!str_contains(json_encode([$listFailure, $detailFailure], JSON_THROW_ON_ERROR), 'SENSITIVE'), 'Database failure responses must not leak exception detail.');
+
 $db = getDB();
 $fixture = __DIR__ . '/fixtures/vn-locations.json';
 $userIds = [];
