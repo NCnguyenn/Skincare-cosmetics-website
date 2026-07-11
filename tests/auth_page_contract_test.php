@@ -42,4 +42,28 @@ if (str_contains(file_get_contents($root . '/profile.php'), 'under development')
 assertPageContains($root . '/header.php', 'findUserById(');
 assertPageContains($root . '/header.php', "redirectTo('profile-setup.php')");
 
+assertPageContains($root . '/checkout-api.php', 'quoteCheckout(');
+assertPageContains($root . '/checkout-api.php', 'verifyCsrfToken(');
+assertPageContains($root . '/checkout.php', 'requireAuthenticatedUser()');
+assertPageContains($root . '/checkout.php', 'createUserAddress(');
+assertPageContains($root . '/checkout.php', 'placeOrder(');
+assertPageContains($root . '/checkout.php', 'name="checkout_token"');
+assertPageContains($root . '/checkout.php', 'name="cart_payload"');
+assertPageContains($root . '/checkout.php', 'js/checkout.js');
+assertPageContains($root . '/checkout.php', 'assets/data/vn-locations.json');
+assertPageContains($root . '/checkout.php', 'bank_transfer');
+
+$checkoutContents = file_get_contents($root . '/checkout.php');
+foreach ([
+    'item.price * item.quantity',
+    "window.location.href = 'index.php'",
+    'card_number',
+    'card-number',
+    "document.getElementById('checkoutForm').addEventListener('submit', (e) =>",
+] as $forbiddenCheckoutContract) {
+    if ($checkoutContents !== false && str_contains($checkoutContents, $forbiddenCheckoutContract)) {
+        failPageTest("checkout.php must not contain {$forbiddenCheckoutContract}.");
+    }
+}
+
 echo "PASS: auth page contract\n";
