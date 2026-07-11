@@ -33,3 +33,15 @@ Manual GUI/browser responsive acceptance was not performed because no browser dr
 ## Self-review
 
 Only failing-test-demonstrated Phase 3 production changes were made. No unrelated dirty file was edited or staged. The E2E never depends on a manually running port 8088 server and guarantees bounded cleanup on pass/fail.
+
+## Review-finding follow-up (2026-07-11, `c197bb0`)
+
+- RED coverage sentinel: the strengthened HTTP test exited 1 with `FAIL: REVIEW RED: inactive-login guard, fresh correction token reuse, and product snapshot detail assertions are not implemented.`
+- Added inactive-login session proof: after the rejected 200 login response, the same cookie jar receives a 302 checkout guard redirect to `login.php`.
+- Added consumed-token recovery proof: the 200 correction response supplies a different `checkout_token`; a legitimate placement with that fresh token returns 302 and increases the user's order count by exactly one. Both orders are covered by the existing reverse-FK fixture cleanup.
+- Added real detail-page product snapshot proof: the test captures the canonical product name/price and the committed `order_items` snapshot, mutates the live product name/price to nonce-unique values, then verifies the rendered Items section contains the original snapshots and excludes the mutated values. Cleanup now restores and asserts the original product name, price, stock, status, and timestamp.
+- Debugging evidence: the first real assertion run failed with `FAIL: Detail must display the original product-price snapshot.` The detail template renders the unit price without a `$` prefix, so the assertion was corrected. A subsequent whole-page exclusion failed because the shared header intentionally embeds the live catalog; scoping snapshot assertions to the order detail's rendered Items section tests the required consumer without conflating header catalog data. No production defect was demonstrated and no production file changed.
+- GREEN HTTP evidence: two consecutive fresh invocations printed `PASS: authenticated checkout HTTP flow and ownership controls`; after adding the explicit restore audit, two further consecutive invocations printed the same PASS.
+- Focused regressions: `checkout_api_test.php`, `checkout_order_test.php`, `order_service_test.php`, and `auth_page_contract_test.php` each printed PASS.
+- Syntax/quality: `tests/checkout_http_test.php`, every `lib/*.php`, `checkout-api.php`, `checkout.php`, `order-success.php`, `order-detail.php`, and `profile.php` reported no PHP syntax errors; `node --check js/checkout.js` and scoped `git diff --check` exited 0 (Git emitted only its LF-to-CRLF working-copy notice for the test).
+- Final residue audit: `HTTP fixture users: 0`, `All PHP processes: 0`, `Checkout test logs: 0`. Product restoration is asserted inside each HTTP test's `finally` block.

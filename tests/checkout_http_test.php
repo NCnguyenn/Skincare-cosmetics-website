@@ -88,7 +88,7 @@ function httpCleanup(PDO $db, array $userIds, ?array $product): void {
             "DELETE FROM password_resets WHERE user_id IN ({$marks})", "DELETE FROM users WHERE id IN ({$marks})",
         ] as $sql) $db->prepare($sql)->execute($userIds);
     }
-    if ($product !== null) $db->prepare('UPDATE products SET price=?, stock_quantity=?, status=?, updated_at=? WHERE id=?')->execute([$product['price'], $product['stock_quantity'], $product['status'], $product['updated_at'], $product['id']]);
+    if ($product !== null) $db->prepare('UPDATE products SET name=?, price=?, stock_quantity=?, status=?, updated_at=? WHERE id=?')->execute([$product['name'], $product['price'], $product['stock_quantity'], $product['status'], $product['updated_at'], $product['id']]);
 }
 
 $root = dirname(__DIR__); $php = 'D:\\laragon\\bin\\php\\php-8.3.30-Win32-vs16-x64\\php.exe';
@@ -100,7 +100,7 @@ $userIds = []; $product = null; $sessionBefore = glob($sessionPath . '/sess_*') 
 
 try {
     $db = getDB(); $nonce = bin2hex(random_bytes(8)); $password = 'HttpTestPassword!';
-    $product = $db->query("SELECT id, legacy_id, price, stock_quantity, status, updated_at FROM products ORDER BY id LIMIT 1")->fetch();
+    $product = $db->query("SELECT id, legacy_id, name, price, stock_quantity, status, updated_at FROM products ORDER BY id LIMIT 1")->fetch();
     httpTrue((bool) $product, 'A seeded product is required.'); $product['id'] = (int) $product['id'];
     $db->prepare("UPDATE products SET price='19.99', stock_quantity=20, status='active' WHERE id=?")->execute([$product['id']]);
     $insertUser = $db->prepare("INSERT INTO users(email,password_hash,full_name,phone,date_of_birth,gender,profile_completed,status,terms_accepted_at) VALUES(?,?,?,?,?,?,1,'active',NOW())");
@@ -123,6 +123,9 @@ try {
     httpSame(403,httpPostJson($baseUrl.'/checkout-api.php',['action'=>'quote'],$anonymous)['status'],'Missing authentication must return 403.');
     $inactiveCookies=[]; $inactiveLogin=httpLogin($baseUrl,"checkout-http-{$nonce}-inactive@example.test",$password,$inactiveCookies);
     httpSame(200,$inactiveLogin['status'],'Inactive user login must be rejected without redirect.');
+    $inactiveGuard=httpGet($baseUrl.'/checkout.php',$inactiveCookies);
+    httpSame(302,$inactiveGuard['status'],'Rejected inactive login must not establish checkout access.');
+    httpTrue(str_starts_with($inactiveGuard['location'],'login.php'),'Rejected inactive login must remain unauthenticated.');
 
     $cookiesA=[]; $loginA=httpLogin($baseUrl,"checkout-http-{$nonce}-a@example.test",$password,$cookiesA); httpSame(302,$loginA['status'],'Active user must log in.');
     $checkout=httpGet($baseUrl.'/checkout.php',$cookiesA); httpSame(200,$checkout['status'],'Checkout must load after login.');
@@ -155,9 +158,27 @@ try {
     $countBeforeRetry=countUserOrders($db,$userIds['a']); $retryResponse=httpPostForm($baseUrl.'/checkout.php',$placeForm,$cookiesA);
     httpSame(200,$retryResponse['status'],'Consumed token retry must render a correction instead of redirecting.');
     httpSame($countBeforeRetry,countUserOrders($db,$userIds['a']),'Consumed token cannot create a second order.');
+    $freshToken=httpHidden($retryResponse['body'],'checkout_token');
+    httpTrue($freshToken !== $placeForm['checkout_token'],'Consumed-token correction must issue a fresh checkout token.');
+    $correctedForm=$placeForm; $correctedForm['checkout_token']=$freshToken;
+    $correctedResponse=httpPostForm($baseUrl.'/checkout.php',$correctedForm,$cookiesA);
+    httpSame(302,$correctedResponse['status'],'Fresh correction token must remain usable for a legitimate order.');
+    httpSame($countBeforeRetry+1,countUserOrders($db,$userIds['a']),'Fresh correction token must commit exactly one new order.');
     $profile=httpGet($baseUrl.'/profile.php?tab=orders',$cookiesA); httpSame(200,$profile['status'],'Profile history must load.'); httpTrue(str_contains($profile['body'],$orderNumber),'Profile history must list the order.');
+    $placedSnapshot=$db->prepare('SELECT oi.product_name, oi.unit_price FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE o.order_number=?');
+    $placedSnapshot->execute([$orderNumber]); $placedSnapshot=$placedSnapshot->fetch();
+    httpTrue((bool)$placedSnapshot,'Placed order item snapshot must exist.');
+    httpSame((string)$product['name'],(string)$placedSnapshot['product_name'],'Order item must snapshot the canonical product name.');
+    httpSame(number_format(19.99,2,'.',''),number_format((float)$placedSnapshot['unit_price'],2,'.',''),'Order item must snapshot the canonical product price.');
+    $mutatedName='Mutated Live Product '.$nonce; $mutatedPrice='9876.54';
+    $db->prepare('UPDATE products SET name=?, price=? WHERE id=?')->execute([$mutatedName,$mutatedPrice,$product['id']]);
     $detail=httpGet($baseUrl.'/order-detail.php?order='.rawurlencode($orderNumber),$cookiesA); httpSame(200,$detail['status'],'Owner detail must load.');
     httpTrue(str_contains($detail['body'],'Secondary Snapshot Street'),'Detail must show the address snapshot.');
+    httpTrue((bool)preg_match('/<h2[^>]*>Items<\/h2>(.*?)<\/section>/s',$detail['body'],$detailItems),'Detail must render an items section.');
+    httpTrue(str_contains($detailItems[1],htmlspecialchars((string)$placedSnapshot['product_name'],ENT_QUOTES,'UTF-8')),'Detail items must display the original product-name snapshot.');
+    httpTrue(str_contains($detailItems[1],number_format((float)$placedSnapshot['unit_price'],2)),'Detail items must display the original product-price snapshot.');
+    httpTrue(!str_contains($detailItems[1],$mutatedName),'Detail items must not display the mutated live product name.');
+    httpTrue(!str_contains($detailItems[1],number_format((float)$mutatedPrice,2)),'Detail items must not display the mutated live product price.');
     $db->prepare("UPDATE addresses SET address_line='Mutated Live Address' WHERE id=?")->execute([$secondaryAddress]);
     $detailAfter=httpGet($baseUrl.'/order-detail.php?order='.rawurlencode($orderNumber),$cookiesA);
     httpTrue(str_contains($detailAfter['body'],'Secondary Snapshot Street')&&!str_contains($detailAfter['body'],'Mutated Live Address'),'Order detail must retain immutable address snapshots.');
@@ -176,7 +197,7 @@ try {
 } catch(Throwable $error) { $failure=$error; }
 finally {
     if(is_resource($process)){ $stop=httpStopServer($process,$port); if($stop!==null)$cleanupFailures[]=$stop; }
-    if($db instanceof PDO){ try{ httpCleanup($db,array_values($userIds),$product); }catch(Throwable $e){$cleanupFailures[]='Database cleanup failed: '.$e->getMessage();} }
+    if($db instanceof PDO){ try{ httpCleanup($db,array_values($userIds),$product); if($product!==null){$restored=$db->prepare('SELECT name, price, stock_quantity, status, updated_at FROM products WHERE id=?');$restored->execute([$product['id']]);$restored=$restored->fetch();httpSame((string)$product['name'],(string)$restored['name'],'Cleanup must restore product name.');httpSame(number_format((float)$product['price'],2,'.',''),number_format((float)$restored['price'],2,'.',''),'Cleanup must restore product price.');httpSame((int)$product['stock_quantity'],(int)$restored['stock_quantity'],'Cleanup must restore product stock.');httpSame((string)$product['status'],(string)$restored['status'],'Cleanup must restore product status.');httpSame((string)$product['updated_at'],(string)$restored['updated_at'],'Cleanup must restore product timestamp.');} }catch(Throwable $e){$cleanupFailures[]='Database cleanup failed: '.$e->getMessage();} }
     $sessionAfter=glob($sessionPath.'/sess_*')?:[]; foreach(array_diff($sessionAfter,$sessionBefore) as $file){$remove=httpRemoveArtifact($file);if($remove!==null)$cleanupFailures[]=$remove;}
     $remove=httpRemoveArtifact($log);if($remove!==null)$cleanupFailures[]=$remove;
 }
