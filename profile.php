@@ -221,7 +221,11 @@ require_once __DIR__ . '/header.php';
                 <article class="border border-charcoal-10 p-4 h-100 d-flex flex-column">
                   <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
                     <h3 class="font-serif fs-5 mb-0"><?php echo htmlspecialchars((string) $address['recipient_name'], ENT_QUOTES, 'UTF-8'); ?></h3>
-                    <?php if ($address['is_default']): ?><span class="badge bg-dark rounded-0">Default</span><?php endif; ?>
+                    <?php if ($address['is_default']): ?>
+                      <span class="badge bg-dark rounded-0">Mặc định</span>
+                    <?php else: ?>
+                      <span class="badge bg-secondary rounded-0">Địa chỉ phụ</span>
+                    <?php endif; ?>
                   </div>
                   <p class="mb-2"><?php echo htmlspecialchars((string) $address['phone'], ENT_QUOTES, 'UTF-8'); ?></p>
                   <address class="text-charcoal-50 mb-4">

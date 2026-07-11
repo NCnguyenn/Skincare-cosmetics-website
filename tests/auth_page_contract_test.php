@@ -28,7 +28,11 @@ assertPageContains($root . '/profile-setup.php', 'completeUserProfile(');
 assertPageContains($root . '/profile.php', 'findUserById(');
 assertPageContains($root . '/profile.php', "value=\"update_profile\"");
 assertPageContains($root . '/profile.php', "value=\"create_address\"");
+assertPageContains($root . '/profile.php', "value=\"update_address\"");
+assertPageContains($root . '/profile.php', "value=\"delete_address\"");
 assertPageContains($root . '/profile.php', "value=\"set_default_address\"");
+assertPageContains($root . '/profile.php', 'Mặc định');
+assertPageContains($root . '/profile.php', 'Địa chỉ phụ');
 assertPageContains($root . '/profile.php', 'js/profile-addresses.js');
 assertPageContains($root . '/profile.php', 'readonly');
 if (str_contains(file_get_contents($root . '/profile.php'), 'under development')) {
