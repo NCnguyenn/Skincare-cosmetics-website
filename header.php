@@ -1,9 +1,22 @@
 <?php
 ob_start();
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/lib/auth.php';
+require_once __DIR__ . '/lib/auth_service.php';
+startSecureSession();
+$headerUserId = currentUserId();
 $current_page = basename($_SERVER['PHP_SELF']);
+
+if ($headerUserId !== null) {
+    $headerUser = findUserById(getDB(), $headerUserId);
+    if ($headerUser === null) {
+        logoutUser();
+        redirectTo('login.php');
+    }
+    if ((int) $headerUser['profile_completed'] !== 1 && $current_page !== 'profile-setup.php') {
+        redirectTo('profile-setup.php');
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en" class="no-js">
@@ -94,16 +107,9 @@ $current_page = basename($_SERVER['PHP_SELF']);
               <span id="cartCount" class="position-absolute badge rounded-pill bg-charcoal text-white badge-custom">0</span>
             </a>
             
-            <?php if (isset($_SESSION['user_logged_in']) && $_SESSION['user_logged_in'] === true): ?>
+            <?php if ($headerUserId !== null): ?>
               <a href="profile.php" class="rounded-circle bg-primary-custom bg-opacity-25 border border-primary-custom d-flex align-items-center justify-content-center text-decoration-none text-primary-custom fw-semibold" style="width: 32px; height: 32px; font-size: 13px;" aria-label="View user profile">
-                <?php 
-                  $initials = 'US';
-                  if (isset($_SESSION['user_name'])) {
-                    $words = explode(' ', $_SESSION['user_name']);
-                    $initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
-                  }
-                  echo $initials;
-                ?>
+                ME
               </a>
             <?php else: ?>
               <a href="login.php" class="text-charcoal text-decoration-none d-flex align-items-center justify-content-center" aria-label="Login or register">
@@ -144,9 +150,12 @@ $current_page = basename($_SERVER['PHP_SELF']);
           
           <hr class="border-light-subtle my-2" />
           
-          <?php if (isset($_SESSION['user_logged_in']) && $_SESSION['user_logged_in'] === true): ?>
-            <a href="profile.php" class="fs-5 fw-medium text-dark text-decoration-none">My Profile (<?php echo htmlspecialchars($_SESSION['user_name']); ?>)</a>
-            <a href="login.php?logout=1" class="fs-5 fw-medium text-danger text-decoration-none">Logout</a>
+          <?php if ($headerUserId !== null): ?>
+            <a href="profile.php" class="fs-5 fw-medium text-dark text-decoration-none">My Profile</a>
+            <form action="logout.php" method="POST" class="m-0">
+              <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrfToken()); ?>">
+              <button type="submit" class="btn btn-link p-0 fs-5 fw-medium text-danger text-decoration-none">Logout</button>
+            </form>
           <?php else: ?>
             <a href="login.php" class="fs-5 fw-medium text-secondary text-decoration-none">Login / Register</a>
           <?php endif; ?>

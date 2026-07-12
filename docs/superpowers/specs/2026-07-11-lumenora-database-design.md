@@ -108,7 +108,7 @@ Không cần bảng tác giả vì code hiện tại chỉ hiển thị text `au
 | Bảng | Cột quan trọng | Khóa và quy tắc |
 |---|---|---|
 | `shipping_methods` | `code`, `name`, `fee`, `estimated_days_min`, `estimated_days_max`, `is_active` | UNIQUE `code`. Seed Standard Delivery ($5.99) và Express Delivery ($14.99). |
-| `promotions` | `code`, `discount_type`, `discount_value`, `minimum_order_amount NULL`, `starts_at NULL`, `ends_at NULL`, `usage_limit NULL`, `is_active` | UNIQUE `code`. Seed: `PROMO10`, `FREESHIP`, `WELCOME5`. |
+| `promotions` | `code`, `discount_type`, `discount_value`, `minimum_order_amount NULL`, `starts_at NULL`, `ends_at NULL`, `usage_limit NULL`, `is_active` | UNIQUE `code`. Seed: `GLOW10`, `FREESHIP`, `WELCOME5`. |
 | `orders` | `order_number`, `user_id`, `status`, `shipping_method_id`, `currency CHAR(3)`, `subtotal_amount`, `discount_amount`, `shipping_amount`, `tax_rate`, `tax_amount`, `total_amount`, `placed_at` | UNIQUE `order_number`; FK user/shipping method; index `(user_id, created_at)` và `(status, created_at)`. |
 | `order_shipping_addresses` | `order_id`, `source_address_id NULL`, `recipient_name`, `phone`, `country_code`, `province_name`, `district_name`, `ward_name`, `address_line`, `postal_code NULL` | UNIQUE `order_id`; FK tới order. Đây là snapshot; không đọc lại địa chỉ hiện tại khi hiển thị đơn cũ. |
 | `order_items` | `order_id`, `product_id NULL`, `product_sku`, `product_name`, `image_path`, `unit_price`, `quantity`, `line_total` | FK `order_id`; `product_id` có thể NULL để vẫn giữ lịch sử nếu product bị archive. |

@@ -82,7 +82,7 @@ $customerReviews = [
 $ritualSteps = [
   ['step' => '01', 'name' => 'Cleanse', 'copy' => 'Begin with a soft reset.', 'href' => 'shop.php?type=cleansers'],
   ['step' => '02', 'name' => 'Treat', 'copy' => 'Layer quiet actives with restraint.', 'href' => 'shop.php?type=serums'],
-  ['step' => '03', 'name' => 'Seal', 'copy' => 'Hold moisture with a polished finish.', 'href' => 'shop.php?type=moisturizers'],
+  ['step' => '03', 'name' => 'Moisturize', 'copy' => 'Hold moisture with a polished finish.', 'href' => 'shop.php?type=moisturizers'],
   ['step' => '04', 'name' => 'Protect', 'copy' => 'Finish with light made wearable.', 'href' => 'shop.php?type=sunscreens'],
 ];
 
@@ -216,7 +216,7 @@ function qamQuickViewAttrs(array $product, $price, $description) {
 
   <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
 
-  <section class="qam-objects" aria-labelledby="qam-objects-title">
+  <section class="qam-objects">
     <!-- Summer Sale Banner -->
     <div class="qam-sale-banner reveal">
       <a href="shop.php" class="qam-sale-banner-link">
@@ -231,17 +231,6 @@ function qamQuickViewAttrs(array $product, $price, $description) {
             decoding="async"
           />
         </picture>
-        <div class="qam-sale-banner-overlay">
-          <span class="qam-overlay-kicker">Objects of Light</span>
-          <h2 id="qam-objects-title" class="qam-banner-title">Summer Skin Event.</h2>
-          <p class="qam-banner-sub">Up to <strong>20% Off</strong> on selected summer essentials</p>
-          <div class="qam-banner-tags">
-            <span>SPF 50 &middot; -18%</span>
-            <span>Deep Cleanse &middot; -20%</span>
-            <span>Hydration &middot; -15%</span>
-          </div>
-          <span class="qam-banner-cta">ENTER THE EVENT</span>
-        </div>
       </a>
     </div>
 
@@ -524,6 +513,10 @@ function qamQuickViewAttrs(array $product, $price, $description) {
           </a>
         <?php endforeach; ?>
       </div>
+
+      <a href="quiz.php" class="qam-link-secondary reveal" style="margin-top: 3rem; display: inline-block;">
+        Take the Skin Quiz
+      </a>
     </div>
   </section>
 

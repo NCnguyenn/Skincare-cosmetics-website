@@ -16,26 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     
     if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $dataDir = __DIR__ . '/data';
-        if (!is_dir($dataDir)) {
-            mkdir($dataDir, 0755, true);
-        }
-        
-        $filePath = $dataDir . '/subscribers.json';
-        $subscribers = [];
-        
-        if (file_exists($filePath)) {
-            $json = file_get_contents($filePath);
-            $subscribers = json_decode($json, true);
-            if (!is_array($subscribers)) {
-                $subscribers = [];
-            }
-        }
-        
-        if (!in_array($email, $subscribers)) {
-            $subscribers[] = $email;
-            file_put_contents($filePath, json_encode($subscribers, JSON_PRETTY_PRINT));
-        }
+        require_once __DIR__ . '/db.php';
+        saveSubscriber($email);
         
         $query['subscribed'] = '1';
         $queryString = http_build_query($query);

@@ -22,9 +22,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error_msg = "Invalid email format.";
     } else {
-        $success_msg = "Message sent successfully! Our skincare concierges will respond within 24 hours.";
-        // Reset variables
-        $name = $email = $subject = $message = "";
+        require_once __DIR__ . '/db.php';
+        if (saveContactMessage($name, $email, $subject, $message)) {
+            $success_msg = "Message sent successfully! Our skincare concierges will respond within 24 hours.";
+            // Reset variables
+            $name = $email = $subject = $message = "";
+        } else {
+            $error_msg = "Failed to send message. Please try again later.";
+        }
     }
 }
 
