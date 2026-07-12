@@ -220,11 +220,23 @@ try {
         'Non-cancelled orders must consume promotion usage.'
     );
 
-    quoteTrue(!quoteCheckout($db, [], 'standard', null)['ok'], 'Empty cart must fail.');
+    quoteSame(
+        ['ok' => false, 'code' => 'invalid_cart', 'error' => 'Your cart is empty or too large.'],
+        quoteCheckout($db, [], 'standard', null),
+        'Empty cart failure must be exact and contain no quote data.'
+    );
     quoteTrue(!quoteCheckout($db, [['id' => $legacyId, 'quantity' => 100]], 'standard', null)['ok'], 'Quantity 100 must fail.');
     quoteTrue(!quoteCheckout($db, [['id' => 'missing-product', 'quantity' => 1]], 'standard', null)['ok'], 'Unknown product must fail.');
-    quoteTrue(!quoteCheckout($db, [['id' => $legacyId, 'quantity' => 1]], 'free', null)['ok'], 'Free shipping cannot be selected.');
-    quoteTrue(!quoteCheckout($db, [['id' => $legacyId, 'quantity' => 1]], 'standard', 'MISSING')['ok'], 'Unknown promotion must fail visibly.');
+    quoteSame(
+        ['ok' => false, 'code' => 'invalid_shipping', 'error' => 'Please select an available shipping method.'],
+        quoteCheckout($db, [['id' => $legacyId, 'quantity' => 1]], 'free', null),
+        'Invalid shipping failure must be exact and contain no quote data.'
+    );
+    quoteSame(
+        ['ok' => false, 'code' => 'invalid_promotion', 'error' => 'This promotion code is not valid.'],
+        quoteCheckout($db, [['id' => $legacyId, 'quantity' => 1]], 'standard', 'MISSING'),
+        'Unknown promotion failure must be exact and contain no quote data.'
+    );
 
     $db->exec("UPDATE shipping_methods SET is_active = 0 WHERE code = 'standard'");
     quoteTrue(!quoteCheckout($db, [['id' => $legacyId, 'quantity' => 1]], 'standard', null)['ok'], 'Inactive selected shipping must fail.');

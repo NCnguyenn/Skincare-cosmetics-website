@@ -46,6 +46,11 @@
           .forEach(id => setText(id, 'Loading…'));
       }
     };
+    const invalidateQuote = () => {
+      requestSequence += 1;
+      setQuoting(false);
+      cartPayload.value = '';
+    };
     const showError = message => {
       errorMessage.textContent = message;
       errorMessage.hidden = false;
@@ -140,6 +145,8 @@
       placeOrder.disabled = !quoteValid;
     }));
     applyPromotion?.addEventListener('click', requestQuote);
+    promotionInput?.addEventListener('input', invalidateQuote);
+    promotionInput?.addEventListener('change', invalidateQuote);
     promotionInput?.addEventListener('keydown', event => {
       if (event.key === 'Enter') {
         event.preventDefault();
