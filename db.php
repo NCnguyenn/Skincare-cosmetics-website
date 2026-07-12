@@ -1,44 +1,88 @@
 <?php
 /**
- * GlowCare Database mock file
- * Mimics a database using PHP Arrays
+ * Lumenora Data Layer
+ * PDO-backed replacement for JSON mock data
  */
+require_once __DIR__ . '/config/database.php';
 
-$productsJsonPath = __DIR__ . '/products.json';
-$products = [];
-if (file_exists($productsJsonPath)) {
-    $products = json_decode(file_get_contents($productsJsonPath), true);
-    if (!is_array($products)) {
-        $products = [];
-    }
+// Load all active products from database
+$db = getDB();
+$productStmt = $db->query("
+    SELECT
+        p.id AS db_id,
+        p.legacy_id,
+        p.slug,
+        p.name,
+        p.price,
+        p.skin_type,
+        p.is_best_seller,
+        p.is_new_arrival,
+        p.short_description,
+        p.product_detail,
+        p.benefits,
+        p.how_to_use,
+        p.stock_quantity,
+        p.rating_cached,
+        p.review_count_cached,
+        b.name AS brand_name,
+        pc.name AS category_name,
+        pt.name AS type_name
+    FROM products p
+    JOIN brands b ON p.brand_id = b.id
+    JOIN product_categories pc ON p.category_id = pc.id
+    JOIN product_types pt ON p.product_type_id = pt.id
+    WHERE p.status = 'active'
+    ORDER BY p.id ASC
+");
+$rawProducts = $productStmt->fetchAll();
+
+// Load all product images
+$imageStmt = $db->query("SELECT product_id, image_path, sort_order, is_primary FROM product_images ORDER BY product_id, sort_order");
+$allImages = $imageStmt->fetchAll();
+
+// Group images by product db_id
+$imagesByProduct = [];
+foreach ($allImages as $img) {
+    $imagesByProduct[$img['product_id']][] = $img;
 }
 
-$blogPosts = [
-    [
-        "id" => "b1",
-        "title" => "The Ultimate Layering Guide for Skincare",
-        "summary" => "Discover the exact order you should apply your skincare products to maximize efficacy.",
-        "image" => "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6ece?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "date" => "Oct 12, 2023",
-        "category" => "Routine"
-    ],
-    [
-        "id" => "b2",
-        "title" => "Why Ceramides Are Your Skin Barrier's Best Friend",
-        "summary" => "Everything you need to know about repairing your skin barrier with ceramide-infused products.",
-        "image" => "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "date" => "Oct 05, 2023",
-        "category" => "Ingredients"
-    ],
-    [
-        "id" => "b3",
-        "title" => "Transitioning Your Skincare for Winter",
-        "summary" => "Cold weather demands higher hydration. Here is how to adjust your routine.",
-        "image" => "https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "date" => "Sep 28, 2023",
-        "category" => "Seasonal"
-    ]
-];
+// Build legacy-format product arrays
+$products = [];
+foreach ($rawProducts as $row) {
+    $dbId = $row['db_id'];
+    $images = $imagesByProduct[$dbId] ?? [];
+
+    $primaryImage = '';
+    $gallery = [];
+    foreach ($images as $img) {
+        if ($img['is_primary'] || $img['sort_order'] == 0) {
+            $primaryImage = $img['image_path'];
+        } else {
+            $gallery[] = $img['image_path'];
+        }
+    }
+
+    $products[] = [
+        'id' => $row['legacy_id'],
+        'name' => $row['name'],
+        'price' => (float)$row['price'],
+        'type' => $row['type_name'],
+        'skinType' => $row['skin_type'],
+        'isBestSeller' => (bool)$row['is_best_seller'],
+        'isNewArrival' => (bool)$row['is_new_arrival'],
+        'description' => $row['short_description'],
+        'productDetail' => $row['product_detail'],
+        'benefits' => $row['benefits'],
+        'howToUse' => $row['how_to_use'],
+        'category' => $row['category_name'],
+        'brand' => $row['brand_name'],
+        'rating' => (float)$row['rating_cached'],
+        'reviews' => (int)$row['review_count_cached'],
+        'stock' => (int)$row['stock_quantity'],
+        'image' => $primaryImage,
+        'gallery' => $gallery,
+    ];
+}
 
 /**
  * Pre-computed hash index for O(1) product lookups.
@@ -63,14 +107,14 @@ $allSpecificSkinTypes = array_merge(array_keys($allSpecificSkinTypes), ['Combina
 
 foreach ($products as $p) {
     $id = $p['id'];
-    
+
     // Category indexing
     $cat = $p['category'];
     if (!isset($categoryIndex[$cat])) {
         $categoryIndex[$cat] = [];
     }
     $categoryIndex[$cat][] = $id;
-    
+
     // Type indexing
     $type = $p['type'];
     if (!isset($typeIndex[$type])) {
@@ -85,7 +129,7 @@ foreach ($products as $p) {
             $skinTypeIndex['All Skin Types'] = [];
         }
         $skinTypeIndex['All Skin Types'][] = $id;
-        
+
         foreach ($allSpecificSkinTypes as $st) {
             if (!isset($skinTypeIndex[$st])) {
                 $skinTypeIndex[$st] = [];
@@ -186,15 +230,61 @@ function getNewArrivals($limit = 4) {
 }
 
 /**
- * Gets all blog posts.
- * Time Complexity: O(1) - returns reference to global array.
- * Space Complexity: O(1).
- *
- * @return array List of blog posts
+ * Gets all blog posts from database.
+ * Returns array compatible with legacy format.
  */
 function getBlogPosts() {
-    global $blogPosts;
-    return $blogPosts;
+    $db = getDB();
+    $stmt = $db->query("
+        SELECT bp.id, bp.slug, bp.title, bp.author_name, bp.cover_image_path,
+               bp.content_html, bp.published_at, bp.status,
+               bc.name AS category_name
+        FROM blog_posts bp
+        JOIN blog_categories bc ON bp.category_id = bc.id
+        WHERE bp.status = 'published'
+        ORDER BY bp.published_at DESC
+    ");
+    $posts = $stmt->fetchAll();
+
+    $result = [];
+    foreach ($posts as $post) {
+        // Get related products
+        $relStmt = $db->prepare("SELECT p.legacy_id FROM blog_post_products bpp JOIN products p ON bpp.product_id = p.id WHERE bpp.post_id = ? ORDER BY bpp.sort_order");
+        $relStmt->execute([$post['id']]);
+        $relatedProducts = $relStmt->fetchAll(PDO::FETCH_COLUMN);
+
+        // Get external links
+        $linkStmt = $db->prepare("SELECT label AS text, url FROM blog_post_links WHERE post_id = ? ORDER BY sort_order");
+        $linkStmt->execute([$post['id']]);
+        $links = $linkStmt->fetchAll();
+
+        $result[] = [
+            'id' => $post['slug'],
+            'title' => $post['title'],
+            'author' => $post['author_name'],
+            'date' => $post['published_at'] ? date('M d, Y', strtotime($post['published_at'])) : null,
+            'category' => $post['category_name'],
+            'image' => $post['cover_image_path'],
+            'content' => $post['content_html'],
+            'relatedProducts' => $relatedProducts,
+            'externalLinks' => $links,
+        ];
+    }
+
+    return $result;
+}
+
+/**
+ * Gets a single blog post by slug.
+ */
+function getBlogPostBySlug(string $slug) {
+    $posts = getBlogPosts();
+    foreach ($posts as $post) {
+        if ($post['id'] === $slug) {
+            return $post;
+        }
+    }
+    return null;
 }
 
 /**
@@ -322,4 +412,30 @@ function getRecommendedProducts(array $product, int $limit = 4): array {
     
     return $recommended;
 }
-?>
+
+/**
+ * Saves a newsletter subscriber email to database.
+ * Returns true if saved (new or existing), false on error.
+ */
+function saveSubscriber(string $email): bool {
+    $db = getDB();
+    $stmt = $db->prepare("
+        INSERT INTO newsletter_subscribers (email, status, subscribed_at)
+        VALUES (?, 'active', NOW())
+        ON DUPLICATE KEY UPDATE status = 'active', subscribed_at = IF(status = 'unsubscribed', NOW(), subscribed_at), unsubscribed_at = NULL
+    ");
+    return $stmt->execute([$email]);
+}
+
+/**
+ * Saves a contact message to database.
+ * Returns true on success.
+ */
+function saveContactMessage(string $name, string $email, string $subject, string $message): bool {
+    $db = getDB();
+    $stmt = $db->prepare("
+        INSERT INTO contact_messages (name, email, subject, message, status)
+        VALUES (?, ?, ?, ?, 'new')
+    ");
+    return $stmt->execute([$name, $email, $subject, $message]);
+}

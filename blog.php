@@ -3,8 +3,7 @@ require_once 'db.php';
 require_once 'header.php';
 
 // Load blogs
-$blogsJson = file_get_contents('blogs.json');
-$blogs = json_decode($blogsJson, true);
+$blogs = getBlogPosts();
 
 if (empty($blogs)) {
     echo '<div class="container py-5 text-center"><h2>No articles found.</h2></div>';

@@ -1,97 +1,74 @@
-## Task 3: Build The Editorial Shop Markup
+### Task 3: Owner-Scoped Order Query Service
 
-**Purpose:** Replace the old sidebar + basic grid layout with the magazine reading structure.
+**Files:**
+- Create: `lib/order_service.php`
+- Create: `tests/order_service_test.php`
 
-**File:** `shop.php`
+**Interfaces:**
+- Consumes: committed order fixture created through Task 2 `placeOrder()`.
+- Produces: `listUserOrders()` and `findUserOrder()` from the interface map.
 
-- [ ] Add outer wrapper:
+- [ ] **Step 1: Write failing ownership and snapshot tests**
 
-```html
-<div class="qam-shop" data-shop-magazine>
-```
-
-- [ ] Add breadcrumb above hero:
-
-```text
-Home / Shop
-Home / Shop / Skincare
-```
-
-When a single category is active, show that category in breadcrumb.
-
-- [ ] Add hero section:
-
-```html
-<section class="qam-shop-hero" aria-labelledby="qam-shop-title">
-```
-
-Hero content:
-
-```text
-Kicker: Lumenora / The Full Edit
-H1: The Full Edit
-Lead: Every formula, every texture, arranged like a quiet magazine shelf.
-Metadata: Collection / Full Shelf / {product_count} Products
-Image: images/Editorial/quiet-cover.png
-```
-
-- [ ] Add sticky filter bar after hero:
-
-```html
-<section class="qam-shop-filter-bar" aria-label="Shop filters">
-```
-
-Desktop controls:
-
-```text
-Category tabs: All, Skincare, Bodycare, Suncare
-Sort select: Best Sellers, Price Low, Price High, New Arrivals, Top Rated
-Filters button: opens drawer
-```
-
-Mobile controls:
-
-```text
-Category tabs horizontal scroll
-Sort button or select
-Filter button opens bottom sheet
-```
-
-- [ ] Add active filter tags below sticky bar:
-
-```text
-Category: Skincare
-Formula: Toners
-Under: $50
-Search: toner
-```
-
-Each tag links to the same Shop URL with that filter removed.
-
-- [ ] Render chapters:
+Create one order for user A and another user B. Assert:
 
 ```php
-foreach ($chapteredProducts as $chapterName => $chapterProducts) {
-    // render divider, grid, cards
-}
+$list = listUserOrders($db, $userA, 1, 10);
+orderQueryTrue($list['ok'], 'Order list must load.');
+orderQuerySame(1, $list['pagination']['page'], 'Page must normalize to one.');
+orderQueryTrue(in_array($orderA['order_number'], array_column($list['orders'], 'order_number'), true), 'Owner order must be listed.');
+orderQueryTrue(!in_array($orderB['order_number'], array_column($list['orders'], 'order_number'), true), 'Other user order must not leak.');
+
+$detail = findUserOrder($db, $userA, $orderA['order_number']);
+orderQueryTrue($detail['ok'], 'Owner detail must load.');
+orderQuerySame($snapshotName, $detail['order']['shipping_address']['recipient_name'], 'Detail must use snapshot.');
+orderQuerySame('not_found', findUserOrder($db, $userA, $orderB['order_number'])['code'], 'Cross-user detail must look missing.');
 ```
 
-Each chapter has:
+Also assert page size clamps to 1–50, invalid page becomes 1, count/page totals are correct, order list is `placed_at DESC, id DESC`, and detail includes item snapshots, shipping method, one payment, chronological histories, totals, promotion, and address snapshot.
 
-```text
-Kicker: Chapter 01 / Skincare
-Heading: Skincare
-Copy: Where gentle precision meets daily ritual.
-Count: {n} formulas
+- [ ] **Step 2: Run and verify RED**
+
+```powershell
+& 'D:\laragon\bin\php\php-8.3.30-Win32-vs16-x64\php.exe' tests\order_service_test.php
 ```
 
-- [ ] Empty state:
+Expected: `FAIL: Expected order service.`
 
-```text
-No formulas matched this edit.
-Try clearing one filter or returning to The Full Edit.
+- [ ] **Step 3: Implement the paginated list**
+
+Use a user-scoped count query and a data query with bound integer `LIMIT`/`OFFSET`. Return:
+
+```php
+return ['ok' => true, 'orders' => $orders, 'pagination' => [
+    'page' => $page,
+    'per_page' => $perPage,
+    'total_items' => $total,
+    'total_pages' => max(1, (int) ceil($total / $perPage)),
+]];
 ```
 
-CTA: `Reset Filters`
+Each row includes order number, placed date, status, currency, total, shipping method code/name, payment method/status, and item count. Never query an order without `WHERE o.user_id = ?`.
+
+- [ ] **Step 4: Implement owner-only detail hydration**
+
+First select the order using `WHERE o.order_number = ? AND o.user_id = ? LIMIT 1`. If absent, return `['ok' => false, 'code' => 'not_found', 'error' => 'Order not found.']`. Then fetch `order_items`, the single `order_shipping_addresses` row, the newest payment, and histories ordered `created_at ASC, id ASC`; attach them beneath `order`.
+
+- [ ] **Step 5: Run service tests and lint**
+
+```powershell
+& 'D:\laragon\bin\php\php-8.3.30-Win32-vs16-x64\php.exe' tests\order_service_test.php
+& 'D:\laragon\bin\php\php-8.3.30-Win32-vs16-x64\php.exe' -l lib\order_service.php
+```
+
+Expected: ownership/snapshot suite PASS and lint clean.
+
+- [ ] **Step 6: Commit Task 3 only**
+
+```powershell
+git add -- lib/order_service.php tests/order_service_test.php
+git diff --cached --check
+git commit -m "feat: add owner-scoped order queries"
+```
 
 ---

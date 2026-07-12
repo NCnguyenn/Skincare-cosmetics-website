@@ -4,18 +4,8 @@ require_once 'db.php';
 // Get blog ID from URL
 $blogId = isset($_GET['id']) ? $_GET['id'] : '';
 
-// Load blogs
-$blogsJson = file_get_contents('blogs.json');
-$blogs = json_decode($blogsJson, true);
-
-// Find the specific blog
-$currentBlog = null;
-foreach ($blogs as $blog) {
-    if ($blog['id'] === $blogId) {
-        $currentBlog = $blog;
-        break;
-    }
-}
+// Load blog
+$currentBlog = getBlogPostBySlug($blogId);
 
 if (!$currentBlog) {
     // Redirect to blog if not found
