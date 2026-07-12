@@ -97,72 +97,90 @@ function checkoutEscape(mixed $value): string { return htmlspecialchars((string)
 
 require_once __DIR__ . '/header.php';
 ?>
-<main class="bg-background" style="min-height:100vh">
-  <div class="container py-5 mt-lg-5">
-    <h1 class="font-serif fs-2 text-charcoal mb-4 text-center">Checkout</h1>
+<main class="checkout-page bg-background" style="min-height:100vh">
+  <div class="checkout-container container py-4 py-md-5 mt-lg-4">
+    <h1 class="font-serif fs-2 text-charcoal mb-3 mb-md-4 text-center">Checkout</h1>
     <?php if ($result !== null && !$result['ok']): ?>
       <div class="alert alert-danger" role="alert"><?php echo checkoutEscape($result['error'] ?? 'Checkout could not be completed.'); ?></div>
     <?php endif; ?>
 
     <?php if ($addresses === []): ?>
-      <section class="border border-charcoal-10 p-4 mb-4">
+      <section class="border border-charcoal-10 p-3 p-md-4 mb-4">
         <h2 class="font-serif fs-4">Add your delivery address</h2>
         <form method="post" class="row g-3" data-location-form>
           <input type="hidden" name="action" value="create_checkout_address">
           <input type="hidden" name="csrf_token" value="<?php echo checkoutEscape($csrf); ?>">
-          <div class="col-md-6"><label class="form-label" for="recipient-name">Recipient</label><input class="form-control" id="recipient-name" name="recipient_name" required maxlength="120"></div>
-          <div class="col-md-6"><label class="form-label" for="phone">Phone</label><input class="form-control" id="phone" name="phone" required maxlength="30"></div>
-          <div class="col-md-4"><label class="form-label" for="province-code">Province / City</label><select class="form-select" id="province-code" name="province_code" required><option value="">Choose Province/City</option></select></div>
-          <div class="col-md-4"><label class="form-label" for="district-code">District</label><select class="form-select" id="district-code" name="district_code" required disabled><option value="">Choose District</option></select></div>
-          <div class="col-md-4"><label class="form-label" for="ward-code">Ward / Commune</label><select class="form-select" id="ward-code" name="ward_code" required disabled><option value="">Choose Ward/Commune</option></select></div>
-          <div class="col-md-9"><label class="form-label" for="address-line">Street address</label><input class="form-control" id="address-line" name="address_line" required maxlength="255"></div>
-          <div class="col-md-3"><label class="form-label" for="postal-code">Postal code</label><input class="form-control" id="postal-code" name="postal_code" maxlength="20"></div>
-          <div class="col-12"><p data-location-error hidden class="text-danger">Unable to load Vietnam address data.</p><button class="btn btn-dark" type="submit">Save address</button></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="recipient-name">Recipient</label><input class="form-control" id="recipient-name" name="recipient_name" required maxlength="120"></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="phone">Phone</label><input class="form-control" id="phone" name="phone" required maxlength="30"></div>
+          <div class="col-12 col-md-4"><label class="form-label" for="province-code">Province / City</label><select class="form-select" id="province-code" name="province_code" required><option value="">Choose Province/City</option></select></div>
+          <div class="col-12 col-md-4"><label class="form-label" for="district-code">District</label><select class="form-select" id="district-code" name="district_code" required disabled><option value="">Choose District</option></select></div>
+          <div class="col-12 col-md-4"><label class="form-label" for="ward-code">Ward / Commune</label><select class="form-select" id="ward-code" name="ward_code" required disabled><option value="">Choose Ward/Commune</option></select></div>
+          <div class="col-12 col-md-9"><label class="form-label" for="address-line">Street address</label><input class="form-control" id="address-line" name="address_line" required maxlength="255"></div>
+          <div class="col-12 col-md-3"><label class="form-label" for="postal-code">Postal code</label><input class="form-control" id="postal-code" name="postal_code" maxlength="20"></div>
+          <div class="col-12"><p data-location-error hidden class="text-danger">Unable to load Vietnam address data.</p><button class="btn btn-dark w-100 w-md-auto" type="submit">Save address</button></div>
         </form>
       </section>
     <?php endif; ?>
 
-    <form id="checkoutForm" method="post" class="row g-4">
+    <form id="checkoutForm" method="post" class="row g-3 g-lg-4">
       <input type="hidden" name="action" value="place_order">
       <input type="hidden" name="csrf_token" value="<?php echo checkoutEscape($csrf); ?>">
       <input type="hidden" name="checkout_token" value="<?php echo checkoutEscape($checkoutToken); ?>">
       <input type="hidden" name="cart_payload" id="cartPayload" value="[]">
-      <div class="col-lg-8 d-flex flex-column gap-4">
-        <section class="border border-charcoal-10 p-4">
-          <div class="d-flex justify-content-between"><h2 class="font-serif fs-4">Delivery address</h2><a href="profile.php?tab=addresses">Manage / add addresses</a></div>
-          <?php if ($addresses === []): ?><p class="text-muted mb-0">Save your first address above to continue.</p><?php endif; ?>
+      <div class="checkout-main-col col-12 col-lg-8 d-flex flex-column gap-3 gap-md-4">
+        <section class="border border-charcoal-10 p-3 p-md-4">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 align-items-sm-center">
+            <h2 class="font-serif fs-4 mb-0">Delivery address</h2>
+            <a href="profile.php?tab=addresses">Manage / add addresses</a>
+          </div>
+          <?php if ($addresses === []): ?><p class="text-muted mb-0 mt-2">Save your first address above to continue.</p><?php endif; ?>
           <?php foreach ($addresses as $address): ?>
-            <label class="d-block border p-3 mt-2">
+            <label class="checkout-choice d-block border p-3 mt-2">
               <input type="radio" name="address_id" value="<?php echo (int) $address['id']; ?>" <?php echo (int) $address['id'] === $selectedAddressId ? 'checked' : ''; ?> required>
-              <strong><?php echo checkoutEscape($address['recipient_name']); ?></strong> · <?php echo checkoutEscape($address['phone']); ?><br>
-              <?php echo checkoutEscape($address['address_line']); ?>, <?php echo checkoutEscape($address['ward_name']); ?>, <?php echo checkoutEscape($address['district_name']); ?>, <?php echo checkoutEscape($address['province_name']); ?>
-              <?php if ((int) $address['is_default'] === 1): ?><span class="badge text-bg-dark">Default</span><?php endif; ?>
+              <span>
+                <strong><?php echo checkoutEscape($address['recipient_name']); ?></strong> · <?php echo checkoutEscape($address['phone']); ?><br>
+                <?php echo checkoutEscape($address['address_line']); ?>, <?php echo checkoutEscape($address['ward_name']); ?>, <?php echo checkoutEscape($address['district_name']); ?>, <?php echo checkoutEscape($address['province_name']); ?>
+                <?php if ((int) $address['is_default'] === 1): ?><span class="badge text-bg-dark">Default</span><?php endif; ?>
+              </span>
             </label>
           <?php endforeach; ?>
         </section>
-        <section class="border border-charcoal-10 p-4">
+        <section class="border border-charcoal-10 p-3 p-md-4">
           <h2 class="font-serif fs-4">Shipping</h2>
           <?php foreach ($shippingMethods as $index => $method): ?>
-            <label class="d-flex justify-content-between border p-3 mt-2">
-              <span><input type="radio" name="shipping_code" value="<?php echo checkoutEscape($method['code']); ?>" <?php echo $index === 0 ? 'checked' : ''; ?> required> <?php echo checkoutEscape($method['name']); ?> (<?php echo (int) $method['estimated_days_min']; ?>–<?php echo (int) $method['estimated_days_max']; ?> days)</span>
-              <span data-shipping-fee="<?php echo checkoutEscape($method['code']); ?>">Loading…</span>
+            <label class="checkout-choice border p-3 mt-2">
+              <input type="radio" name="shipping_code" value="<?php echo checkoutEscape($method['code']); ?>" <?php echo $index === 0 ? 'checked' : ''; ?> required>
+              <span><?php echo checkoutEscape($method['name']); ?> (<?php echo (int) $method['estimated_days_min']; ?>–<?php echo (int) $method['estimated_days_max']; ?> days)</span>
+              <span class="checkout-choice-meta" data-shipping-fee="<?php echo checkoutEscape($method['code']); ?>">Loading…</span>
             </label>
           <?php endforeach; ?>
         </section>
-        <section class="border border-charcoal-10 p-4">
+        <section class="border border-charcoal-10 p-3 p-md-4">
           <h2 class="font-serif fs-4">Payment</h2>
-          <label class="d-block border p-3"><input type="radio" name="payment_method" value="cod" checked required> Cash on delivery</label>
-          <label class="d-block border p-3 mt-2"><input type="radio" name="payment_method" value="bank_transfer" required> Bank transfer</label>
+          <label class="checkout-choice d-block border p-3"><input type="radio" name="payment_method" value="cod" checked required> <span>Cash on delivery</span></label>
+          <label class="checkout-choice d-block border p-3 mt-2"><input type="radio" name="payment_method" value="bank_transfer" required> <span>Bank transfer</span></label>
         </section>
       </div>
-      <aside class="col-lg-4"><div class="bg-dark text-white p-4 sticky-top" style="top:100px">
-        <h2 class="font-serif fs-4">Your order</h2>
-        <div id="checkoutSummaryList" class="d-flex flex-column gap-3 my-3"><p>Loading secure prices…</p></div>
-        <label for="promotionCode" class="form-label">Promotion code</label><div class="input-group mb-3"><input id="promotionCode" name="promotion_code" class="form-control" autocomplete="off"><button id="applyPromotion" class="btn btn-outline-light" type="button">Apply</button></div>
-        <p id="checkoutError" class="text-warning" role="alert" hidden></p>
-        <dl><div class="d-flex justify-content-between"><dt>Subtotal</dt><dd id="summarySubtotal">Loading…</dd></div><div class="d-flex justify-content-between"><dt>Discount</dt><dd id="summaryDiscount">Loading…</dd></div><div class="d-flex justify-content-between"><dt>Shipping</dt><dd id="summaryShipping">Loading…</dd></div><div class="d-flex justify-content-between"><dt>Tax</dt><dd id="summaryTax">Loading…</dd></div><div class="d-flex justify-content-between fs-4"><dt>Total</dt><dd id="summaryTotal">Loading…</dd></div></dl>
-        <button id="placeOrderButton" class="btn btn-light w-100" type="submit" disabled>Place order</button>
-      </div></aside>
+      <aside class="checkout-summary-col col-12 col-lg-4">
+        <div class="checkout-order-summary bg-dark text-white p-3 p-md-4 sticky-top">
+          <h2 class="font-serif fs-4">Your order</h2>
+          <div id="checkoutSummaryList" class="d-flex flex-column gap-3 my-3"><p class="mb-0">Loading secure prices…</p></div>
+          <label for="promotionCode" class="form-label">Promotion code</label>
+          <div class="input-group mb-3">
+            <input id="promotionCode" name="promotion_code" class="form-control" autocomplete="off">
+            <button id="applyPromotion" class="btn btn-outline-light" type="button">Apply</button>
+          </div>
+          <p id="checkoutError" class="text-warning" role="alert" hidden></p>
+          <dl class="mb-3">
+            <div class="d-flex justify-content-between gap-2"><dt>Subtotal</dt><dd id="summarySubtotal" class="mb-0">Loading…</dd></div>
+            <div class="d-flex justify-content-between gap-2"><dt>Discount</dt><dd id="summaryDiscount" class="mb-0">Loading…</dd></div>
+            <div class="d-flex justify-content-between gap-2"><dt>Shipping</dt><dd id="summaryShipping" class="mb-0">Loading…</dd></div>
+            <div class="d-flex justify-content-between gap-2"><dt>Tax</dt><dd id="summaryTax" class="mb-0">Loading…</dd></div>
+            <div class="d-flex justify-content-between gap-2 fs-4"><dt>Total</dt><dd id="summaryTotal" class="mb-0">Loading…</dd></div>
+          </dl>
+          <button id="placeOrderButton" class="btn btn-light w-100" type="submit" disabled>Place order</button>
+        </div>
+      </aside>
     </form>
   </div>
 </main>

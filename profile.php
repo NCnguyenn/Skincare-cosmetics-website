@@ -168,44 +168,43 @@ $avatarUrl = resolveUserAvatarUrl($userId, avatarUploadDirectory(__DIR__));
 require_once __DIR__ . '/header.php';
 ?>
 
-<main class="bg-background min-vh-100 pb-5">
+<main class="profile-page bg-background min-vh-100 pb-4 pb-md-5">
   <!-- Profile Banner -->
-  <div class="w-100 position-relative" style="height: 250px; background: url('images/profile_banner.png') center/cover no-repeat;">
-    <div class="position-absolute w-100 h-100 bg-dark opacity-25"></div>
+  <div class="profile-banner w-100 position-relative" style="background: url('images/profile_banner.png') center/cover no-repeat;">
+    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25"></div>
   </div>
 
-  <div class="container position-relative" style="max-width: 1040px; margin-top: -60px;">
+  <div class="profile-shell container position-relative">
     <!-- Avatar & Info -->
-    <div class="d-flex flex-column flex-md-row align-items-center align-items-md-end gap-4 mb-5">
+    <div class="profile-header d-flex flex-column flex-md-row align-items-center align-items-md-end gap-3 gap-md-4 mb-4 mb-md-5">
       <div class="position-relative">
-        <div class="rounded-circle overflow-hidden border border-4 border-white shadow bg-white" style="width: 120px; height: 120px;">
-          <img src="<?php echo htmlspecialchars($avatarUrl); ?>" alt="Avatar" class="w-100 h-100" style="object-fit: cover;">
+        <div class="profile-avatar rounded-circle overflow-hidden border border-4 border-white shadow bg-white">
+          <img src="<?php echo htmlspecialchars($avatarUrl); ?>" alt="Avatar" width="120" height="120">
         </div>
       </div>
-      <div class="text-center text-md-start flex-grow-1">
-        <h1 class="font-serif fs-2 text-charcoal mb-1 fw-bold"><?php echo htmlspecialchars((string) $user['full_name'], ENT_QUOTES, 'UTF-8'); ?></h1>
-        <p class="text-charcoal-50 mb-0 fs-6"><?php echo htmlspecialchars((string) $user['email'], ENT_QUOTES, 'UTF-8'); ?></p>
+      <div class="profile-identity text-center text-md-start flex-grow-1 min-w-0 w-100">
+        <h1 class="font-serif text-charcoal mb-1 fw-bold"><?php echo htmlspecialchars((string) $user['full_name'], ENT_QUOTES, 'UTF-8'); ?></h1>
+        <p class="text-charcoal-50 mb-0"><?php echo htmlspecialchars((string) $user['email'], ENT_QUOTES, 'UTF-8'); ?></p>
       </div>
-      <div>
+      <div class="w-100 w-md-auto">
         <form action="logout.php" method="POST" class="mb-0">
           <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>">
-          <button type="submit" class="btn btn-dark rounded-3 px-4 py-2 fw-medium shadow-sm transition-all">Sign Out</button>
+          <button type="submit" class="btn btn-dark rounded-3 px-4 py-2 fw-medium shadow-sm w-100 w-md-auto">Sign Out</button>
         </form>
       </div>
     </div>
 
     <!-- Main Layout: Sidebar & Content -->
-    <div class="row g-4 mt-2">
+    <div class="row g-3 g-lg-4 mt-1">
       <div class="col-12 col-lg-3">
-        <!-- Vertical Tabs -->
-        <nav class="nav nav-pills flex-column gap-2 mb-4" aria-label="Account sections">
-          <a class="nav-link rounded-3 px-4 py-3 fw-medium <?php echo $activeTab === 'profile' ? 'active bg-dark text-white shadow-sm' : 'text-charcoal bg-white border border-charcoal-10'; ?>" href="profile.php?tab=profile">Personal info</a>
-          <a class="nav-link rounded-3 px-4 py-3 fw-medium <?php echo $activeTab === 'addresses' ? 'active bg-dark text-white shadow-sm' : 'text-charcoal bg-white border border-charcoal-10'; ?>" href="profile.php?tab=addresses">Addresses</a>
-          <a class="nav-link rounded-3 px-4 py-3 fw-medium <?php echo $activeTab === 'orders' ? 'active bg-dark text-white shadow-sm' : 'text-charcoal bg-white border border-charcoal-10'; ?>" href="profile.php?tab=orders">Orders</a>
+        <nav class="profile-tabs nav nav-pills flex-column gap-2 mb-3 mb-lg-4" aria-label="Account sections">
+          <a class="nav-link rounded-3 px-3 px-md-4 py-2 py-md-3 fw-medium <?php echo $activeTab === 'profile' ? 'active bg-dark text-white shadow-sm' : 'text-charcoal bg-white border border-charcoal-10'; ?>" href="profile.php?tab=profile">Personal info</a>
+          <a class="nav-link rounded-3 px-3 px-md-4 py-2 py-md-3 fw-medium <?php echo $activeTab === 'addresses' ? 'active bg-dark text-white shadow-sm' : 'text-charcoal bg-white border border-charcoal-10'; ?>" href="profile.php?tab=addresses">Addresses</a>
+          <a class="nav-link rounded-3 px-3 px-md-4 py-2 py-md-3 fw-medium <?php echo $activeTab === 'orders' ? 'active bg-dark text-white shadow-sm' : 'text-charcoal bg-white border border-charcoal-10'; ?>" href="profile.php?tab=orders">Orders</a>
         </nav>
       </div>
-      
-      <div class="col-12 col-lg-9">
+
+      <div class="col-12 col-lg-9 min-w-0">
 
     <?php if (isset($_GET['saved']) && $_GET['saved'] === '1'): ?>
       <div class="alert alert-success rounded-0" role="status">Your changes have been saved.</div>
@@ -223,9 +222,9 @@ require_once __DIR__ . '/header.php';
     <?php endif; ?>
 
     <?php if ($activeTab === 'profile'): ?>
-      <section class="bg-white rounded-4 shadow-sm border border-charcoal-10 p-4 p-md-5" aria-labelledby="personal-heading">
-        <h2 id="personal-heading" class="font-serif fs-3 mb-4 fw-semibold">Personal information</h2>
-        <form action="profile.php?tab=profile" method="POST" enctype="multipart/form-data" class="row g-4">
+      <section class="profile-panel bg-white rounded-4 shadow-sm border border-charcoal-10 p-3 p-sm-4 p-md-5" aria-labelledby="personal-heading">
+        <h2 id="personal-heading" class="font-serif fs-3 mb-3 mb-md-4 fw-semibold">Personal information</h2>
+        <form action="profile.php?tab=profile" method="POST" enctype="multipart/form-data" class="row g-3 g-md-4">
           <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>">
           <input type="hidden" name="action" value="update_profile">
           <div class="col-12">
@@ -258,7 +257,7 @@ require_once __DIR__ . '/header.php';
               <?php endforeach; ?>
             </select>
           </div>
-          <div class="col-12 mt-4"><button type="submit" class="btn btn-dark rounded-3 px-5 py-2 fw-medium shadow-sm">Save profile</button></div>
+          <div class="col-12 mt-2 mt-md-3"><button type="submit" class="btn btn-dark rounded-3 px-4 px-md-5 py-2 fw-medium shadow-sm">Save profile</button></div>
         </form>
       </section>
     <?php elseif ($activeTab === 'addresses'): ?>
@@ -295,17 +294,17 @@ require_once __DIR__ . '/header.php';
                     <?php echo htmlspecialchars((string) $address['province_name'], ENT_QUOTES, 'UTF-8'); ?>
                     <?php if ((string) ($address['postal_code'] ?? '') !== ''): ?><br><?php echo htmlspecialchars((string) $address['postal_code'], ENT_QUOTES, 'UTF-8'); ?><?php endif; ?>
                   </address>
-                  <div class="d-flex flex-wrap gap-2 mt-auto">
+                  <div class="address-actions d-flex flex-wrap gap-2 mt-auto">
                     <a href="profile.php?tab=addresses&amp;edit=<?php echo (int) $address['id']; ?>#address-form" class="btn btn-sm btn-outline-dark rounded-3 px-3">Edit</a>
                     <?php if (!$address['is_default']): ?>
-                      <form action="profile.php?tab=addresses" method="POST">
+                      <form action="profile.php?tab=addresses" method="POST" class="d-inline">
                         <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>">
                         <input type="hidden" name="action" value="set_default_address">
                         <input type="hidden" name="address_id" value="<?php echo htmlspecialchars((string) $address['id'], ENT_QUOTES, 'UTF-8'); ?>">
                         <button type="submit" class="btn btn-sm btn-outline-dark rounded-3 px-3">Make default</button>
                       </form>
                     <?php endif; ?>
-                    <form action="profile.php?tab=addresses" method="POST">
+                    <form action="profile.php?tab=addresses" method="POST" class="d-inline">
                       <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8'); ?>">
                       <input type="hidden" name="action" value="delete_address">
                       <input type="hidden" name="address_id" value="<?php echo htmlspecialchars((string) $address['id'], ENT_QUOTES, 'UTF-8'); ?>">
@@ -336,15 +335,15 @@ require_once __DIR__ . '/header.php';
               <label for="address-phone" class="form-label fw-semibold">Phone</label>
               <input id="address-phone" name="phone" type="tel" maxlength="30" class="form-control rounded-0" value="<?php echo htmlspecialchars($addressValues['phone'], ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-sm-6 col-lg-4">
               <label for="province-code" class="form-label fw-semibold">Province / City</label>
               <select id="province-code" name="province_code" class="form-select rounded-0" data-location-select required><option value="">Choose Province/City</option></select>
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-sm-6 col-lg-4">
               <label for="district-code" class="form-label fw-semibold">District</label>
               <select id="district-code" name="district_code" class="form-select rounded-0" data-location-select required><option value="">Choose District</option></select>
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-sm-6 col-lg-4">
               <label for="ward-code" class="form-label fw-semibold">Ward / Commune</label>
               <select id="ward-code" name="ward_code" class="form-select rounded-0" data-location-select required><option value="">Choose Ward/Commune</option></select>
             </div>

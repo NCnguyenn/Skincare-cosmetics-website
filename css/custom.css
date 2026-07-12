@@ -8040,3 +8040,741 @@ body.qam-qv-open {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   RESPONSIVE POLISH — Mobile-first stability (2026)
+   Breakpoints aligned to:
+   - Mobile:  < 640px
+   - Tablet:  640px – 1024px
+   - Desktop: > 1024px
+   Complements existing Bootstrap 5 + qam-* rules without breaking layout.
+   ========================================================================== */
+
+/* Global: prevent horizontal scroll from editorial grids / sticky panels */
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+/* Bootstrap-adjacent helpers used by auth/profile/checkout */
+.min-w-0 {
+  min-width: 0 !important;
+}
+
+@media (min-width: 768px) {
+  .w-md-auto {
+    width: auto !important;
+  }
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Touch-friendly controls sitewide */
+button,
+.btn,
+.qam-link-primary,
+.qam-link-secondary,
+.qam-btn,
+.nav-link {
+  min-height: 44px;
+}
+
+/* Form controls: avoid iOS zoom + cramped inputs */
+.form-control,
+.form-select {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+@media (min-width: 640px) {
+  .form-control,
+  .form-select {
+    font-size: inherit;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   AUTH (Login / Register / Profile setup)
+   -------------------------------------------------------------------------- */
+.auth-page {
+  width: 100%;
+  max-width: 100%;
+}
+
+.auth-page .auth-form-shell {
+  width: 100%;
+  max-width: min(480px, 100%);
+}
+
+.auth-page .auth-form-card {
+  width: 100%;
+}
+
+.auth-page-login .auth-split-visual {
+  min-height: 100%;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+@media (max-width: 1023.98px) {
+  .auth-page-login {
+    min-height: auto;
+  }
+
+  .auth-page-login .auth-form-column {
+    padding-block: 2.5rem !important;
+    padding-inline: 1.25rem !important;
+  }
+
+  .auth-page-login .auth-form-shell {
+    max-width: min(440px, 100%);
+  }
+
+  .auth-page-login .auth-form-card {
+    padding: 1.5rem !important;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .auth-page-login .auth-brand-mobile {
+    font-size: clamp(1.75rem, 8vw, 2.25rem) !important;
+    letter-spacing: 0.12em;
+  }
+
+  .auth-page-login .auth-form-column {
+    padding-block: 1.75rem !important;
+    padding-inline: 1rem !important;
+    min-height: auto !important;
+  }
+
+  .auth-page-login .auth-form-card {
+    padding: 1.25rem !important;
+    border-radius: 1rem !important;
+  }
+
+  .auth-page-login h1.font-serif {
+    font-size: clamp(1.5rem, 6vw, 1.85rem) !important;
+  }
+
+  .auth-page-register {
+    padding-inline: 1rem !important;
+    padding-block: 2rem !important;
+    min-height: auto !important;
+  }
+
+  .auth-page-register .auth-form-shell {
+    padding: 1.25rem !important;
+  }
+
+  .auth-page-register .btn-premium,
+  .auth-page-login .btn {
+    min-height: 48px;
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PROFILE
+   -------------------------------------------------------------------------- */
+.profile-page .profile-banner {
+  height: clamp(140px, 28vw, 250px);
+  background-size: cover;
+  background-position: center;
+}
+
+.profile-page .profile-shell {
+  max-width: 1040px;
+  margin-top: clamp(-48px, -8vw, -60px);
+  padding-inline: clamp(0.75rem, 3vw, 1rem);
+}
+
+.profile-page .profile-avatar {
+  width: clamp(88px, 22vw, 120px);
+  height: clamp(88px, 22vw, 120px);
+  flex-shrink: 0;
+}
+
+.profile-page .profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-page .profile-identity h1 {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+}
+
+.profile-page .profile-identity p {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: clamp(0.85rem, 2.8vw, 1rem);
+}
+
+.profile-page .profile-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .profile-page .profile-tabs {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.5rem;
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.5rem;
+    scrollbar-width: thin;
+  }
+
+  .profile-page .profile-tabs .nav-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0.75rem 1.1rem !important;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .profile-page .profile-header {
+    gap: 1rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .profile-page .profile-header .btn {
+    width: 100%;
+  }
+
+  .profile-page .profile-panel {
+    padding: 1.25rem !important;
+    border-radius: 1rem !important;
+  }
+
+  .profile-page .profile-panel .btn {
+    width: 100%;
+  }
+
+  .profile-page input[type="file"] {
+    max-width: 100%;
+  }
+
+  .profile-page .address-actions {
+    width: 100%;
+  }
+
+  .profile-page .address-actions .btn,
+  .profile-page .address-actions form {
+    flex: 1 1 auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CHECKOUT
+   -------------------------------------------------------------------------- */
+.checkout-page {
+  padding-bottom: 2rem;
+}
+
+.checkout-page .checkout-container {
+  padding-inline: clamp(1rem, 4vw, 1.5rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.checkout-page .checkout-order-summary {
+  position: sticky;
+  top: 100px;
+}
+
+.checkout-page .checkout-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.65rem 1rem;
+  word-break: break-word;
+}
+
+.checkout-page .checkout-choice input[type="radio"] {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.checkout-page .checkout-choice-meta {
+  margin-left: auto;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 1023.98px) {
+  .checkout-page .checkout-order-summary {
+    position: static;
+    top: auto;
+    margin-top: 0.5rem;
+  }
+
+  .checkout-page .checkout-main-col {
+    order: 1;
+  }
+
+  .checkout-page .checkout-summary-col {
+    order: 2;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .checkout-page h1 {
+    font-size: clamp(1.5rem, 7vw, 1.85rem);
+  }
+
+  .checkout-page section.border {
+    padding: 1.15rem !important;
+  }
+
+  .checkout-page .checkout-choice {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .checkout-page .checkout-choice-meta {
+    margin-left: 1.5rem;
+  }
+
+  .checkout-page .input-group {
+    flex-wrap: wrap;
+  }
+
+  .checkout-page .input-group > .form-control {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .checkout-page .input-group > .btn {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .checkout-page #placeOrderButton {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
+  .checkout-page dl .d-flex {
+    gap: 0.75rem;
+  }
+
+  .checkout-page dl dt,
+  .checkout-page dl dd {
+    margin-bottom: 0.35rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HOMEPAGE — tablet/mobile stability
+   -------------------------------------------------------------------------- */
+
+/* Desktop refinements: avoid fixed min column widths causing overflow */
+@media (min-width: 1024px) {
+  .qam-hero {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .qam-ritual {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+  }
+}
+
+/* Tablet: 640px – 1024px */
+@media (max-width: 1023.98px) and (min-width: 640px) {
+  .qam-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 2.25rem clamp(1.25rem, 4vw, 2rem) 3rem;
+  }
+
+  .qam-hero-media,
+  .qam-hero-copy {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .qam-hero-copy {
+    order: -1;
+    padding-top: 0;
+    margin-bottom: 1.5rem;
+    max-width: none;
+  }
+
+  .qam-hero h1 {
+    font-size: clamp(3rem, 7vw, 4.25rem);
+    max-width: 12ch;
+  }
+
+  .qam-hero-media {
+    justify-self: stretch;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    transform: none;
+  }
+
+  .qam-hero-media img,
+  .qam-cover {
+    aspect-ratio: 4 / 5;
+    max-height: min(70vh, 640px);
+    object-fit: cover;
+  }
+
+  .qam-issue-panel {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin-top: 1.25rem;
+  }
+
+  .qam-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qam-ritual {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 4rem clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .qam-ritual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qam-home .qam-sale-products-grid,
+  .qam-home .qam-product-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.25rem !important;
+    justify-content: stretch;
+  }
+
+  .qam-home .qam-unified-card {
+    max-width: none;
+  }
+
+  .qam-section-head-split {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .qam-review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qam-review-grid .qam-review-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile: under 640px */
+@media (max-width: 639.98px) {
+  .qam-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .qam-hero::before {
+    display: none;
+  }
+
+  .qam-hero-copy {
+    order: -1;
+    padding-top: 0;
+    margin-bottom: 1.25rem;
+    max-width: none;
+  }
+
+  .qam-hero h1 {
+    font-size: clamp(2.35rem, 11vw, 3.05rem);
+    line-height: 0.96;
+    max-width: 10ch;
+  }
+
+  .qam-hero-lede {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: none;
+  }
+
+  .qam-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .qam-link-primary,
+  .qam-link-secondary {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+  }
+
+  .qam-hero-media {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    transform: none;
+  }
+
+  .qam-hero-media img,
+  .qam-cover {
+    aspect-ratio: 3 / 4;
+    max-height: 72vh;
+  }
+
+  .qam-issue-panel {
+    position: relative;
+    width: 100%;
+    grid-template-columns: 1fr;
+    margin-top: 1rem;
+  }
+
+  .qam-issue-panel div {
+    border-right: 0;
+    border-bottom: 1px solid var(--qam-rule);
+  }
+
+  .qam-issue-panel div:last-child {
+    border-bottom: 0;
+  }
+
+  .qam-why,
+  .qam-objects,
+  .qam-products,
+  .qam-reviews,
+  .qam-letter,
+  .qam-ritual {
+    padding: 2.75rem 1rem;
+  }
+
+  .qam-why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qam-why-item {
+    min-height: 0;
+  }
+
+  .qam-section-head h2,
+  .qam-ritual-copy h2,
+  .qam-letter h2 {
+    font-size: clamp(1.85rem, 8vw, 2.25rem);
+  }
+
+  .qam-section-head-split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .qam-sale-banner img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: cover;
+  }
+
+  .qam-home .qam-sale-products-grid,
+  .qam-home .qam-product-gallery {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+
+  .qam-home .qam-sale-products-grid > div,
+  .qam-home .qam-product-gallery > div {
+    max-width: 100% !important;
+  }
+
+  .qam-home .qam-unified-card {
+    max-width: none;
+  }
+
+  .qam-ritual {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .qam-ritual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qam-ritual-step {
+    min-height: 0;
+    padding: 1.15rem;
+  }
+
+  .qam-review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qam-review-card {
+    min-height: 0;
+  }
+
+  .qam-folio {
+    padding-inline: 0.75rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+
+  .qam-pull-quote {
+    padding: 2.25rem 1rem;
+    font-size: clamp(1.25rem, 5.5vw, 1.6rem);
+  }
+
+  .qam-best-runway-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .qam-conveyor-card {
+    width: min(220px, 72vw);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SHOP — fine-tune under 640 / mid tablet
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023.98px) and (min-width: 640px) {
+  .qam-shop .qam-shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .qam-shop .qam-shop-hero-content {
+    padding: 2.75rem clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .qam-shop .qam-shop-filter-bar-container {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .qam-shop .qam-shop-hero-content {
+    padding: 2rem 1rem 1.75rem;
+  }
+
+  .qam-shop .qam-shop-hero-content h1,
+  .qam-shop .qam-shop-title {
+    font-size: clamp(1.85rem, 8vw, 2.35rem);
+    line-height: 1.05;
+    word-break: break-word;
+  }
+
+  .qam-shop .qam-shop-filter-bar-container {
+    padding: 0.75rem 0.85rem;
+    gap: 0.65rem;
+  }
+
+  .qam-shop .qam-shop-category-tabs {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .qam-shop .qam-shop-category-tabs a,
+  .qam-shop .qam-shop-category-tabs button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .qam-shop .qam-shop-filter-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .qam-shop .qam-sort-select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .qam-shop .qam-shop-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .qam-shop .qam-shop-chapter {
+    padding-inline: 0.85rem;
+    margin-block: 2.5rem;
+  }
+
+  .qam-shop .qam-standard-card,
+  .qam-shop .product-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .qam-filter-drawer-panel {
+    max-width: 100%;
+  }
+
+  .qam-filter-actions-group {
+    grid-template-columns: 1fr;
+  }
+
+  .qam-btn-apply,
+  .qam-btn-reset {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HEADER / NAV safety on narrow screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 639.98px) {
+  .site-header .masthead-shell {
+    min-height: 56px;
+    gap: 0.5rem;
+  }
+
+  .site-header .brand-logo,
+  .site-header .site-logo,
+  .site-header .navbar-brand {
+    font-size: clamp(1rem, 5vw, 1.25rem);
+  }
+
+  .site-header .header-icon-btn,
+  .site-header .btn.p-0 {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Reduce sticky offset issues on short viewports */
+@media (max-height: 700px) {
+  .checkout-page .checkout-order-summary,
+  .qam-still-life,
+  .qam-best-cover {
+    position: static;
+  }
+}
