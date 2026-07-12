@@ -17,6 +17,14 @@ if ($headerUserId !== null) {
         redirectTo('profile-setup.php');
     }
 }
+
+$navAvatarUrl = 'images/default_avatar.png';
+if ($headerUserId !== null) {
+    $navAvatarFiles = glob(__DIR__ . "/images/avatars/user_{$headerUserId}.*");
+    if (!empty($navAvatarFiles)) {
+        $navAvatarUrl = 'images/avatars/' . basename($navAvatarFiles[0]) . '?t=' . time();
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en" class="no-js">
@@ -108,8 +116,8 @@ if ($headerUserId !== null) {
             </a>
             
             <?php if ($headerUserId !== null): ?>
-              <a href="profile.php" class="rounded-circle bg-primary-custom bg-opacity-25 border border-primary-custom d-flex align-items-center justify-content-center text-decoration-none text-primary-custom fw-semibold" style="width: 32px; height: 32px; font-size: 13px;" aria-label="View user profile">
-                ME
+              <a href="profile.php" class="rounded-circle overflow-hidden border border-charcoal-20 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; border-width: 1.5px;" aria-label="View user profile">
+                <img src="<?php echo htmlspecialchars($navAvatarUrl); ?>" alt="Profile" class="w-100 h-100" style="object-fit: cover;">
               </a>
             <?php else: ?>
               <a href="login.php" class="text-charcoal text-decoration-none d-flex align-items-center justify-content-center" aria-label="Login or register">
