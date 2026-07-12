@@ -5,6 +5,7 @@ require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/lib/auth.php';
 require_once __DIR__ . '/lib/auth_service.php';
 require_once __DIR__ . '/lib/profile_service.php';
+require_once __DIR__ . '/lib/avatar_service.php';
 require_once __DIR__ . '/lib/address_service.php';
 require_once __DIR__ . '/lib/order_service.php';
 
@@ -52,20 +53,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         switch ($action) {
             case 'update_profile':
-                if (isset($_FILES['avatar']) && $_FILES['avatar']['error'] === UPLOAD_ERR_OK) {
-                    $ext = strtolower(pathinfo($_FILES['avatar']['name'], PATHINFO_EXTENSION));
-                    if (in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
-                        $files = glob(__DIR__ . "/images/avatars/user_{$userId}.*");
-                        foreach($files as $f) { unlink($f); }
-                        move_uploaded_file($_FILES['avatar']['tmp_name'], __DIR__ . "/images/avatars/user_{$userId}.{$ext}");
-                    }
-                }
                 $profileValues = [
                     'full_name' => (string) ($_POST['full_name'] ?? ''),
                     'date_of_birth' => (string) ($_POST['date_of_birth'] ?? ''),
                     'gender' => (string) ($_POST['gender'] ?? ''),
                     'phone' => (string) ($_POST['phone'] ?? ''),
                 ];
+
+                // Validate avatar first (no write). Only persist after a successful profile update.
+                $avatarCheck = validateAvatarUpload(
+                    isset($_FILES['avatar']) && is_array($_FILES['avatar']) ? $_FILES['avatar'] : null
+                );
+                if (!$avatarCheck['ok']) {
+                    $result = $avatarCheck;
+                    break;
+                }
+
                 $result = updateUserProfile(
                     $db,
                     $userId,
@@ -74,6 +77,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $profileValues['gender'],
                     $profileValues['phone']
                 );
+                if (!$result['ok']) {
+                    break;
+                }
+
+                if (!empty($avatarCheck['present'])) {
+                    $avatarDir = avatarUploadDirectory(__DIR__);
+                    $savedAvatar = saveUserAvatar(
+                        $userId,
+                        (string) $avatarCheck['tmp_path'],
+                        (string) $avatarCheck['extension'],
+                        $avatarDir
+                    );
+                    if (!$savedAvatar['ok']) {
+                        // Profile fields were saved; surface avatar failure without claiming full success.
+                        $result = [
+                            'ok' => false,
+                            'error' => (string) ($savedAvatar['error'] ?? 'The avatar could not be saved. Please try again.'),
+                            'profile_saved' => true,
+                        ];
+                        break;
+                    }
+                }
                 break;
 
             case 'create_address':
@@ -138,11 +163,7 @@ $editingAddress = ($addressValues['province_code'] !== '' || $addressValues['add
 $initials = profileInitials((string) $user['full_name']);
 $csrf = csrfToken();
 
-$avatarUrl = 'images/default_avatar.png';
-$avatarFiles = glob(__DIR__ . "/images/avatars/user_{$userId}.*");
-if (!empty($avatarFiles)) {
-    $avatarUrl = 'images/avatars/' . basename($avatarFiles[0]) . '?t=' . time();
-}
+$avatarUrl = resolveUserAvatarUrl($userId, avatarUploadDirectory(__DIR__));
 
 require_once __DIR__ . '/header.php';
 ?>
@@ -190,7 +211,12 @@ require_once __DIR__ . '/header.php';
       <div class="alert alert-success rounded-0" role="status">Your changes have been saved.</div>
     <?php endif; ?>
     <?php if ($result !== null && !($result['ok'] ?? false)): ?>
-      <div class="alert alert-danger rounded-0" role="alert"><?php echo htmlspecialchars((string) $result['error'], ENT_QUOTES, 'UTF-8'); ?></div>
+      <div class="alert alert-danger rounded-0" role="alert">
+        <?php echo htmlspecialchars((string) $result['error'], ENT_QUOTES, 'UTF-8'); ?>
+        <?php if (!empty($result['profile_saved'])): ?>
+          <span class="d-block mt-1">Your profile details were saved, but the avatar was not updated.</span>
+        <?php endif; ?>
+      </div>
     <?php endif; ?>
     <?php if (!$addressResult['ok'] && $activeTab === 'addresses'): ?>
       <div class="alert alert-danger rounded-0" role="alert"><?php echo htmlspecialchars((string) $addressResult['error'], ENT_QUOTES, 'UTF-8'); ?></div>
@@ -204,7 +230,8 @@ require_once __DIR__ . '/header.php';
           <input type="hidden" name="action" value="update_profile">
           <div class="col-12">
             <label for="avatar" class="form-label fw-semibold">Profile Avatar</label>
-            <input id="avatar" name="avatar" type="file" accept="image/*" class="form-control rounded-3 py-2 px-3">
+            <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="form-control rounded-3 py-2 px-3">
+            <div class="form-text text-muted">Optional. JPEG, PNG, GIF, or WebP · max 2 MB.</div>
           </div>
           <div class="col-12 col-md-6">
             <label for="profile-email" class="form-label fw-semibold">Email</label>

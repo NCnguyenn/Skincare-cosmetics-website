@@ -13,3 +13,7 @@ coverage/
 .vscode/
 metadata.json
 .tmp/
+
+# User-uploaded avatars (keep directory via .gitkeep)
+images/avatars/*
+!images/avatars/.gitkeep

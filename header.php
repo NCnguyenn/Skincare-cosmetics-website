@@ -3,6 +3,7 @@ ob_start();
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/lib/auth.php';
 require_once __DIR__ . '/lib/auth_service.php';
+require_once __DIR__ . '/lib/avatar_service.php';
 startSecureSession();
 $headerUserId = currentUserId();
 $current_page = basename($_SERVER['PHP_SELF']);
@@ -18,13 +19,9 @@ if ($headerUserId !== null) {
     }
 }
 
-$navAvatarUrl = 'images/default_avatar.png';
-if ($headerUserId !== null) {
-    $navAvatarFiles = glob(__DIR__ . "/images/avatars/user_{$headerUserId}.*");
-    if (!empty($navAvatarFiles)) {
-        $navAvatarUrl = 'images/avatars/' . basename($navAvatarFiles[0]) . '?t=' . time();
-    }
-}
+$navAvatarUrl = $headerUserId !== null
+    ? resolveUserAvatarUrl($headerUserId, avatarUploadDirectory(__DIR__))
+    : 'images/default_avatar.png';
 ?>
 <!DOCTYPE html>
 <html lang="en" class="no-js">
