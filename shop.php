@@ -267,7 +267,7 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
 ?>
 
 <div class="qam-shop" data-shop-magazine>
-  
+
   <!-- Breadcrumb -->
   <?php
   $activeCategoryName = '';
@@ -319,7 +319,7 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
   ?>
   <section class="qam-shop-filter-bar" aria-label="Shop filters">
     <div class="qam-shop-filter-bar-container">
-      
+
       <!-- Category Tabs (Horizontal Scroll) -->
       <div class="qam-shop-category-tabs" role="tablist">
         <a href="<?php echo buildShopUrl(['categories' => []]); ?>" class="qam-category-tab <?php echo $isAllActive ? 'is-active' : ''; ?>">All</a>

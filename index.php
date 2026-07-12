@@ -335,7 +335,7 @@ function qamQuickViewAttrs(array $product, $price, $description) {
     <!-- Bottom Conveyor Belt -->
     <div class="qam-best-conveyor reveal" data-editorial-conveyor>
       <div class="qam-best-track">
-        <?php 
+        <?php
         // Duplicate products to create seamless infinite scroll loop
         $conveyorProducts = array_merge($bestProducts, $bestProducts); 
         foreach ($conveyorProducts as $index => $product): 
@@ -348,14 +348,14 @@ function qamQuickViewAttrs(array $product, $price, $description) {
                   <img src="<?php echo htmlspecialchars($product['image']); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" loading="lazy" />
                 </a>
                 <span class="qam-card-badge">BEST</span>
-                <button 
-                  data-wishlist-id="<?php echo htmlspecialchars($product['id']); ?>" 
-                  data-action="toggle-wish" 
-                  data-id="<?php echo htmlspecialchars($product['id']); ?>" 
-                  data-name="<?php echo htmlspecialchars($product['name']); ?>" 
-                  data-price="<?php echo htmlspecialchars($product['price']); ?>" 
-                  data-image="<?php echo htmlspecialchars($product['image']); ?>" 
-                  class="qam-card-wish-btn" 
+                <button
+                  data-wishlist-id="<?php echo htmlspecialchars($product['id']); ?>"
+                  data-action="toggle-wish"
+                  data-id="<?php echo htmlspecialchars($product['id']); ?>"
+                  data-name="<?php echo htmlspecialchars($product['name']); ?>"
+                  data-price="<?php echo htmlspecialchars($product['price']); ?>"
+                  data-image="<?php echo htmlspecialchars($product['image']); ?>"
+                  class="qam-card-wish-btn"
                   aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to wishlist"
                 >
                   <i class="fa-regular fa-heart"></i>
@@ -380,13 +380,13 @@ function qamQuickViewAttrs(array $product, $price, $description) {
                   <strong>$<?php echo number_format((float) $product['price'], 2); ?></strong>
                 </div>
               </div>
-              <button 
-                data-action="add-cart" 
-                data-id="<?php echo htmlspecialchars($product['id']); ?>" 
-                data-name="<?php echo htmlspecialchars($product['name']); ?>" 
-                data-price="<?php echo htmlspecialchars($product['price']); ?>" 
-                data-image="<?php echo htmlspecialchars($product['image']); ?>" 
-                class="qam-card-add-btn" 
+              <button
+                data-action="add-cart"
+                data-id="<?php echo htmlspecialchars($product['id']); ?>"
+                data-name="<?php echo htmlspecialchars($product['name']); ?>"
+                data-price="<?php echo htmlspecialchars($product['price']); ?>"
+                data-image="<?php echo htmlspecialchars($product['image']); ?>"
+                class="qam-card-add-btn"
                 type="button"
               >
                 ADD TO CART

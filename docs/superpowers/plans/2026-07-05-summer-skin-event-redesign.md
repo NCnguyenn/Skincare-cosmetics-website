@@ -160,7 +160,7 @@
     overflow: hidden;
     border-radius: 4px;
   }
-  
+
   .qam-still-life-overlay {
     position: absolute;
     bottom: 2rem;
@@ -176,19 +176,19 @@
     transform: translateY(15px);
     transition: opacity var(--dur-slow) var(--ease-spring), transform var(--dur-slow) var(--ease-spring);
   }
-  
+
   .qam-still-life-wrapper:hover .qam-still-life-overlay,
   .qam-still-life-overlay.revealed { /* support reveal class or standard hover */
     opacity: 1;
     transform: translateY(0);
   }
-  
+
   /* Initial load visual or auto reveal */
   .qam-still-life-overlay {
     opacity: 0.95;
     transform: translateY(0);
   }
-  
+
   .qam-overlay-kicker {
     display: block;
     font-family: var(--font-body);
@@ -199,7 +199,7 @@
     color: var(--qam-muted);
     margin-bottom: 0.5rem;
   }
-  
+
   .qam-overlay-title {
     margin: 0;
     font-family: var(--font-display);
@@ -208,7 +208,7 @@
     line-height: 1.1;
     color: var(--qam-ink);
   }
-  
+
   .qam-overlay-sub {
     margin: 0.5rem 0 0;
     font-family: var(--font-display);
@@ -238,7 +238,7 @@
     font-size: 1.15rem;
     font-weight: 700;
   }
-  
+
   .qam-sale-price del {
     color: var(--qam-muted);
     font-size: 0.85rem;
