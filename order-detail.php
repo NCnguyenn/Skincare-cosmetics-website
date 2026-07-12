@@ -12,6 +12,13 @@ $result = preg_match('/^LMN-[0-9]{8}-[A-F0-9]{8}$/', $orderNumber) === 1 ? findU
 if (!($result['ok'] ?? false)) { http_response_code(404); $order = null; } else { $order = $result['order']; }
 function detailEscape(mixed $value): string { return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'); }
 require_once __DIR__ . '/header.php';
+
+$breadcrumbs = [
+    ['label' => 'Home', 'url' => 'index.php'],
+    ['label' => 'My Profile', 'url' => 'profile.php'],
+    ['label' => 'Order Details']
+];
+require __DIR__ . '/partials/breadcrumb.php';
 ?>
 <main class="bg-background min-vh-100 py-5"><div class="container" style="max-width:960px">
 <?php if ($order === null): ?><section class="border p-5 text-center"><h1 class="font-serif">Order not found</h1><p>The requested order is unavailable.</p><a href="profile.php?tab=orders">View your orders</a></section>

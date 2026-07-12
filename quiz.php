@@ -1,6 +1,12 @@
 <?php
 require_once 'db.php';
 require_once 'header.php';
+
+$breadcrumbs = [
+    ['label' => 'Home', 'url' => 'index.php'],
+    ['label' => 'Skin Consultation Quiz']
+];
+require __DIR__ . '/partials/breadcrumb.php';
 ?>
 
 <style>
