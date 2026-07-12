@@ -29,15 +29,14 @@ if ($stock > 5) {
 
 <div class="w-100">
   <!-- Breadcrumb -->
-  <div class="bg-transparent border-bottom border-charcoal-10">
-    <div class="container-xxl px-4 py-3 text-xs uppercase font-bold tracking-widest text-charcoal-50">
-      <a href="index.php" class="text-decoration-none text-charcoal-50 hover-text-secondary-custom transition-colors" style="transition: color 0.3s ease;">Home</a>
-      <span class="mx-2 text-black-50">/</span>
-      <a href="shop.php" class="text-decoration-none text-charcoal-50 hover-text-secondary-custom transition-colors" style="transition: color 0.3s ease;">Shop</a>
-      <span class="mx-2 text-black-50">/</span>
-      <span class="text-charcoal"><?php echo htmlspecialchars($product['name']); ?></span>
-    </div>
-  </div>
+  <?php
+  $breadcrumbs = [
+      ['label' => 'Home', 'url' => 'index.php'],
+      ['label' => 'Shop All', 'url' => 'shop.php'],
+      ['label' => $product['name'] ?? 'Product']
+  ];
+  require __DIR__ . '/partials/breadcrumb.php';
+  ?>
 
   <div class="container-xxl px-4 py-5">
     <div class="row g-5 mb-5 align-items-start">

@@ -41,6 +41,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 require_once __DIR__ . '/header.php';
+
+$breadcrumbs = [
+    ['label' => 'Home', 'url' => 'index.php'],
+    ['label' => 'Profile Setup']
+];
+require __DIR__ . '/partials/breadcrumb.php';
 ?>
 
 <div class="d-flex align-items-center justify-content-center bg-background px-3 py-5" style="min-height: 80vh;">

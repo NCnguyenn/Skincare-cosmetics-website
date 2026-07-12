@@ -1,5 +1,11 @@
 <?php
 require_once 'header.php';
+
+$breadcrumbs = [
+    ['label' => 'Home', 'url' => 'index.php'],
+    ['label' => 'Page Not Found']
+];
+require __DIR__ . '/partials/breadcrumb.php';
 ?>
 
 <div class="bg-background d-flex align-items-center justify-content-center px-3 py-5" style="min-height: 75vh;">

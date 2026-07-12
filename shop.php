@@ -274,24 +274,17 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
   if (count($selected_categories) === 1) {
       $activeCategoryName = $categoryOptions[$selected_categories[0]] ?? '';
   }
+  $breadcrumbs = [
+      ['label' => 'Home', 'url' => 'index.php']
+  ];
+  if (!empty($activeCategoryName)) {
+      $breadcrumbs[] = ['label' => 'Shop All', 'url' => 'shop.php'];
+      $breadcrumbs[] = ['label' => $activeCategoryName];
+  } else {
+      $breadcrumbs[] = ['label' => 'Shop All'];
+  }
+  require __DIR__ . '/partials/breadcrumb.php';
   ?>
-  <nav class="qam-shop-breadcrumb" aria-label="Breadcrumb">
-    <div class="qam-shop-breadcrumb-container">
-      <ol class="breadcrumb mb-0 py-2">
-        <li class="breadcrumb-item"><a href="index.php">Home</a></li>
-        <li class="breadcrumb-item <?php echo empty($activeCategoryName) ? 'active' : ''; ?>">
-          <?php if (!empty($activeCategoryName)): ?>
-            <a href="shop.php">Shop</a>
-          <?php else: ?>
-            Shop
-          <?php endif; ?>
-        </li>
-        <?php if (!empty($activeCategoryName)): ?>
-          <li class="breadcrumb-item active" aria-current="page"><?php echo htmlspecialchars($activeCategoryName); ?></li>
-        <?php endif; ?>
-      </ol>
-    </div>
-  </nav>
 
   <!-- Hero Section -->
   <section class="qam-shop-hero" aria-labelledby="qam-shop-title">

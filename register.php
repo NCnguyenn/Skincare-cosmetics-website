@@ -34,6 +34,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 require_once __DIR__ . '/header.php';
+
+$breadcrumbs = [
+    ['label' => 'Home', 'url' => 'index.php'],
+    ['label' => 'Create Account']
+];
+require __DIR__ . '/partials/breadcrumb.php';
 ?>
 
 <div class="auth-page auth-page-register d-flex align-items-center justify-content-center bg-background px-3 py-4 py-md-5" style="min-height: 80vh;">

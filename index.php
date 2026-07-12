@@ -2,6 +2,11 @@
 require_once 'db.php';
 require_once 'header.php';
 
+$breadcrumbs = [
+    ['label' => 'Home']
+];
+require __DIR__ . '/partials/breadcrumb.php';
+
 $saleProductIds = [
   'Invisible-Shield-Daily-UV-Sunscreen-SPF-50',
   'Green-Tea-Deep-Cleansing',

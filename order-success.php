@@ -20,6 +20,12 @@ $authorizeCartCleanup = $order !== null
 if ($authorizeCartCleanup) unset($_SESSION['placed_order_number']);
 function successEscape(mixed $value): string { return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'); }
 require_once __DIR__ . '/header.php';
+
+$breadcrumbs = [
+    ['label' => 'Home', 'url' => 'index.php'],
+    ['label' => 'Order Success']
+];
+require __DIR__ . '/partials/breadcrumb.php';
 ?>
 <main class="bg-background min-vh-100 py-5"><div class="container" style="max-width:760px">
 <?php if ($order === null): ?><section class="border p-5 text-center"><h1 class="font-serif">Order not found</h1><p>The requested order is unavailable.</p><a href="profile.php?tab=orders">View your orders</a></section>
