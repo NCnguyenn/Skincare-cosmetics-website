@@ -17,7 +17,7 @@ foreach (getProducts() as $catalogProduct) {
 }
 
 $categoryOptions = [];
-foreach (['Skincare', 'Suncare', 'Bodycare'] as $preferredCategory) {
+foreach (['Skincare', 'Suncare', 'Bodycare', 'Lip Care'] as $preferredCategory) {
     if (isset($categoryLabels[$preferredCategory])) {
         $categoryOptions[shopOptionKey($preferredCategory)] = $preferredCategory;
         unset($categoryLabels[$preferredCategory]);
@@ -117,7 +117,7 @@ function groupProductsByChapter(array $products): array {
     }
 
     $orderedChapters = [];
-    foreach (['Skincare', 'Suncare', 'Bodycare'] as $preferredCategory) {
+    foreach (['Skincare', 'Suncare', 'Bodycare', 'Lip Care'] as $preferredCategory) {
         if (isset($chapters[$preferredCategory])) {
             $orderedChapters[$preferredCategory] = $chapters[$preferredCategory];
             unset($chapters[$preferredCategory]);

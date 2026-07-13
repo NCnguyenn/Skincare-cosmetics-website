@@ -33,6 +33,7 @@ mysql -u root lumenora < database/seeds/001_catalog.sql
 mysql -u root lumenora < database/seeds/002_blog.sql
 mysql -u root lumenora < database/seeds/003_store_configuration.sql
 mysql -u root lumenora < database/seeds/006_product_sales.sql
+mysql -u root lumenora < database/seeds/007_lip_care.sql
 ```
 
 
