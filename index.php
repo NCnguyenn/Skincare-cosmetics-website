@@ -90,9 +90,9 @@ $ritualSteps = [
 ];
 
 $issueNotes = [
-  ['label' => 'Issue', 'value' => 'Quiet Ritual'],
-  ['label' => 'Texture', 'value' => 'Soft finish'],
-  ['label' => 'Mood', 'value' => 'Warm ivory'],
+  ['label' => 'Shop', 'value' => 'The full edit', 'href' => 'shop.php'],
+  ['label' => 'Suncare', 'value' => 'Summer protection', 'href' => 'shop.php?category=suncare'],
+  ['label' => 'Best sellers', 'value' => 'Proven formulas', 'href' => 'shop.php?collection=best'],
 ];
 
 function qamProductNote(array $product, array $notes) {
@@ -149,9 +149,14 @@ function qamReviewCount(array $product) {
 }
 
 function qamRatingMarkup(array $product) {
-  return '<div class="qam-card-rating" aria-label="' . qamEsc(qamRatingValue($product) . ' out of 5 from ' . qamReviewCount($product) . ' reviews') . '">' .
+  $rating = (float) ($product['rating'] ?? 0);
+  $reviews = qamReviewCount($product);
+  if ($rating < 4.5 || $reviews < 20) {
+    return '';
+  }
+  return '<div class="qam-card-rating" aria-label="' . qamEsc(qamRatingValue($product) . ' out of 5 from ' . $reviews . ' reviews') . '">' .
     '<span class="qam-stars" aria-hidden="true">★★★★★</span>' .
-    '<span class="qam-rating-text">' . qamEsc(qamRatingValue($product)) . ' (' . qamEsc(qamReviewCount($product)) . ')</span>' .
+    '<span class="qam-rating-text">' . qamEsc(qamRatingValue($product)) . ' (' . qamEsc($reviews) . ')</span>' .
     '</div>';
 }
 
@@ -194,29 +199,27 @@ function qamQuickViewAttrs(array $product, $price, $description) {
     </div>
 
     <div class="qam-hero-copy reveal">
-      <p class="qam-issue-kicker">Lumenora / The Quiet Ritual Issue</p>
+      <p class="qam-issue-kicker">Lumenora / Vol. · Quiet Ritual</p>
       <h1 id="qam-hero-title">Skin, edited with light.</h1>
       <p class="qam-hero-lede">
-        Barrier-first formulas, soft textures, and a polished finish for skin that looks composed without trying too hard.
+        Barrier-first formulas and soft textures for a composed finish. Shop the edit by concern, ritual step, or skin type.
       </p>
 
       <div class="qam-hero-actions">
-        <a href="shop.php" class="qam-link-primary">Shop The Edit</a>
-        <a href="quiz.php" class="qam-link-secondary">Take The Quiz</a>
+        <a href="shop.php" class="qam-link-primary">Shop the Edit</a>
+        <a href="quiz.php" class="qam-link-secondary">Find your routine</a>
       </div>
     </div>
 
-    <div class="qam-issue-panel reveal" aria-label="Issue details">
+    <div class="qam-issue-panel reveal" aria-label="Shop entry points">
       <?php foreach ($issueNotes as $note): ?>
-        <div>
+        <a href="<?php echo htmlspecialchars($note['href']); ?>">
           <span><?php echo htmlspecialchars($note['label']); ?></span>
           <strong><?php echo htmlspecialchars($note['value']); ?></strong>
-        </div>
+        </a>
       <?php endforeach; ?>
     </div>
   </section>
-
-  <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
 
   <section class="qam-why" aria-labelledby="qam-why-title">
     <div class="qam-section-head reveal">
@@ -260,7 +263,7 @@ function qamQuickViewAttrs(array $product, $price, $description) {
 
       <div class="qam-suncare-event-copy">
         <p class="qam-suncare-event-kicker">Lumenora / Summer Sale Event</p>
-        <h2 id="qam-suncare-event-title">Summer glow.<br><em>Your skin deserves this.</em></h2>
+        <h2 id="qam-suncare-event-title">Summer light.<br><em>Protection, edited.</em></h2>
         <p class="qam-suncare-event-offer">
           <span>Up to 20% off</span>
           <span>Selected sunscreens</span>
@@ -390,22 +393,14 @@ function qamQuickViewAttrs(array $product, $price, $description) {
                   data-price="<?php echo htmlspecialchars($product['price']); ?>"
                   data-image="<?php echo htmlspecialchars($product['image']); ?>"
                   class="qam-card-wish-btn"
+                  type="button"
                   aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to wishlist"
                 >
                   <i class="fa-regular fa-heart"></i>
                 </button>
-                <div class="qam-quick-view-trigger">
-                  <button
-                    class="qam-quick-view-btn"
-                    type="button"
-                    <?php echo qamQuickViewAttrs($product, $product['price'], $bestDescription); ?>
-                  >
-                    QUICK VIEW
-                  </button>
-                </div>
               </div>
               <div class="qam-card-info">
-                <span class="qam-card-category"><?php echo htmlspecialchars($product['type']); ?> / <?php echo htmlspecialchars($product['skinType']); ?></span>
+                <span class="qam-card-category"><?php echo htmlspecialchars($product['type']); ?> · <?php echo htmlspecialchars($product['skinType']); ?></span>
                 <?php echo qamRatingMarkup($product); ?>
                 <h3 class="qam-card-title">
                   <a href="product.php?id=<?php echo urlencode($product['id']); ?>"><?php echo htmlspecialchars($product['name']); ?></a>
@@ -434,8 +429,6 @@ function qamQuickViewAttrs(array $product, $price, $description) {
       </button>
     </div>
   </section>
-
-  <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
 
   <section class="qam-products" aria-labelledby="qam-products-title">
     <div class="qam-section-head qam-section-head-split reveal">
@@ -473,19 +466,10 @@ function qamQuickViewAttrs(array $product, $price, $description) {
               >
                 <i class="fa-regular fa-heart"></i>
               </button>
-              <div class="qam-quick-view-trigger">
-                <button
-                  class="qam-quick-view-btn"
-                  type="button"
-                  <?php echo qamQuickViewAttrs($product, $product['price'], $previewDescription); ?>
-                >
-                  QUICK VIEW
-                </button>
-              </div>
             </div>
 
             <div class="qam-card-info">
-              <span class="qam-card-category"><?php echo htmlspecialchars($product['type']); ?> / <?php echo htmlspecialchars($product['skinType']); ?></span>
+              <span class="qam-card-category"><?php echo htmlspecialchars($product['type']); ?> · <?php echo htmlspecialchars($product['skinType']); ?></span>
               <?php echo qamRatingMarkup($product); ?>
               <h3 class="qam-card-title">
                 <a href="product.php?id=<?php echo urlencode($product['id']); ?>">
@@ -554,8 +538,6 @@ function qamQuickViewAttrs(array $product, $price, $description) {
     </div>
   </section>
 
-  <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
-
   <section class="qam-reviews" aria-labelledby="qam-reviews-title">
     <div class="qam-section-head reveal">
       <span>Customer Reviews</span>
@@ -584,8 +566,6 @@ function qamQuickViewAttrs(array $product, $price, $description) {
       <?php endforeach; ?>
     </div>
   </section>
-
-  <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
 
   <section class="qam-letter" aria-labelledby="qam-letter-title">
     <div class="qam-letter-inner reveal">

@@ -33,10 +33,11 @@ foreach ([
 }
 
 assertSummerEvent(
-    str_contains($index, "'Tone-Up-Glow-Sunscreen-SPF-45'")
-        && str_contains($index, 'qam-suncare-product-drg')
-        && !str_contains($index, 'qam-suncare-product-nidhii'),
-    'Dr.G must remain in the visual sunscreen introduction while Nidhii is represented by its sale card rather than a low-fidelity hero crop.'
+    str_contains($index, 'summer-sale-hero.png')
+        && str_contains($index, 'qam-suncare-event-hero')
+        && !str_contains($index, 'qam-suncare-product-nidhii')
+        && !str_contains($index, 'qam-suncare-product-drg'),
+    'Quiet Issue event uses a single editorial hero image and sale cards—not floating product crops.'
 );
 
 assertSummerEvent(
@@ -46,16 +47,17 @@ assertSummerEvent(
 );
 
 assertSummerEvent(
-    str_contains($index, 'Daily sun care.')
-        && str_contains($index, 'Up to 20% off')
+    str_contains($index, 'Up to 20% off')
         && str_contains($index, 'Selected sunscreens')
         && str_contains($index, 'Shop the event')
         && str_contains($index, 'Selected products only.')
         && str_contains($index, 'Three sunscreen finishes for every summer day')
+        && str_contains($index, 'Protection, edited')
         && !str_contains($index, 'Chống nắng mỗi ngày')
         && !str_contains($index, 'Giảm đến 20% kem chống nắng')
+        && !str_contains($index, 'Your skin deserves this')
         && str_contains($index, 'qam-suncare-event'),
-    'Home must expose English sunscreen event copy and the event hook.'
+    'Home must expose English sunscreen event copy and the Quiet Issue event hook.'
 );
 
 assertSummerEvent(
@@ -73,17 +75,15 @@ assertSummerEvent(
 
 assertSummerEvent(
     str_contains($css, '.qam-suncare-event')
-        && str_contains($css, '.qam-suncare-event-stage')
-        && str_contains($css, 'summer-suncare-event-background.png')
-        && str_contains($css, '.qam-suncare-swatch')
-        && str_contains($css, '.qam-suncare-card'),
-    'Summer event requires its dedicated responsive visual treatment.'
+        && str_contains($css, '.qam-suncare-card')
+        && str_contains($css, '.qam-suncare-event-hero'),
+    'Summer event requires Quiet Issue visual treatment for hero and cards.'
 );
 
 assertSummerEvent(
-    str_contains($css, 'mask-image: radial-gradient')
-        && str_contains($css, 'mix-blend-mode: normal'),
-    'Hero product photos must use an edge-softening mask rather than visible rectangular backgrounds.'
+    str_contains($css, 'backdrop-filter: none !important')
+        && str_contains($css, '--radius-none: 0'),
+    'Quiet Issue foundation must ban glass blur and enforce square commerce radius.'
 );
 
 $saleProducts = getProductsByIds([
