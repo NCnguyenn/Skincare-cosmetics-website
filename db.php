@@ -36,6 +36,23 @@ $productStmt = $db->query("
 ");
 $rawProducts = $productStmt->fetchAll();
 
+// Product-level sales are valid only when active, inside their configured
+// window, and below the regular catalog price. Cart-wide coupons remain
+// separate from this projection.
+$saleStmt = $db->query("
+    SELECT ps.product_id, ps.sale_price
+    FROM product_sales ps
+    JOIN products p ON p.id = ps.product_id
+    WHERE ps.is_active = 1
+      AND ps.sale_price < p.price
+      AND (ps.starts_at IS NULL OR ps.starts_at <= NOW())
+      AND (ps.ends_at IS NULL OR ps.ends_at >= NOW())
+");
+$activeSalesByProduct = [];
+foreach ($saleStmt->fetchAll() as $sale) {
+    $activeSalesByProduct[(int) $sale['product_id']] = (float) $sale['sale_price'];
+}
+
 // Load all product images
 $imageStmt = $db->query("SELECT product_id, image_path, sort_order, is_primary FROM product_images ORDER BY product_id, sort_order");
 $allImages = $imageStmt->fetchAll();
@@ -49,8 +66,10 @@ foreach ($allImages as $img) {
 // Build legacy-format product arrays
 $products = [];
 foreach ($rawProducts as $row) {
-    $dbId = $row['db_id'];
+    $dbId = (int) $row['db_id'];
     $images = $imagesByProduct[$dbId] ?? [];
+    $originalPrice = (float) $row['price'];
+    $salePrice = $activeSalesByProduct[$dbId] ?? null;
 
     $primaryImage = '';
     $gallery = [];
@@ -65,7 +84,10 @@ foreach ($rawProducts as $row) {
     $products[] = [
         'id' => $row['legacy_id'],
         'name' => $row['name'],
-        'price' => (float)$row['price'],
+        'price' => $salePrice ?? $originalPrice,
+        'originalPrice' => $originalPrice,
+        'salePrice' => $salePrice,
+        'onSale' => $salePrice !== null,
         'type' => $row['type_name'],
         'skinType' => $row['skin_type'],
         'isBestSeller' => (bool)$row['is_best_seller'],
