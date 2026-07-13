@@ -363,11 +363,11 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
   <section class="qam-shop-hero" aria-labelledby="qam-shop-title">
     <div class="qam-shop-hero-container">
       <div class="qam-shop-hero-content">
-        <span class="qam-shop-hero-kicker">Lumenora / The Full Edit</span>
-        <h1 id="qam-shop-title" class="qam-shop-hero-title">The Full Edit</h1>
-        <p class="qam-shop-hero-lead">Every formula, every texture, arranged like a quiet magazine shelf.</p>
+        <span class="qam-shop-hero-kicker">Lumenora / Shop</span>
+        <h1 id="qam-shop-title" class="qam-shop-hero-title">Shop</h1>
+        <p class="qam-shop-hero-lead">Every formula, arranged like a quiet magazine shelf—priced clearly for daily rituals.</p>
         <div class="qam-shop-hero-meta">
-          Collection / Full Shelf / <?php echo count($filtered_products); ?> Products
+          <?php echo count($filtered_products); ?> products
         </div>
       </div>
       <div class="qam-shop-hero-image-wrap">
@@ -421,9 +421,8 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
 
         <!-- Filter Toggle Button -->
         <button type="button" class="qam-filter-toggle-btn" id="filterDrawerTrigger" aria-expanded="false" aria-controls="filterDrawer">
-          <span class="qam-filter-btn-text">Filters</span>
+          <span class="qam-filter-btn-text">Filter &amp; sort<?php echo !empty($activeFilterTags) ? ' (' . count($activeFilterTags) . ')' : ''; ?></span>
           <span class="qam-filter-active-indicator" style="<?php echo !empty($activeFilterTags) ? 'display: inline-block;' : 'display: none;'; ?>"></span>
-          <i class="fa-solid fa-sliders"></i>
         </button>
       </div>
 

@@ -15,16 +15,20 @@ require_once 'header.php';
 // Cross-sell items using Jaccard Similarity recommendations
 $cross_sell_items = getRecommendedProducts($product, 4);
 
-// Stock check logic
+// Stock check logic — Quiet Issue typographic status (no Bootstrap badge colors)
 $stock = isset($product['stock']) ? intval($product['stock']) : 0;
 $is_on_sale = !empty($product['onSale']);
 $original_price = (float) ($product['originalPrice'] ?? $product['price']);
 if ($stock > 5) {
-    $stock_badge = '<span class="badge bg-success-subtle text-success border border-success px-2 py-1 text-uppercase tracking-wider fw-bold text-xxs d-inline-flex align-items-center gap-1" style="font-size: 10px;"><i class="fa-solid fa-circle-check" style="font-size: 10px;"></i> In Stock</span>';
+    $stock_badge = '<span class="qi-stock qi-stock-in">In stock</span>';
 } elseif ($stock > 0) {
-    $stock_badge = '<span class="badge bg-warning-subtle text-warning border border-warning px-2 py-1 text-uppercase tracking-wider fw-bold text-xxs d-inline-flex align-items-center gap-1" style="font-size: 10px;"><i class="fa-solid fa-circle-exclamation" style="font-size: 10px;"></i> Low Stock (' . $stock . ' left)</span>';
+    $stock_badge = '<span class="qi-stock qi-stock-low">Only ' . $stock . ' left</span>';
 } else {
-    $stock_badge = '<span class="badge bg-danger-subtle text-danger border border-danger px-2 py-1 text-uppercase tracking-wider fw-bold text-xxs d-inline-flex align-items-center gap-1" style="font-size: 10px;"><i class="fa-solid fa-circle-xmark" style="font-size: 10px;"></i> Out of Stock</span>';
+    $stock_badge = '<span class="qi-stock qi-stock-out">Out of stock</span>';
+}
+$product_promise = trim((string) ($product['description'] ?? ''));
+if (strlen($product_promise) > 110) {
+    $product_promise = rtrim(substr($product_promise, 0, 107)) . '…';
 }
 ?>
 
@@ -40,84 +44,76 @@ if ($stock > 5) {
   require __DIR__ . '/partials/breadcrumb.php';
   ?>
 
-  <div class="container-xxl px-4 py-5">
-    <div class="row g-5 mb-5 align-items-start">
+  <div class="container-xxl px-4 py-5 qi-pdp">
+    <div class="row g-4 g-lg-5 mb-5 align-items-start">
       
-      <!-- Left: Product Media Gallery -->
-      <div class="col-12 col-lg-6">
-        <div class="bg-white shadow-sm overflow-hidden mb-3 border border-charcoal-10" style="aspect-ratio: 1/1;">
-          <img id="mainProductImage" src="<?php echo htmlspecialchars($product['image']); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" width="600" height="600" class="w-100 h-100 object-fit-cover" style="cursor: zoom-in; transition: transform 0.3s ease;" onclick="openLightbox()" />
+      <!-- Left: Product Media Gallery (~55–58%) -->
+      <div class="col-12 col-lg-7 qi-pdp-gallery">
+        <div class="qi-pdp-main-media overflow-hidden mb-3 border border-charcoal-10 bg-white" style="aspect-ratio: 4/5;">
+          <img id="mainProductImage" src="<?php echo htmlspecialchars($product['image']); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" width="600" height="750" class="w-100 h-100 object-fit-cover" style="cursor: zoom-in;" onclick="openLightbox()" />
         </div>
-        <!-- Thumbnails -->
-        <div class="d-flex gap-3 overflow-x-auto pb-2 hide-scrollbar">
+        <div class="d-flex gap-2 overflow-x-auto pb-2 hide-scrollbar">
           <?php foreach ($product['gallery'] as $index => $imgUrl): ?>
-            <button class="btn p-0 border-2 rounded-0 overflow-hidden <?php echo ($index === 0) ? 'border-primary-custom' : 'border-transparent opacity-50'; ?>" 
-                    style="width: 80px; height: 80px; transition: all 0.3s ease; opacity: <?php echo ($index === 0) ? '1' : '0.5'; ?>;" 
+            <button class="btn p-0 border overflow-hidden rounded-0 <?php echo ($index === 0) ? 'border-dark' : 'border-charcoal-10'; ?>" 
+                    style="width: 72px; height: 90px; opacity: <?php echo ($index === 0) ? '1' : '0.55'; ?>;" 
                     onclick="switchGalleryImage('<?php echo htmlspecialchars($imgUrl); ?>', <?php echo $index; ?>)"
                     data-gallery-thumb="<?php echo $index; ?>"
                     aria-label="View product gallery image <?php echo $index + 1; ?>">
-              <img src="<?php echo htmlspecialchars($imgUrl); ?>" alt="<?php echo htmlspecialchars($product['name']); ?> gallery image <?php echo $index + 1; ?>" width="80" height="80" loading="lazy" class="w-100 h-100 object-fit-cover" />
+              <img src="<?php echo htmlspecialchars($imgUrl); ?>" alt="<?php echo htmlspecialchars($product['name']); ?> gallery image <?php echo $index + 1; ?>" width="72" height="90" loading="lazy" class="w-100 h-100 object-fit-cover" />
             </button>
           <?php endforeach; ?>
         </div>
       </div>
 
-      <!-- Right: Product Info -->
-      <div class="col-12 col-lg-6 d-flex flex-column pt-2">
-        <div class="text-xs text-uppercase font-bold tracking-widest text-charcoal-60 mb-2"><?php echo htmlspecialchars($product['brand']); ?></div>
-        <h1 class="font-serif text-charcoal mb-3" style="font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.2;"><?php echo htmlspecialchars($product['name']); ?></h1>
+      <!-- Right: sticky purchase rail (~42–45%) -->
+      <div class="col-12 col-lg-5 d-flex flex-column pt-lg-2 qi-pdp-rail">
+        <div class="qi-pdp-eyebrow text-uppercase mb-2"><?php echo htmlspecialchars($product['category'] ?? $product['brand']); ?><?php if (!empty($product['type'])): ?> · <?php echo htmlspecialchars($product['type']); ?><?php endif; ?></div>
+        <h1 class="font-serif text-charcoal mb-3" style="font-size: clamp(1.85rem, 3.5vw, 2.5rem); line-height: 1.15;"><?php echo htmlspecialchars($product['name']); ?></h1>
         
-        <div class="d-flex align-items-center gap-3 mb-4">
-          <div class="d-flex text-charcoal gap-1">
-            <?php 
-            $rating = floor($product['rating']);
-            for ($i = 0; $i < 5; $i++): 
-            ?>
-              <i class="<?php echo ($i < $rating) ? 'fa-solid' : 'fa-regular'; ?> fa-star <?php echo ($i < $rating) ? 'text-secondary-custom' : 'text-charcoal text-opacity-25'; ?>" style="font-size: 14px;"></i>
-            <?php endfor; ?>
-          </div>
-          <span class="text-xs text-uppercase tracking-widest text-charcoal-60 fw-bold"><?php echo $product['rating']; ?> (<?php echo $product['reviews']; ?> reviews)</span>
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="qi-pdp-rating" style="color: var(--brass, #B08D57); letter-spacing: 0.04em;" aria-hidden="true">★★★★★</span>
+          <a href="#productTabContent" class="text-decoration-none" style="font-size: 12px; color: var(--ink-muted, #7A746C); letter-spacing: 0.06em;">
+            <?php echo htmlspecialchars((string) $product['rating']); ?> (<?php echo (int) $product['reviews']; ?> reviews)
+          </a>
         </div>
 
-        <div class="d-flex align-items-center gap-3 mb-4 product-detail-price-row">
-          <div class="fs-3 font-serif text-charcoal mb-0 product-detail-price">
+        <div class="d-flex flex-wrap align-items-baseline gap-3 mb-3 product-detail-price-row">
+          <div class="product-detail-price" style="font-family: var(--font-body); font-size: 1.5rem; font-weight: 600; color: var(--ink, #1C1A17);">
             <?php if ($is_on_sale): ?>
               <span class="product-price-sale"><span class="visually-hidden">Sale price </span>$<?php echo number_format($product['price'], 2); ?></span>
-              <del class="product-original-price"><span class="visually-hidden">Regular price </span>$<?php echo number_format($original_price, 2); ?></del>
+              <del class="product-original-price ms-2" style="font-size: 1rem; font-weight: 400; color: var(--ink-muted, #7A746C);"><span class="visually-hidden">Regular price </span>$<?php echo number_format($original_price, 2); ?></del>
             <?php else: ?>
               $<?php echo number_format($product['price'], 2); ?>
             <?php endif; ?>
           </div>
-          <?php if ($is_on_sale): ?>
-            <span class="qam-sale-badge">On Sale</span>
-          <?php endif; ?>
           <?php echo $stock_badge; ?>
         </div>
         
-        <p class="text-charcoal-70 mb-4" style="font-size: 14px; line-height: 1.6; max-width: 500px;">
-          <?php echo htmlspecialchars($product['description']); ?>
+        <p class="mb-4" style="font-size: 14px; line-height: 1.55; max-width: 36ch; color: var(--ink-muted, #7A746C);">
+          <?php echo htmlspecialchars($product_promise !== '' ? $product_promise : 'A composed essential for the edited routine.'); ?>
         </p>
 
-        <div class="border-bottom border-charcoal-10 mb-4"></div>
+        <p class="mb-3" style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink, #1C1A17);">
+          <span style="color: var(--ink-muted, #7A746C);">Skin type</span> · <?php echo htmlspecialchars($product['skinType'] ?? 'All'); ?>
+        </p>
 
-        <!-- Quantity Selector & CTAs -->
-        <div class="d-flex flex-column flex-sm-row gap-3 mb-4">
-          <div class="d-flex align-items-center border border-charcoal-20 bg-transparent w-auto" style="max-width: 130px;">
-            <button id="qtyMinus" class="btn border-0 py-2 px-3 text-secondary-custom shadow-none" aria-label="Decrease quantity" <?php echo ($stock === 0) ? 'disabled' : ''; ?>>
+        <!-- Quantity + ATC -->
+        <div class="d-flex flex-column gap-3 mb-3">
+          <div class="d-flex align-items-center border border-charcoal-20 bg-transparent rounded-0" style="max-width: 130px; min-height: 48px;">
+            <button id="qtyMinus" class="btn border-0 py-2 px-3 shadow-none rounded-0" aria-label="Decrease quantity" <?php echo ($stock === 0) ? 'disabled' : ''; ?>>
               <i class="fa-solid fa-minus" style="font-size: 12px;"></i>
             </button>
             <div id="qtyDisplay" class="flex-grow-1 text-center text-xs fw-bold"><?php echo ($stock === 0) ? '0' : '1'; ?></div>
-            <button id="qtyPlus" class="btn border-0 py-2 px-3 text-secondary-custom shadow-none" aria-label="Increase quantity" <?php echo ($stock === 0) ? 'disabled' : ''; ?>>
+            <button id="qtyPlus" class="btn border-0 py-2 px-3 shadow-none rounded-0" aria-label="Increase quantity" <?php echo ($stock === 0) ? 'disabled' : ''; ?>>
               <i class="fa-solid fa-plus" style="font-size: 12px;"></i>
             </button>
           </div>
 
           <button 
             id="addToCartBtn"
-            class="btn-premium flex-grow-1 px-4 py-3 d-flex align-items-center justify-content-center gap-2"
+            class="btn-premium w-100 px-4 py-3 d-flex align-items-center justify-content-center gap-2"
             <?php echo ($stock === 0) ? 'disabled style="opacity: 0.6; cursor: not-allowed;"' : ''; ?>
           >
-            <i class="fa-solid fa-bag-shopping"></i>
             Add to Cart — $<span id="btnTotal"><?php echo ($stock === 0) ? '0.00' : number_format($product['price'], 2); ?></span>
           </button>
 
@@ -128,16 +124,18 @@ if ($stock > 5) {
             data-name="<?php echo htmlspecialchars($product['name']); ?>"
             data-price="<?php echo htmlspecialchars($product['price']); ?>"
             data-image="<?php echo htmlspecialchars($product['image']); ?>"
-            class="wishlist-btn btn border border-charcoal-20 text-charcoal px-3 py-3 d-flex align-items-center justify-content-center bg-transparent rounded-0"
-            style="width: 48px; transition: all 0.3s ease;"
+            class="wishlist-btn btn border-0 text-charcoal px-0 py-1 d-inline-flex align-items-center gap-2 bg-transparent rounded-0"
+            style="width: auto; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;"
           >
-            <i class="fa-regular fa-heart" style="font-size: 16px;"></i>
+            <i class="fa-regular fa-heart" style="font-size: 14px;"></i>
+            Add to wishlist
           </button>
         </div>
         
-        <div class="text-xs text-uppercase tracking-widest text-charcoal-60 d-flex flex-column gap-2 mb-4">
-          <p class="mb-0"><span class="fw-bold text-charcoal">Formulated for:</span> <?php echo htmlspecialchars($product['skinType']); ?></p>
-          <p class="mb-0"><span class="fw-bold text-charcoal">Shipping:</span> Free delivery over $50</p>
+        <div class="qi-pdp-trust mb-4">
+          <p class="mb-0">Free shipping on orders over $50</p>
+          <p class="mb-0">Easy returns within 14 days</p>
+          <p class="mb-0">Authentic formulas, carefully sourced</p>
         </div>
 
         <!-- Accordion/Tabs Block via Bootstrap 5 Native Tabs -->
@@ -185,45 +183,48 @@ if ($stock > 5) {
     </div>
   </div>
 
-  <!-- Cross-selling Block -->
+  <!-- Related — Complete the ritual -->
   <section class="bg-background border-top border-charcoal-10 py-5">
     <div class="container-xxl px-4">
-      <h2 class="fs-2 font-serif text-charcoal mb-4 text-center">You May Also Like</h2>
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 reveal-stagger">
-         <?php foreach ($cross_sell_items as $item): ?>
-            <div class="col group d-flex flex-column text-center text-sm reveal">
-              <a href="product.php?id=<?php echo $item['id']; ?>" class="block relative mb-4 overflow-hidden border border-charcoal-10 bg-white" style="aspect-ratio: 4/5;">
-                <img 
-                  src="<?php echo $item['image']; ?>" 
-                  alt="<?php echo htmlspecialchars($item['name']); ?>" 
-                  width="300"
-                  height="375"
-                  loading="lazy"
-                  class="w-100 h-100 object-fit-cover transition-transform duration-700" 
-                  style="transition: transform 0.7s ease;"
-                  onmouseover="this.style.transform='scale(1.05)'"
-                  onmouseout="this.style.transform='scale(1)'"
-                />
-              </a>
-              <p class="text-charcoal-50 text-uppercase tracking-widest fw-bold mb-1" style="font-size: 11px; letter-spacing: 0.15em !important;"><?php echo $item['category']; ?></p>
-              <a href="product.php?id=<?php echo $item['id']; ?>" class="font-serif text-charcoal text-decoration-none hover-text-secondary-custom mb-1 fs-5" style="line-height: 1.25;"><?php echo htmlspecialchars($item['name']); ?></a>
-              <?php if (!empty($item['onSale'])): ?>
-                <span class="fw-semibold text-charcoal text-xs product-price-sale" style="font-size: 13px;"><span class="visually-hidden">Sale price </span>$<?php echo number_format($item['price'], 2); ?></span>
-                <del class="product-original-price text-xs"><span class="visually-hidden">Regular price </span>$<?php echo number_format((float) ($item['originalPrice'] ?? $item['price']), 2); ?></del>
-                <span class="qam-sale-badge qam-sale-badge-compact">On Sale</span>
-              <?php else: ?>
-                <span class="fw-semibold text-charcoal text-xs" style="font-size: 13px;">$<?php echo number_format($item['price'], 2); ?></span>
-              <?php endif; ?>
-            </div>
-         <?php endforeach; ?>
+      <h2 class="fs-2 font-serif text-charcoal mb-2">Complete the ritual</h2>
+      <p class="mb-4" style="color: var(--ink-muted, #7A746C); font-size: 14px; max-width: 42ch;">Formulas that pair well with this edit.</p>
+      <div class="row row-cols-2 row-cols-lg-4 g-3 g-lg-4 reveal-stagger">
+         <?php
+         $pdpMainProduct = $product;
+         foreach ($cross_sell_items as $cardIndex => $relatedItem):
+            $product = $relatedItem;
+            $productCardColClass = 'col';
+            require __DIR__ . '/partials/product-card.php';
+         endforeach;
+         $product = $pdpMainProduct;
+         ?>
       </div>
     </div>
   </section>
+</div>
+
+<?php $stickyPrice = number_format((float) $product['price'], 2); ?>
+<div class="qi-pdp-sticky-bar d-lg-none" aria-label="Quick add to cart">
+  <div class="qi-pdp-sticky-price">$<?php echo $stickyPrice; ?></div>
+  <button type="button" class="btn-premium" id="stickyAddToCartBtn" <?php echo ($stock === 0) ? 'disabled' : ''; ?>>
+    Add to Cart
+  </button>
+</div>
+<script>
+document.body.classList.add('has-pdp-sticky');
+(function () {
+  var mainBtn = document.getElementById('addToCartBtn');
+  var stickyBtn = document.getElementById('stickyAddToCartBtn');
+  if (mainBtn && stickyBtn) {
+    stickyBtn.addEventListener('click', function () { mainBtn.click(); });
+  }
+})();
+</script>
 
   <!-- Recently Viewed Products Section -->
   <section id="recentlyViewedSection" class="bg-background border-top border-charcoal-10 py-5 d-none">
     <div class="container-xxl px-4">
-      <h2 class="fs-2 font-serif text-charcoal mb-4 text-center">Recently Viewed</h2>
+      <h2 class="fs-2 font-serif text-charcoal mb-4">Recently viewed</h2>
       <div id="recentlyViewedCarousel" class="recently-viewed-carousel d-flex gap-4 overflow-x-auto pb-4 hide-scrollbar">
         <!-- Rendered dynamically by JS -->
       </div>
