@@ -28,11 +28,15 @@ mysql -u root lumenora < database/migrations/002_catalog.sql
 mysql -u root lumenora < database/migrations/003_blog.sql
 mysql -u root lumenora < database/migrations/004_commerce.sql
 mysql -u root lumenora < database/migrations/005_site.sql
+mysql -u root lumenora < database/migrations/006_product_sales.sql
 mysql -u root lumenora < database/seeds/001_catalog.sql
 mysql -u root lumenora < database/seeds/002_blog.sql
 mysql -u root lumenora < database/seeds/003_store_configuration.sql
+mysql -u root lumenora < database/seeds/006_product_sales.sql
 ```
 
+
+The product-sale seed can be safely re-applied after the prerequisite migrations and catalog seed.
 Start the local PHP application from the repository root:
 
 ```powershell

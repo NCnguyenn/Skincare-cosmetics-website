@@ -122,6 +122,20 @@ try {
     saleSame(null, $product['salePrice'], 'Expired sale is not exposed.');
     saleSame(false, $product['onSale'], 'Expired sale is not marked on sale.');
 
+    upsertSale($db, $productId, '20.00', date('Y-m-d H:i:s', strtotime('+1 day')), date('Y-m-d H:i:s', strtotime('+2 days')), true);
+    $product = freshSaleProduct();
+    saleSame(26.00, $product['price'], 'Future sale does not change effective price.');
+    saleSame(26.00, $product['originalPrice'], 'Future sale preserves regular price.');
+    saleSame(null, $product['salePrice'], 'Future sale is not exposed.');
+    saleSame(false, $product['onSale'], 'Future sale is not marked on sale.');
+
+    upsertSale($db, $productId, '26.00', date('Y-m-d H:i:s', strtotime('-1 day')), date('Y-m-d H:i:s', strtotime('+1 day')), true);
+    $product = freshSaleProduct();
+    saleSame(26.00, $product['price'], 'Non-discount sale does not change effective price.');
+    saleSame(26.00, $product['originalPrice'], 'Non-discount sale preserves regular price.');
+    saleSame(null, $product['salePrice'], 'Non-discount sale is not exposed.');
+    saleSame(false, $product['onSale'], 'Non-discount sale is not marked on sale.');
+
     upsertSale($db, $productId, '20.00', date('Y-m-d H:i:s', strtotime('-1 day')), date('Y-m-d H:i:s', strtotime('+1 day')), false);
     $product = freshSaleProduct();
     saleSame(26.00, $product['price'], 'Inactive sale does not change effective price.');
