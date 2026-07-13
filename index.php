@@ -160,26 +160,6 @@ function qamRatingMarkup(array $product) {
     '</div>';
 }
 
-function qamQuickViewAttrs(array $product, $price, $description) {
-  $attrs = [
-    'data-qv-id' => $product['id'] ?? '',
-    'data-qv-name' => $product['name'] ?? '',
-    'data-qv-price' => number_format((float) $price, 2, '.', ''),
-    'data-qv-image' => $product['image'] ?? '',
-    'data-qv-description' => $description,
-    'data-qv-type' => $product['type'] ?? '',
-    'data-qv-skin-type' => $product['skinType'] ?? '',
-    'data-qv-rating' => qamRatingValue($product),
-    'data-qv-reviews' => qamReviewCount($product),
-    'data-qv-url' => 'product.php?id=' . urlencode((string) ($product['id'] ?? '')),
-  ];
-
-  $html = '';
-  foreach ($attrs as $name => $value) {
-    $html .= ' ' . $name . '="' . qamEsc($value) . '"';
-  }
-  return $html;
-}
 ?>
 
 <main class="qam-home">
@@ -585,14 +565,6 @@ function qamQuickViewAttrs(array $product, $price, $description) {
     </div>
   </section>
 
-  <div class="qam-qv-modal" id="quickViewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle">
-    <button class="qam-qv-backdrop" type="button" data-qv-close aria-label="Close quick view"></button>
-    <div class="qam-qv-content" role="document">
-      <button class="qam-qv-close" type="button" data-qv-close aria-label="Close quick view">&times;</button>
-      <div class="qam-qv-image" data-qv-image></div>
-      <div class="qam-qv-info" data-qv-info></div>
-    </div>
-  </div>
 </main>
 
 <?php

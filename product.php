@@ -46,7 +46,7 @@ if (strlen($product_promise) > 110) {
 
   <div class="container-xxl px-4 py-5 qi-pdp">
     <div class="row g-4 g-lg-5 mb-5 align-items-start">
-      
+
       <!-- Left: Product Media Gallery (~55–58%) -->
       <div class="col-12 col-lg-7 qi-pdp-gallery">
         <div class="qi-pdp-main-media overflow-hidden mb-3 border border-charcoal-10 bg-white" style="aspect-ratio: 4/5;">
@@ -54,8 +54,8 @@ if (strlen($product_promise) > 110) {
         </div>
         <div class="d-flex gap-2 overflow-x-auto pb-2 hide-scrollbar">
           <?php foreach ($product['gallery'] as $index => $imgUrl): ?>
-            <button class="btn p-0 border overflow-hidden rounded-0 <?php echo ($index === 0) ? 'border-dark' : 'border-charcoal-10'; ?>" 
-                    style="width: 72px; height: 90px; opacity: <?php echo ($index === 0) ? '1' : '0.55'; ?>;" 
+            <button class="btn p-0 border overflow-hidden rounded-0 <?php echo ($index === 0) ? 'border-dark' : 'border-charcoal-10'; ?>"
+                    style="width: 72px; height: 90px; opacity: <?php echo ($index === 0) ? '1' : '0.55'; ?>;"
                     onclick="switchGalleryImage('<?php echo htmlspecialchars($imgUrl); ?>', <?php echo $index; ?>)"
                     data-gallery-thumb="<?php echo $index; ?>"
                     aria-label="View product gallery image <?php echo $index + 1; ?>">
@@ -69,7 +69,7 @@ if (strlen($product_promise) > 110) {
       <div class="col-12 col-lg-5 d-flex flex-column pt-lg-2 qi-pdp-rail">
         <div class="qi-pdp-eyebrow text-uppercase mb-2"><?php echo htmlspecialchars($product['category'] ?? $product['brand']); ?><?php if (!empty($product['type'])): ?> · <?php echo htmlspecialchars($product['type']); ?><?php endif; ?></div>
         <h1 class="font-serif text-charcoal mb-3" style="font-size: clamp(1.85rem, 3.5vw, 2.5rem); line-height: 1.15;"><?php echo htmlspecialchars($product['name']); ?></h1>
-        
+
         <div class="d-flex align-items-center gap-2 mb-3">
           <span class="qi-pdp-rating" style="color: var(--brass, #B08D57); letter-spacing: 0.04em;" aria-hidden="true">★★★★★</span>
           <a href="#productTabContent" class="text-decoration-none" style="font-size: 12px; color: var(--ink-muted, #7A746C); letter-spacing: 0.06em;">
@@ -88,7 +88,7 @@ if (strlen($product_promise) > 110) {
           </div>
           <?php echo $stock_badge; ?>
         </div>
-        
+
         <p class="mb-4" style="font-size: 14px; line-height: 1.55; max-width: 36ch; color: var(--ink-muted, #7A746C);">
           <?php echo htmlspecialchars($product_promise !== '' ? $product_promise : 'A composed essential for the edited routine.'); ?>
         </p>
@@ -109,7 +109,7 @@ if (strlen($product_promise) > 110) {
             </button>
           </div>
 
-          <button 
+          <button
             id="addToCartBtn"
             class="btn-premium w-100 px-4 py-3 d-flex align-items-center justify-content-center gap-2"
             <?php echo ($stock === 0) ? 'disabled style="opacity: 0.6; cursor: not-allowed;"' : ''; ?>
@@ -117,7 +117,7 @@ if (strlen($product_promise) > 110) {
             Add to Cart — $<span id="btnTotal"><?php echo ($stock === 0) ? '0.00' : number_format($product['price'], 2); ?></span>
           </button>
 
-          <button 
+          <button
             data-wishlist-id="<?php echo $product['id']; ?>"
             data-action="toggle-wish"
             data-id="<?php echo htmlspecialchars($product['id']); ?>"
@@ -131,7 +131,7 @@ if (strlen($product_promise) > 110) {
             Add to wishlist
           </button>
         </div>
-        
+
         <div class="qi-pdp-trust mb-4">
           <p class="mb-0">Free shipping on orders over $50</p>
           <p class="mb-0">Easy returns within 14 days</p>
@@ -151,7 +151,7 @@ if (strlen($product_promise) > 110) {
                <button class="nav-link rounded-0 text-uppercase tracking-wider fw-bold text-xs py-3 border-0 w-100 text-charcoal-50" id="usage-tab" data-bs-toggle="tab" data-bs-target="#usage-pane" type="button" role="tab" aria-controls="usage-pane" aria-selected="false" style="font-size: 12px; letter-spacing: 0.1em;">How to Use</button>
              </li>
            </ul>
-           
+
            <div class="tab-content border-top border-bottom border-charcoal-10 mb-4" id="productTabContent">
               <div class="tab-pane fade show active py-4 text-charcoal-70" id="desc-pane" role="tabpanel" aria-labelledby="desc-tab" style="font-size: 14px; line-height: 1.6;">
                 <p class="mb-4"><?php echo htmlspecialchars($product['description']); ?></p>
@@ -254,10 +254,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const price = <?php echo $product['price']; ?>;
     const maxQty = <?php echo $product['stock']; ?>;
     let qty = maxQty > 0 ? 1 : 0;
-    
+
     const qtyDisplay = document.getElementById('qtyDisplay');
     const btnTotal = document.getElementById('btnTotal');
-    
+
     // Quantity click listeners
     document.getElementById('qtyMinus').addEventListener('click', () => {
         if (qty > 1) {
@@ -266,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnTotal.innerText = (price * qty).toFixed(2);
         }
     });
-    
+
     document.getElementById('qtyPlus').addEventListener('click', () => {
         if (qty < maxQty) {
             qty++;
@@ -276,15 +276,15 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast(`Only ${maxQty} items in stock!`, 'error');
         }
     });
-    
+
     // Add to Cart click listener
     document.getElementById('addToCartBtn').addEventListener('click', () => {
         if (qty > 0) {
             addToCart(
-                <?php echo json_encode($product['id']); ?>, 
-                '<?php echo addslashes($product['name']); ?>', 
-                price, 
-                '<?php echo $product['image']; ?>', 
+                <?php echo json_encode($product['id']); ?>,
+                '<?php echo addslashes($product['name']); ?>',
+                price,
+                '<?php echo $product['image']; ?>',
                 qty
             );
         }
@@ -300,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (mainImg) {
             mainImg.src = url;
         }
-        
+
         // Update thumbnail active states
         document.querySelectorAll('[data-gallery-thumb]').forEach(btn => {
             const thumbIndex = parseInt(btn.getAttribute('data-gallery-thumb'));
@@ -320,7 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const lightbox = document.getElementById('lightboxOverlay');
         const lightboxImg = document.getElementById('lightboxImage');
         const indicator = document.getElementById('lightboxIndicator');
-        
+
         if (lightbox && lightboxImg) {
             lightboxImg.src = galleryImages[currentImageIndex];
             if (indicator) {
@@ -346,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Recently Viewed Logic
     const productId = <?php echo json_encode($product['id']); ?>;
-    
+
     // IIFE to track view in glowcare_recently_viewed
     (() => {
         let recentlyViewed = JSON.parse(localStorage.getItem('glowcare_recently_viewed') || '[]');
@@ -361,14 +361,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Render recently viewed carousel if >= 2 items exist
     const recentlyViewedIds = JSON.parse(localStorage.getItem('glowcare_recently_viewed') || '[]');
     const otherRecentIds = recentlyViewedIds.filter(id => id !== productId);
-    
+
     if (recentlyViewedIds.length >= 2 && otherRecentIds.length > 0) {
         const rvSection = document.getElementById('recentlyViewedSection');
         const rvCarousel = document.getElementById('recentlyViewedCarousel');
         if (rvSection && rvCarousel) {
             rvSection.classList.remove('d-none');
             rvCarousel.innerHTML = '';
-            
+
             // Render other recently viewed products (reversed so most recent is first)
             otherRecentIds.reverse().forEach(id => {
                 const prod = ALL_PRODUCTS.find(p => p.id === id);

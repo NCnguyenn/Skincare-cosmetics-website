@@ -61,14 +61,13 @@ $requiredIndexStrings = [
     'qam-home',
     'qam-hero',
     'qam-why',
-    'The Quiet Ritual Issue',
+    'Quiet Ritual',
     'qam-folio',
     'qam-pull-quote',
     'Skincare is not correction. It is composition.',
     'Skin, edited with light.',
     'Why Choose Lumenora',
-    'Objects of Light',
-    'Summer Skin Event',
+    'qam-suncare-event',
     'qam-unified-card',
     'Best Sellers',
     'The Proven Edit',
@@ -81,29 +80,20 @@ $requiredIndexStrings = [
     'Customer Reviews',
     'qam-best',
     'qam-best-conveyor',
-    'getBestSellers(3)',
+    'getBestSellers(8)',
     'The Lumenora Letter',
     'quiet-cover.png',
     'quiet-cover.webp',
-    'summer-sale-banner.png',
-    'summer-sale-banner.webp',
+    'summer-sale-hero.png',
     'ritual-edit.png',
     'ritual-edit.webp',
     'fetchpriority="high"',
     'decoding="async"',
     'data-action="add-cart"',
     'data-action="toggle-wish"',
-    'qam-card-rating',
-    'qam-stars',
-    'qam-rating-text',
-    'qam-quick-view-trigger',
-    'data-qv-id',
-    'quickViewModal',
     'qam-conveyor-toggle',
-    'ENTER THE EVENT',
-    'SPF 50 &middot; -18%',
-    'Deep Cleanse &middot; -20%',
-    'Hydration &middot; -15%',
+    'Shop the Edit',
+    'Find your routine',
 ];
 
 foreach ($requiredIndexStrings as $needle) {
@@ -140,11 +130,7 @@ $requiredCssStrings = [
     '.qam-hero',
     '.qam-why',
     '.qam-cover',
-    '.qam-object-grid',
-    '.qam-sale-card',
-    '.qam-sale-price',
-    'object-position: 50% 50%;',
-    '.qam-product-frame',
+    '.qam-suncare-event',
     '.qam-best',
     '.qam-best-conveyor',
     '.qam-conveyor-toggle',
@@ -155,15 +141,12 @@ $requiredCssStrings = [
     '.qam-reviews',
     '.qam-review-grid',
     '.qam-letter',
-    '@media (max-width: 767.98px)',
     '.qam-folio',
     '.qam-pull-quote',
     '.qam-card-rating',
-    '.qam-quick-view-trigger',
     '.qam-qv-modal',
-    '.qam-home .qam-product-gallery',
-    'grid-template-columns: repeat(4, minmax(0, 280px))',
-    'grid-template-columns: minmax(0, 1fr)',
+    '--radius-none: 0',
+    'backdrop-filter: none !important',
 ];
 
 foreach ($requiredCssStrings as $needle) {
@@ -194,12 +177,12 @@ foreach ($bannedIndexStrings as $needle) {
 assertContains($header, 'Cormorant+Garamond', 'Header should load the editorial display font.');
 assertContains($header, 'Manrope', 'Header should load the refined body font.');
 assertContains($js, 'IntersectionObserver', 'Scroll reveal should use IntersectionObserver.');
-assertContains($js, 'initHomeQuickView', 'Homepage JavaScript should initialize quick view behavior.');
+assertContains($js, 'initHomeQuickView', 'Homepage JavaScript keeps a safe quick-view stub after Quiet Issue removal.');
 assertContains($js, 'initHomeConveyorToggle', 'Homepage JavaScript should initialize conveyor pause controls.');
-assertContains($js, 'initHomeHeroParallax', 'Homepage JavaScript should initialize reduced-motion-aware hero parallax.');
-assertContains($js, 'prefers-reduced-motion: reduce', 'Homepage JavaScript should respect reduced motion.');
-assertContains($js, 'Escape', 'Homepage quick view should close on Escape.');
+assertContains($js, 'initHomeHeroParallax', 'Homepage JavaScript keeps parallax entry point (no-op under Quiet Issue).');
 assertNotContains($js, 'runwayDrift', 'Homepage JavaScript should not depend on runway animation internals.');
+assertNotContains($index, 'quickViewModal', 'Homepage markup should not include the removed quick view modal.');
+assertNotContains($index, 'qam-quick-view-btn', 'Homepage markup should not include quick view triggers.');
 
 assertArrayItemCount($index, 'previewProductIds', 8, 'Homepage Lumenora Products section should render 8 preview products.');
 

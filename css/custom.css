@@ -2551,7 +2551,7 @@ input[type="range"]::-moz-range-thumb {
 
 @media (max-width: 575.98px) {
   .masthead-shell {
-    border-radius: 1.4rem;
+    border-radius: 0;
   }
 
   .brand-mark {
@@ -2590,12 +2590,12 @@ input[type="range"]::-moz-range-thumb {
   .product-art-shell,
   .newsletter-shell,
   .ritual-image-shell {
-    border-radius: 1.35rem;
+    border-radius: 0;
   }
 
   .hero-issue-card-inner {
     min-height: 420px;
-    border-radius: 1.05rem;
+    border-radius: 0;
   }
 
   .product-art-core,
@@ -5628,23 +5628,25 @@ input[type="range"]::-moz-range-thumb {
   z-index: 5;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(23, 20, 17, 0.08);
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(23, 20, 17, 0.16);
+  background: #FDFBF7;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   color: var(--qam-ink);
   cursor: pointer;
-  transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  box-shadow: none;
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
 }
 
 .qam-card-wish-btn:hover {
   color: var(--qam-clay);
-  transform: scale(1.05);
-  border-color: rgba(159, 103, 89, 0.25);
+  transform: none;
+  border-color: rgba(28, 26, 23, 0.28);
+  background: #F5F0EA;
 }
 
 .qam-card-info {
@@ -5791,183 +5793,11 @@ input[type="range"]::-moz-range-thumb {
   transform: translateY(-1px);
 }
 
-@media (hover: none), (pointer: coarse) {
-  .qam-quick-view-trigger {
-    display: none;
-  }
-}
-
+/* Home Quick View removed (Quiet Issue). Shop may still use .qam-quick-view. */
+.qam-home .qam-quick-view-trigger,
+.qam-home .qam-quick-view-btn,
 .qam-qv-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 1080;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 250ms ease;
-}
-
-.qam-qv-modal[aria-hidden="false"] {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.qam-qv-backdrop {
-  position: absolute;
-  inset: 0;
-  border: 0;
-  background: rgba(23, 20, 17, 0.5);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  cursor: pointer;
-}
-
-.qam-qv-content {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 55%) minmax(0, 45%);
-  width: min(900px, 100%);
-  max-height: min(86vh, 720px);
-  overflow: hidden;
-  border-radius: 8px;
-  background: #ffffff;
-  box-shadow: 0 28px 90px -34px rgba(23, 20, 17, 0.65);
-  opacity: 0;
-  transform: scale(0.95);
-  transition: opacity 350ms var(--ease-spring), transform 350ms var(--ease-spring);
-}
-
-.qam-qv-modal[aria-hidden="false"] .qam-qv-content {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.qam-qv-close {
-  position: absolute;
-  top: 0.85rem;
-  right: 0.85rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid rgba(23, 20, 17, 0.12);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.82);
-  color: var(--qam-ink);
-  cursor: pointer;
-  font-size: 1.1rem;
-  line-height: 1;
-  transition: transform var(--dur-normal) var(--ease-spring), background var(--dur-normal) var(--ease-spring);
-}
-
-.qam-qv-close:hover {
-  background: #ffffff;
-  transform: rotate(8deg);
-}
-
-.qam-qv-image {
-  min-height: 0;
-  background: var(--qam-paper);
-}
-
-.qam-qv-image img {
-  width: 100%;
-  height: 100%;
-  min-height: 480px;
-  object-fit: cover;
-  aspect-ratio: 4 / 5;
-}
-
-.qam-qv-info {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  padding: 2.5rem;
-}
-
-.qam-qv-category {
-  color: var(--qam-sage);
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.qam-qv-title {
-  margin: 0.7rem 0 0;
-  color: var(--qam-ink);
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3vw, 3rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0;
-}
-
-.qam-qv-price {
-  margin-top: 1rem;
-  color: var(--qam-clay);
-  font-size: 1.25rem;
-  font-weight: 800;
-}
-
-.qam-qv-description {
-  margin: 1.1rem 0 0;
-  color: var(--qam-muted);
-  font-size: 0.95rem;
-  line-height: 1.7;
-}
-
-.qam-qv-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 1.6rem;
-}
-
-.qam-qv-cart {
-  min-height: 48px;
-  border: 0;
-  border-radius: 2px;
-  padding: 0.85rem 1.35rem;
-  background: var(--qam-ink);
-  color: #ffffff;
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  transition: background var(--dur-normal) var(--ease-spring);
-}
-
-.qam-qv-cart:hover {
-  background: var(--qam-clay);
-}
-
-.qam-qv-link {
-  color: var(--qam-ink);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.qam-qv-link:hover {
-  color: var(--qam-clay);
-}
-
-body.qam-qv-open {
-  overflow: hidden;
+  display: none !important;
 }
 
 
@@ -6701,37 +6531,38 @@ body.qam-qv-open {
   margin-right: 2px;
 }
 
-/* Wishlist and Eye Quick View buttons on Standard Cards */
+/* Wishlist on standard cards — Quiet Issue square control, always visible */
 .qam-standard-card .product-icon-btn {
-  opacity: 0;
-  transition: opacity 0.3s ease, background-color 0.25s ease, color 0.25s ease;
+  opacity: 1;
+  transition: background-color 0.25s ease, color 0.25s ease;
   position: absolute;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background-color: var(--shop-paper);
-  color: var(--shop-ink);
-  border: 1px solid var(--shop-rule);
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+  background-color: var(--paper, #FDFBF7);
+  color: var(--ink, var(--shop-ink));
+  border: 1px solid var(--line-strong, var(--shop-rule));
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 11;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 .qam-standard-card .wishlist-btn {
-  top: 1rem;
-  right: 1rem;
+  top: 0.75rem;
+  right: 0.75rem;
 }
 .qam-standard-card .qam-qv-eye {
-  top: calc(1rem + 46px);
-  right: 1rem;
+  display: none !important;
 }
 .qam-standard-card:hover .product-icon-btn {
   opacity: 1;
 }
 .qam-standard-card .product-icon-btn:hover {
-  background-color: var(--shop-ink);
-  color: var(--shop-paper);
+  background-color: var(--cream, #F5F0EA);
+  color: var(--ink, var(--shop-ink));
 }
 
 /* Slide-up premium Add to Cart button on hover */
@@ -7683,20 +7514,21 @@ body.qam-qv-open {
 .qam-shop .qam-standard-card .product-icon-btn,
 .qam-shop .qam-standard-card .wishlist-btn {
   position: absolute;
-  top: 0.85rem;
-  right: 0.85rem;
+  top: 0.75rem;
+  right: 0.75rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   opacity: 1;
-  color: var(--shop-ink);
-  background: rgba(251, 247, 239, 0.96);
-  border: 1px solid rgba(23, 20, 17, 0.14);
-  border-radius: 50%;
-  box-shadow: 0 6px 18px rgba(23, 20, 17, 0.08);
+  color: var(--ink, var(--shop-ink));
+  background: var(--paper, #FDFBF7);
+  border: 1px solid var(--line-strong, rgba(23, 20, 17, 0.16));
+  border-radius: 0;
+  box-shadow: none;
   transform: none;
+  backdrop-filter: none;
 }
 
 .qam-shop .qam-standard-card .product-icon-btn:hover,
@@ -10012,26 +9844,48 @@ textarea:focus,
   border-bottom: 1px solid var(--line) !important;
   box-shadow: none !important;
 }
-.mobile-menu a {
+.mobile-menu a,
+.mobile-menu button.btn-link {
+  display: block !important;
+  width: 100%;
+  text-align: left;
   font-family: var(--font-body);
   color: var(--ink) !important;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line) !important;
   padding: 0.85rem 0 !important;
   font-size: 1.15rem !important;
   font-weight: 500 !important;
+  line-height: 1.3;
 }
 .mobile-menu .qi-drawer-section {
+  display: flex;
+  flex-direction: column;
   margin-top: 1rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--line);
 }
 .mobile-menu .qi-drawer-label {
+  display: block;
   font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-muted);
   font-weight: 600;
-  margin-bottom: 0.5rem;
+  margin: 0 0 0.35rem;
+  padding-top: 0.35rem;
+}
+
+/* Force square wish controls even when older modules use 50% */
+.qam-card-wish-btn,
+.product-icon-btn,
+.qi-wish-btn,
+.qam-standard-card .product-icon-btn,
+.qam-shop .qam-standard-card .product-icon-btn,
+.qam-shop .qam-standard-card .wishlist-btn {
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 
 /* Shop filters — text list, not pills */

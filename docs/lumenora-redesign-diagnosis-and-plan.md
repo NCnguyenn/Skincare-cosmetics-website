@@ -1,9 +1,9 @@
 # Lumenora — Design Diagnosis, Visual Direction & Redesign Plan
 
-**Role:** Senior art director × UI/UX × premium e-commerce design  
-**Date:** 2026-07-13  
-**Status:** Direction only — **no code in this phase**  
-**Stack context:** PHP multi-page, Bootstrap 5, `css/custom.css`, Cormorant Garamond + Manrope  
+**Role:** Senior art director × UI/UX × premium e-commerce design
+**Date:** 2026-07-13
+**Status:** Direction only — **no code in this phase**
+**Stack context:** PHP multi-page, Bootstrap 5, `css/custom.css`, Cormorant Garamond + Manrope
 **Branch baseline:** `demo-branded-catalog` (committed/pushed before this plan)
 
 ---
@@ -30,37 +30,37 @@
 
 These are the “this was assembled by pattern, not directed by a person” tells:
 
-1. **Pill glass masthead**  
+1. **Pill glass masthead**
    `.masthead-shell`: `border-radius: var(--radius-pill)`, `backdrop-filter: blur(18px)`, frosted paper fill, soft floating shadow. This is 2023–2025 AI-site chrome — not a beauty magazine masthead.
 
-2. **Glass / blur everywhere as “premium”**  
+2. **Glass / blur everywhere as “premium”**
    Scrolled header `blur(20px)`; wishlist orbs with translucent fills; toast glass; quick-view glass. Real luxury sites use **paper, ink, and type**, not frosted UI.
 
-3. **Radius inflation**  
+3. **Radius inflation**
    Tokens: `--radius-xl: 2rem`, `--radius-lg: 1.25rem`, pills on product ATC (`.product-cart-btn`), soft rounded product shells (`.product-art-shell`). Over-rounded cards = SaaS marketplace, not print beauty.
 
-4. **Hover theater**  
+4. **Hover theater**
    Product cards: `translateY(-7px)` + heavy shadow. AI templates love “cards that float.” Editorial stores let the **object** move slightly (image scale), not the whole module bounce.
 
-5. **Multiple competing product card languages**  
-   - Home unified: `.qam-unified-card`  
-   - Home suncare: `.qam-suncare-card`  
-   - Shop: `.product-art-shell` / `partials/product-card.php`  
+5. **Multiple competing product card languages**
+   - Home unified: `.qam-unified-card`
+   - Home suncare: `.qam-suncare-card`
+   - Shop: `.product-art-shell` / `partials/product-card.php`
    Same store should not have three “design systems” for one job.
 
-6. **Decorative gradients that don’t mean anything**  
+6. **Decorative gradients that don’t mean anything**
    Legacy hero/feature blocks with ink-red + ink-blue corner washes (`linear-gradient(135deg, rgba(143, 62, 50…)` / blue). Looks like “smart default gradient spice,” not brand light.
 
-7. **Shimmer / gold glam on summer event**  
+7. **Shimmer / gold glam on summer event**
    Offer shimmer animation, champagne borders on dark — can tip into fake luxury if not tightly controlled; currently competes with Quiet Ritual voice.
 
-8. **Stock-adjacent empty states & utility pages**  
+8. **Stock-adjacent empty states & utility pages**
    Cart empty icon box + “luxury treats” copy; Bootstrap `bg-success-subtle` stock badges on PDP; form pages still feel template-adjacent.
 
-9. **Icon + soft tile trust patterns**  
+9. **Icon + soft tile trust patterns**
    `.trust-item` rounded tiles with FA icons — halfway to icon-in-circle feature grid energy.
 
-10. **Folio strip repetition**  
+10. **Folio strip repetition**
     “Lumenora · The Quiet Ritual Issue” between many sections becomes a **looped decoration**, not pacing. Print magazines use folio sparingly.
 
 ---
@@ -131,42 +131,42 @@ Keywords: *composed, paper, luminous, curated, trustworthy.*
 **Ratio:** 70% paper/cream · 20% ink type · 7% olive · 2% clay · ≤1% brass.
 
 ### Typography
-- Display: **Cormorant Garamond** 400/500/600 + italic for emotion  
-- UI/body: **Manrope** 400/500/600 (avoid 800 “tech bold”)  
-- Eyebrow: 10–11px, uppercase, tracking 0.18–0.22em  
-- Cover H1: large, tight tracking (−0.02em), 1–2 lines  
-- Product title: 1.05–1.2rem, max 2 lines  
-- Price: Manrope 600, always clearer than category meta  
+- Display: **Cormorant Garamond** 400/500/600 + italic for emotion
+- UI/body: **Manrope** 400/500/600 (avoid 800 “tech bold”)
+- Eyebrow: 10–11px, uppercase, tracking 0.18–0.22em
+- Cover H1: large, tight tracking (−0.02em), 1–2 lines
+- Product title: 1.05–1.2rem, max 2 lines
+- Price: Manrope 600, always clearer than category meta
 
 ### Layout principles
-- Magazine **acts** (cover, essay, edit, ritual, correspondence), not widget stack  
-- Hairline rules and paper bands > floating cards  
-- Asymmetry on storytelling; even grid on commerce  
-- Radius: **0–4px** commerce; media wells max 2–4px  
-- Max content ~1320px; full-bleed only for cover/event photography  
-- One primary CTA per major section  
+- Magazine **acts** (cover, essay, edit, ritual, correspondence), not widget stack
+- Hairline rules and paper bands > floating cards
+- Asymmetry on storytelling; even grid on commerce
+- Radius: **0–4px** commerce; media wells max 2–4px
+- Max content ~1320px; full-bleed only for cover/event photography
+- One primary CTA per major section
 
 ### Image / photography
-- Soft window light, warm neutrals  
-- Product on paper, linen, ceramic — not infinity white only  
-- Editorial covers: negative space for type  
-- Macro texture (cream swirl, water, SPF film) as secondary gallery  
-- No beauty-filter plastic skin  
+- Soft window light, warm neutrals
+- Product on paper, linen, ceramic — not infinity white only
+- Editorial covers: negative space for type
+- Macro texture (cream swirl, water, SPF film) as secondary gallery
+- No beauty-filter plastic skin
 
 ### Button / form / navigation
-- Primary: ink fill, paper text, 0 radius, uppercase tracking ~0.14em  
-- Secondary: ink outline → fill on hover  
-- Text link: underline offset 3–4px  
-- Inputs: ~48px height, 1px line border, labels above, 0 radius  
-- Nav: typographic masthead (not glass pill capsule); scrolled = solid paper bar, blur ≤0–8px  
-- Active nav: ink + 1px underline  
+- Primary: ink fill, paper text, 0 radius, uppercase tracking ~0.14em
+- Secondary: ink outline → fill on hover
+- Text link: underline offset 3–4px
+- Inputs: ~48px height, 1px line border, labels above, 0 radius
+- Nav: typographic masthead (not glass pill capsule); scrolled = solid paper bar, blur ≤0–8px
+- Active nav: ink + 1px underline
 
 ### Product card
 Object plate, not app card:
-1. 4:5 media  
-2. max 1–2 badges (Sale *or* New *or* Best — not all)  
-3. thin heart, no glass  
-4. category eyebrow → stars → name → price/sale → full-width ink ATC  
+1. 4:5 media
+2. max 1–2 badges (Sale *or* New *or* Best — not all)
+3. thin heart, no glass
+4. category eyebrow → stars → name → price/sale → full-width ink ATC
 
 ### Homepage hero
 Single cover image + issue kicker + H1 + 2-sentence lede + Shop the Edit / Find your routine + small issue TOC panel (3 notes). No carousel.
@@ -184,15 +184,15 @@ Quiet desk: lines + sticky summary; checkout linear and almost Swiss; zero magaz
 Featured essay + list; article measure ~65–72ch; clay pull quotes; inline “shop this story” product plate.
 
 ### Strengths
-- Aligns with existing Home language and assets  
-- Best magazine × store balance  
-- Lowest rewrite cost relative to current tokens  
-- Anti-AI by restraint  
+- Aligns with existing Home language and assets
+- Best magazine × store balance
+- Lowest rewrite cost relative to current tokens
+- Anti-AI by restraint
 
 ### Risks
-- Can stay “too beige” if ink structure and contrast are weak  
-- Needs ruthless killing of glass/radius or it stays mid  
-- Must unify summer event into same voice or it will keep fracturing  
+- Can stay “too beige” if ink structure and contrast are weak
+- Needs ruthless killing of glass/radius or it stays mid
+- Must unify summer event into same voice or it will keep fracturing
 
 ---
 
@@ -221,28 +221,28 @@ Keywords: *graphic, glamorous, modern, high contrast, editorial crop.*
 Olive/sage **removed** from brand primary.
 
 ### Typography
-- Aggressive display scale (H1 up to ~6rem desktop)  
-- Hard left alignment more often  
-- Wide-tracking logo optional (caps)  
-- Manrope or similar for UI; serif for headlines  
+- Aggressive display scale (H1 up to ~6rem desktop)
+- Hard left alignment more often
+- Wide-tracking logo optional (caps)
+- Manrope or similar for UI; serif for headlines
 
 ### Layout principles
-- 0 radius almost everywhere  
-- 2px rules as graphic devices  
-- Dark/light banding: white → bone → night  
-- 4-col dense shop grid on large desktop  
-- Overlap type on image allowed with disciplined scrim  
+- 0 radius almost everywhere
+- 2px rules as graphic devices
+- Dark/light banding: white → bone → night
+- 4-col dense shop grid on large desktop
+- Overlap type on image allowed with disciplined scrim
 
 ### Image / photography
-- Studio contrast, shadow play, black seamless or concrete  
-- Fashion crop, attitude portraits, product as object of desire  
-- Less cream softness  
+- Studio contrast, shadow play, black seamless or concrete
+- Fashion crop, attitude portraits, product as object of desire
+- Less cream softness
 
 ### Button / form / navigation
-- Primary oxblood solid  
-- Secondary black outline  
-- Nav sparse black type; cart count oxblood  
-- Forms: black focus ring, 0 radius  
+- Primary oxblood solid
+- Secondary black outline
+- Nav sparse black type; cart count oxblood
+- Forms: black focus ring, 0 radius
 
 ### Product card
 Sharp frame; uppercase meta; hover invert info strip black; “−20%” oxblood bar; ATC reveals as white bar on dark or solid black.
@@ -263,15 +263,15 @@ Stark Swiss; night summary panel; oxblood place order; fashion-retail confidence
 Cover-story scale headlines; black rules; opinionated titles.
 
 ### Strengths
-- Maximum differentiation and “art directed” drama  
-- Excellent desire + shareability  
-- Kills beige problem completely  
+- Maximum differentiation and “art directed” drama
+- Excellent desire + shareability
+- Kills beige problem completely
 
 ### Risks
-- Fights current cream/olive system and gentle K-beauty assortment  
-- Can chill trust for barrier/sensitive formulas  
-- Higher implementation and asset cost  
-- Easy to become costume “luxury” if oxblood/gold overused  
+- Fights current cream/olive system and gentle K-beauty assortment
+- Can chill trust for barrier/sensitive formulas
+- Higher implementation and asset cost
+- Easy to become costume “luxury” if oxblood/gold overused
 
 ---
 
@@ -298,26 +298,26 @@ Keywords: *tactile, gentle, luminous, intimate, slow.*
 | Candle | `#E8C9A0` | Rare warmth |
 
 ### Typography
-- More italic Cormorant for emotion  
-- Slightly larger body (16px), line-height 1.75  
-- Journal hierarchy more than issue hierarchy  
+- More italic Cormorant for emotion
+- Slightly larger body (16px), line-height 1.75
+- Journal hierarchy more than issue hierarchy
 
 ### Layout principles
-- Tone-on-tone section washes  
-- Softer media wells (8–12px **only** on image wells — not SaaS 24px cards)  
-- Fewer products per row (often 3)  
-- Ritual step layouts  
+- Tone-on-tone section washes
+- Softer media wells (8–12px **only** on image wells — not SaaS 24px cards)
+- Fewer products per row (often 3)
+- Ritual step layouts
 
 ### Image / photography
-- Morning window light, condensation, hands applying balm  
-- Props: ceramic, stone, glass, water — never gold-marble cliché  
-- Real skin texture OK  
+- Morning window light, condensation, hands applying balm
+- Props: ceramic, stone, glass, water — never gold-marble cliché
+- Real skin texture OK
 
 ### Button / form / navigation
-- Espresso primary  
-- Petal outline secondary  
-- Inputs soft border, max 6px radius  
-- Warm scrolled header (solid, not glass)  
+- Espresso primary
+- Petal outline secondary
+- Inputs soft border, max 6px radius
+- Warm scrolled header (solid, not glass)
 
 ### Product card
 Product in bisque well; serif name; soft sale; espresso ATC outline→fill.
@@ -338,15 +338,15 @@ Friendly calm; free-shipping progress thin espresso; totals still high-contrast.
 Journal stamps, reading time, warm paper article bg.
 
 ### Strengths
-- Maximum sensory/skin-feel brand  
-- Strong gift & lip/body/suncare seasons  
-- Soft luxury without purple AI  
+- Maximum sensory/skin-feel brand
+- Strong gift & lip/body/suncare seasons
+- Soft luxury without purple AI
 
 ### Risks
-- Less “art magazine,” more “boutique journal”  
-- Low contrast trap if not disciplined  
-- Aesop-adjacent cliché if brown/sterile  
-- Clean-girl pastel drift  
+- Less “art magazine,” more “boutique journal”
+- Low contrast trap if not disciplined
+- Aesop-adjacent cliché if brown/sterile
+- Clean-girl pastel drift
 
 ---
 
@@ -354,32 +354,32 @@ Journal stamps, reading time, warm paper article bg.
 
 ## Why Quiet Issue is the strongest fit
 
-1. **Honors the brief exactly**  
+1. **Honors the brief exactly**
    “Art magazine about cosmetics” + “real online store” is Quiet Issue’s native tension. Atelier Noir over-weights fashion desire; Ceramic Light over-weights boutique softness.
 
-2. **Matches assortment truth**  
+2. **Matches assortment truth**
    Catalog is botanical / K-beauty / suncare / lip / barrier language. Paper + olive accent + clay sale reads as **formulation intelligence**, not nightclub glam.
 
-3. **Builds on what already works**  
+3. **Builds on what already works**
    Home issue language, fonts, paper tokens, editorial assets. The job is **discipline and unification**, not brand transplant.
 
-4. **Anti-AI path is concrete**  
+4. **Anti-AI path is concrete**
    Kill glass masthead, kill radius-xl cards, kill hover lift, kill multi-card systems, tighten type and ink structure. Human designers edit; AI generators add effects.
 
-5. **Conversion path is clear**  
+5. **Conversion path is clear**
    One product card, one ATC language, sober checkout, price always loud. Luxury at Lumenora = **clarity with taste**, not ornament at payment.
 
 ### Selective borrows (not hybrids)
-- From **Atelier Noir:** zero-radius buttons already half-present; occasional full-bleed **umber** event band; harder black ATC hover states.  
-- From **Ceramic Light:** sensory one-liners on PDP; morning-light photo direction for new shoots.  
+- From **Atelier Noir:** zero-radius buttons already half-present; occasional full-bleed **umber** event band; harder black ATC hover states.
+- From **Ceramic Light:** sensory one-liners on PDP; morning-light photo direction for new shoots.
 - Do **not** import oxblood primary or bisque-on-milk low-contrast body text.
 
 ### Non-negotiable Quiet Issue rules
-1. No glassmorphism panels or frosted masthead capsules.  
-2. Commerce radius ≤ 4px; pills only for true filter chips if needed — prefer underline chips.  
-3. One product card system sitewide.  
-4. Price and ATC findable in under one second.  
-5. Checkout is calm and plain; editorial returns after purchase.  
+1. No glassmorphism panels or frosted masthead capsules.
+2. Commerce radius ≤ 4px; pills only for true filter chips if needed — prefer underline chips.
+3. One product card system sitewide.
+4. Price and ATC findable in under one second.
+5. Checkout is calm and plain; editorial returns after purchase.
 6. Summer/event modules must share type, radius, and CTA grammar with Quiet Ritual — different photo, same designer.
 
 ---
@@ -467,11 +467,11 @@ Journal stamps, reading time, warm paper article bg.
 | **IA recommendation** | Desktop: Home · Shop · (Collections hover optional) · Quiz · Journal (rename Blog) · — utilities right. About/Contact in footer + mobile. |
 
 ### Footer
-- Background umber `#2A2622`, text paper/cream  
-- 4 columns: Shop, Help, About, Newsletter  
-- Newsletter: single field + ink-on-paper or paper-outline button  
-- Legal line small; no giant social orbs  
-- Top hairline or thin rule in faint paper  
+- Background umber `#2A2622`, text paper/cream
+- 4 columns: Shop, Help, About, Newsletter
+- Newsletter: single field + ink-on-paper or paper-outline button
+- Legal line small; no giant social orbs
+- Top hairline or thin rule in faint paper
 
 ---
 
@@ -491,14 +491,14 @@ Journal stamps, reading time, warm paper article bg.
 
 ## 4.4 Form system
 
-- Label above field, Manrope 12px medium, ink  
-- Field: height 48px, radius 0, bg paper or white, border 1px `line-strong`  
-- Focus: border ink or olive, 0 glow ring (or 1px offset outline for a11y)  
-- Error: border alert + text 12px alert below  
-- Success message: olive text on olive-soft band, radius 0  
-- Select/textarea match inputs  
-- Checkbox/radio: square/circle 16px, ink, not Bootstrap default blue  
-- Checkout fields same system as login — **one form language**  
+- Label above field, Manrope 12px medium, ink
+- Field: height 48px, radius 0, bg paper or white, border 1px `line-strong`
+- Focus: border ink or olive, 0 glow ring (or 1px offset outline for a11y)
+- Error: border alert + text 12px alert below
+- Success message: olive text on olive-soft band, radius 0
+- Select/textarea match inputs
+- Checkbox/radio: square/circle 16px, ink, not Bootstrap default blue
+- Checkout fields same system as login — **one form language**
 
 ---
 
@@ -577,15 +577,15 @@ Journal stamps, reading time, warm paper article bg.
 
 ## 4.9 Accessibility and contrast rules
 
-- Body ink on paper: well above AA  
-- Muted meta minimum ~4.5:1 for prices and essential UI (`#7A746C` on `#FDFBF7` target)  
-- Never light gray on cream for price  
-- Focus visible: 2px ink outline offset 2px on interactive elements  
-- Stars: not color-only — include rating number  
-- Error not color-only — text message  
-- Hit targets ≥44×44px mobile (heart, qty, icons)  
-- Images: meaningful alt; decorative empty alt  
-- Don’t rely on grain overlay for separation  
+- Body ink on paper: well above AA
+- Muted meta minimum ~4.5:1 for prices and essential UI (`#7A746C` on `#FDFBF7` target)
+- Never light gray on cream for price
+- Focus visible: 2px ink outline offset 2px on interactive elements
+- Stars: not color-only — include rating number
+- Error not color-only — text message
+- Hit targets ≥44×44px mobile (heart, qty, icons)
+- Images: meaningful alt; decorative empty alt
+- Don’t rely on grain overlay for separation
 
 ---
 
@@ -707,99 +707,99 @@ Journal stamps, reading time, warm paper article bg.
 
 # 6. Implementation checklist for coding agent
 
-**Constraint:** Design-system and CSS-first; keep PHP structure; Bootstrap stays as grid utility.  
-**Do not** introduce new CSS frameworks.  
+**Constraint:** Design-system and CSS-first; keep PHP structure; Bootstrap stays as grid utility.
+**Do not** introduce new CSS frameworks.
 **Primary files:** `css/custom.css`, `header.php`, `footer.php`, `partials/product-card.php`, `index.php`, `shop.php`, `product.php`, `cart.php`, `checkout.php`, `blog.php`, `article.php`, auth/profile/wishlist/about/contact/order pages, `js/main.js` as needed.
 
 ---
 
 ## Priority 0 — Lock direction (read-only alignment)
-- [ ] Confirm **Quiet Issue** as the only active direction  
-- [ ] Pin non-negotiables: no glass masthead, radius ≤4px commerce, one product card, sober checkout  
-- [ ] Screenshot baseline: Home, Shop, PDP, Cart, Checkout (desktop + mobile) for before/after  
+- [ ] Confirm **Quiet Issue** as the only active direction
+- [ ] Pin non-negotiables: no glass masthead, radius ≤4px commerce, one product card, sober checkout
+- [ ] Screenshot baseline: Home, Shop, PDP, Cart, Checkout (desktop + mobile) for before/after
 
 ## Priority 1 — Global tokens & kill AI tells (foundation)
 **Do first. Unblocks everything.**
 
-- [ ] **1.1** Rewrite `:root` tokens to Quiet Issue palette + radius/shadow policy  
-- [ ] **1.2** Raise muted contrast (`#7A746C` or better)  
-- [ ] **1.3** Remove or neutralize decorative blue/red gradient recipes on legacy blocks  
-- [ ] **1.4** Disable card hover lift/shadow patterns globally for product modules  
-- [ ] **1.5** Cap/remove backdrop-filter glass on header, cards, wishlist, toasts  
-- [ ] **1.6** Body grain stay ≤ ~0.03 opacity  
-- [ ] **1.7** Document token comments at top of `custom.css` for future agents  
+- [ ] **1.1** Rewrite `:root` tokens to Quiet Issue palette + radius/shadow policy
+- [ ] **1.2** Raise muted contrast (`#7A746C` or better)
+- [ ] **1.3** Remove or neutralize decorative blue/red gradient recipes on legacy blocks
+- [ ] **1.4** Disable card hover lift/shadow patterns globally for product modules
+- [ ] **1.5** Cap/remove backdrop-filter glass on header, cards, wishlist, toasts
+- [ ] **1.6** Body grain stay ≤ ~0.03 opacity
+- [ ] **1.7** Document token comments at top of `custom.css` for future agents
 
 ## Priority 2 — Header, footer, buttons, forms (chrome)
-- [ ] **2.1** Redesign `.masthead-shell`: kill pill glass capsule → flat/typographic bar  
-- [ ] **2.2** Scrolled header: solid paper + hairline  
-- [ ] **2.3** Nav active/hover underline system  
-- [ ] **2.4** Unify `.btn-premium` + editorial buttons into one button system  
-- [ ] **2.5** Form controls shared classes for login, register, contact, checkout, profile  
-- [ ] **2.6** Footer umber band + 4-col + newsletter Quiet Issue  
-- [ ] **2.7** Mobile drawer paper, large type, complete links  
+- [ ] **2.1** Redesign `.masthead-shell`: kill pill glass capsule → flat/typographic bar
+- [ ] **2.2** Scrolled header: solid paper + hairline
+- [ ] **2.3** Nav active/hover underline system
+- [ ] **2.4** Unify `.btn-premium` + editorial buttons into one button system
+- [ ] **2.5** Form controls shared classes for login, register, contact, checkout, profile
+- [ ] **2.6** Footer umber band + 4-col + newsletter Quiet Issue
+- [ ] **2.7** Mobile drawer paper, large type, complete links
 
 ## Priority 3 — Product card single system (conversion core)
-- [ ] **3.1** Redesign `partials/product-card.php` markup order: media → badges → heart → info → price → ATC last  
-- [ ] **3.2** CSS: 4:5, no float hover, ink ATC bar, badge limits  
-- [ ] **3.3** Map Home `.qam-unified-card` to same visual rules  
-- [ ] **3.4** Retire visual uniqueness of `.qam-suncare-card` (structure may stay briefly; look must match)  
-- [ ] **3.5** Wishlist/related grids consume same card  
-- [ ] **3.6** Sale price row: current + del + %  
+- [ ] **3.1** Redesign `partials/product-card.php` markup order: media → badges → heart → info → price → ATC last
+- [ ] **3.2** CSS: 4:5, no float hover, ink ATC bar, badge limits
+- [ ] **3.3** Map Home `.qam-unified-card` to same visual rules
+- [ ] **3.4** Retire visual uniqueness of `.qam-suncare-card` (structure may stay briefly; look must match)
+- [ ] **3.5** Wishlist/related grids consume same card
+- [ ] **3.6** Sale price row: current + del + %
 
 ## Priority 4 — Home page assembly
-- [ ] **4.1** Hero polish to token system (no new effects)  
-- [ ] **4.2** Reduce folio strips  
-- [ ] **4.3** Why + pull quote spacing  
-- [ ] **4.4** Summer event restyle into Quiet Issue grammar (remove shimmer if still present)  
-- [ ] **4.5** Best seller conveyor + unified cards  
-- [ ] **4.6** Remaining sections + newsletter  
-- [ ] **4.7** Copy pass: one voice (remove “luxury treats” energy anywhere)  
+- [ ] **4.1** Hero polish to token system (no new effects)
+- [ ] **4.2** Reduce folio strips
+- [ ] **4.3** Why + pull quote spacing
+- [ ] **4.4** Summer event restyle into Quiet Issue grammar (remove shimmer if still present)
+- [ ] **4.5** Best seller conveyor + unified cards
+- [ ] **4.6** Remaining sections + newsletter
+- [ ] **4.7** Copy pass: one voice (remove “luxury treats” energy anywhere)
 
 ## Priority 5 — Shop
-- [ ] **5.1** Page head + count  
-- [ ] **5.2** Filter/chip restyle (underline active)  
-- [ ] **5.3** Grid with unified card  
-- [ ] **5.4** Empty/zero-result state  
-- [ ] **5.5** Pagination restyle  
-- [ ] **5.6** Collection chapter openers if data supports  
+- [ ] **5.1** Page head + count
+- [ ] **5.2** Filter/chip restyle (underline active)
+- [ ] **5.3** Grid with unified card
+- [ ] **5.4** Empty/zero-result state
+- [ ] **5.5** Pagination restyle
+- [ ] **5.6** Collection chapter openers if data supports
 
 ## Priority 6 — Product detail
-- [ ] **6.1** Gallery + thumb system Quiet Issue  
-- [ ] **6.2** Buy column order + sticky  
-- [ ] **6.3** Replace Bootstrap stock badges with typographic status  
-- [ ] **6.4** Trust strip text  
-- [ ] **6.5** Accordions  
-- [ ] **6.6** Related ritual row  
-- [ ] **6.7** Mobile sticky ATC optional  
+- [ ] **6.1** Gallery + thumb system Quiet Issue
+- [ ] **6.2** Buy column order + sticky
+- [ ] **6.3** Replace Bootstrap stock badges with typographic status
+- [ ] **6.4** Trust strip text
+- [ ] **6.5** Accordions
+- [ ] **6.6** Related ritual row
+- [ ] **6.7** Mobile sticky ATC optional
 
 ## Priority 7 — Cart, checkout, orders
-- [ ] **7.1** Cart line layout + summary sticky  
-- [ ] **7.2** Empty cart editorial  
-- [ ] **7.3** Free shipping micro-progress  
-- [ ] **7.4** Checkout form/summary Quiet Issue (no ornament on pay)  
-- [ ] **7.5** Order success + order detail calm  
-- [ ] **7.6** Preserve all checkout API/auth behavior — visual only  
+- [ ] **7.1** Cart line layout + summary sticky
+- [ ] **7.2** Empty cart editorial
+- [ ] **7.3** Free shipping micro-progress
+- [ ] **7.4** Checkout form/summary Quiet Issue (no ornament on pay)
+- [ ] **7.5** Order success + order detail calm
+- [ ] **7.6** Preserve all checkout API/auth behavior — visual only
 
 ## Priority 8 — Blog, article, about, contact
-- [ ] **8.1** Blog index featured + list  
-- [ ] **8.2** Article measure, quote, product insert  
-- [ ] **8.3** About essay layout  
-- [ ] **8.4** Contact form + details  
+- [ ] **8.1** Blog index featured + list
+- [ ] **8.2** Article measure, quote, product insert
+- [ ] **8.3** About essay layout
+- [ ] **8.4** Contact form + details
 
 ## Priority 9 — Auth, profile, wishlist
-- [ ] **9.1** Login/register layout  
-- [ ] **9.2** Profile/addresses  
-- [ ] **9.3** Wishlist grid  
-- [ ] **9.4** Profile setup steps  
+- [ ] **9.1** Login/register layout
+- [ ] **9.2** Profile/addresses
+- [ ] **9.3** Wishlist grid
+- [ ] **9.4** Profile setup steps
 
 ## Priority 10 — QA gate (must pass before merge)
-- [ ] **10.1** Screenshot after: same 5 pages × desktop/mobile  
-- [ ] **10.2** AI-slop audit checklist: no purple, no glass cards, no glow blobs, no mega-radius, no gold spam, no icon-circle grids  
-- [ ] **10.3** Conversion audit: price <1s, ATC <1s, checkout labels, mobile total visible  
-- [ ] **10.4** Contrast spot-check muted text + buttons  
-- [ ] **10.5** `prefers-reduced-motion` check  
-- [ ] **10.6** Run existing PHP/JS tests; fix regressions once  
-- [ ] **10.7** Cross-page: header, buttons, cards identical language  
+- [ ] **10.1** Screenshot after: same 5 pages × desktop/mobile
+- [ ] **10.2** AI-slop audit checklist: no purple, no glass cards, no glow blobs, no mega-radius, no gold spam, no icon-circle grids
+- [ ] **10.3** Conversion audit: price <1s, ATC <1s, checkout labels, mobile total visible
+- [ ] **10.4** Contrast spot-check muted text + buttons
+- [ ] **10.5** `prefers-reduced-motion` check
+- [ ] **10.6** Run existing PHP/JS tests; fix regressions once
+- [ ] **10.7** Cross-page: header, buttons, cards identical language
 
 ---
 
