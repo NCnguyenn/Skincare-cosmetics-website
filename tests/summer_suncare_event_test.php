@@ -24,6 +24,7 @@ assertSummerEvent($css !== false, 'Home stylesheet must be readable.');
 foreach ([
     'Beauty-of-Joseon-Relief-Sun-Rice-Probiotics',
     'Invisible-Shield-Daily-UV-Sunscreen-SPF-50',
+    'Tone-Up-Glow-Sunscreen-SPF-45',
 ] as $productId) {
     assertSummerEvent(
         str_contains($index, $productId),
@@ -46,12 +47,22 @@ assertSummerEvent(
 
 assertSummerEvent(
     str_contains($index, 'Daily sun care.')
-        && str_contains($index, 'Up to 20% off sunscreens')
+        && str_contains($index, 'Up to 20% off')
+        && str_contains($index, 'Selected sunscreens')
         && str_contains($index, 'Shop the event')
+        && str_contains($index, 'Selected products only.')
+        && str_contains($index, 'Three sunscreen finishes for every summer day')
         && !str_contains($index, 'Chống nắng mỗi ngày')
         && !str_contains($index, 'Giảm đến 20% kem chống nắng')
         && str_contains($index, 'qam-suncare-event'),
     'Home must expose English sunscreen event copy and the event hook.'
+);
+
+assertSummerEvent(
+    str_contains($index, 'qam-suncare-card')
+        && str_contains($index, 'qamHasPurchasablePrice')
+        && str_contains($index, 'View product'),
+    'Event cards must stay quiet and refuse purchase actions when catalog price is invalid.'
 );
 
 assertSummerEvent(
@@ -63,7 +74,9 @@ assertSummerEvent(
 assertSummerEvent(
     str_contains($css, '.qam-suncare-event')
         && str_contains($css, '.qam-suncare-event-stage')
-        && str_contains($css, 'summer-suncare-event-background.png'),
+        && str_contains($css, 'summer-suncare-event-background.png')
+        && str_contains($css, '.qam-suncare-swatch')
+        && str_contains($css, '.qam-suncare-card'),
     'Summer event requires its dedicated responsive visual treatment.'
 );
 
@@ -76,10 +89,13 @@ assertSummerEvent(
 $saleProducts = getProductsByIds([
     'Beauty-of-Joseon-Relief-Sun-Rice-Probiotics',
     'Invisible-Shield-Daily-UV-Sunscreen-SPF-50',
+    'Tone-Up-Glow-Sunscreen-SPF-45',
 ]);
 $salePrices = [];
+$originalPrices = [];
 foreach ($saleProducts as $product) {
     $salePrices[$product['id']] = (float) ($product['salePrice'] ?? 0);
+    $originalPrices[$product['id']] = (float) ($product['originalPrice'] ?? $product['price'] ?? 0);
 }
 
 assertSummerEvent(
@@ -89,6 +105,11 @@ assertSummerEvent(
 assertSummerEvent(
     ($salePrices['Invisible-Shield-Daily-UV-Sunscreen-SPF-50'] ?? 0) === 3.84,
     'Invisible Fluid must have the canonical 20% event sale price of $3.84.'
+);
+assertSummerEvent(
+    ($originalPrices['Tone-Up-Glow-Sunscreen-SPF-45'] ?? -1) <= 0
+        || (($salePrices['Tone-Up-Glow-Sunscreen-SPF-45'] ?? 0) > 0),
+    'Tone-up product must not invent a sale price when catalog pricing is invalid.'
 );
 
 echo "PASS: summer suncare event contract is intact\n";

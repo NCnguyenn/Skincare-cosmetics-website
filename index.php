@@ -6,6 +6,7 @@ require_once 'header.php';
 $saleProductIds = [
   'Beauty-of-Joseon-Relief-Sun-Rice-Probiotics',
   'Invisible-Shield-Daily-UV-Sunscreen-SPF-50',
+  'Tone-Up-Glow-Sunscreen-SPF-45',
 ];
 
 $previewProductIds = [
@@ -48,9 +49,9 @@ $bestSellerNotes = [
 ];
 
 $saleDetails = [
-  'Beauty-of-Joseon-Relief-Sun-Rice-Probiotics' => ['label' => 'Daily Moisture', 'discount' => 20],
-  'Invisible-Shield-Daily-UV-Sunscreen-SPF-50' => ['label' => 'Fluid Finish', 'discount' => 20],
-  'Tone-Up-Glow-Sunscreen-SPF-45' => ['label' => 'Tinted Glow', 'discount' => 20],
+  'Beauty-of-Joseon-Relief-Sun-Rice-Probiotics' => ['label' => 'Moisture', 'discount' => 20],
+  'Invisible-Shield-Daily-UV-Sunscreen-SPF-50' => ['label' => 'Ultra-light', 'discount' => 20],
+  'Tone-Up-Glow-Sunscreen-SPF-45' => ['label' => 'Tone-up', 'discount' => 20],
 ];
 
 $whyNotes = [
@@ -107,10 +108,32 @@ function qamSaleDetail(array $product, array $details) {
 }
 
 function qamSalePrice(array $product, array $details) {
+  $basePrice = (float) ($product['originalPrice'] ?? $product['price'] ?? 0);
+  if ($basePrice <= 0) {
+    return null;
+  }
+
+  $catalogSale = isset($product['salePrice']) ? (float) $product['salePrice'] : 0.0;
+  if ($catalogSale > 0 && $catalogSale < $basePrice) {
+    return round($catalogSale, 2);
+  }
+
   $detail = qamSaleDetail($product, $details);
   $discount = max(0, min(90, (int) $detail['discount']));
-  $basePrice = (float) ($product['originalPrice'] ?? $product['price'] ?? 0);
   return round($basePrice * (100 - $discount) / 100, 2);
+}
+
+function qamHasPurchasablePrice(array $product, $salePrice = null): bool {
+  $basePrice = (float) ($product['originalPrice'] ?? $product['price'] ?? 0);
+  if ($basePrice <= 0) {
+    return false;
+  }
+
+  if ($salePrice === null) {
+    return true;
+  }
+
+  return is_numeric($salePrice) && (float) $salePrice > 0;
 }
 
 function qamEsc($value) {
@@ -220,45 +243,46 @@ function qamQuickViewAttrs(array $product, $price, $description) {
   <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
 
   <section class="qam-objects">
-    <section class="qam-suncare-event" aria-labelledby="qam-suncare-event-title">
+    <section class="qam-suncare-event reveal" aria-labelledby="qam-suncare-event-title">
+      <div class="qam-suncare-event-visual" aria-hidden="true">
+        <picture>
+          <img
+            class="qam-suncare-event-hero"
+            src="images/Editorial/summer-sale-hero.png"
+            alt="Lumenora Summer Sale – skincare products artistically arranged beside a turquoise pool with lavender and golden hour light"
+            width="1920"
+            height="1080"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </div>
+
       <div class="qam-suncare-event-copy">
-        <p class="qam-suncare-event-kicker">Lumenora / Summer Suncare Event</p>
-        <h2 id="qam-suncare-event-title">Daily sun care.<br><em>Light on skin, all summer long.</em></h2>
-        <p class="qam-suncare-event-offer">Up to 20% off sunscreens</p>
-        <p class="qam-suncare-event-lede">Three ways to protect your skin: a moisture-rich finish, an ultra-light fluid, or a natural tone-up. Choose the finish that feels made for you. Offer applies to selected products.</p>
-        <a href="shop.php?category=suncare" class="qam-suncare-event-cta">Shop the event <span aria-hidden="true">&#8594;</span></a>
+        <p class="qam-suncare-event-kicker">Lumenora / Summer Sale Event</p>
+        <h2 id="qam-suncare-event-title">Summer glow.<br><em>Your skin deserves this.</em></h2>
+        <p class="qam-suncare-event-offer">
+          <span>Up to 20% off</span>
+          <span>Selected sunscreens</span>
+        </p>
+        <p class="qam-suncare-event-lede">Three sunscreen finishes for every summer day: moisture-rich, ultra-light, and natural tone-up. Find the protection that feels made for your skin.</p>
+        <a href="shop.php?category=suncare" class="qam-suncare-event-cta">Shop the sale <span aria-hidden="true">&#8594;</span></a>
         <ul class="qam-suncare-event-notes" aria-label="Featured sunscreen finishes">
           <li><strong>01</strong> Moisture</li>
           <li><strong>02</strong> Ultra-light</li>
           <li><strong>03</strong> Tone-up</li>
         </ul>
-      </div>
-
-      <div class="qam-suncare-event-stage" aria-hidden="true">
-        <img
-          class="qam-suncare-product qam-suncare-product-boj"
-          src="images/Suncare/Beauty-of-Joseon-Relief-Sun-Rice-Probiotics/Beauty-of-Joseon-Relief-Sun-Rice-Probiotics-1.png"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          class="qam-suncare-product qam-suncare-product-drg"
-          src="images/Suncare/Tone-Up-Glow-Sunscreen-SPF-45/Tone-Up-Glow-Sunscreen-SPF-45-1.png"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
+        <p class="qam-suncare-event-disclaimer">Selected products only.</p>
       </div>
     </section>
 
-    <!-- Sale Products -->
-    <div class="qam-section-head qam-section-head-split reveal" style="margin-top: 3rem;">
+
+    <div class="qam-section-head qam-section-head-split reveal qam-suncare-cards-head">
       <div>
         <span>The Summer Edit</span>
-        <p>Sun, sweat, and city heat ask for lighter textures. Shop the sunscreen formulas currently included in the summer offer.</p>
+        <p>Three finishes for summer light. Shop the sunscreens featured in this event.</p>
       </div>
-      <a href="shop.php" class="qam-link-secondary">Shop The Event</a>
+      <a href="shop.php?category=suncare" class="qam-link-secondary">Shop the event</a>
     </div>
 
     <div class="qam-sale-products-grid qam-suncare-product-grid reveal-stagger">
@@ -268,71 +292,62 @@ function qamQuickViewAttrs(array $product, $price, $description) {
           $salePrice = qamSalePrice($product, $saleDetails);
           $saleOriginalPrice = (float) ($product['originalPrice'] ?? $product['price'] ?? 0);
           $saleDescription = qamProductNote($product, $productNotes);
+          $canPurchase = qamHasPurchasablePrice($product, $salePrice);
+          $hasValidSale = $canPurchase && $salePrice !== null && $saleOriginalPrice > (float) $salePrice;
         ?>
-        <div style="max-width: 280px; width: 100%; margin: 0 auto;">
-          <article class="qam-unified-card">
-            <div class="qam-card-media">
-              <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-card-image-link">
-                <img
-                  src="<?php echo htmlspecialchars($product['image']); ?>"
-                  alt="<?php echo htmlspecialchars($product['name']); ?>"
-                  loading="lazy"
-                />
+        <article class="qam-suncare-card">
+          <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-suncare-card-media">
+            <img
+              src="<?php echo htmlspecialchars($product['image']); ?>"
+              alt="<?php echo htmlspecialchars($product['name']); ?>"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+
+          <div class="qam-suncare-card-body">
+            <span class="qam-suncare-card-finish">
+              <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($saleDetail['label']); ?>
+            </span>
+            <h3 class="qam-suncare-card-title">
+              <a href="product.php?id=<?php echo urlencode($product['id']); ?>">
+                <?php echo htmlspecialchars($product['name']); ?>
               </a>
-              <span class="qam-card-badge">-<?php echo htmlspecialchars((string) $saleDetail['discount']); ?>%</span>
+            </h3>
+
+            <?php if ($hasValidSale): ?>
+              <div class="qam-suncare-card-price">
+                <strong>$<?php echo number_format((float) $salePrice, 2); ?></strong>
+                <del>$<?php echo number_format($saleOriginalPrice, 2); ?></del>
+                <span class="qam-suncare-card-save"><?php echo (int) $saleDetail['discount']; ?>% off</span>
+              </div>
+            <?php elseif ($canPurchase): ?>
+              <div class="qam-suncare-card-price">
+                <strong>$<?php echo number_format($saleOriginalPrice, 2); ?></strong>
+              </div>
+            <?php else: ?>
+              <p class="qam-suncare-card-status">View details for availability</p>
+            <?php endif; ?>
+
+            <?php if ($canPurchase): ?>
               <button
-                data-wishlist-id="<?php echo htmlspecialchars($product['id']); ?>"
-                data-action="toggle-wish"
+                data-action="add-cart"
                 data-id="<?php echo htmlspecialchars($product['id']); ?>"
                 data-name="<?php echo htmlspecialchars($product['name']); ?>"
                 data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
                 data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                class="qam-card-wish-btn"
+                class="qam-suncare-card-cta"
                 type="button"
-                aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to wishlist"
               >
-                <i class="fa-regular fa-heart"></i>
+                Add to cart
               </button>
-              <div class="qam-quick-view-trigger">
-                <button
-                  class="qam-quick-view-btn"
-                  type="button"
-                  <?php echo qamQuickViewAttrs($product, $salePrice, $saleDescription); ?>
-                >
-                  QUICK VIEW
-                </button>
-              </div>
-            </div>
-
-            <div class="qam-card-info">
-              <span class="qam-card-category">
-                <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($saleDetail['label']); ?>
-              </span>
-              <?php echo qamRatingMarkup($product); ?>
-              <h3 class="qam-card-title">
-                <a href="product.php?id=<?php echo urlencode($product['id']); ?>">
-                  <?php echo htmlspecialchars($product['name']); ?>
-                </a>
-              </h3>
-              <div class="qam-card-price">
-                <strong>$<?php echo number_format($salePrice, 2); ?></strong>
-                <del>$<?php echo number_format($saleOriginalPrice, 2); ?></del>
-              </div>
-            </div>
-
-            <button
-              data-action="add-cart"
-              data-id="<?php echo htmlspecialchars($product['id']); ?>"
-              data-name="<?php echo htmlspecialchars($product['name']); ?>"
-              data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
-              data-image="<?php echo htmlspecialchars($product['image']); ?>"
-              class="qam-card-add-btn"
-              type="button"
-            >
-              Add To Cart
-            </button>
-          </article>
-        </div>
+            <?php else: ?>
+              <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-suncare-card-cta qam-suncare-card-cta-link">
+                View product
+              </a>
+            <?php endif; ?>
+          </div>
+        </article>
       <?php endforeach; ?>
     </div>
   </section>
