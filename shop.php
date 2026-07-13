@@ -323,6 +323,24 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
 
 <div class="qam-shop" data-shop-magazine>
 
+  <!-- Breadcrumb -->
+  <?php
+  $activeCategoryName = '';
+  if (count($selected_categories) === 1) {
+      $activeCategoryName = $categoryOptions[$selected_categories[0]] ?? '';
+  }
+  $breadcrumbs = [
+      ['label' => 'Home', 'url' => 'index.php']
+  ];
+  if (!empty($activeCategoryName)) {
+      $breadcrumbs[] = ['label' => 'Shop All', 'url' => 'shop.php'];
+      $breadcrumbs[] = ['label' => $activeCategoryName];
+  } else {
+      $breadcrumbs[] = ['label' => 'Shop All'];
+  }
+  require __DIR__ . '/partials/breadcrumb.php';
+  ?>
+
   <!-- Hero Section -->
   <section class="qam-shop-hero" aria-labelledby="qam-shop-title">
     <div class="qam-shop-hero-container">

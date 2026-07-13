@@ -112,6 +112,8 @@ try {
     $invalidHtml = shopFetch($baseUrl . '?collection=not-a-collection');
     shopAssert(shopCardIds($defaultHtml) === shopExpectedIds($db, 'all'), 'Default collection must be All.');
     shopAssert(shopCardIds($invalidHtml) === shopCardIds($defaultHtml), 'Invalid collection must normalize to All.');
+    shopAssert(str_contains($defaultHtml, 'data-breadcrumb-bar'), 'Shop must retain its site breadcrumb navigation.');
+    shopAssert(str_contains($defaultHtml, 'Home') && str_contains($defaultHtml, 'Shop All'), 'Shop breadcrumb must include Home and Shop All.');
 
     $bestSuncareHtml = shopFetch($baseUrl . '?collection=best&categories[]=suncare');
     shopAssert(
