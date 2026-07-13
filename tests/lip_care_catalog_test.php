@@ -9,6 +9,39 @@ const LIP_CARE_PRODUCT_IDS = [
     'Coola-Liplux-Classic-Lip-Balm-SPF-30',
 ];
 
+const LIP_CARE_EXPECTED_PRODUCTS = [
+    'Laneige-Lip-Sleeping-Mask-Berry' => [
+        'sku' => 'DEMO-LIP-001',
+        'type' => 'Lip Masks',
+        'price' => 24.00,
+        'stock' => 38,
+        'rating' => 4.8,
+        'reviews' => 412,
+        'isBestSeller' => true,
+        'isNewArrival' => true,
+    ],
+    'Summer-Fridays-Lip-Butter-Balm-Vanilla-Beige' => [
+        'sku' => 'DEMO-LIP-002',
+        'type' => 'Lip Balms',
+        'price' => 25.00,
+        'stock' => 31,
+        'rating' => 4.7,
+        'reviews' => 286,
+        'isBestSeller' => true,
+        'isNewArrival' => true,
+    ],
+    'Coola-Liplux-Classic-Lip-Balm-SPF-30' => [
+        'sku' => 'DEMO-LIP-003',
+        'type' => 'Lip SPF',
+        'price' => 12.00,
+        'stock' => 46,
+        'rating' => 4.6,
+        'reviews' => 198,
+        'isBestSeller' => false,
+        'isNewArrival' => true,
+    ],
+];
+
 function lipCareFail(string $message): never
 {
     fwrite(STDERR, "FAIL: {$message}\n");
@@ -84,7 +117,15 @@ foreach (freshLipCareProducts() as $product) {
 foreach (LIP_CARE_PRODUCT_IDS as $legacyId) {
     lipCareAssert(isset($catalogById[$legacyId]), "{$legacyId} must be an active catalog product.");
     $product = $catalogById[$legacyId];
+    $expected = LIP_CARE_EXPECTED_PRODUCTS[$legacyId];
     lipCareAssert($product['category'] === 'Lip Care', "{$legacyId} must belong to Lip Care.");
+    lipCareAssert($product['type'] === $expected['type'], "{$legacyId} must retain its approved product type.");
+    lipCareAssert(abs((float) $product['price'] - $expected['price']) < 0.0001, "{$legacyId} must retain its approved price.");
+    lipCareAssert((int) $product['stock'] === $expected['stock'], "{$legacyId} must retain its approved stock quantity.");
+    lipCareAssert(abs((float) $product['rating'] - $expected['rating']) < 0.0001, "{$legacyId} must retain its approved rating.");
+    lipCareAssert((int) $product['reviews'] === $expected['reviews'], "{$legacyId} must retain its approved review count.");
+    lipCareAssert((bool) $product['isBestSeller'] === $expected['isBestSeller'], "{$legacyId} must retain its approved Best Seller flag.");
+    lipCareAssert((bool) $product['isNewArrival'] === $expected['isNewArrival'], "{$legacyId} must retain its approved New Arrival flag.");
     lipCareAssert(trim((string) $product['description']) !== '', "{$legacyId} needs a short description.");
     lipCareAssert(trim((string) $product['productDetail']) !== '', "{$legacyId} needs specifications.");
     lipCareAssert(trim((string) $product['benefits']) !== '', "{$legacyId} needs benefits.");
@@ -101,11 +142,16 @@ foreach (LIP_CARE_PRODUCT_IDS as $legacyId) {
 }
 
 $statusStatement = $db->prepare(
-    'SELECT id, status FROM products WHERE legacy_id IN (?, ?, ?) ORDER BY id'
+    'SELECT id, legacy_id, sku, status FROM products WHERE legacy_id IN (?, ?, ?) ORDER BY id'
 );
 $statusStatement->execute(LIP_CARE_PRODUCT_IDS);
 $statusRows = $statusStatement->fetchAll();
 lipCareAssert(count($statusRows) === 3, 'All three Lip Care database records must exist.');
+foreach ($statusRows as $statusRow) {
+    $legacyId = (string) $statusRow['legacy_id'];
+    lipCareAssert(isset(LIP_CARE_EXPECTED_PRODUCTS[$legacyId]), "{$legacyId} must be an approved Lip Care record.");
+    lipCareAssert($statusRow['sku'] === LIP_CARE_EXPECTED_PRODUCTS[$legacyId]['sku'], "{$legacyId} must retain its approved SKU.");
+}
 
 $root = realpath(__DIR__ . '/..');
 lipCareAssert($root !== false, 'Could not resolve project root.');
