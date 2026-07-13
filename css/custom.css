@@ -7708,6 +7708,124 @@ body.qam-qv-open {
   font-size: 15px;
 }
 
+/* Shop collection controls and sale pricing -------------------------------- */
+.qam-shop .qam-shop-filter-rows {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 0.45rem;
+}
+
+.qam-shop .qam-shop-collection-tabs,
+.qam-shop .qam-shop-category-tabs {
+  display: flex;
+  min-width: 0;
+  gap: 0.45rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  flex-wrap: nowrap;
+}
+
+.qam-shop .qam-shop-collection-tabs::-webkit-scrollbar,
+.qam-shop .qam-shop-category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.qam-shop .qam-collection-tab,
+.qam-shop .qam-category-tab {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  white-space: nowrap;
+}
+
+.qam-shop .qam-collection-tab {
+  color: var(--shop-ink);
+  border: 1px solid var(--shop-rule);
+  background: transparent;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.qam-shop .qam-collection-tab:hover,
+.qam-shop .qam-collection-tab.is-active {
+  color: var(--shop-paper);
+  border-color: var(--shop-ink);
+  background: var(--shop-ink);
+}
+
+.qam-shop .qam-collection-tab:focus-visible,
+.qam-shop .qam-category-tab:focus-visible {
+  outline: 3px solid var(--shop-gold);
+  outline-offset: 2px;
+}
+
+.product-price-sale {
+  color: var(--shop-clay);
+  font-weight: 700;
+}
+
+.product-original-price {
+  margin-left: 0.35rem;
+  color: var(--shop-muted);
+  font-size: 0.88em;
+  text-decoration-thickness: 1px;
+}
+
+.qam-badge-sale,
+.qam-sale-badge {
+  color: var(--shop-ink);
+  border: 1px solid currentColor;
+  background: var(--shop-paper);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.qam-sale-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0.25rem 0.55rem;
+  white-space: nowrap;
+}
+
+.qam-sale-badge-compact {
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
+.product-detail-price-row {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 767.98px) {
+  .qam-shop .qam-shop-filter-bar-container {
+    align-items: stretch;
+  }
+
+  .qam-shop .qam-shop-filter-rows {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .qam-shop .qam-shop-filter-actions {
+    order: 2;
+  }
+}
+
 .qam-filter-drawer .qam-filter-drawer-backdrop {
   background: rgba(23, 20, 17, 0.22);
   -webkit-backdrop-filter: none !important;
@@ -8776,5 +8894,27 @@ button,
   .qam-still-life,
   .qam-best-cover {
     position: static;
+  }
+}
+
+/* Keep both Shop chip rows scrollable after the legacy responsive overrides. */
+@media (max-width: 991.98px) {
+  .qam-shop .qam-shop-filter-rows {
+    width: 100%;
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .qam-shop .qam-shop-collection-tabs,
+  .qam-shop .qam-shop-category-tabs {
+    width: 100%;
+    flex-basis: auto;
+    order: initial;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .qam-shop .qam-shop-filter-actions {
+    order: 2;
   }
 }

@@ -21,6 +21,8 @@ $ptype     = htmlspecialchars($product['type'] ?? '', ENT_QUOTES, 'UTF-8');
 $pcategory = htmlspecialchars($product['category'] ?? '', ENT_QUOTES, 'UTF-8');
 $isBest    = !empty($product['isBestSeller']);
 $isNew     = !empty($product['isNewArrival']);
+$isSale    = !empty($product['onSale']);
+$originalPrice = (float) ($product['originalPrice'] ?? $product['price']);
 ?>
 
 <div class="<?php echo htmlspecialchars($productCardColClass, ENT_QUOTES, 'UTF-8'); ?> product-card-col qam-standard-card">
@@ -42,6 +44,9 @@ $isNew     = !empty($product['isNewArrival']);
         <?php endif; ?>
         <?php if ($isNew): ?>
           <span class="qam-badge qam-badge-new">New</span>
+        <?php endif; ?>
+        <?php if ($isSale): ?>
+          <span class="qam-badge qam-badge-sale">On Sale</span>
         <?php endif; ?>
         <?php if ((float)($product['rating'] ?? 0) > 0): ?>
           <span class="qam-badge qam-badge-rating"><i class="fa-solid fa-star" aria-hidden="true"></i> <?php echo $prating; ?></span>
@@ -80,7 +85,12 @@ $isNew     = !empty($product['isNewArrival']);
       <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="product-name">
         <?php echo $pname; ?>
       </a>
-      <span class="product-price">$<?php echo number_format((float)$product['price'], 2); ?></span>
+      <?php if ($isSale): ?>
+        <span class="product-price product-price-sale"><span class="visually-hidden">Sale price </span>$<?php echo number_format((float)$product['price'], 2); ?></span>
+        <del class="product-original-price"><span class="visually-hidden">Regular price </span>$<?php echo number_format($originalPrice, 2); ?></del>
+      <?php else: ?>
+        <span class="product-price">$<?php echo number_format((float)$product['price'], 2); ?></span>
+      <?php endif; ?>
     </div>
   </article>
 </div>

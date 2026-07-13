@@ -2,11 +2,36 @@
 require_once 'db.php';
 require_once 'header.php';
 
-// Option arrays for editorial catalog
-$categoryOptions = [
-    'skincare' => 'Skincare',
-    'bodycare' => 'Bodycare',
-    'suncare' => 'Suncare',
+// Option arrays for editorial catalog. Categories come from active product data so
+// a future collection (such as Lip Care) can never render as an empty tab.
+function shopOptionKey(string $label): string {
+    return trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($label)), '-');
+}
+
+$categoryLabels = [];
+foreach (getProducts() as $catalogProduct) {
+    $label = trim((string) ($catalogProduct['category'] ?? ''));
+    if ($label !== '') {
+        $categoryLabels[$label] = true;
+    }
+}
+
+$categoryOptions = [];
+foreach (['Skincare', 'Suncare', 'Bodycare'] as $preferredCategory) {
+    if (isset($categoryLabels[$preferredCategory])) {
+        $categoryOptions[shopOptionKey($preferredCategory)] = $preferredCategory;
+        unset($categoryLabels[$preferredCategory]);
+    }
+}
+foreach (array_keys($categoryLabels) as $categoryLabel) {
+    $categoryOptions[shopOptionKey($categoryLabel)] = $categoryLabel;
+}
+
+$collectionOptions = [
+    'all' => 'All',
+    'best' => 'Best Sellers',
+    'sale' => 'On Sale',
+    'new' => 'New Arrivals',
 ];
 
 $typeOptions = [
@@ -82,25 +107,31 @@ function buildShopUrl(array $overrides = [], array $remove = []): string {
 }
 
 function groupProductsByChapter(array $products): array {
-    $chapters = [
-        'Skincare' => [],
-        'Bodycare' => [],
-        'Suncare' => [],
-    ];
+    $chapters = [];
     foreach ($products as $product) {
-        $cat = $product['category'] ?? '';
-        $normalizedCat = ucfirst(strtolower(trim($cat)));
-        if (array_key_exists($normalizedCat, $chapters)) {
-            $chapters[$normalizedCat][] = $product;
+        $category = trim((string) ($product['category'] ?? ''));
+        if ($category === '') {
+            continue;
+        }
+        $chapters[$category][] = $product;
+    }
+
+    $orderedChapters = [];
+    foreach (['Skincare', 'Suncare', 'Bodycare'] as $preferredCategory) {
+        if (isset($chapters[$preferredCategory])) {
+            $orderedChapters[$preferredCategory] = $chapters[$preferredCategory];
+            unset($chapters[$preferredCategory]);
         }
     }
-    return array_filter($chapters, function($items) {
-        return !empty($items);
-    });
+    ksort($chapters);
+    return $orderedChapters + $chapters;
 }
 
-function getActiveFilterTags(array $categories, array $types, array $skinTypes, $maxPrice, $searchQuery, array $categoryOptions, array $typeOptions, array $legacySkinTypeOptions): array {
+function getActiveFilterTags(string $collection, array $categories, array $types, array $skinTypes, $maxPrice, $searchQuery, array $collectionOptions, array $categoryOptions, array $typeOptions, array $legacySkinTypeOptions): array {
     $tags = [];
+    if ($collection !== 'all' && isset($collectionOptions[$collection])) {
+        $tags[] = ['label' => 'Collection: ' . $collectionOptions[$collection], 'href' => buildShopUrl(['collection' => 'all'])];
+    }
     foreach ($categories as $category) {
         if (isset($categoryOptions[$category])) {
             $tags[] = ['label' => 'Category: ' . $categoryOptions[$category], 'href' => buildShopUrl([], ['categories' => $category, 'category' => true])];
@@ -149,9 +180,19 @@ $selected_skinTypes = normalizeShopValues($raw_skinTypes, array_keys($legacySkin
 
 $max_price = isset($_GET['maxPrice']) && $_GET['maxPrice'] !== '' ? floatval($_GET['maxPrice']) : 150.0;
 $max_price = max(10.0, min(150.0, $max_price));
-$sort_by = isset($_GET['sort']) ? $_GET['sort'] : 'best';
-if (!in_array($sort_by, ['best', 'price_low', 'price_high', 'new', 'rating'], true)) {
-    $sort_by = 'best';
+$collection = strtolower(trim((string) ($_GET['collection'] ?? 'all')));
+if (!array_key_exists($collection, $collectionOptions)) {
+    $collection = 'all';
+}
+
+$sort_by = strtolower(trim((string) ($_GET['sort'] ?? 'featured')));
+$sort_by = match ($sort_by) {
+    'best' => 'featured',
+    'new' => 'newest',
+    default => $sort_by,
+};
+if (!in_array($sort_by, ['featured', 'price_low', 'price_high', 'newest', 'rating'], true)) {
+    $sort_by = 'featured';
 }
 $search_query = isset($_GET['search']) ? trim(strtolower((string)$_GET['search'])) : '';
 
@@ -163,6 +204,7 @@ $_GET['categories'] = $selected_categories;
 $_GET['types'] = $selected_types;
 $_GET['skinTypes'] = $selected_skinTypes;
 $_GET['maxPrice'] = $max_price;
+$_GET['collection'] = $collection;
 $_GET['sort'] = $sort_by;
 $_GET['search'] = $search_query;
 unset($_GET['category'], $_GET['type'], $_GET['skinType']);
@@ -210,6 +252,17 @@ $filtered_products = [];
 foreach ($candidate_ids as $id) {
     $product = getProductById($id);
     if ($product) {
+        // 1b. Collection selection intersects with all advanced filters.
+        if ($collection === 'best' && empty($product['isBestSeller'])) {
+            continue;
+        }
+        if ($collection === 'sale' && empty($product['onSale'])) {
+            continue;
+        }
+        if ($collection === 'new' && empty($product['isNewArrival'])) {
+            continue;
+        }
+
         // 4. Filter by price
         if ((float) $product['price'] > $max_price) {
             continue;
@@ -241,7 +294,7 @@ if ($sort_by === 'price_low') {
     usort($filtered_products, function($a, $b) {
         return (float) $b['price'] <=> (float) $a['price'];
     });
-} elseif ($sort_by === 'new') {
+} elseif ($sort_by === 'newest') {
     usort($filtered_products, function($a, $b) {
         return (int) ($b['isNewArrival'] ?? false) <=> (int) ($a['isNewArrival'] ?? false);
     });
@@ -250,14 +303,16 @@ if ($sort_by === 'price_low') {
         return (float) ($b['rating'] ?? 0.0) <=> (float) ($a['rating'] ?? 0.0);
     });
 }
-// default 'best' keeps order in db
+// Default Featured keeps editorial database order.
 
 $activeFilterTags = getActiveFilterTags(
+    $collection,
     $selected_categories,
     $selected_types,
     $selected_skinTypes,
     $max_price,
     $search_query,
+    $collectionOptions,
     $categoryOptions,
     $typeOptions,
     $legacySkinTypeOptions
@@ -267,24 +322,6 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
 ?>
 
 <div class="qam-shop" data-shop-magazine>
-
-  <!-- Breadcrumb -->
-  <?php
-  $activeCategoryName = '';
-  if (count($selected_categories) === 1) {
-      $activeCategoryName = $categoryOptions[$selected_categories[0]] ?? '';
-  }
-  $breadcrumbs = [
-      ['label' => 'Home', 'url' => 'index.php']
-  ];
-  if (!empty($activeCategoryName)) {
-      $breadcrumbs[] = ['label' => 'Shop All', 'url' => 'shop.php'];
-      $breadcrumbs[] = ['label' => $activeCategoryName];
-  } else {
-      $breadcrumbs[] = ['label' => 'Shop All'];
-  }
-  require __DIR__ . '/partials/breadcrumb.php';
-  ?>
 
   <!-- Hero Section -->
   <section class="qam-shop-hero" aria-labelledby="qam-shop-title">
@@ -305,20 +342,26 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
 
   <!-- Sticky Filter Bar -->
   <?php
-  $isAllActive = empty($selected_categories);
-  $isSkincareActive = (count($selected_categories) === 1 && $selected_categories[0] === 'skincare');
-  $isBodycareActive = (count($selected_categories) === 1 && $selected_categories[0] === 'bodycare');
-  $isSuncareActive = (count($selected_categories) === 1 && $selected_categories[0] === 'suncare');
+  $isAllCategoriesActive = empty($selected_categories);
   ?>
   <section class="qam-shop-filter-bar" aria-label="Shop filters">
     <div class="qam-shop-filter-bar-container">
 
-      <!-- Category Tabs (Horizontal Scroll) -->
-      <div class="qam-shop-category-tabs" role="tablist">
-        <a href="<?php echo buildShopUrl(['categories' => []]); ?>" class="qam-category-tab <?php echo $isAllActive ? 'is-active' : ''; ?>">All</a>
-        <a href="<?php echo buildShopUrl(['categories' => ['skincare']]); ?>" class="qam-category-tab <?php echo $isSkincareActive ? 'is-active' : ''; ?>">Skincare</a>
-        <a href="<?php echo buildShopUrl(['categories' => ['bodycare']]); ?>" class="qam-category-tab <?php echo $isBodycareActive ? 'is-active' : ''; ?>">Bodycare</a>
-        <a href="<?php echo buildShopUrl(['categories' => ['suncare']]); ?>" class="qam-category-tab <?php echo $isSuncareActive ? 'is-active' : ''; ?>">Suncare</a>
+      <div class="qam-shop-filter-rows">
+        <nav class="qam-shop-collection-tabs" aria-label="Browse collections">
+          <?php foreach ($collectionOptions as $collectionKey => $collectionLabel): ?>
+            <?php $isCollectionActive = $collection === $collectionKey; ?>
+            <a href="<?php echo htmlspecialchars(buildShopUrl(['collection' => $collectionKey])); ?>" class="qam-collection-tab <?php echo $isCollectionActive ? 'is-active' : ''; ?>" <?php echo $isCollectionActive ? 'aria-current="page"' : ''; ?>><?php echo htmlspecialchars($collectionLabel); ?></a>
+          <?php endforeach; ?>
+        </nav>
+
+        <nav class="qam-shop-category-tabs" aria-label="Browse categories">
+          <a href="<?php echo htmlspecialchars(buildShopUrl(['categories' => []])); ?>" class="qam-category-tab <?php echo $isAllCategoriesActive ? 'is-active' : ''; ?>" <?php echo $isAllCategoriesActive ? 'aria-current="page"' : ''; ?>>All Categories</a>
+          <?php foreach ($categoryOptions as $categoryKey => $categoryLabel): ?>
+            <?php $isCategoryActive = count($selected_categories) === 1 && $selected_categories[0] === $categoryKey; ?>
+            <a href="<?php echo htmlspecialchars(buildShopUrl(['categories' => [$categoryKey]])); ?>" class="qam-category-tab <?php echo $isCategoryActive ? 'is-active' : ''; ?>" <?php echo $isCategoryActive ? 'aria-current="page"' : ''; ?>><?php echo htmlspecialchars($categoryLabel); ?></a>
+          <?php endforeach; ?>
+        </nav>
       </div>
 
       <!-- Actions -->
@@ -332,10 +375,10 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
             onchange="document.getElementById('filterForm').submit()"
             class="qam-sort-select"
           >
-            <option value="best" <?php echo ($sort_by == 'best') ? 'selected' : ''; ?>>Best Sellers</option>
+            <option value="featured" <?php echo ($sort_by === 'featured') ? 'selected' : ''; ?>>Featured</option>
             <option value="price_low" <?php echo ($sort_by == 'price_low') ? 'selected' : ''; ?>>Price: Low to High</option>
             <option value="price_high" <?php echo ($sort_by == 'price_high') ? 'selected' : ''; ?>>Price: High to Low</option>
-            <option value="new" <?php echo ($sort_by == 'new') ? 'selected' : ''; ?>>New Arrivals</option>
+            <option value="newest" <?php echo ($sort_by === 'newest') ? 'selected' : ''; ?>>Newest</option>
             <option value="rating" <?php echo ($sort_by == 'rating') ? 'selected' : ''; ?>>Top Rated</option>
           </select>
         </div>
@@ -423,6 +466,7 @@ $chapteredProducts = groupProductsByChapter($filtered_products);
   <div class="qam-filter-drawer-backdrop" data-filter-close></div>
   <div class="qam-filter-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="filterDrawerTitle">
     <form action="shop.php" method="GET" id="filterForm" class="qam-filter-form" data-shop-filter-form>
+      <input type="hidden" name="collection" value="<?php echo htmlspecialchars($collection); ?>" />
       <header class="qam-filter-drawer-header">
         <div>
           <span class="qam-filter-drawer-kicker">Refine the collection</span>

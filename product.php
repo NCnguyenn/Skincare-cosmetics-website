@@ -17,6 +17,8 @@ $cross_sell_items = getRecommendedProducts($product, 4);
 
 // Stock check logic
 $stock = isset($product['stock']) ? intval($product['stock']) : 0;
+$is_on_sale = !empty($product['onSale']);
+$original_price = (float) ($product['originalPrice'] ?? $product['price']);
 if ($stock > 5) {
     $stock_badge = '<span class="badge bg-success-subtle text-success border border-success px-2 py-1 text-uppercase tracking-wider fw-bold text-xxs d-inline-flex align-items-center gap-1" style="font-size: 10px;"><i class="fa-solid fa-circle-check" style="font-size: 10px;"></i> In Stock</span>';
 } elseif ($stock > 0) {
@@ -77,8 +79,18 @@ if ($stock > 5) {
           <span class="text-xs text-uppercase tracking-widest text-charcoal-60 fw-bold"><?php echo $product['rating']; ?> (<?php echo $product['reviews']; ?> reviews)</span>
         </div>
 
-        <div class="d-flex align-items-center gap-3 mb-4">
-          <div class="fs-3 font-serif text-charcoal mb-0">$<?php echo number_format($product['price'], 2); ?></div>
+        <div class="d-flex align-items-center gap-3 mb-4 product-detail-price-row">
+          <div class="fs-3 font-serif text-charcoal mb-0 product-detail-price">
+            <?php if ($is_on_sale): ?>
+              <span class="product-price-sale"><span class="visually-hidden">Sale price </span>$<?php echo number_format($product['price'], 2); ?></span>
+              <del class="product-original-price"><span class="visually-hidden">Regular price </span>$<?php echo number_format($original_price, 2); ?></del>
+            <?php else: ?>
+              $<?php echo number_format($product['price'], 2); ?>
+            <?php endif; ?>
+          </div>
+          <?php if ($is_on_sale): ?>
+            <span class="qam-sale-badge">On Sale</span>
+          <?php endif; ?>
           <?php echo $stock_badge; ?>
         </div>
         
@@ -195,7 +207,13 @@ if ($stock > 5) {
               </a>
               <p class="text-charcoal-50 text-uppercase tracking-widest fw-bold mb-1" style="font-size: 11px; letter-spacing: 0.15em !important;"><?php echo $item['category']; ?></p>
               <a href="product.php?id=<?php echo $item['id']; ?>" class="font-serif text-charcoal text-decoration-none hover-text-secondary-custom mb-1 fs-5" style="line-height: 1.25;"><?php echo htmlspecialchars($item['name']); ?></a>
-              <span class="fw-semibold text-charcoal text-xs" style="font-size: 13px;">$<?php echo number_format($item['price'], 2); ?></span>
+              <?php if (!empty($item['onSale'])): ?>
+                <span class="fw-semibold text-charcoal text-xs product-price-sale" style="font-size: 13px;"><span class="visually-hidden">Sale price </span>$<?php echo number_format($item['price'], 2); ?></span>
+                <del class="product-original-price text-xs"><span class="visually-hidden">Regular price </span>$<?php echo number_format((float) ($item['originalPrice'] ?? $item['price']), 2); ?></del>
+                <span class="qam-sale-badge qam-sale-badge-compact">On Sale</span>
+              <?php else: ?>
+                <span class="fw-semibold text-charcoal text-xs" style="font-size: 13px;">$<?php echo number_format($item['price'], 2); ?></span>
+              <?php endif; ?>
             </div>
          <?php endforeach; ?>
       </div>
