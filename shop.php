@@ -3,23 +3,41 @@ require_once 'db.php';
 require_once 'header.php';
 
 // Option arrays for editorial catalog. Categories come from active product data so
-// a future collection (such as Lip Care) can never render as an empty tab.
+// a future collection can never render as an empty tab. Lip Care has a launch
+// gate: its approved three-product edit must be complete before the chip appears.
 function shopOptionKey(string $label): string {
     return trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($label)), '-');
 }
 
 $categoryLabels = [];
+$categoryProductIds = [];
 foreach (getProducts() as $catalogProduct) {
     $label = trim((string) ($catalogProduct['category'] ?? ''));
     if ($label !== '') {
         $categoryLabels[$label] = true;
+        $categoryProductIds[$label][(string) ($catalogProduct['id'] ?? '')] = true;
     }
 }
 
+$categoryVisibilityRequirements = [
+    'Lip Care' => [
+        'Laneige-Lip-Sleeping-Mask-Berry',
+        'Summer-Fridays-Lip-Butter-Balm-Vanilla-Beige',
+        'Coola-Liplux-Classic-Lip-Balm-SPF-30',
+    ],
+];
+
 $categoryOptions = [];
 foreach (['Skincare', 'Suncare', 'Bodycare', 'Lip Care'] as $preferredCategory) {
+    $requiredProductIds = $categoryVisibilityRequirements[$preferredCategory] ?? [];
+    $activeProductIds = array_keys($categoryProductIds[$preferredCategory] ?? []);
+    $isCategoryReady = $requiredProductIds === []
+        || array_diff($requiredProductIds, $activeProductIds) === [];
+
     if (isset($categoryLabels[$preferredCategory])) {
-        $categoryOptions[shopOptionKey($preferredCategory)] = $preferredCategory;
+        if ($isCategoryReady) {
+            $categoryOptions[shopOptionKey($preferredCategory)] = $preferredCategory;
+        }
         unset($categoryLabels[$preferredCategory]);
     }
 }

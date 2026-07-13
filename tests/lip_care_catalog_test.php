@@ -173,8 +173,26 @@ try {
 
     lipCareAssert(str_contains(lipCareFetchShop($root, $port), '>Lip Care</a>'), 'Shop must render the populated Lip Care tab.');
 
-    $db->exec("UPDATE products SET status = 'inactive' WHERE legacy_id IN ('Laneige-Lip-Sleeping-Mask-Berry', 'Summer-Fridays-Lip-Butter-Balm-Vanilla-Beige', 'Coola-Liplux-Classic-Lip-Balm-SPF-30')");
-    lipCareAssert(!str_contains(lipCareFetchShop($root, $port), '>Lip Care</a>'), 'Shop must not render an empty Lip Care tab.');
+    $setProductStatus = $db->prepare('UPDATE products SET status = ? WHERE legacy_id = ?');
+
+    $setProductStatus->execute(['inactive', 'Laneige-Lip-Sleeping-Mask-Berry']);
+    lipCareAssert(
+        !str_contains(lipCareFetchShop($root, $port), '>Lip Care</a>'),
+        'Shop must hide Lip Care until all three approved products are active (two active products).'
+    );
+
+    $setProductStatus->execute(['inactive', 'Summer-Fridays-Lip-Butter-Balm-Vanilla-Beige']);
+    lipCareAssert(
+        !str_contains(lipCareFetchShop($root, $port), '>Lip Care</a>'),
+        'Shop must hide Lip Care until all three approved products are active (one active product).'
+    );
+
+    $setProductStatus->execute(['active', 'Laneige-Lip-Sleeping-Mask-Berry']);
+    $setProductStatus->execute(['active', 'Summer-Fridays-Lip-Butter-Balm-Vanilla-Beige']);
+    lipCareAssert(
+        str_contains(lipCareFetchShop($root, $port), '>Lip Care</a>'),
+        'Shop must render Lip Care again when all three approved products are active.'
+    );
 } finally {
     foreach ($statusRows as $statusRow) {
         $db->prepare('UPDATE products SET status = ? WHERE id = ?')->execute([$statusRow['status'], $statusRow['id']]);
