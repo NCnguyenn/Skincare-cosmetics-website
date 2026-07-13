@@ -69,8 +69,16 @@ require_once $service;
 $db = getDB();
 $db->beginTransaction();
 try {
-    $product = $db->query("SELECT id, legacy_id, sku, name FROM products WHERE status = 'active' ORDER BY id LIMIT 1")->fetch();
-    quoteTrue((bool) $product, 'Seeded active product is required.');
+    $product = $db->query(
+        "SELECT p.id, p.legacy_id, p.sku, p.name
+         FROM products p
+         WHERE p.status = 'active'
+           AND p.price > 0
+           AND NOT EXISTS (SELECT 1 FROM product_sales ps WHERE ps.product_id = p.id)
+         ORDER BY p.id
+         LIMIT 1"
+    )->fetch();
+    quoteTrue((bool) $product, 'An active product without a configured sale is required.');
 
     $productId = (int) $product['id'];
     $legacyId = (string) $product['legacy_id'];
@@ -157,6 +165,29 @@ try {
     quoteSame('43.86', $quote['totals']['total'], 'Total must include canonical standard shipping.');
     quoteSame('USD', $quote['totals']['currency'], 'Quote currency must remain USD.');
     quoteSame('0.0800', $quote['totals']['tax_rate'], 'Quote tax rate must remain exact.');
+
+    $saleStatement = $db->prepare(
+        'INSERT INTO product_sales (product_id, sale_price, starts_at, ends_at, is_active)
+         VALUES (?, ?, DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_ADD(NOW(), INTERVAL 1 DAY), 1)'
+    );
+    $saleStatement->execute([$productId, '15.99']);
+    $saleQuote = quoteCheckout(
+        $db,
+        [['id' => $legacyId, 'quantity' => 2, 'price' => '0.01']],
+        'standard',
+        'GLOW10'
+    );
+    quoteTrue($saleQuote['ok'], 'An active product sale must produce a quote.');
+    quoteSame('15.99', $saleQuote['items'][0]['unit_price'], 'An active sale must override forged request pricing.');
+    quoteSame('31.98', $saleQuote['items'][0]['line_total'], 'Sale line totals must use the canonical sale price.');
+    quoteSame('31.98', $saleQuote['totals']['subtotal'], 'Coupon calculation must start from the sale subtotal.');
+    quoteSame('3.20', $saleQuote['totals']['discount'], 'Cart coupons must apply after the product sale price.');
+
+    $db->prepare('UPDATE product_sales SET ends_at = DATE_SUB(NOW(), INTERVAL 1 DAY) WHERE product_id = ?')
+        ->execute([$productId]);
+    $expiredSaleQuote = quoteCheckout($db, [['id' => $legacyId, 'quantity' => 1]], 'standard', null);
+    quoteTrue($expiredSaleQuote['ok'], 'An expired sale must still produce a quote.');
+    quoteSame('19.99', $expiredSaleQuote['items'][0]['unit_price'], 'An expired sale must revert to the regular price.');
 
     $stockWarning = quoteCheckout($db, [['id' => $legacyId, 'quantity' => 21]], 'standard', null);
     quoteTrue($stockWarning['ok'], 'A quote with insufficient stock must still return canonical details.');

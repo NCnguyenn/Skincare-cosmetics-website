@@ -186,6 +186,7 @@ function cleanupOrderFixtures(
         $db->prepare('DELETE FROM addresses WHERE user_id IN (' . $placeholders . ')')->execute($userIds);
         $db->prepare('DELETE FROM password_resets WHERE user_id IN (' . $placeholders . ')')->execute($userIds);
         $db->prepare('DELETE FROM users WHERE id IN (' . $placeholders . ')')->execute($userIds);
+        $db->prepare('DELETE FROM product_sales WHERE product_id = ?')->execute([$product['id']]);
 
         $db->prepare(
             'UPDATE products
@@ -257,12 +258,14 @@ try {
     $db->beginTransaction();
 
     $product = $db->query(
-        'SELECT id, legacy_id, sku, name, price, stock_quantity, status, updated_at
-         FROM products
-         ORDER BY id ASC
-         LIMIT 1'
+        "SELECT p.id, p.legacy_id, p.sku, p.name, p.price, p.stock_quantity, p.status, p.updated_at
+         FROM products p
+         WHERE p.price > 0
+           AND NOT EXISTS (SELECT 1 FROM product_sales ps WHERE ps.product_id = p.id)
+         ORDER BY p.id ASC
+         LIMIT 1"
     )->fetch();
-    orderTrue((bool) $product, 'A seeded product is required.');
+    orderTrue((bool) $product, 'A seeded product without a configured sale is required.');
     $product['id'] = (int) $product['id'];
 
     $promotion = $db->query(
@@ -341,6 +344,11 @@ try {
     orderTrue((bool) $canonicalProduct, 'Canonical product snapshot must be readable.');
     $legacyId = (string) $canonicalProduct['legacy_id'];
 
+    $db->prepare(
+        'INSERT INTO product_sales (product_id, sale_price, starts_at, ends_at, is_active)
+         VALUES (?, ?, DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_ADD(NOW(), INTERVAL 1 DAY), 1)'
+    )->execute([$product['id'], '15.99']);
+
     $addressStatement = $db->prepare(
         'SELECT recipient_name, phone, country_code, province_name, district_name, ward_name, address_line, postal_code
          FROM addresses
@@ -360,6 +368,8 @@ try {
     ];
     $freshQuote = quoteCheckout($db, $input['items'], 'standard', 'GLOW10');
     orderTrue($freshQuote['ok'], 'A fresh canonical quote is required before placement.');
+    orderSame('15.99', $freshQuote['items'][0]['unit_price'], 'An active sale must override the forged request price.');
+    orderSame('31.98', $freshQuote['totals']['subtotal'], 'The quote subtotal must use the active product sale.');
 
     startSecureSession();
     $_SESSION['checkout_token'] = 'valid-token';
@@ -412,6 +422,7 @@ try {
     orderSame((string) $canonicalProduct['name'], (string) $storedItem['product_name'], 'Name snapshot must be canonical.');
     orderSame($canonicalProduct['image'], $storedItem['image_path'], 'Image snapshot must be canonical.');
     orderSame($freshQuote['items'][0]['unit_price'], (string) $storedItem['unit_price'], 'Unit price snapshot must be canonical.');
+    orderSame('15.99', (string) $storedItem['unit_price'], 'Order item snapshots must persist the active sale price.');
     orderSame(2, (int) $storedItem['quantity'], 'Stored quantity must be normalized.');
     orderSame($freshQuote['items'][0]['line_total'], (string) $storedItem['line_total'], 'Line total snapshot must be canonical.');
 

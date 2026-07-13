@@ -77,13 +77,23 @@ function quoteCheckout(
         $legacyIds = array_keys($quantitiesByLegacyId);
         $placeholders = implode(', ', array_fill(0, count($legacyIds), '?'));
         $productSql =
-            'SELECT p.id, p.legacy_id, p.sku, p.name, p.price, p.stock_quantity,
+            'SELECT p.id, p.legacy_id, p.sku, p.name, p.price AS regular_price, p.stock_quantity,
+                    CASE
+                        WHEN ps.id IS NOT NULL THEN ps.sale_price
+                        ELSE p.price
+                    END AS effective_price,
                     (SELECT pi.image_path
                      FROM product_images pi
                      WHERE pi.product_id = p.id
                      ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC
                      LIMIT 1) AS image
              FROM products p
+             LEFT JOIN product_sales ps
+                ON ps.product_id = p.id
+               AND ps.is_active = 1
+               AND ps.sale_price < p.price
+               AND (ps.starts_at IS NULL OR ps.starts_at <= NOW())
+               AND (ps.ends_at IS NULL OR ps.ends_at >= NOW())
              WHERE p.status = \'active\' AND p.legacy_id IN (' . $placeholders . ')
              ORDER BY p.id ASC';
         if ($lockProducts) {
@@ -106,7 +116,7 @@ function quoteCheckout(
         foreach ($productRows as $productRow) {
             $legacyId = (string) $productRow['legacy_id'];
             $quantity = $quantitiesByLegacyId[$legacyId];
-            $unitPriceCents = moneyToCents((string) $productRow['price']);
+            $unitPriceCents = moneyToCents((string) $productRow['effective_price']);
             $lineTotalCents = $unitPriceCents * $quantity;
             $subtotalCents += $lineTotalCents;
             $items[] = [
