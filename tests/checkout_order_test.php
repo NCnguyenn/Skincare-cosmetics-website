@@ -260,7 +260,7 @@ try {
     $product = $db->query(
         "SELECT p.id, p.legacy_id, p.sku, p.name, p.price, p.stock_quantity, p.status, p.updated_at
          FROM products p
-         WHERE p.price > 0
+         WHERE p.price > 15.99
            AND NOT EXISTS (SELECT 1 FROM product_sales ps WHERE ps.product_id = p.id)
          ORDER BY p.id ASC
          LIMIT 1"
