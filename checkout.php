@@ -98,9 +98,16 @@ function checkoutEscape(mixed $value): string { return htmlspecialchars((string)
 require_once __DIR__ . '/header.php';
 
 ?>
-<main class="checkout-page bg-background" style="min-height:100vh">
+<main class="checkout-page bg-background qi-checkout" style="min-height:100vh">
   <div class="checkout-container container py-4 py-md-5 mt-lg-4">
-    <h1 class="font-serif fs-2 text-charcoal mb-3 mb-md-4 text-center">Checkout</h1>
+    <h1 class="font-serif fs-2 text-charcoal mb-2 mb-md-3 text-center">Checkout</h1>
+    <p class="qi-checkout-steps text-center">
+      <span class="is-current">1 Information</span>
+      <span aria-hidden="true"> — </span>
+      <span>2 Shipping</span>
+      <span aria-hidden="true"> — </span>
+      <span>3 Payment</span>
+    </p>
     <?php if ($result !== null && !$result['ok']): ?>
       <div class="alert alert-danger" role="alert"><?php echo checkoutEscape($result['error'] ?? 'Checkout could not be completed.'); ?></div>
     <?php endif; ?>
@@ -163,23 +170,24 @@ require_once __DIR__ . '/header.php';
         </section>
       </div>
       <aside class="checkout-summary-col col-12 col-lg-4">
-        <div class="checkout-order-summary bg-dark text-white p-3 p-md-4 sticky-top">
-          <h2 class="font-serif fs-4">Your order</h2>
-          <div id="checkoutSummaryList" class="d-flex flex-column gap-3 my-3"><p class="mb-0">Loading secure prices…</p></div>
+        <div class="checkout-order-summary qi-checkout-summary sticky-top">
+          <h2 class="font-serif fs-4 text-charcoal mb-0">Your order</h2>
+          <div id="checkoutSummaryList" class="d-flex flex-column gap-3 my-3 text-charcoal"><p class="mb-0">Loading secure prices…</p></div>
           <label for="promotionCode" class="form-label">Promotion code</label>
           <div class="input-group mb-3">
-            <input id="promotionCode" name="promotion_code" class="form-control" autocomplete="off">
-            <button id="applyPromotion" class="btn btn-outline-light" type="button">Apply</button>
+            <input id="promotionCode" name="promotion_code" class="form-control rounded-0" autocomplete="off">
+            <button id="applyPromotion" class="btn btn-outline-dark rounded-0" type="button">Apply</button>
           </div>
-          <p id="checkoutError" class="text-warning" role="alert" hidden></p>
-          <dl class="mb-3">
+          <p id="checkoutError" class="text-danger" role="alert" hidden></p>
+          <dl class="mb-3 text-charcoal">
             <div class="d-flex justify-content-between gap-2"><dt>Subtotal</dt><dd id="summarySubtotal" class="mb-0">Loading…</dd></div>
             <div class="d-flex justify-content-between gap-2"><dt>Discount</dt><dd id="summaryDiscount" class="mb-0">Loading…</dd></div>
             <div class="d-flex justify-content-between gap-2"><dt>Shipping</dt><dd id="summaryShipping" class="mb-0">Loading…</dd></div>
             <div class="d-flex justify-content-between gap-2"><dt>Tax</dt><dd id="summaryTax" class="mb-0">Loading…</dd></div>
-            <div class="d-flex justify-content-between gap-2 fs-4"><dt>Total</dt><dd id="summaryTotal" class="mb-0">Loading…</dd></div>
+            <div class="d-flex justify-content-between gap-2 fs-5 fw-semibold"><dt>Total</dt><dd id="summaryTotal" class="mb-0">Loading…</dd></div>
           </dl>
-          <button id="placeOrderButton" class="btn btn-light w-100" type="submit" disabled>Place order</button>
+          <button id="placeOrderButton" class="btn-premium w-100" type="submit" disabled>Place order</button>
+          <p class="qi-checkout-note mb-0">Secure payment · Easy returns within 14 days</p>
         </div>
       </aside>
     </form>

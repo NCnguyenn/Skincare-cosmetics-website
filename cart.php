@@ -6,20 +6,17 @@ require_once 'header.php';
 <div class="container py-5 mt-lg-5" style="min-height: 70vh;">
   <!-- Empty Cart State -->
   <div id="emptyCartState" class="d-none text-center py-5 d-flex flex-column align-items-center justify-content-center" style="min-height: 60vh;">
-    <div class="mb-4 border border-charcoal-30 d-flex align-items-center justify-content-center mx-auto text-charcoal-50 bg-light" style="width: 96px; height: 96px; background-color: rgba(46, 46, 46, 0.03) !important;">
-      <i class="fa-regular fa-trash-can fa-2x"></i>
-    </div>
-    <h1 class="font-serif fs-2 text-charcoal mb-3">Your cart is currently empty</h1>
-    <p class="text-charcoal-50 mb-4">Looks like you haven't added any luxury treats to your cart yet.</p>
-    <a href="shop.php" class="btn btn-premium px-4 py-3 shadow-sm">
-      Return to Shop
+    <h1 class="font-serif fs-2 text-charcoal mb-3">Your edit is empty.</h1>
+    <p class="mb-4" style="color: var(--ink-muted, #7A746C); max-width: 32ch;">Start with a cleanser, treatment, or SPF from the shop.</p>
+    <a href="shop.php" class="btn btn-premium px-4 py-3">
+      Shop the Edit
     </a>
   </div>
 
   <!-- Cart Content Area -->
   <div id="cartContent">
     <h1 class="font-serif fs-2 text-charcoal mb-5 border-bottom border-charcoal-10 pb-3">
-      Shopping Cart <span id="cartHeaderQty" class="text-charcoal-50 fs-4 position-relative" style="top: -2px;">(0)</span>
+      Your cart <span id="cartHeaderQty" class="fs-4 position-relative" style="top: -2px; color: var(--ink-muted, #7A746C);">(0)</span>
     </h1>
 
     <div class="row g-5">
@@ -68,8 +65,8 @@ require_once 'header.php';
 
       <!-- Summary Sidebar -->
       <div class="col-lg-4">
-        <div class="bg-light border border-charcoal-10 p-4 p-md-5">
-          <h2 class="text-xs fw-bold text-uppercase tracking-wider text-charcoal mb-4 border-bottom border-charcoal-10 pb-3" style="font-size: 12px;">Order Summary</h2>
+        <div class="qi-cart-summary">
+          <h2 class="text-xs fw-bold text-uppercase tracking-wider text-charcoal mb-4 border-bottom border-charcoal-10 pb-3" style="font-size: 12px;">Order summary</h2>
           
           <div class="d-flex flex-column gap-3 mb-4" style="font-size: 13px;">
             <div class="d-flex justify-content-between">
@@ -106,9 +103,10 @@ require_once 'header.php';
             </div>
           </div>
 
-          <a href="checkout.php" class="btn btn-premium w-100 py-3 shadow-sm">
-            Proceed to Checkout
+          <a href="checkout.php" class="btn btn-premium w-100 py-3">
+            Checkout
           </a>
+          <p class="qi-checkout-note mb-0">Secure checkout · Free returns within 14 days</p>
         </div>
       </div>
 
