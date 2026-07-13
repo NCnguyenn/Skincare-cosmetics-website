@@ -91,7 +91,7 @@ $navAvatarUrl = $headerUserId !== null
               <a href="index.php" class="scrolled-nav-link text-decoration-none">Home</a>
               <a href="shop.php" class="scrolled-nav-link text-decoration-none">Shop All</a>
               <a href="quiz.php" class="scrolled-nav-link text-decoration-none">Quiz</a>
-              <a href="blog.php" class="scrolled-nav-link text-decoration-none">Blog</a>
+              <a href="blog.php" class="scrolled-nav-link text-decoration-none">Journal</a>
             </nav>
           </div>
 
@@ -131,39 +131,47 @@ $navAvatarUrl = $headerUserId !== null
           <a href="index.php" class="nav-link-custom <?php echo ($current_page == 'index.php') ? 'active' : ''; ?>">Home</a>
           <a href="shop.php" class="nav-link-custom <?php echo ($current_page == 'shop.php') ? 'active' : ''; ?>">Shop All</a>
           <a href="quiz.php" class="nav-link-custom <?php echo ($current_page == 'quiz.php') ? 'active' : ''; ?>">Quiz</a>
-          <a href="blog.php" class="nav-link-custom <?php echo ($current_page == 'blog.php') ? 'active' : ''; ?>">Blog</a>
+          <a href="blog.php" class="nav-link-custom <?php echo ($current_page == 'blog.php') ? 'active' : ''; ?>">Journal</a>
         </nav>
       </div>
 
-      <!-- Mobile Menu Content -->
-      <div id="mobileMenu" class="mobile-menu w-100 bg-background border-bottom border-light-subtle py-4 shadow-sm z-3" style="top: 100%; left: 0; position: absolute; z-index: 1040;">
-        <div class="d-flex flex-column gap-3 px-4 pt-4">
-          <!-- Mobile search bar -->
-          <form action="shop.php" method="GET" class="d-flex align-items-center border-bottom border-charcoal-30 pb-2 mb-3 position-relative" role="search" aria-label="Mobile product search">
+      <!-- Mobile Menu — Quiet Issue paper drawer -->
+      <div id="mobileMenu" class="mobile-menu w-100 py-3 z-3" style="top: 100%; left: 0; position: absolute; z-index: 1040;">
+        <div class="d-flex flex-column px-4 pt-2 pb-3">
+          <form action="shop.php" method="GET" class="d-flex align-items-center border-bottom border-charcoal-30 pb-2 mb-2 position-relative" role="search" aria-label="Mobile product search">
             <input type="text" name="search" placeholder="Search products..." class="border-0 bg-transparent text-charcoal search-input-custom pe-4 w-100" style="font-size: 16px;" aria-label="Search products" required>
             <button type="submit" class="border-0 bg-transparent position-absolute end-0 top-50 translate-middle-y" aria-label="Search">
               <i class="fa-solid fa-magnifying-glass text-charcoal" style="font-size: 16px;"></i>
             </button>
           </form>
-          <a href="index.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'index.php') ? 'text-primary-custom fw-bold' : ''; ?>">Home</a>
-          <a href="shop.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'shop.php') ? 'text-primary-custom fw-bold' : ''; ?>">Shop All</a>
 
-          <a href="quiz.php" class="fs-5 fw-medium text-secondary-custom text-decoration-none <?php echo ($current_page == 'quiz.php') ? 'fw-bold' : ''; ?>">Skin Quiz</a>
-          <a href="blog.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'blog.php') ? 'text-primary-custom fw-bold' : ''; ?>">Blog</a>
-          <a href="about.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'about.php') ? 'text-primary-custom fw-bold' : ''; ?>">About Us</a>
-          <a href="contact.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'contact.php') ? 'text-primary-custom fw-bold' : ''; ?>">Contact Us</a>
-          
-          <hr class="border-light-subtle my-2" />
-          
-          <?php if ($headerUserId !== null): ?>
-            <a href="profile.php" class="fs-5 fw-medium text-dark text-decoration-none">My Profile</a>
-            <form action="logout.php" method="POST" class="m-0">
-              <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrfToken()); ?>">
-              <button type="submit" class="btn btn-link p-0 fs-5 fw-medium text-danger text-decoration-none">Logout</button>
-            </form>
-          <?php else: ?>
-            <a href="login.php" class="fs-5 fw-medium text-secondary text-decoration-none">Login / Register</a>
-          <?php endif; ?>
+          <a href="shop.php" class="text-decoration-none <?php echo ($current_page == 'shop.php') ? 'fw-bold' : ''; ?>">Shop</a>
+          <a href="quiz.php" class="text-decoration-none <?php echo ($current_page == 'quiz.php') ? 'fw-bold' : ''; ?>">Quiz</a>
+          <a href="blog.php" class="text-decoration-none <?php echo ($current_page == 'blog.php') ? 'fw-bold' : ''; ?>">Journal</a>
+          <a href="about.php" class="text-decoration-none <?php echo ($current_page == 'about.php') ? 'fw-bold' : ''; ?>">About</a>
+          <a href="contact.php" class="text-decoration-none <?php echo ($current_page == 'contact.php') ? 'fw-bold' : ''; ?>">Contact</a>
+
+          <div class="qi-drawer-section">
+            <p class="qi-drawer-label mb-0">Collections</p>
+            <a href="shop.php?category=skincare" class="text-decoration-none">Skincare</a>
+            <a href="shop.php?category=suncare" class="text-decoration-none">Suncare</a>
+            <a href="shop.php?category=bodycare" class="text-decoration-none">Bodycare</a>
+            <a href="shop.php?category=lip-care" class="text-decoration-none">Lip Care</a>
+          </div>
+
+          <div class="qi-drawer-section">
+            <p class="qi-drawer-label mb-0">Account</p>
+            <a href="wishlist.php" class="text-decoration-none">Wishlist</a>
+            <?php if ($headerUserId !== null): ?>
+              <a href="profile.php" class="text-decoration-none">My Profile</a>
+              <form action="logout.php" method="POST" class="m-0">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrfToken()); ?>">
+                <button type="submit" class="btn btn-link p-0 text-decoration-none" style="font-size: 1.15rem; font-weight: 500; color: var(--alert, #8F3E32);">Logout</button>
+              </form>
+            <?php else: ?>
+              <a href="login.php" class="text-decoration-none">Login / Register</a>
+            <?php endif; ?>
+          </div>
         </div>
       </div>
     </header>
