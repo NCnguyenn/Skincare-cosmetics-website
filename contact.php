@@ -36,11 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require_once 'db.php';
 require_once 'header.php';
 
-$breadcrumbs = [
-    ['label' => 'Home', 'url' => 'index.php'],
-    ['label' => 'Contact Us']
-];
-require __DIR__ . '/partials/breadcrumb.php';
 ?>
 
 <div class="bg-background min-h-screen py-5">

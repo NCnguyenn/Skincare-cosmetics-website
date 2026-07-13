@@ -1,11 +1,6 @@
 <?php
 require_once 'header.php';
 
-$breadcrumbs = [
-    ['label' => 'Home', 'url' => 'index.php'],
-    ['label' => 'Shopping Cart']
-];
-require __DIR__ . '/partials/breadcrumb.php';
 ?>
 
 <div class="container py-5 mt-lg-5" style="min-height: 70vh;">

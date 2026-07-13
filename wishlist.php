@@ -1,11 +1,6 @@
 <?php
 require_once 'header.php';
 
-$breadcrumbs = [
-    ['label' => 'Home', 'url' => 'index.php'],
-    ['label' => 'Wishlist']
-];
-require __DIR__ . '/partials/breadcrumb.php';
 ?>
 
 <div class="bg-background" style="min-height: 80vh;">

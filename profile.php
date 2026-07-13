@@ -167,11 +167,6 @@ $avatarUrl = resolveUserAvatarUrl($userId, avatarUploadDirectory(__DIR__));
 
 require_once __DIR__ . '/header.php';
 
-$breadcrumbs = [
-    ['label' => 'Home', 'url' => 'index.php'],
-    ['label' => 'My Profile']
-];
-require __DIR__ . '/partials/breadcrumb.php';
 ?>
 
 <main class="profile-page bg-background min-vh-100 pb-4 pb-md-5">

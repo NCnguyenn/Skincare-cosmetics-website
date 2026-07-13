@@ -2,11 +2,6 @@
 require_once 'db.php';
 require_once 'header.php';
 
-$breadcrumbs = [
-    ['label' => 'Home', 'url' => 'index.php'],
-    ['label' => 'Editorial Blog']
-];
-require __DIR__ . '/partials/breadcrumb.php';
 
 // Load blogs
 $blogs = getBlogPosts();

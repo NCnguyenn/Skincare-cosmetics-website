@@ -1,0 +1,321 @@
+# Review package: a707496..6c41fa8
+
+## Commits
+6c41fa8 feat: add data-backed product sales
+
+## Files changed
+ database/migrations/006_product_sales.sql |  23 +++++
+ database/seeds/006_product_sales.sql      |  53 ++++++++++++
+ db.php                                    |  26 +++++-
+ tests/product_sale_service_test.php       | 135 ++++++++++++++++++++++++++++++
+ 4 files changed, 235 insertions(+), 2 deletions(-)
+
+## Diff
+diff --git a/database/migrations/006_product_sales.sql b/database/migrations/006_product_sales.sql
+new file mode 100644
+index 0000000..312677a
+--- /dev/null
++++ b/database/migrations/006_product_sales.sql
+@@ -0,0 +1,23 @@
++USE lumenora;
++
++-- ============================================================
++-- 006_product_sales.sql -- Time-bounded, product-specific sales
++-- ============================================================
++
++CREATE TABLE IF NOT EXISTS product_sales (
++    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
++    product_id BIGINT UNSIGNED NOT NULL,
++    sale_price DECIMAL(12,2) NOT NULL,
++    starts_at DATETIME NULL,
++    ends_at DATETIME NULL,
++    is_active TINYINT(1) NOT NULL DEFAULT 1,
++    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
++    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
++
++    CONSTRAINT chk_product_sales_sale_price CHECK (sale_price > 0),
++    CONSTRAINT chk_product_sales_window CHECK (ends_at IS NULL OR starts_at IS NULL OR ends_at >= starts_at),
++    UNIQUE KEY uq_product_sales_product (product_id),
++    INDEX idx_product_sales_active_window (is_active, starts_at, ends_at),
++    CONSTRAINT fk_product_sales_product FOREIGN KEY (product_id)
++        REFERENCES products (id) ON DELETE CASCADE
++) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+diff --git a/database/seeds/006_product_sales.sql b/database/seeds/006_product_sales.sql
+new file mode 100644
+index 0000000..9a4c83f
+--- /dev/null
++++ b/database/seeds/006_product_sales.sql
+@@ -0,0 +1,53 @@
++USE lumenora;
++
++-- Active product-level sale edit. Re-running this seed refreshes the same
++-- five products without creating duplicates.
++INSERT INTO product_sales (product_id, sale_price, starts_at, ends_at, is_active)
++SELECT p.id, 20.00, NOW() - INTERVAL 1 DAY, NOW() + INTERVAL 30 DAY, 1
++FROM products p
++WHERE p.legacy_id = 'COSRX-Advanced-Snail-96-Mucin-Power-Essence'
++ON DUPLICATE KEY UPDATE
++    sale_price = VALUES(sale_price),
++    starts_at = VALUES(starts_at),
++    ends_at = VALUES(ends_at),
++    is_active = VALUES(is_active);
++
++INSERT INTO product_sales (product_id, sale_price, starts_at, ends_at, is_active)
++SELECT p.id, 14.00, NOW() - INTERVAL 1 DAY, NOW() + INTERVAL 30 DAY, 1
++FROM products p
++WHERE p.legacy_id = 'Beauty-of-Joseon-Relief-Sun-Rice-Probiotics'
++ON DUPLICATE KEY UPDATE
++    sale_price = VALUES(sale_price),
++    starts_at = VALUES(starts_at),
++    ends_at = VALUES(ends_at),
++    is_active = VALUES(is_active);
++
++INSERT INTO product_sales (product_id, sale_price, starts_at, ends_at, is_active)
++SELECT p.id, 17.00, NOW() - INTERVAL 1 DAY, NOW() + INTERVAL 30 DAY, 1
++FROM products p
++WHERE p.legacy_id = 'SKIN1004-Madagascar-Centella-Ampoule'
++ON DUPLICATE KEY UPDATE
++    sale_price = VALUES(sale_price),
++    starts_at = VALUES(starts_at),
++    ends_at = VALUES(ends_at),
++    is_active = VALUES(is_active);
++
++INSERT INTO product_sales (product_id, sale_price, starts_at, ends_at, is_active)
++SELECT p.id, 26.00, NOW() - INTERVAL 1 DAY, NOW() + INTERVAL 30 DAY, 1
++FROM products p
++WHERE p.legacy_id = 'Im-From-Mugwort-Mask'
++ON DUPLICATE KEY UPDATE
++    sale_price = VALUES(sale_price),
++    starts_at = VALUES(starts_at),
++    ends_at = VALUES(ends_at),
++    is_active = VALUES(is_active);
++
++INSERT INTO product_sales (product_id, sale_price, starts_at, ends_at, is_active)
++SELECT p.id, 19.00, NOW() - INTERVAL 1 DAY, NOW() + INTERVAL 30 DAY, 1
++FROM products p
++WHERE p.legacy_id = 'Isntree-Hyaluronic-Acid-Watery-Sun-Gel-SPF50'
++ON DUPLICATE KEY UPDATE
++    sale_price = VALUES(sale_price),
++    starts_at = VALUES(starts_at),
++    ends_at = VALUES(ends_at),
++    is_active = VALUES(is_active);
+diff --git a/db.php b/db.php
+index ed854e0..77ff67f 100644
+--- a/db.php
++++ b/db.php
+@@ -29,50 +29,72 @@ $productStmt = $db->query("
+         pt.name AS type_name
+     FROM products p
+     JOIN brands b ON p.brand_id = b.id
+     JOIN product_categories pc ON p.category_id = pc.id
+     JOIN product_types pt ON p.product_type_id = pt.id
+     WHERE p.status = 'active'
+     ORDER BY p.id ASC
+ ");
+ $rawProducts = $productStmt->fetchAll();
+ 
++// Product-level sales are valid only when active, inside their configured
++// window, and below the regular catalog price. Cart-wide coupons remain
++// separate from this projection.
++$saleStmt = $db->query("
++    SELECT ps.product_id, ps.sale_price
++    FROM product_sales ps
++    JOIN products p ON p.id = ps.product_id
++    WHERE ps.is_active = 1
++      AND ps.sale_price < p.price
++      AND (ps.starts_at IS NULL OR ps.starts_at <= NOW())
++      AND (ps.ends_at IS NULL OR ps.ends_at >= NOW())
++");
++$activeSalesByProduct = [];
++foreach ($saleStmt->fetchAll() as $sale) {
++    $activeSalesByProduct[(int) $sale['product_id']] = (float) $sale['sale_price'];
++}
++
+ // Load all product images
+ $imageStmt = $db->query("SELECT product_id, image_path, sort_order, is_primary FROM product_images ORDER BY product_id, sort_order");
+ $allImages = $imageStmt->fetchAll();
+ 
+ // Group images by product db_id
+ $imagesByProduct = [];
+ foreach ($allImages as $img) {
+     $imagesByProduct[$img['product_id']][] = $img;
+ }
+ 
+ // Build legacy-format product arrays
+ $products = [];
+ foreach ($rawProducts as $row) {
+-    $dbId = $row['db_id'];
++    $dbId = (int) $row['db_id'];
+     $images = $imagesByProduct[$dbId] ?? [];
++    $originalPrice = (float) $row['price'];
++    $salePrice = $activeSalesByProduct[$dbId] ?? null;
+ 
+     $primaryImage = '';
+     $gallery = [];
+     foreach ($images as $img) {
+         if ($img['is_primary'] || $img['sort_order'] == 0) {
+             $primaryImage = $img['image_path'];
+         } else {
+             $gallery[] = $img['image_path'];
+         }
+     }
+ 
+     $products[] = [
+         'id' => $row['legacy_id'],
+         'name' => $row['name'],
+-        'price' => (float)$row['price'],
++        'price' => $salePrice ?? $originalPrice,
++        'originalPrice' => $originalPrice,
++        'salePrice' => $salePrice,
++        'onSale' => $salePrice !== null,
+         'type' => $row['type_name'],
+         'skinType' => $row['skin_type'],
+         'isBestSeller' => (bool)$row['is_best_seller'],
+         'isNewArrival' => (bool)$row['is_new_arrival'],
+         'description' => $row['short_description'],
+         'productDetail' => $row['product_detail'],
+         'benefits' => $row['benefits'],
+         'howToUse' => $row['how_to_use'],
+         'category' => $row['category_name'],
+         'brand' => $row['brand_name'],
+diff --git a/tests/product_sale_service_test.php b/tests/product_sale_service_test.php
+new file mode 100644
+index 0000000..ad67fc6
+--- /dev/null
++++ b/tests/product_sale_service_test.php
+@@ -0,0 +1,135 @@
++<?php
++declare(strict_types=1);
++
++require_once __DIR__ . '/../config/database.php';
++
++const PRODUCT_SALE_TEST_ID = 'COSRX-Advanced-Snail-96-Mucin-Power-Essence';
++
++function saleFail(string $message): never
++{
++    fwrite(STDERR, "FAIL: {$message}\n");
++    exit(1);
++}
++
++function saleSame(mixed $expected, mixed $actual, string $message): void
++{
++    if ($expected !== $actual) {
++        saleFail($message . ' Expected ' . var_export($expected, true) . ', got ' . var_export($actual, true));
++    }
++}
++
++function saleTrue(bool $value, string $message): void
++{
++    if (!$value) {
++        saleFail($message);
++    }
++}
++
++function freshSaleProduct(): array
++{
++    $code = 'require ' . var_export(realpath(__DIR__ . '/../db.php'), true) . '; '
++        . 'echo base64_encode(serialize(getProductById(' . var_export(PRODUCT_SALE_TEST_ID, true) . ')));';
++    $command = escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code);
++    $process = proc_open($command, [
++        1 => ['pipe', 'w'],
++        2 => ['pipe', 'w'],
++    ], $pipes);
++
++    if (!is_resource($process)) {
++        saleFail('Fresh product process could not start.');
++    }
++
++    $output = stream_get_contents($pipes[1]);
++    $error = stream_get_contents($pipes[2]);
++    fclose($pipes[1]);
++    fclose($pipes[2]);
++    $exitCode = proc_close($process);
++
++    if ($exitCode !== 0) {
++        saleFail('Fresh product process failed: ' . trim($error));
++    }
++
++    $product = unserialize(base64_decode($output, true), ['allowed_classes' => false]);
++    if (!is_array($product)) {
++        saleFail('Fresh product process did not return a product.');
++    }
++
++    return $product;
++}
++
++function upsertSale(PDO $db, int $productId, string $salePrice, string $startsAt, string $endsAt, bool $active): void
++{
++    $statement = $db->prepare(
++        'INSERT INTO product_sales (product_id, sale_price, starts_at, ends_at, is_active)
++         VALUES (?, ?, ?, ?, ?)
++         ON DUPLICATE KEY UPDATE sale_price = VALUES(sale_price), starts_at = VALUES(starts_at),
++             ends_at = VALUES(ends_at), is_active = VALUES(is_active)'
++    );
++    $statement->execute([$productId, $salePrice, $startsAt, $endsAt, $active ? 1 : 0]);
++}
++
++function restoreSale(PDO $db, int $productId, array|false $originalSale): void
++{
++    if ($originalSale === false) {
++        $db->prepare('DELETE FROM product_sales WHERE product_id = ?')->execute([$productId]);
++        return;
++    }
++
++    $statement = $db->prepare(
++        'INSERT INTO product_sales (product_id, sale_price, starts_at, ends_at, is_active, created_at, updated_at)
++         VALUES (?, ?, ?, ?, ?, ?, ?)
++         ON DUPLICATE KEY UPDATE sale_price = VALUES(sale_price), starts_at = VALUES(starts_at),
++             ends_at = VALUES(ends_at), is_active = VALUES(is_active), created_at = VALUES(created_at),
++             updated_at = VALUES(updated_at)'
++    );
++    $statement->execute([
++        $productId,
++        $originalSale['sale_price'],
++        $originalSale['starts_at'],
++        $originalSale['ends_at'],
++        $originalSale['is_active'],
++        $originalSale['created_at'],
++        $originalSale['updated_at'],
++    ]);
++}
++
++$db = getDB();
++$productStatement = $db->prepare('SELECT id, price FROM products WHERE legacy_id = ?');
++$productStatement->execute([PRODUCT_SALE_TEST_ID]);
++$dbProduct = $productStatement->fetch();
++saleTrue(is_array($dbProduct), 'COSRX sale test product must be seeded.');
++saleSame('26.00', number_format((float) $dbProduct['price'], 2, '.', ''), 'COSRX regular price must remain 26.00.');
++
++$productId = (int) $dbProduct['id'];
++$originalSaleStatement = $db->prepare(
++    'SELECT sale_price, starts_at, ends_at, is_active, created_at, updated_at FROM product_sales WHERE product_id = ?'
++);
++$originalSaleStatement->execute([$productId]);
++$originalSale = $originalSaleStatement->fetch();
++
++try {
++    upsertSale($db, $productId, '20.00', date('Y-m-d H:i:s', strtotime('-1 day')), date('Y-m-d H:i:s', strtotime('+1 day')), true);
++    $product = freshSaleProduct();
++    saleSame(20.00, $product['price'], 'Active sale becomes effective price.');
++    saleSame(26.00, $product['originalPrice'], 'Regular price remains available.');
++    saleSame(20.00, $product['salePrice'], 'Active sale price is exposed.');
++    saleTrue($product['onSale'], 'Active sale is marked on sale.');
++
++    upsertSale($db, $productId, '20.00', date('Y-m-d H:i:s', strtotime('-2 days')), date('Y-m-d H:i:s', strtotime('-1 day')), true);
++    $product = freshSaleProduct();
++    saleSame(26.00, $product['price'], 'Expired sale does not change effective price.');
++    saleSame(26.00, $product['originalPrice'], 'Expired sale preserves regular price.');
++    saleSame(null, $product['salePrice'], 'Expired sale is not exposed.');
++    saleSame(false, $product['onSale'], 'Expired sale is not marked on sale.');
++
++    upsertSale($db, $productId, '20.00', date('Y-m-d H:i:s', strtotime('-1 day')), date('Y-m-d H:i:s', strtotime('+1 day')), false);
++    $product = freshSaleProduct();
++    saleSame(26.00, $product['price'], 'Inactive sale does not change effective price.');
++    saleSame(26.00, $product['originalPrice'], 'Inactive sale preserves regular price.');
++    saleSame(null, $product['salePrice'], 'Inactive sale is not exposed.');
++    saleSame(false, $product['onSale'], 'Inactive sale is not marked on sale.');
++
++    echo "PASS: product sale data projection\n";
++} finally {
++    restoreSale($db, $productId, $originalSale);
++}

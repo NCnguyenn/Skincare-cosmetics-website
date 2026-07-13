@@ -14,19 +14,19 @@ if (!isset($breadcrumbs) || !is_array($breadcrumbs) || empty($breadcrumbs)) {
     return;
 }
 ?>
-<nav aria-label="Breadcrumb" class="bg-transparent border-bottom border-charcoal-10 w-100 position-relative z-2">
-  <div class="container-xxl px-4 py-3 text-xs text-uppercase fw-bold tracking-widest text-charcoal-50 d-flex align-items-center flex-wrap gap-2" style="font-size: 11px; letter-spacing: 0.12em;">
+<nav data-breadcrumb-bar aria-label="Breadcrumb" class="w-100 position-relative" style="background: #FFFBF7; border-bottom: 1px solid rgba(28, 26, 23, 0.16); z-index: 1040;">
+  <div class="container-xxl px-4 py-2 d-flex align-items-center flex-wrap gap-2" style="min-height: 44px; color: #1C1A17; font-family: var(--font-sans, sans-serif); font-size: 13px; font-weight: 600; line-height: 1.4;">
     <?php foreach ($breadcrumbs as $index => $item): ?>
       <?php if ($index > 0): ?>
-        <span class="text-charcoal-30 select-none">/</span>
+        <span aria-hidden="true" style="color: #1C1A17; opacity: 0.45;">/</span>
       <?php endif; ?>
 
       <?php if (!empty($item['url'])): ?>
-        <a href="<?php echo htmlspecialchars($item['url']); ?>" class="text-decoration-none text-charcoal-50 hover-text-secondary-custom transition-colors" style="transition: color 0.3s ease;">
+        <a href="<?php echo htmlspecialchars($item['url']); ?>" class="text-decoration-none" style="color: #1C1A17;">
           <?php echo htmlspecialchars($item['label']); ?>
         </a>
       <?php else: ?>
-        <span class="text-charcoal fw-bold" aria-current="page">
+        <span aria-current="page" style="color: #1C1A17;">
           <?php echo htmlspecialchars($item['label']); ?>
         </span>
       <?php endif; ?>

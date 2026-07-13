@@ -97,12 +97,6 @@ function checkoutEscape(mixed $value): string { return htmlspecialchars((string)
 
 require_once __DIR__ . '/header.php';
 
-$breadcrumbs = [
-    ['label' => 'Home', 'url' => 'index.php'],
-    ['label' => 'Shopping Cart', 'url' => 'cart.php'],
-    ['label' => 'Checkout']
-];
-require __DIR__ . '/partials/breadcrumb.php';
 ?>
 <main class="checkout-page bg-background" style="min-height:100vh">
   <div class="checkout-container container py-4 py-md-5 mt-lg-4">

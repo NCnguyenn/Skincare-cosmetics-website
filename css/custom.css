@@ -8716,7 +8716,7 @@ button,
     gap: 1.25rem !important;
   }
 
-  .qam-home .qam-sale-products-grid > div,
+.qam-home .qam-sale-products-grid > div,
   .qam-home .qam-product-gallery > div {
     max-width: 100% !important;
   }
@@ -8916,5 +8916,272 @@ button,
 
   .qam-shop .qam-shop-filter-actions {
     order: 2;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HOME / SUMMER SUNCARE EVENT
+   -------------------------------------------------------------------------- */
+.qam-home .qam-suncare-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(470px, 1.08fr);
+  min-height: clamp(530px, 45vw, 650px);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(69, 49, 33, 0.1);
+  border-radius: 10px;
+  background: #ede1cf url('../images/Editorial/summer-suncare-event-background.png') center / cover no-repeat;
+  box-shadow: 0 28px 75px -45px rgba(58, 39, 18, 0.55);
+}
+
+.qam-suncare-event::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(251, 246, 237, 0.66) 0%, rgba(251, 246, 237, 0.28) 42%, transparent 65%);
+}
+
+.qam-suncare-event-copy {
+  z-index: 2;
+  align-self: center;
+  max-width: 34rem;
+  padding: clamp(2rem, 5vw, 5.5rem);
+}
+
+.qam-suncare-event-kicker {
+  margin: 0 0 1.25rem;
+  color: #755d42;
+  font-family: var(--font-body);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.qam-suncare-event-copy h2 {
+  max-width: 12ch;
+  margin: 0;
+  color: #30251b;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.1vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+.qam-suncare-event-copy h2 em {
+  color: #a56f48;
+  font-weight: 400;
+}
+
+.qam-suncare-event-offer {
+  display: inline-flex;
+  margin: 1.6rem 0 0;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(83, 58, 34, 0.2);
+  border-radius: 999px;
+  color: #5e4129;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.qam-suncare-event-lede {
+  max-width: 29rem;
+  margin: 1.1rem 0 0;
+  color: #5d4a39;
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 1.25vw, 1.03rem);
+  line-height: 1.65;
+}
+
+.qam-suncare-event-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 48px;
+  margin-top: 1.7rem;
+  padding: 0.75rem 1.05rem;
+  border: 1px solid #3d2d20;
+  background: #3d2d20;
+  color: #fffaf2;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.qam-suncare-event-cta:hover,
+.qam-suncare-event-cta:focus-visible {
+  background: #fffaf2;
+  color: #3d2d20;
+  transform: translateY(-2px);
+}
+
+.qam-suncare-event-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  color: #6c5742;
+  font-family: var(--font-body);
+  font-size: 0.69rem;
+  letter-spacing: 0.04em;
+  list-style: none;
+}
+
+.qam-suncare-event-notes li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.qam-suncare-event-notes strong {
+  color: #af7e58;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+}
+
+.qam-home .qam-suncare-product-grid {
+  grid-template-columns: repeat(2, minmax(0, 280px));
+  justify-content: center;
+}
+
+.qam-suncare-event-stage {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.qam-suncare-product {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  mix-blend-mode: normal;
+  -webkit-mask-image: radial-gradient(ellipse 58% 64% at 50% 52%, #000 49%, transparent 80%);
+  mask-image: radial-gradient(ellipse 58% 64% at 50% 52%, #000 49%, transparent 80%);
+  transform-origin: bottom center;
+  filter: drop-shadow(0 18px 16px rgba(67, 46, 25, 0.14));
+  transition: transform 500ms var(--ease-spring);
+}
+
+.qam-suncare-event:hover .qam-suncare-product-boj {
+  transform: translateY(-7px) rotate(-1.5deg);
+}
+
+.qam-suncare-event:hover .qam-suncare-product-drg {
+  transform: translateY(-6px) rotate(1.4deg);
+}
+
+.qam-suncare-product-boj {
+  z-index: 3;
+  bottom: 3%;
+  left: 12%;
+  width: 29%;
+  height: 80%;
+  object-position: center center;
+}
+
+.qam-suncare-product-drg {
+  z-index: 4;
+  right: 4%;
+  bottom: 1%;
+  width: 32%;
+  height: 61%;
+  object-position: 49% center;
+}
+
+@media (max-width: 900px) {
+  .qam-home .qam-suncare-event {
+    grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+    min-height: 510px;
+  }
+
+  .qam-suncare-event-copy {
+    padding: 2.25rem;
+  }
+
+  .qam-suncare-event-copy h2 {
+    font-size: clamp(2.25rem, 5.4vw, 3.5rem);
+  }
+
+  .qam-suncare-product-boj {
+    left: 3%;
+    width: 36%;
+  }
+
+  .qam-suncare-product-drg {
+    right: 0;
+    width: 40%;
+  }
+
+  .qam-home .qam-suncare-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 679.98px) {
+  .qam-home .qam-suncare-event {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background-position: 60% center;
+  }
+
+  .qam-suncare-event::after {
+    background: linear-gradient(180deg, rgba(251, 246, 237, 0.92) 0%, rgba(251, 246, 237, 0.74) 48%, rgba(251, 246, 237, 0.08) 100%);
+  }
+
+  .qam-suncare-event-copy {
+    max-width: none;
+    padding: 2.4rem 1.35rem 1.3rem;
+  }
+
+  .qam-suncare-event-copy h2 {
+    max-width: 13ch;
+    font-size: clamp(2.45rem, 12vw, 3.35rem);
+  }
+
+  .qam-suncare-event-lede {
+    max-width: 32rem;
+  }
+
+  .qam-suncare-event-stage {
+    min-height: 320px;
+    margin-top: -0.4rem;
+  }
+
+  .qam-home .qam-suncare-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qam-suncare-product-boj {
+    bottom: 0;
+    left: 7%;
+    width: 36%;
+    height: 91%;
+  }
+
+  .qam-suncare-product-drg {
+    right: 2%;
+    bottom: -1%;
+    width: 41%;
+    height: 71%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qam-suncare-product,
+  .qam-suncare-event-cta {
+    transition: none;
   }
 }

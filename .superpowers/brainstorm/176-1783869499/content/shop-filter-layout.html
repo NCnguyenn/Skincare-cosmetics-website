@@ -1,0 +1,42 @@
+<h2>Shop All — collection control</h2>
+<p class="subtitle">The current dropdown mixes filtering and sorting. Which structure makes “All / Best Sellers / Sale” clearest?</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f5efe6;padding:20px;min-height:250px">
+      <div style="background:#fffdf9;border:1px solid #d8cabb;padding:16px;text-align:left;color:#251d19;font-family:Georgia,serif">
+        <div style="display:flex;gap:10px;margin-bottom:14px;font:700 10px Arial;letter-spacing:.12em;text-transform:uppercase;color:#8b655a"><span>Shop All</span><span>/</span><span>26 Products</span></div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px">
+          <div style="border:2px solid #aa7969;border-radius:22px;padding:10px 14px;font:600 12px Arial;letter-spacing:.08em">VIEW: ALL PRODUCTS&nbsp;&nbsp;⌄</div>
+          <div style="border:1px solid #cfc2b5;border-radius:22px;padding:10px 14px;font:600 12px Arial;letter-spacing:.08em">SORT: FEATURED&nbsp;&nbsp;⌄</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;font:600 10px Arial;letter-spacing:.09em;text-transform:uppercase"><span style="padding:7px 10px;background:#2a211d;color:white">All</span><span style="padding:7px 10px;border:1px solid #d4c6b9">Skincare</span><span style="padding:7px 10px;border:1px solid #d4c6b9">Suncare</span><span style="padding:7px 10px;border:1px solid #d4c6b9">Bodycare</span></div>
+        <div style="margin-top:12px;border:1px solid #bda79d;width:195px;background:#fffaf4;font:12px Arial;line-height:2.35;padding:5px 14px">✓ All Products<br>Best Sellers<br>On Sale<br>New Arrivals</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Separate “View” and “Sort”</h3>
+      <p>Recommended. “All / Best Sellers / Sale” filters the catalog, while price/rating remains a true sorting choice.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f5efe6;padding:20px;min-height:250px">
+      <div style="background:#fffdf9;border:1px solid #d8cabb;padding:16px;text-align:left;color:#251d19;font-family:Georgia,serif">
+        <div style="display:flex;gap:10px;margin-bottom:14px;font:700 10px Arial;letter-spacing:.12em;text-transform:uppercase;color:#8b655a"><span>Shop All</span><span>/</span><span>26 Products</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px;font:600 10px Arial;letter-spacing:.09em;text-transform:uppercase"><span style="padding:8px 11px;background:#2a211d;color:white">All</span><span style="padding:8px 11px;border:1px solid #d4c6b9">Best Sellers</span><span style="padding:8px 11px;border:1px solid #d4c6b9">On Sale</span><span style="padding:8px 11px;border:1px solid #d4c6b9">New Arrivals</span></div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px;font:600 10px Arial;letter-spacing:.09em;text-transform:uppercase"><span style="padding:7px 10px;border-bottom:2px solid #aa7969">All Categories</span><span style="padding:7px 10px">Skincare</span><span style="padding:7px 10px">Suncare</span><span style="padding:7px 10px">Bodycare</span></div>
+        <div style="border:1px solid #cfc2b5;border-radius:22px;padding:10px 14px;display:inline-block;font:600 12px Arial;letter-spacing:.08em">SORT: FEATURED&nbsp;&nbsp;⌄</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Collection chips above categories</h3>
+      <p>Faster for browsing and very clear, but uses more vertical space on tablet and mobile.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="label">Recommendation</div>
+  <p>Choose A if the filter bar should stay compact. The first control defaults to <strong>All Products</strong>; its options are <strong>All Products, Best Sellers, On Sale, New Arrivals</strong>. Category tabs and price/rating sort stay independent.</p>
+</div>

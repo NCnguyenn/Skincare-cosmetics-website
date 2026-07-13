@@ -2,15 +2,10 @@
 require_once 'db.php';
 require_once 'header.php';
 
-$breadcrumbs = [
-    ['label' => 'Home']
-];
-require __DIR__ . '/partials/breadcrumb.php';
 
 $saleProductIds = [
+  'Beauty-of-Joseon-Relief-Sun-Rice-Probiotics',
   'Invisible-Shield-Daily-UV-Sunscreen-SPF-50',
-  'Green-Tea-Deep-Cleansing',
-  'Birch-Moisturizing-Soothing-Gel',
 ];
 
 $previewProductIds = [
@@ -26,7 +21,7 @@ $previewProductIds = [
 
 $saleProducts = getProductsByIds($saleProductIds);
 $previewProducts = getProductsByIds($previewProductIds);
-$bestProducts = getBestSellers(3);
+$bestProducts = getBestSellers(8);
 $bestLeadProduct = $bestProducts[0] ?? null;
 
 $productNotes = [
@@ -38,7 +33,9 @@ $productNotes = [
   'Green-Tea-Deep-Cleansing' => 'A fresh reset with a polished, never-stripped finish.',
   'Volcanic-Sea-Clay-Detox-Masque' => 'A clay edit for texture, pores, and Sunday stillness.',
   'Body-Lotion-Lavender-Patchouli' => 'Body care with the hush of linen and warm skin.',
+  'Beauty-of-Joseon-Relief-Sun-Rice-Probiotics' => 'A creamy, comfortable daily SPF with a soft, hydrated finish.',
   'Invisible-Shield-Daily-UV-Sunscreen-SPF-50' => 'Weightless daily SPF for summer light, city glare, and polished bare skin.',
+  'Tone-Up-Glow-Sunscreen-SPF-45' => 'A tinted SPF for an even-looking, softly brightened finish.',
   'Vitamin-C-15%-Brightening-Ampoule' => 'A brightening ampoule for dull mornings and uneven-looking tone.',
   'Snail-Mucin-96%-Repair-Essence' => 'A cushiony essence for bounce, barrier comfort, and post-cleanse glow.',
   'Mineral-Sport-Protection-Sunscreen-SPF-50' => 'A mineral shield made for outdoor days without a heavy finish.',
@@ -51,9 +48,9 @@ $bestSellerNotes = [
 ];
 
 $saleDetails = [
-  'Invisible-Shield-Daily-UV-Sunscreen-SPF-50' => ['label' => 'Summer SPF', 'discount' => 18],
-  'Green-Tea-Deep-Cleansing' => ['label' => 'Fresh Cleanse', 'discount' => 20],
-  'Birch-Moisturizing-Soothing-Gel' => ['label' => 'Cooling Hydration', 'discount' => 15],
+  'Beauty-of-Joseon-Relief-Sun-Rice-Probiotics' => ['label' => 'Daily Moisture', 'discount' => 20],
+  'Invisible-Shield-Daily-UV-Sunscreen-SPF-50' => ['label' => 'Fluid Finish', 'discount' => 20],
+  'Tone-Up-Glow-Sunscreen-SPF-45' => ['label' => 'Tinted Glow', 'discount' => 20],
 ];
 
 $whyNotes = [
@@ -112,7 +109,8 @@ function qamSaleDetail(array $product, array $details) {
 function qamSalePrice(array $product, array $details) {
   $detail = qamSaleDetail($product, $details);
   $discount = max(0, min(90, (int) $detail['discount']));
-  return round((float) $product['price'] * (100 - $discount) / 100, 2);
+  $basePrice = (float) ($product['originalPrice'] ?? $product['price'] ?? 0);
+  return round($basePrice * (100 - $discount) / 100, 2);
 }
 
 function qamEsc($value) {
@@ -222,37 +220,53 @@ function qamQuickViewAttrs(array $product, $price, $description) {
   <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
 
   <section class="qam-objects">
-    <!-- Summer Sale Banner -->
-    <div class="qam-sale-banner reveal">
-      <a href="shop.php" class="qam-sale-banner-link">
-        <picture>
-          <source srcset="images/Editorial/summer-sale-banner.webp" type="image/webp">
-          <img
-            src="images/Editorial/summer-sale-banner.png"
-            alt="Summer Skin Event - Up to 20% Off on Sunscreen, Cleansing, and Moisturizing products"
-            width="1920"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-      </a>
-    </div>
+    <section class="qam-suncare-event" aria-labelledby="qam-suncare-event-title">
+      <div class="qam-suncare-event-copy">
+        <p class="qam-suncare-event-kicker">Lumenora / Summer Suncare Event</p>
+        <h2 id="qam-suncare-event-title">Daily sun care.<br><em>Light on skin, all summer long.</em></h2>
+        <p class="qam-suncare-event-offer">Up to 20% off sunscreens</p>
+        <p class="qam-suncare-event-lede">Three ways to protect your skin: a moisture-rich finish, an ultra-light fluid, or a natural tone-up. Choose the finish that feels made for you. Offer applies to selected products.</p>
+        <a href="shop.php?category=suncare" class="qam-suncare-event-cta">Shop the event <span aria-hidden="true">&#8594;</span></a>
+        <ul class="qam-suncare-event-notes" aria-label="Featured sunscreen finishes">
+          <li><strong>01</strong> Moisture</li>
+          <li><strong>02</strong> Ultra-light</li>
+          <li><strong>03</strong> Tone-up</li>
+        </ul>
+      </div>
+
+      <div class="qam-suncare-event-stage" aria-hidden="true">
+        <img
+          class="qam-suncare-product qam-suncare-product-boj"
+          src="images/Suncare/Beauty-of-Joseon-Relief-Sun-Rice-Probiotics/Beauty-of-Joseon-Relief-Sun-Rice-Probiotics-1.png"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="qam-suncare-product qam-suncare-product-drg"
+          src="images/Suncare/Tone-Up-Glow-Sunscreen-SPF-45/Tone-Up-Glow-Sunscreen-SPF-45-1.png"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
 
     <!-- Sale Products -->
     <div class="qam-section-head qam-section-head-split reveal" style="margin-top: 3rem;">
       <div>
         <span>The Summer Edit</span>
-        <p>Sun, sweat, and city heat ask for lighter textures. This seasonal edit brings selected summer essentials into softer reach.</p>
+        <p>Sun, sweat, and city heat ask for lighter textures. Shop the sunscreen formulas currently included in the summer offer.</p>
       </div>
       <a href="shop.php" class="qam-link-secondary">Shop The Event</a>
     </div>
 
-    <div class="qam-sale-products-grid reveal-stagger">
+    <div class="qam-sale-products-grid qam-suncare-product-grid reveal-stagger">
       <?php foreach ($saleProducts as $index => $product): ?>
         <?php
           $saleDetail = qamSaleDetail($product, $saleDetails);
           $salePrice = qamSalePrice($product, $saleDetails);
+          $saleOriginalPrice = (float) ($product['originalPrice'] ?? $product['price'] ?? 0);
           $saleDescription = qamProductNote($product, $productNotes);
         ?>
         <div style="max-width: 280px; width: 100%; margin: 0 auto;">
@@ -302,7 +316,7 @@ function qamQuickViewAttrs(array $product, $price, $description) {
               </h3>
               <div class="qam-card-price">
                 <strong>$<?php echo number_format($salePrice, 2); ?></strong>
-                <del>$<?php echo number_format((float) $product['price'], 2); ?></del>
+                <del>$<?php echo number_format($saleOriginalPrice, 2); ?></del>
               </div>
             </div>
 

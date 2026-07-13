@@ -1,0 +1,288 @@
+# Review package: 3619787..3589c63
+
+## Commits
+3589c63 feat: price active product sales canonically
+
+## Files changed
+ lib/checkout_service.php      | 14 ++++++++++++--
+ tests/checkout_order_test.php | 21 ++++++++++++++++-----
+ tests/checkout_quote_test.php | 35 +++++++++++++++++++++++++++++++++--
+ 3 files changed, 61 insertions(+), 9 deletions(-)
+
+## Diff
+diff --git a/lib/checkout_service.php b/lib/checkout_service.php
+index 346d65f..7ceaaf2 100644
+--- a/lib/checkout_service.php
++++ b/lib/checkout_service.php
+@@ -70,27 +70,37 @@ function quoteCheckout(
+ 
+     try {
+         $quantitiesByLegacyId = [];
+         foreach ($normalized['items'] as $normalizedItem) {
+             $quantitiesByLegacyId[$normalizedItem['id']] = $normalizedItem['quantity'];
+         }
+ 
+         $legacyIds = array_keys($quantitiesByLegacyId);
+         $placeholders = implode(', ', array_fill(0, count($legacyIds), '?'));
+         $productSql =
+-            'SELECT p.id, p.legacy_id, p.sku, p.name, p.price, p.stock_quantity,
++            'SELECT p.id, p.legacy_id, p.sku, p.name, p.price AS regular_price, p.stock_quantity,
++                    CASE
++                        WHEN ps.id IS NOT NULL THEN ps.sale_price
++                        ELSE p.price
++                    END AS effective_price,
+                     (SELECT pi.image_path
+                      FROM product_images pi
+                      WHERE pi.product_id = p.id
+                      ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC
+                      LIMIT 1) AS image
+              FROM products p
++             LEFT JOIN product_sales ps
++                ON ps.product_id = p.id
++               AND ps.is_active = 1
++               AND ps.sale_price < p.price
++               AND (ps.starts_at IS NULL OR ps.starts_at <= NOW())
++               AND (ps.ends_at IS NULL OR ps.ends_at >= NOW())
+              WHERE p.status = \'active\' AND p.legacy_id IN (' . $placeholders . ')
+              ORDER BY p.id ASC';
+         if ($lockProducts) {
+             $productSql .= ' FOR UPDATE';
+         }
+ 
+         $productStatement = $db->prepare($productSql);
+         $productStatement->execute($legacyIds);
+         $productRows = $productStatement->fetchAll();
+         if (count($productRows) !== count($legacyIds)) {
+@@ -99,21 +109,21 @@ function quoteCheckout(
+                 'code' => 'product_unavailable',
+                 'error' => 'One or more products are unavailable.',
+             ];
+         }
+ 
+         $items = [];
+         $subtotalCents = 0;
+         foreach ($productRows as $productRow) {
+             $legacyId = (string) $productRow['legacy_id'];
+             $quantity = $quantitiesByLegacyId[$legacyId];
+-            $unitPriceCents = moneyToCents((string) $productRow['price']);
++            $unitPriceCents = moneyToCents((string) $productRow['effective_price']);
+             $lineTotalCents = $unitPriceCents * $quantity;
+             $subtotalCents += $lineTotalCents;
+             $items[] = [
+                 'legacy_id' => $legacyId,
+                 'sku' => (string) $productRow['sku'],
+                 'name' => (string) $productRow['name'],
+                 'image' => $productRow['image'] === null ? null : (string) $productRow['image'],
+                 'unit_price' => centsToMoney($unitPriceCents),
+                 'quantity' => $quantity,
+                 'line_total' => centsToMoney($lineTotalCents),
+diff --git a/tests/checkout_order_test.php b/tests/checkout_order_test.php
+index 93f1af4..35a70dd 100644
+--- a/tests/checkout_order_test.php
++++ b/tests/checkout_order_test.php
+@@ -179,20 +179,21 @@ function cleanupOrderFixtures(
+         )->execute($userIds);
+         $db->prepare(
+             'DELETE osa FROM order_shipping_addresses osa
+              INNER JOIN orders o ON o.id = osa.order_id
+              WHERE o.user_id IN (' . $placeholders . ')'
+         )->execute($userIds);
+         $db->prepare('DELETE FROM orders WHERE user_id IN (' . $placeholders . ')')->execute($userIds);
+         $db->prepare('DELETE FROM addresses WHERE user_id IN (' . $placeholders . ')')->execute($userIds);
+         $db->prepare('DELETE FROM password_resets WHERE user_id IN (' . $placeholders . ')')->execute($userIds);
+         $db->prepare('DELETE FROM users WHERE id IN (' . $placeholders . ')')->execute($userIds);
++        $db->prepare('DELETE FROM product_sales WHERE product_id = ?')->execute([$product['id']]);
+ 
+         $db->prepare(
+             'UPDATE products
+              SET price = ?, stock_quantity = ?, status = ?, updated_at = ?
+              WHERE id = ?'
+         )->execute([
+             $product['price'],
+             $product['stock_quantity'],
+             $product['status'],
+             $product['updated_at'],
+@@ -250,26 +251,28 @@ $promotion = null;
+ $shipping = null;
+ $setupCommitted = false;
+ $inventoryTrigger = null;
+ $collisionTrigger = null;
+ $failure = null;
+ 
+ try {
+     $db->beginTransaction();
+ 
+     $product = $db->query(
+-        'SELECT id, legacy_id, sku, name, price, stock_quantity, status, updated_at
+-         FROM products
+-         ORDER BY id ASC
+-         LIMIT 1'
++        "SELECT p.id, p.legacy_id, p.sku, p.name, p.price, p.stock_quantity, p.status, p.updated_at
++         FROM products p
++         WHERE p.price > 0
++           AND NOT EXISTS (SELECT 1 FROM product_sales ps WHERE ps.product_id = p.id)
++         ORDER BY p.id ASC
++         LIMIT 1"
+     )->fetch();
+-    orderTrue((bool) $product, 'A seeded product is required.');
++    orderTrue((bool) $product, 'A seeded product without a configured sale is required.');
+     $product['id'] = (int) $product['id'];
+ 
+     $promotion = $db->query(
+         "SELECT id, code, discount_type, discount_value, minimum_order_amount, starts_at, ends_at,
+                 usage_limit, is_active, updated_at
+          FROM promotions
+          WHERE code = 'GLOW10'
+          LIMIT 1"
+     )->fetch();
+     orderTrue((bool) $promotion, 'The seeded GLOW10 promotion is required.');
+@@ -334,39 +337,46 @@ try {
+                  ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC
+                  LIMIT 1) AS image
+          FROM products p
+          WHERE p.id = ?'
+     );
+     $productSnapshot->execute([$product['id']]);
+     $canonicalProduct = $productSnapshot->fetch();
+     orderTrue((bool) $canonicalProduct, 'Canonical product snapshot must be readable.');
+     $legacyId = (string) $canonicalProduct['legacy_id'];
+ 
++    $db->prepare(
++        'INSERT INTO product_sales (product_id, sale_price, starts_at, ends_at, is_active)
++         VALUES (?, ?, DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_ADD(NOW(), INTERVAL 1 DAY), 1)'
++    )->execute([$product['id'], '15.99']);
++
+     $addressStatement = $db->prepare(
+         'SELECT recipient_name, phone, country_code, province_name, district_name, ward_name, address_line, postal_code
+          FROM addresses
+          WHERE id = ?'
+     );
+     $addressStatement->execute([$addressA]);
+     $canonicalAddress = $addressStatement->fetch();
+     orderTrue((bool) $canonicalAddress, 'Canonical address must be readable.');
+ 
+     $input = [
+         'items' => [['id' => $legacyId, 'quantity' => 2, 'price' => '0.01']],
+         'shipping_code' => 'standard',
+         'promotion_code' => 'GLOW10',
+         'payment_method' => 'cod',
+         'address_id' => $addressA,
+         'checkout_token' => 'valid-token',
+     ];
+     $freshQuote = quoteCheckout($db, $input['items'], 'standard', 'GLOW10');
+     orderTrue($freshQuote['ok'], 'A fresh canonical quote is required before placement.');
++    orderSame('15.99', $freshQuote['items'][0]['unit_price'], 'An active sale must override the forged request price.');
++    orderSame('31.98', $freshQuote['totals']['subtotal'], 'The quote subtotal must use the active product sale.');
+ 
+     startSecureSession();
+     $_SESSION['checkout_token'] = 'valid-token';
+     $placed = placeOrder($db, $userA, $input, 'valid-token');
+     orderTrue($placed['ok'], 'Valid order must commit.');
+     orderTrue(
+         (bool) preg_match('/^LMN-[0-9]{8}-[A-F0-9]{8}$/', (string) $placed['order_number']),
+         'Order number must use the LMN date/random format.'
+     );
+     orderSame(1, (int) scalar($db, 'SELECT COUNT(*) FROM order_shipping_addresses WHERE order_id = ?', [$placed['order_id']]), 'Address snapshot required.');
+@@ -405,20 +415,21 @@ try {
+          WHERE order_id = ?'
+     );
+     $storedItemStatement->execute([$placed['order_id']]);
+     $storedItem = $storedItemStatement->fetch();
+     orderTrue((bool) $storedItem, 'Committed item must be readable.');
+     orderSame($product['id'], (int) $storedItem['product_id'], 'Item must reference the canonical product.');
+     orderSame((string) $canonicalProduct['sku'], (string) $storedItem['product_sku'], 'SKU snapshot must be canonical.');
+     orderSame((string) $canonicalProduct['name'], (string) $storedItem['product_name'], 'Name snapshot must be canonical.');
+     orderSame($canonicalProduct['image'], $storedItem['image_path'], 'Image snapshot must be canonical.');
+     orderSame($freshQuote['items'][0]['unit_price'], (string) $storedItem['unit_price'], 'Unit price snapshot must be canonical.');
++    orderSame('15.99', (string) $storedItem['unit_price'], 'Order item snapshots must persist the active sale price.');
+     orderSame(2, (int) $storedItem['quantity'], 'Stored quantity must be normalized.');
+     orderSame($freshQuote['items'][0]['line_total'], (string) $storedItem['line_total'], 'Line total snapshot must be canonical.');
+ 
+     $storedAddressStatement = $db->prepare(
+         'SELECT source_address_id, recipient_name, phone, country_code, province_name, district_name,
+                 ward_name, address_line, postal_code
+          FROM order_shipping_addresses
+          WHERE order_id = ?'
+     );
+     $storedAddressStatement->execute([$placed['order_id']]);
+diff --git a/tests/checkout_quote_test.php b/tests/checkout_quote_test.php
+index ccef10c..451ad6e 100644
+--- a/tests/checkout_quote_test.php
++++ b/tests/checkout_quote_test.php
+@@ -62,22 +62,30 @@ function expectInvalidMoney(callable $operation, string $message): void {
+ 
+ $service = __DIR__ . '/../lib/checkout_service.php';
+ if (!file_exists($service)) {
+     failQuote('Expected checkout service.');
+ }
+ require_once $service;
+ 
+ $db = getDB();
+ $db->beginTransaction();
+ try {
+-    $product = $db->query("SELECT id, legacy_id, sku, name FROM products WHERE status = 'active' ORDER BY id LIMIT 1")->fetch();
+-    quoteTrue((bool) $product, 'Seeded active product is required.');
++    $product = $db->query(
++        "SELECT p.id, p.legacy_id, p.sku, p.name
++         FROM products p
++         WHERE p.status = 'active'
++           AND p.price > 0
++           AND NOT EXISTS (SELECT 1 FROM product_sales ps WHERE ps.product_id = p.id)
++         ORDER BY p.id
++         LIMIT 1"
++    )->fetch();
++    quoteTrue((bool) $product, 'An active product without a configured sale is required.');
+ 
+     $productId = (int) $product['id'];
+     $legacyId = (string) $product['legacy_id'];
+     $db->prepare("UPDATE products SET price = ?, stock_quantity = ?, status = 'active' WHERE id = ?")
+         ->execute(['19.99', 20, $productId]);
+ 
+     quoteSame(
+         3,
+         (int) $db->query("SELECT COUNT(*) FROM shipping_methods WHERE code IN ('standard', 'express', 'free')")->fetchColumn(),
+         'Seeded shipping methods are required.'
+@@ -151,20 +159,43 @@ try {
+     quoteSame(true, $quote['items'][0]['stock_available'], 'Sufficient stock must be reported.');
+     quoteSame(['code' => 'GLOW10', 'type' => 'percent', 'discount' => '4.00'], $quote['promotion'], 'Promotion summary must be stable and canonical.');
+     quoteSame('39.98', $quote['totals']['subtotal'], 'Client price must be ignored.');
+     quoteSame('4.00', $quote['totals']['discount'], 'Ten-percent promotion must round to cents.');
+     quoteSame('5.00', $quote['totals']['shipping'], 'Canonical standard shipping must be included.');
+     quoteSame('2.88', $quote['totals']['tax'], 'Tax must apply after discount.');
+     quoteSame('43.86', $quote['totals']['total'], 'Total must include canonical standard shipping.');
+     quoteSame('USD', $quote['totals']['currency'], 'Quote currency must remain USD.');
+     quoteSame('0.0800', $quote['totals']['tax_rate'], 'Quote tax rate must remain exact.');
+ 
++    $saleStatement = $db->prepare(
++        'INSERT INTO product_sales (product_id, sale_price, starts_at, ends_at, is_active)
++         VALUES (?, ?, DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_ADD(NOW(), INTERVAL 1 DAY), 1)'
++    );
++    $saleStatement->execute([$productId, '15.99']);
++    $saleQuote = quoteCheckout(
++        $db,
++        [['id' => $legacyId, 'quantity' => 2, 'price' => '0.01']],
++        'standard',
++        'GLOW10'
++    );
++    quoteTrue($saleQuote['ok'], 'An active product sale must produce a quote.');
++    quoteSame('15.99', $saleQuote['items'][0]['unit_price'], 'An active sale must override forged request pricing.');
++    quoteSame('31.98', $saleQuote['items'][0]['line_total'], 'Sale line totals must use the canonical sale price.');
++    quoteSame('31.98', $saleQuote['totals']['subtotal'], 'Coupon calculation must start from the sale subtotal.');
++    quoteSame('3.20', $saleQuote['totals']['discount'], 'Cart coupons must apply after the product sale price.');
++
++    $db->prepare('UPDATE product_sales SET ends_at = DATE_SUB(NOW(), INTERVAL 1 DAY) WHERE product_id = ?')
++        ->execute([$productId]);
++    $expiredSaleQuote = quoteCheckout($db, [['id' => $legacyId, 'quantity' => 1]], 'standard', null);
++    quoteTrue($expiredSaleQuote['ok'], 'An expired sale must still produce a quote.');
++    quoteSame('19.99', $expiredSaleQuote['items'][0]['unit_price'], 'An expired sale must revert to the regular price.');
++
+     $stockWarning = quoteCheckout($db, [['id' => $legacyId, 'quantity' => 21]], 'standard', null);
+     quoteTrue($stockWarning['ok'], 'A quote with insufficient stock must still return canonical details.');
+     quoteSame(false, $stockWarning['items'][0]['stock_available'], 'A quote must visibly warn about insufficient stock.');
+ 
+     configureQuotePromotion($db, 'WELCOME5', 'flat', '5.00');
+     $welcome = quoteCheckout($db, [['id' => $legacyId, 'quantity' => 1]], 'standard', 'WELCOME5');
+     quoteTrue($welcome['ok'], 'WELCOME5 must apply when active.');
+     quoteSame('5.00', $welcome['totals']['discount'], 'WELCOME5 must apply an exact flat discount.');
+ 
+     configureQuotePromotion($db, 'WELCOME5', 'flat', '50.00');

@@ -32,11 +32,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 require_once __DIR__ . '/header.php';
 
-$breadcrumbs = [
-    ['label' => 'Home', 'url' => 'index.php'],
-    ['label' => 'Account Login']
-];
-require __DIR__ . '/partials/breadcrumb.php';
 ?>
 
 <div class="auth-page auth-page-login container-fluid p-0 bg-white">

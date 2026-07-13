@@ -2,11 +2,6 @@
 require_once 'db.php';
 require_once 'header.php';
 
-$breadcrumbs = [
-    ['label' => 'Home', 'url' => 'index.php'],
-    ['label' => 'About Us']
-];
-require __DIR__ . '/partials/breadcrumb.php';
 ?>
 
 <div class="w-100 bg-background">

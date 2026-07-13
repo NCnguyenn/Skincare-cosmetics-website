@@ -24,12 +24,6 @@ foreach ($allProducts as $product) {
 
 require_once 'header.php';
 
-$breadcrumbs = [
-    ['label' => 'Home', 'url' => 'index.php'],
-    ['label' => 'Editorial Blog', 'url' => 'blog.php'],
-    ['label' => $currentBlog['title'] ?? 'Article']
-];
-require __DIR__ . '/partials/breadcrumb.php';
 ?>
 
 <style>
