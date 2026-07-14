@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600" role="img" aria-labelledby="title desc">
+  <title id="title">Lumenora product image placeholder</title>
+  <desc id="desc">Neutral paper-toned placeholder for a product image that is not available.</desc>
+  <rect width="480" height="600" fill="#ded4c8"/>
+  <rect x="112" y="126" width="256" height="348" fill="none" stroke="#171312" stroke-opacity="0.3"/>
+  <line x1="144" y1="300" x2="336" y2="300" stroke="#7d1428" stroke-width="2"/>
+  <text x="240" y="280" text-anchor="middle" fill="#171312" font-family="Georgia, serif" font-size="28" letter-spacing="7">LUMENORA</text>
+  <text x="240" y="330" text-anchor="middle" fill="#171312" fill-opacity="0.62" font-family="Arial, sans-serif" font-size="11" letter-spacing="3">IMAGE UNAVAILABLE</text>
+</svg>

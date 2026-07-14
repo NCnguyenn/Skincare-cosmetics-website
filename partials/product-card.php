@@ -19,7 +19,13 @@ $pid = $escape($product['id'] ?? '');
 $pname = $escape($product['name'] ?? '');
 $pbrand = $escape(trim((string) ($product['brand'] ?? '')));
 $pprice = number_format((float) ($product['price'] ?? 0), 2);
-$pimage = $escape($product['image'] ?? 'images/default-product.png');
+$rawImage = trim((string) ($product['image'] ?? ''));
+$imagePath = rawurldecode((string) (parse_url($rawImage, PHP_URL_PATH) ?? ''));
+$imageFile = dirname(__DIR__) . '/' . ltrim(str_replace('\\', '/', $imagePath), '/');
+if ($rawImage === '' || !is_file($imageFile)) {
+    $rawImage = 'images/product-placeholder.svg';
+}
+$pimage = $escape($rawImage);
 $prating = number_format((float) ($product['rating'] ?? 0), 1);
 $previews = (int) ($product['reviews'] ?? 0);
 $isBest = !empty($product['isBestSeller']);

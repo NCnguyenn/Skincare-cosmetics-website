@@ -27,6 +27,14 @@ if ($headerUserId !== null) {
 $navAvatarUrl = $headerUserId !== null
     ? resolveUserAvatarUrl($headerUserId, avatarUploadDirectory(__DIR__))
     : 'images/default_avatar.png';
+$headerProductImage = static function ($image): string {
+    $rawImage = trim((string) $image);
+    $imagePath = rawurldecode((string) (parse_url($rawImage, PHP_URL_PATH) ?? ''));
+    $imageFile = __DIR__ . '/' . ltrim(str_replace('\\', '/', $imagePath), '/');
+    return $rawImage !== '' && is_file($imageFile)
+        ? $rawImage
+        : 'images/product-placeholder.svg';
+};
 ?>
 <!DOCTYPE html>
 <html lang="en" class="no-js">
@@ -222,7 +230,7 @@ $navAvatarUrl = $headerUserId !== null
                   <div class="col">
                     <a href="product.php?id=<?php echo htmlspecialchars($popularProduct['id']); ?>" class="text-decoration-none text-charcoal group d-block text-center text-lg-start">
                       <div class="position-relative overflow-hidden mb-3 border border-charcoal-10 rounded" style="aspect-ratio: 1/1; background-color: #FFF;">
-                        <img src="<?php echo htmlspecialchars($popularProduct['image']); ?>" alt="<?php echo htmlspecialchars($popularProduct['name']); ?>" class="w-100 h-100 object-fit-cover search-product-img" style="transition: transform 0.3s ease;">
+                  <img src="<?php echo htmlspecialchars($headerProductImage($popularProduct['image'] ?? '')); ?>" alt="<?php echo htmlspecialchars($popularProduct['name']); ?>" class="w-100 h-100 object-fit-cover search-product-img" style="transition: transform 0.3s ease;">
                       </div>
                       <h6 class="font-serif fw-bold mb-1 text-truncate" style="font-size: 13px;"><?php echo htmlspecialchars($popularProduct['name']); ?></h6>
                       <p class="text-charcoal-70 m-0" style="font-size: 12px;">$<?php echo number_format($popularProduct['price'], 2); ?></p>
@@ -476,7 +484,7 @@ $navAvatarUrl = $headerUserId !== null
                 <div class="col">
                   <a href="product.php?id=${escapeHTML(product.id)}" class="text-decoration-none text-charcoal group d-block text-center text-lg-start">
                     <div class="position-relative overflow-hidden mb-3 border border-charcoal-10 rounded" style="aspect-ratio: 1/1; background-color: #FFF;">
-                      <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" class="w-100 h-100 object-fit-cover search-product-img" style="transition: transform 0.3s ease;">
+                <img src="${escapeHTML(product.image)}" onerror="this.onerror=null;this.src='images/product-placeholder.svg'" alt="${escapeHTML(product.name)}" class="w-100 h-100 object-fit-cover search-product-img" style="transition: transform 0.3s ease;">
                     </div>
                     <h6 class="font-serif fw-bold mb-1 text-truncate" style="font-size: 13px;">${escapeHTML(product.name)}</h6>
                     <p class="text-charcoal-70 m-0" style="font-size: 12px;">$${priceFormatted}</p>

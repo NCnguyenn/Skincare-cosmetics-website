@@ -1,4 +1,5 @@
 const { chromium } = require('playwright');
+const fs = require('fs');
 const path = require('path');
 
 const homeUrl = process.env.HOME_URL || 'http://127.0.0.1:8088/';
@@ -7,25 +8,12 @@ const screenshotDir = process.env.HOME_SCREENSHOT_DIR || path.join(process.cwd()
 const chromePath = process.env.CHROME_PATH || [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-].find((candidate) => {
-  try {
-    require('fs').accessSync(candidate);
-    return true;
-  } catch (error) {
-    return false;
-  }
-});
+].find((candidate) => fs.existsSync(candidate));
 
 const viewports = [
-  { name: 'desktop', width: 1440, height: 1200 },
-  { name: 'tablet', width: 900, height: 1200 },
-  { name: 'mobile', width: 390, height: 1200 },
-];
-
-const groups = [
-  { name: 'sale cards', selector: '.qam-sale-products-grid .qam-unified-card', min: 3 },
-  { name: 'best seller cards', selector: '.qam-best-conveyor .qam-unified-card', min: 3 },
-  { name: 'product gallery cards', selector: '.qam-product-gallery .qam-unified-card', min: 8 },
+  { name: 'desktop', width: 1440, height: 1100, expectedColumns: 4, hasTouch: false },
+  { name: 'tablet', width: 900, height: 1100, expectedColumns: 3, hasTouch: false },
+  { name: 'mobile', width: 390, height: 844, expectedColumns: 2, hasTouch: true },
 ];
 
 function fail(message) {
@@ -33,162 +21,119 @@ function fail(message) {
   process.exitCode = 1;
 }
 
-function spread(values) {
-  return Math.max(...values) - Math.min(...values);
+function overlaps(a, b) {
+  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 }
 
 (async () => {
+  fs.mkdirSync(screenshotDir, { recursive: true });
   const browser = await chromium.launch(chromePath ? { executablePath: chromePath } : {});
 
   for (const viewport of viewports) {
     const context = await browser.newContext({
       viewport: { width: viewport.width, height: viewport.height },
       deviceScaleFactor: 1,
+      hasTouch: viewport.hasTouch,
     });
     const page = await context.newPage();
     const consoleErrors = [];
     const pageErrors = [];
-    const failedLocalRequests = [];
     const badLocalResponses = [];
 
     page.on('console', (message) => {
-      if (message.type() === 'error') {
-        if (message.text().includes('Failed to load resource')) return;
+      if (message.type() === 'error' && !message.text().includes('Failed to load resource')) {
         consoleErrors.push(message.text());
       }
     });
     page.on('pageerror', (error) => pageErrors.push(error.message));
-    page.on('requestfailed', (request) => {
-      const url = request.url();
-      if (url.startsWith(homeOrigin) && !url.endsWith('/favicon.ico')) {
-        failedLocalRequests.push(`${url}: ${request.failure()?.errorText || 'request failed'}`);
-      }
-    });
     page.on('response', (response) => {
-      const url = response.url();
-      if (url.startsWith(homeOrigin) && response.status() >= 400 && !url.endsWith('/favicon.ico')) {
-        badLocalResponses.push(`${url}: ${response.status()}`);
+      if (response.url().startsWith(homeOrigin) && response.status() >= 400 && !response.url().endsWith('/favicon.ico')) {
+        badLocalResponses.push(`${response.url()}: ${response.status()}`);
       }
     });
 
     await page.goto(homeUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
-    await page.waitForTimeout(750);
+    await page.waitForTimeout(450);
     await page.evaluate(async () => {
-      const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-      const step = Math.max(320, Math.floor(window.innerHeight * 0.7));
-      const maxY = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      for (let y = 0; y <= maxY; y += step) {
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const pageHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      const step = Math.max(360, Math.floor(window.innerHeight * 0.7));
+      for (let y = 0; y <= pageHeight; y += step) {
         window.scrollTo(0, y);
-        await delay(80);
+        await wait(65);
       }
       window.scrollTo(0, 0);
-      await delay(180);
+      await wait(180);
     });
 
-    await page.screenshot({
-      path: path.join(screenshotDir, `home-layout-${viewport.name}.png`),
-      fullPage: true,
+    const metrics = await page.evaluate(() => {
+      const rect = (selector) => document.querySelector(selector)?.getBoundingClientRect().toJSON() || null;
+      const firstRowCount = (selector) => {
+        const cards = [...document.querySelectorAll(selector)];
+        if (!cards.length) return 0;
+        const firstTop = cards[0].getBoundingClientRect().top;
+        return cards.filter((card) => Math.abs(card.getBoundingClientRect().top - firstTop) <= 2).length;
+      };
+      const newGrid = document.querySelector('.ec-new .ec-product-grid');
+      return {
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+        heroCopy: rect('.ec-home-hero__copy'),
+        heroMedia: rect('.ec-home-hero__media'),
+        heroImage: document.querySelector('.ec-home-hero__media img')?.getAttribute('src') || '',
+        newCards: document.querySelectorAll('.ec-new .ec-product-card').length,
+        bestCards: document.querySelectorAll('.ec-best .ec-product-card').length,
+        categoryCards: document.querySelectorAll('.ec-category-card').length,
+        newFirstRow: firstRowCount('.ec-new .ec-product-card-cell'),
+        bestFirstRow: firstRowCount('.ec-best .ec-product-card-cell'),
+        newGridColumns: getComputedStyle(newGrid).gridTemplateColumns,
+        newGridDisplay: getComputedStyle(newGrid).display,
+        newGridClass: newGrid.className,
+        newGridStyle: newGrid.getAttribute('style') || '',
+        stylesheets: [...document.styleSheets].map((sheet) => sheet.href || 'inline'),
+        newCardRects: [...document.querySelectorAll('.ec-new .ec-product-card-cell')].map((card) => card.getBoundingClientRect().toJSON()),
+        quickViewCount: document.querySelectorAll('#quickViewModal, .qam-quick-view-trigger, .qam-best-conveyor').length,
+        bodyClass: document.body.className,
+      };
     });
 
-    const pageMetrics = await page.evaluate(() => ({
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
-      bodyScrollWidth: document.body.scrollWidth,
-      bodyClientWidth: document.body.clientWidth,
-    }));
+    if (metrics.scrollWidth > metrics.clientWidth + 2) fail(`${viewport.name} horizontal overflow: ${metrics.scrollWidth} > ${metrics.clientWidth}`);
+    if (!metrics.bodyClass.includes('editorial-commerce-home')) fail(`${viewport.name} missing editorial-commerce-home body class`);
+    if (!metrics.heroCopy || !metrics.heroMedia) fail(`${viewport.name} hero regions are missing`);
+    if (viewport.name !== 'mobile' && metrics.heroCopy && metrics.heroMedia && overlaps(metrics.heroCopy, metrics.heroMedia)) fail(`${viewport.name} hero copy overlaps media`);
+    if (viewport.name === 'mobile' && metrics.heroCopy && metrics.heroMedia && metrics.heroCopy.bottom > metrics.heroMedia.top + 2) fail('mobile hero copy should stack before media');
+    if (!metrics.heroImage.includes('images/') || metrics.heroImage.includes('quiet-cover')) fail(`${viewport.name} hero does not use a real catalog image: ${metrics.heroImage}`);
+    if (metrics.newCards < 4 || metrics.bestCards < 4) fail(`${viewport.name} should render four New and Best Seller cards`);
+    if (metrics.newFirstRow !== viewport.expectedColumns) fail(`${viewport.name} New grid expected ${viewport.expectedColumns} columns, found ${metrics.newFirstRow}; display=${metrics.newGridDisplay}; columns=${metrics.newGridColumns}; class=${metrics.newGridClass}; style=${metrics.newGridStyle}; sheets=${JSON.stringify(metrics.stylesheets)}; rects=${JSON.stringify(metrics.newCardRects)}`);
+    if (metrics.bestFirstRow !== viewport.expectedColumns) fail(`${viewport.name} Best grid expected ${viewport.expectedColumns} columns, found ${metrics.bestFirstRow}; columns=${metrics.newGridColumns}`);
+    if (metrics.categoryCards !== 3) fail(`${viewport.name} should render three category cards`);
+    if (metrics.quickViewCount !== 0) fail(`${viewport.name} still renders removed Quick View/conveyor UI`);
 
-    if (pageMetrics.scrollWidth > pageMetrics.clientWidth + 2) {
-      fail(`${viewport.name} has horizontal document overflow: ${pageMetrics.scrollWidth} > ${pageMetrics.clientWidth}`);
-    }
-    if (pageMetrics.bodyScrollWidth > pageMetrics.bodyClientWidth + 2) {
-      fail(`${viewport.name} has horizontal body overflow: ${pageMetrics.bodyScrollWidth} > ${pageMetrics.bodyClientWidth}`);
-    }
-
-    for (const group of groups) {
-      const cardRects = await page.$$eval(group.selector, (cards) => cards
-        .filter((card) => {
-          const rect = card.getBoundingClientRect();
-          return rect.width > 0 && rect.height > 0;
-        })
-        .map((card) => {
-          const rect = card.getBoundingClientRect();
-          const media = card.querySelector('.qam-card-media');
-          const mediaRect = media ? media.getBoundingClientRect() : null;
-          return {
-            width: Math.round(rect.width),
-            height: Math.round(rect.height),
-            top: Math.round(rect.top),
-            mediaWidth: mediaRect ? Math.round(mediaRect.width) : 0,
-            mediaHeight: mediaRect ? Math.round(mediaRect.height) : 0,
-          };
-        }));
-
-      if (cardRects.length < group.min) {
-        fail(`${viewport.name} ${group.name} rendered ${cardRects.length} cards, expected at least ${group.min}`);
-        continue;
-      }
-
-      const sample = cardRects.slice(0, group.min);
-      const widthSpread = spread(sample.map((rect) => rect.width));
-      const heightSpread = spread(sample.map((rect) => rect.height));
-      const mediaWidthSpread = spread(sample.map((rect) => rect.mediaWidth));
-      const mediaHeightSpread = spread(sample.map((rect) => rect.mediaHeight));
-
-      if (widthSpread > 2) {
-        fail(`${viewport.name} ${group.name} card widths are uneven by ${widthSpread}px: ${JSON.stringify(sample)}`);
-      }
-      if (heightSpread > 6) {
-        fail(`${viewport.name} ${group.name} card heights are uneven by ${heightSpread}px: ${JSON.stringify(sample)}`);
-      }
-      if (mediaWidthSpread > 2 || mediaHeightSpread > 2) {
-        fail(`${viewport.name} ${group.name} media boxes are uneven: ${JSON.stringify(sample)}`);
-      }
-      if (viewport.name === 'desktop' && group.name === 'product gallery cards') {
-        const firstRowTop = sample[0].top;
-        const firstRowCount = cardRects.filter((rect) => Math.abs(rect.top - firstRowTop) <= 2).length;
-        if (firstRowCount !== 4) {
-          fail(`desktop product gallery should show 4 cards in the first row, found ${firstRowCount}`);
-        }
-      }
-    }
-
+    const firstCard = page.locator('.ec-new .ec-product-card').first();
     if (viewport.name === 'desktop') {
-      await page.locator('.qam-sale-products-grid .qam-card-media').first().hover();
-      const quickViewTrigger = page.locator('.qam-sale-products-grid .qam-quick-view-btn').first();
-      await quickViewTrigger.click();
-      await page.waitForTimeout(250);
-      const modalState = await page.locator('#quickViewModal').getAttribute('aria-hidden');
-      if (modalState !== 'false') {
-        fail('desktop quick view did not open with aria-hidden="false"');
-      }
-      await page.keyboard.press('Escape');
-      await page.waitForTimeout(250);
-      const closedState = await page.locator('#quickViewModal').getAttribute('aria-hidden');
-      if (closedState !== 'true') {
-        fail('desktop quick view did not close with Escape');
-      }
+      await firstCard.hover();
+      await page.waitForTimeout(240);
+      const opacity = await firstCard.locator('.ec-product-card__quick-add').evaluate((element) => getComputedStyle(element).opacity);
+      if (opacity !== '1') fail('desktop Quick Add should appear on hover');
+    }
+    if (viewport.name === 'mobile') {
+      const opacity = await firstCard.locator('.ec-product-card__quick-add').evaluate((element) => getComputedStyle(element).opacity);
+      if (opacity !== '1') fail('mobile Quick Add should remain visible');
     }
 
-    if (consoleErrors.length > 0) {
-      fail(`${viewport.name} console errors: ${consoleErrors.join(' | ')}`);
-    }
-    if (pageErrors.length > 0) {
-      fail(`${viewport.name} page errors: ${pageErrors.join(' | ')}`);
-    }
-    if (failedLocalRequests.length > 0) {
-      fail(`${viewport.name} failed local requests: ${failedLocalRequests.join(' | ')}`);
-    }
-    if (badLocalResponses.length > 0) {
-      fail(`${viewport.name} bad local responses: ${badLocalResponses.join(' | ')}`);
-    }
+    await page.screenshot({ path: path.join(screenshotDir, `home-editorial-${viewport.name}.png`), fullPage: true });
+
+    if (consoleErrors.length) fail(`${viewport.name} console errors: ${consoleErrors.join(' | ')}`);
+    if (pageErrors.length) fail(`${viewport.name} page errors: ${pageErrors.join(' | ')}`);
+    if (badLocalResponses.length) fail(`${viewport.name} bad local responses: ${badLocalResponses.join(' | ')}`);
 
     await context.close();
   }
 
   await browser.close();
-
-  if (process.exitCode) {
-    process.exit(process.exitCode);
-  }
+  if (process.exitCode) process.exit(process.exitCode);
   console.log('Home layout checks passed.');
-})();
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

@@ -96,10 +96,6 @@ function initApp() {
     initBackToTop();
     initKineticRunway();
     initStickyHeader();
-    initEditorialConveyor();
-    initHomeQuickView();
-    initHomeConveyorToggle();
-    initHomeHeroParallax();
     initShopMagazine();
 }
 

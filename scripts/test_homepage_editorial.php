@@ -33,6 +33,8 @@ function assertNotContains(string $haystack, string $needle, string $message): v
 $header = file_get_contents($files['header']);
 $card = file_get_contents($files['card']);
 $css = file_get_contents($files['css']);
+$index = file_get_contents($files['index']);
+$js = file_get_contents($files['js']);
 
 assertContains($header, "in_array(\$current_page, ['index.php', 'shop.php'], true)", 'Header should scope editorial commerce pages.');
 assertContains($header, 'css/editorial-commerce.css', 'Header should load the editorial commerce stylesheet.');
@@ -46,4 +48,39 @@ foreach (['--ec-paper', '--ec-ink', '--ec-oxblood', '.ec-product-card', '@media 
     assertContains($css, $needle, "Editorial stylesheet should contain $needle");
 }
 
-echo "PASS editorial commerce foundation contract\n";
+$homeSections = [
+    'class="ec-home-hero"',
+    'class="ec-standard"',
+    'class="ec-new',
+    'class="ec-feature"',
+    'class="ec-best',
+    'class="ec-categories',
+    'class="ec-newsletter"',
+];
+$lastPosition = -1;
+foreach ($homeSections as $marker) {
+    $position = strpos($index, $marker);
+    if ($position === false || $position <= $lastPosition) {
+        fwrite(STDERR, "FAIL: Home section is missing or out of order: $marker\n");
+        exit(1);
+    }
+    $lastPosition = $position;
+}
+
+foreach (['Beauty worth knowing.', 'THE LUMENORA SELECTION', 'SHOP THE SELECTION', 'EXPLORE BRANDS', 'AUTHENTIC PRODUCTS', 'New &amp; Noted', 'The Feature', 'Best Sellers', 'Shop by Category'] as $needle) {
+    assertContains($index, $needle, "Home should include approved content: $needle");
+}
+
+foreach (['qam-folio', 'qam-pull-quote', 'qam-best-conveyor', 'quickViewModal', 'The Quiet Ritual Issue', 'Customer Reviews', 'quiet-cover.webp'] as $needle) {
+    assertNotContains($index, $needle, "Home should remove legacy motif: $needle");
+}
+
+foreach (['initEditorialConveyor();', 'initHomeQuickView();', 'initHomeConveyorToggle();', 'initHomeHeroParallax();'] as $needle) {
+    assertNotContains($js, $needle, "JavaScript should stop initializing removed Home behavior: $needle");
+}
+
+foreach (['.ec-home-hero', 'grid-template-columns: 41% 59%', '.ec-standard', '.ec-feature', '.ec-category-grid', '.ec-product-grid'] as $needle) {
+    assertContains($css, $needle, "Editorial stylesheet should include Home rule: $needle");
+}
+
+echo "PASS editorial commerce Home contract\n";
