@@ -13,6 +13,7 @@ coverage/
 .vscode/
 metadata.json
 .tmp/
+.superpowers/
 
 # User-uploaded avatars (keep directory via .gitkeep)
 images/avatars/*
