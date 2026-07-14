@@ -7,6 +7,11 @@ require_once __DIR__ . '/lib/avatar_service.php';
 startSecureSession();
 $headerUserId = currentUserId();
 $current_page = basename($_SERVER['PHP_SELF']);
+$isEditorialCommercePage = in_array($current_page, ['index.php', 'shop.php'], true);
+$bodyClasses = 'd-flex flex-column min-h-screen';
+if ($isEditorialCommercePage) {
+    $bodyClasses .= ' editorial-commerce-page editorial-commerce-' . ($current_page === 'index.php' ? 'home' : 'shop');
+}
 
 if ($headerUserId !== null) {
     $headerUser = findUserById(getDB(), $headerUserId);
@@ -48,13 +53,16 @@ $navAvatarUrl = $headerUserId !== null
     
     <!-- Custom stylesheet -->
     <link rel="stylesheet" href="css/custom.css?v=<?php echo filemtime(__DIR__ . '/css/custom.css'); ?>">
+    <?php if ($isEditorialCommercePage): ?>
+    <link rel="stylesheet" href="css/editorial-commerce.css?v=<?php echo filemtime(__DIR__ . '/css/editorial-commerce.css'); ?>">
+    <?php endif; ?>
     
     <script>
         window.VALID_PRODUCT_IDS = <?php require_once 'db.php'; echo json_encode(array_column(getProducts(), 'id')); ?>;
         window.PRODUCT_MAP = <?php echo json_encode(array_combine(array_column(getProducts(), 'id'), getProducts())); ?>;
     </script>
 </head>
-<body class="d-flex flex-column min-h-screen">
+<body class="<?php echo htmlspecialchars($bodyClasses, ENT_QUOTES, 'UTF-8'); ?>">
 
     <!-- Header / Navbar -->
     <header class="site-header sticky-top w-100">
