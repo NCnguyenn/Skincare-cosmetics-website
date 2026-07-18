@@ -1,0 +1,2645 @@
+.editorial-commerce-home {
+  --home-paper: #f7f5f0;
+  --home-white: #ffffff;
+  --home-ink: #171717;
+  --home-black: #050505;
+  --home-muted: rgba(23, 23, 23, 0.64);
+  --home-rule: rgba(23, 23, 23, 0.18);
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+
+
+.editorial-commerce-home .ec-home {
+  width: 100%;
+  max-width: none;
+  overflow: clip;
+  background: var(--home-paper);
+  color: var(--home-ink);
+  font-family: "Manrope", Arial, sans-serif;
+}
+
+.editorial-commerce-home .ec-home *,
+.editorial-commerce-home .ec-home *::before,
+.editorial-commerce-home .ec-home *::after {
+  box-sizing: border-box;
+}
+
+.editorial-commerce-home .ec-home a {
+  color: inherit;
+}
+
+.editorial-commerce-home .ec-home a:focus-visible,
+.editorial-commerce-home .ec-home button:focus-visible,
+.editorial-commerce-home .ec-home input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.editorial-commerce-home .ec-home-kicker {
+  margin: 0 0 0.85rem;
+  color: var(--home-muted);
+  font: 700 0.64rem/1.25 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.editorial-commerce-home .ec-home-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.15rem;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: var(--home-ink);
+  font: 700 0.67rem/1 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.editorial-commerce-home .ec-home-button--light {
+  border-color: var(--home-white);
+  color: var(--home-white) !important;
+}
+
+.editorial-commerce-home .ec-home-button--light:hover,
+.editorial-commerce-home .ec-home-button--light:focus-visible {
+  background: var(--home-white);
+  color: var(--home-ink) !important;
+}
+
+.editorial-commerce-home .ec-home-button--ink {
+  border-color: var(--home-ink);
+  background: var(--home-ink);
+  color: var(--home-white);
+}
+
+.editorial-commerce-home .ec-home-button--ink:hover,
+.editorial-commerce-home .ec-home-button--ink:focus-visible {
+  background: transparent;
+  color: var(--home-ink);
+}
+
+.editorial-commerce-home .ec-home-arrow-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--home-ink);
+  font: 700 0.66rem/1.2 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.1em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-transform: uppercase;
+  text-underline-offset: 0.35rem;
+  transition: text-decoration-color 180ms ease;
+}
+
+.editorial-commerce-home .ec-home-arrow-link:hover,
+.editorial-commerce-home .ec-home-arrow-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.editorial-commerce-home .ec-home-arrow-link span {
+  font-size: 1rem;
+  transition: transform 180ms ease;
+}
+
+.editorial-commerce-home .ec-home-arrow-link:hover span {
+  transform: translateX(0.2rem);
+}
+
+.editorial-commerce-home .ec-home-arrow-link--light {
+  color: var(--home-white) !important;
+}
+
+.editorial-commerce-home .ec-home-hero {
+  position: relative;
+  width: calc(100% - clamp(2rem, 7vw, 7rem));
+  max-width: 1380px;
+  min-height: 0;
+  aspect-ratio: 16 / 7;
+  margin: clamp(1rem, 2.6vw, 2.5rem) auto 0;
+  overflow: hidden;
+  background: #2d2823;
+  color: var(--home-white);
+}
+
+.editorial-commerce-home .ec-home-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.editorial-commerce-home .ec-home-hero__veil {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 48%;
+  background: rgba(7, 6, 5, 0.58);
+}
+
+.editorial-commerce-home .ec-home-hero__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(43%, 35rem);
+  height: 100%;
+  padding: clamp(2rem, 5vw, 5.25rem);
+  flex-direction: column;
+  justify-content: center;
+}
+
+.editorial-commerce-home .ec-home-hero .ec-home-kicker,
+.editorial-commerce-home .ec-home-hero__dek {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.editorial-commerce-home .ec-home-hero h1 {
+  max-width: 8ch;
+  margin: 0;
+  color: var(--home-white);
+  font: 500 clamp(3.2rem, 5.3vw, 6.25rem)/0.82 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.editorial-commerce-home .ec-home-hero__dek {
+  max-width: 32rem;
+  margin: 1.25rem 0 0;
+  font-size: clamp(0.82rem, 1vw, 1rem);
+  line-height: 1.6;
+}
+
+.editorial-commerce-home .ec-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.15rem;
+  align-items: center;
+  margin-top: clamp(1.4rem, 2.5vw, 2.25rem);
+}
+
+.editorial-commerce-home .ec-brand-discovery {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 2.4vw, 2.25rem) clamp(1rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--home-rule);
+  background: var(--home-white);
+  text-align: center;
+}
+
+.editorial-commerce-home .ec-brand-discovery__title {
+  margin: 0;
+  color: var(--home-muted);
+  font: 700 0.58rem/1 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.editorial-commerce-home .ec-brand-discovery__list {
+  display: flex;
+  margin-top: 1rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem clamp(1.1rem, 2.5vw, 2.5rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.editorial-commerce-home .ec-brand-discovery__list::-webkit-scrollbar {
+  display: none;
+}
+
+.editorial-commerce-home .ec-brand-discovery__brand {
+  flex: 0 0 auto;
+  color: rgba(23, 23, 23, 0.52) !important;
+  font: 500 clamp(1.2rem, 1.8vw, 1.75rem)/1 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.025em;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.editorial-commerce-home .ec-brand-discovery__brand:hover,
+.editorial-commerce-home .ec-brand-discovery__brand:focus-visible {
+  color: var(--home-ink) !important;
+}
+
+.editorial-commerce-home .ec-new-in-spotlight {
+  display: grid;
+  max-width: 1380px;
+  margin: clamp(3.5rem, 7vw, 7rem) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  background: var(--home-white);
+  border-block: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-new-in-spotlight__media {
+  min-height: clamp(32rem, 50vw, 48rem);
+  background: #f1f1ef;
+  overflow: hidden;
+}
+
+.editorial-commerce-home .ec-new-in-spotlight__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.editorial-commerce-home .ec-new-in-spotlight__copy {
+  display: flex;
+  padding: clamp(2.5rem, 6vw, 6.5rem);
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-new-in-spotlight__brand {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.editorial-commerce-home .ec-new-in-spotlight h2 {
+  max-width: 12ch;
+  margin: 0;
+  font: 500 clamp(2.7rem, 4.8vw, 5.25rem)/0.91 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.editorial-commerce-home .ec-new-in-spotlight__price {
+  margin: 1rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.editorial-commerce-home .ec-new-in-spotlight__description {
+  max-width: 42rem;
+  margin: 1.25rem 0 0;
+  color: var(--home-muted);
+  font-size: 0.84rem;
+  line-height: 1.75;
+}
+
+.editorial-commerce-home .ec-new-in-spotlight__rating {
+  display: flex;
+  margin: 1rem 0 0;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.editorial-commerce-home .ec-new-in-spotlight__rating > span:last-child {
+  color: var(--home-muted);
+  font-weight: 500;
+}
+
+.editorial-commerce-home .ec-new-in-spotlight__actions {
+  display: flex;
+  margin-top: 1.6rem;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  align-items: center;
+}
+
+.editorial-commerce-home .ec-home-section {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 6.5vw, 7rem) clamp(1rem, 3vw, 2.5rem);
+}
+
+.editorial-commerce-home .ec-home-section__header {
+  display: flex;
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-home-section__header h2 {
+  margin: 0 0 0.85rem;
+  font: 500 clamp(3rem, 5.4vw, 5.6rem)/0.85 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.editorial-commerce-home .ec-home-section__header .ec-home-arrow-link {
+  margin-bottom: 0.7rem;
+}
+
+.editorial-commerce-home .ec-best {
+  border-top: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-best .ec-product-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.3vw, 1.4rem);
+}
+
+.editorial-commerce-home .ec-product-card-cell {
+  min-width: 0;
+}
+
+.editorial-commerce-home .ec-product-card {
+  height: 100%;
+  color: var(--home-ink);
+}
+
+.editorial-commerce-home .ec-product-card__media {
+  aspect-ratio: 4 / 5;
+  background: #eeefed;
+}
+
+.editorial-commerce-home .ec-product-card__media img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.editorial-commerce-home .ec-product-card__badge,
+.editorial-commerce-home .ec-product-card__rank {
+  border-radius: 0;
+  background: var(--home-ink);
+  color: var(--home-white);
+}
+
+.editorial-commerce-home .ec-product-card__wishlist {
+  width: 44px;
+  height: 44px;
+}
+
+.editorial-commerce-home .ec-product-card__quick-add {
+  min-height: 44px;
+  border-radius: 0;
+  background: var(--home-ink);
+  color: var(--home-white);
+}
+
+.editorial-commerce-home .ec-product-card__brand {
+  color: var(--home-muted);
+  font-size: 0.58rem;
+  letter-spacing: 0.11em;
+}
+
+.editorial-commerce-home .ec-product-card__name {
+  font: 500 clamp(1rem, 1.25vw, 1.25rem)/1.05 "Cormorant Garamond", Georgia, serif;
+}
+
+.editorial-commerce-home .ec-product-card__price,
+.editorial-commerce-home .ec-product-card__rating {
+  font-size: 0.66rem;
+}
+
+.editorial-commerce-home .ec-categories {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.editorial-commerce-home .ec-categories .ec-home-section__header {
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+.editorial-commerce-home .ec-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--home-rule);
+}
+
+.editorial-commerce-home .ec-category-card {
+  position: relative;
+  display: block;
+  min-height: clamp(25rem, 42vw, 41rem);
+  overflow: hidden;
+  background: #4b4a46;
+  color: var(--home-white) !important;
+  text-decoration: none;
+}
+
+.editorial-commerce-home .ec-category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.editorial-commerce-home .ec-category-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.22);
+  transition: background-color 240ms ease;
+}
+
+.editorial-commerce-home .ec-category-card__copy {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  display: flex;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.editorial-commerce-home .ec-category-card__copy strong {
+  font: 500 clamp(2.6rem, 4.6vw, 5.25rem)/0.9 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.035em;
+}
+
+.editorial-commerce-home .ec-category-card__copy small {
+  max-width: 28rem;
+  margin-top: 0.65rem;
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.editorial-commerce-home .ec-category-card:hover img,
+.editorial-commerce-home .ec-category-card:focus-visible img {
+  transform: scale(1.025);
+}
+
+.editorial-commerce-home .ec-category-card:hover .ec-category-card__scrim,
+.editorial-commerce-home .ec-category-card:focus-visible .ec-category-card__scrim {
+  background: rgba(5, 5, 5, 0.34);
+}
+
+.editorial-commerce-home .ec-seasonal-event {
+  display: grid;
+  min-height: 44rem;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  background: var(--home-black);
+  color: var(--home-white);
+}
+
+.editorial-commerce-home .ec-seasonal-event__media {
+  min-height: 44rem;
+  overflow: hidden;
+}
+
+.editorial-commerce-home .ec-seasonal-event__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.editorial-commerce-home .ec-seasonal-event__copy {
+  display: flex;
+  padding: clamp(3rem, 7vw, 8rem);
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.editorial-commerce-home .ec-seasonal-event .ec-home-kicker,
+.editorial-commerce-home .ec-seasonal-event__copy > p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.editorial-commerce-home .ec-seasonal-event h2 {
+  margin: 0;
+  font: 500 clamp(3.8rem, 6.5vw, 7.5rem)/0.78 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.05em;
+}
+
+.editorial-commerce-home .ec-seasonal-event__copy > p:not(.ec-home-kicker) {
+  max-width: 32rem;
+  margin: 1.7rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.editorial-commerce-home .ec-seasonal-event__products {
+  margin: 2rem 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  list-style: none;
+}
+
+.editorial-commerce-home .ec-seasonal-event__products li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.editorial-commerce-home .ec-seasonal-event__products a {
+  display: block;
+  padding: 0.85rem 0;
+  color: var(--home-white) !important;
+  font: 500 1.05rem/1.25 "Cormorant Garamond", Georgia, serif;
+  text-decoration: none;
+}
+
+.editorial-commerce-home .ec-seasonal-event__products a span {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: rgba(255, 255, 255, 0.6);
+  font: 700 0.55rem/1.2 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.editorial-commerce-home .ec-discover-products {
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-discover-products .ec-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 5rem) clamp(0.8rem, 2vw, 1.8rem);
+}
+
+.editorial-commerce-home .ec-marketplace-benefits {
+  display: grid;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 8rem) clamp(1rem, 3vw, 2.5rem);
+  grid-template-columns: minmax(15rem, 0.75fr) minmax(0, 1.6fr);
+  gap: clamp(3rem, 6vw, 7rem);
+}
+
+.editorial-commerce-home .ec-marketplace-benefits__intro h2 {
+  max-width: 10ch;
+  margin: 0;
+  font: 500 clamp(3.2rem, 5.4vw, 6rem)/0.82 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.editorial-commerce-home .ec-marketplace-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--home-rule);
+  border-left: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-marketplace-benefit {
+  min-height: 13rem;
+  padding: clamp(1.25rem, 2.6vw, 2.5rem);
+  border-right: 1px solid var(--home-rule);
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-marketplace-benefit > span {
+  color: var(--home-muted);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.editorial-commerce-home .ec-marketplace-benefit h3 {
+  margin: 2rem 0 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.editorial-commerce-home .ec-marketplace-benefit p {
+  max-width: 31rem;
+  margin: 0.7rem 0 0;
+  color: var(--home-muted);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.editorial-commerce-home .ec-home-newsletter {
+  display: grid;
+  padding: clamp(3rem, 6vw, 6.5rem) clamp(1rem, 7vw, 7rem);
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.82fr);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 8rem);
+  background: var(--home-black);
+  color: var(--home-white);
+}
+
+.editorial-commerce-home .ec-home-newsletter .ec-home-kicker,
+.editorial-commerce-home .ec-home-newsletter p {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.editorial-commerce-home .ec-home-newsletter h2 {
+  margin: 0;
+  font: 500 clamp(4rem, 8vw, 9rem)/0.75 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.055em;
+}
+
+.editorial-commerce-home .ec-home-newsletter div > p:not(.ec-home-kicker, .ec-home-newsletter__status) {
+  margin: 1.5rem 0 0;
+  font-size: 0.8rem;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.editorial-commerce-home .ec-home-newsletter__form input,
+.editorial-commerce-home .ec-home-newsletter__form button {
+  min-height: 52px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--home-white);
+}
+
+.editorial-commerce-home .ec-home-newsletter__form input {
+  min-width: 0;
+  padding: 0.8rem 0;
+  font-size: 0.78rem;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form input::placeholder {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.editorial-commerce-home .ec-home-newsletter__form button {
+  padding: 0.8rem 0 0.8rem 1.5rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.editorial-commerce-home .ec-home-newsletter__status {
+  min-height: 1.4rem;
+  margin: 0.7rem 0 0;
+  font-size: 0.68rem;
+}
+
+@media (max-width: 1199.98px) {
+  .editorial-commerce-home .ec-home-hero__copy {
+    width: 52%;
+  }
+
+  .editorial-commerce-home .ec-home-hero__veil {
+    width: 57%;
+  }
+
+  .editorial-commerce-home .ec-best .ec-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap-block: 3.5rem;
+  }
+
+  .editorial-commerce-home .ec-discover-products .ec-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .editorial-commerce-home .ec-new-in-spotlight,
+  .editorial-commerce-home .ec-seasonal-event,
+  .editorial-commerce-home .ec-marketplace-benefits,
+  .editorial-commerce-home .ec-home-newsletter {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-commerce-home .ec-new-in-spotlight__copy,
+  .editorial-commerce-home .ec-seasonal-event__copy {
+    border-top: 1px solid var(--home-rule);
+    border-left: 0;
+  }
+
+  .editorial-commerce-home .ec-seasonal-event__copy {
+    border-top-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .editorial-commerce-home .ec-category-card {
+    min-height: 28rem;
+  }
+
+  .editorial-commerce-home .ec-marketplace-benefits {
+    gap: 3rem;
+  }
+
+  .editorial-commerce-home .ec-home-newsletter {
+    align-items: start;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .editorial-commerce-home .site-header .masthead-shell {
+    min-height: 70px;
+  }
+
+  .editorial-commerce-home .site-header .brand-mark {
+    font-size: 1.85rem;
+  }
+
+  .editorial-commerce-home .site-header .gap-4 {
+    gap: 0.9rem !important;
+  }
+
+  .editorial-commerce-home .ec-home-hero {
+    width: calc(100% - 2rem);
+    min-height: 36rem;
+    aspect-ratio: auto;
+    margin-top: 1rem;
+  }
+
+  .editorial-commerce-home .ec-home-hero__image {
+    object-position: 60% center;
+  }
+
+  .editorial-commerce-home .ec-home-hero__veil {
+    width: 100%;
+    height: 100%;
+    background: rgba(7, 6, 5, 0.46);
+  }
+
+  .editorial-commerce-home .ec-home-hero__copy {
+    width: 100%;
+    padding: 2rem;
+    justify-content: end;
+  }
+
+  .editorial-commerce-home .ec-home-hero h1 {
+    max-width: 7ch;
+    font-size: clamp(3.4rem, 15.5vw, 4.4rem);
+  }
+
+  .editorial-commerce-home .ec-brand-discovery {
+    padding-inline: 0;
+  }
+
+  .editorial-commerce-home .ec-brand-discovery__title {
+    padding-inline: 1rem;
+  }
+
+  .editorial-commerce-home .ec-brand-discovery__list {
+    justify-content: start;
+    padding-inline: 1rem;
+  }
+
+  .editorial-commerce-home .ec-new-in-spotlight {
+    margin-block: 4rem;
+  }
+
+  .editorial-commerce-home .ec-new-in-spotlight__media {
+    min-height: 27rem;
+  }
+
+  .editorial-commerce-home .ec-new-in-spotlight__copy {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .editorial-commerce-home .ec-new-in-spotlight h2 {
+    font-size: clamp(2.8rem, 14vw, 4rem);
+  }
+
+  .editorial-commerce-home .ec-home-section {
+    padding-block: 4rem;
+  }
+
+  .editorial-commerce-home .ec-home-section__header {
+    align-items: end;
+    gap: 1rem;
+  }
+
+  .editorial-commerce-home .ec-home-section__header h2 {
+    font-size: clamp(2.8rem, 13vw, 4.2rem);
+  }
+
+  .editorial-commerce-home .ec-home-section__header .ec-home-arrow-link {
+    flex: 0 0 auto;
+  }
+
+  .editorial-commerce-home .ec-best .ec-product-grid {
+    display: flex;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    gap: 0.8rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .editorial-commerce-home .ec-best .ec-product-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .editorial-commerce-home .ec-best .ec-product-card-cell {
+    flex: 0 0 min(72vw, 17rem);
+    scroll-snap-align: start;
+  }
+
+  .editorial-commerce-home .ec-product-card__quick-add {
+    opacity: 1;
+    transform: none;
+  }
+
+  .editorial-commerce-home .ec-category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-commerce-home .ec-category-card {
+    min-height: 31rem;
+  }
+
+  .editorial-commerce-home .ec-category-card__copy strong {
+    font-size: clamp(3.7rem, 17vw, 5rem);
+  }
+
+  .editorial-commerce-home .ec-seasonal-event,
+  .editorial-commerce-home .ec-seasonal-event__media {
+    min-height: 31rem;
+  }
+
+  .editorial-commerce-home .ec-seasonal-event__copy {
+    padding: 4rem 1.25rem;
+  }
+
+  .editorial-commerce-home .ec-seasonal-event h2 {
+    font-size: clamp(4rem, 18vw, 5.5rem);
+  }
+
+  .editorial-commerce-home .ec-discover-products .ec-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.8rem 0.75rem;
+  }
+
+  .editorial-commerce-home .ec-marketplace-benefits {
+    padding-block: 4rem;
+  }
+
+  .editorial-commerce-home .ec-marketplace-benefits__intro h2 {
+    font-size: clamp(3.2rem, 15vw, 4.5rem);
+  }
+
+  .editorial-commerce-home .ec-marketplace-benefits__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-commerce-home .ec-marketplace-benefit {
+    min-height: auto;
+  }
+
+  .editorial-commerce-home .ec-home-newsletter {
+    min-height: 33rem;
+    padding: 4rem 1.25rem;
+  }
+
+  .editorial-commerce-home .ec-home-newsletter h2 {
+    font-size: clamp(5rem, 25vw, 7rem);
+  }
+
+  .editorial-commerce-home .ec-home-newsletter__form {
+    grid-template-columns: 1fr;
+    border-bottom: 0;
+  }
+
+  .editorial-commerce-home .ec-home-newsletter__form input {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+  }
+
+  .editorial-commerce-home .ec-home-newsletter__form button {
+    width: fit-content;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 419.98px) {
+  .editorial-commerce-home .ec-home-section__header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .editorial-commerce-home .ec-home-section__header .ec-home-arrow-link {
+    margin-top: -0.5rem;
+  }
+
+  .editorial-commerce-home .ec-home-actions {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-commerce-home .ec-home *,
+  .editorial-commerce-home .ec-home *::before,
+  .editorial-commerce-home .ec-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Editorial Commerce v2 — approved Home mockup implementation
+   -------------------------------------------------------------------------- */
+.editorial-commerce-home {
+  --home-ivory: #f7f4ee;
+  --home-paper: #fffdf8;
+  --home-charcoal: #171717;
+  --home-muted: rgba(23, 23, 23, 0.66);
+  --home-rule: rgba(23, 23, 23, 0.18);
+  --home-oxblood: #7e2731;
+  background: var(--home-ivory);
+  color: var(--home-charcoal);
+}
+
+.editorial-commerce-home .site-header--editorial-home {
+  z-index: 1100;
+  height: 72px;
+  padding: 0 !important;
+  background: rgba(255, 253, 248, 0.96);
+  border-bottom: 1px solid var(--home-rule);
+  box-shadow: none;
+}
+
+.editorial-commerce-home .site-header--editorial-home .masthead-shell {
+  position: relative;
+  min-height: 72px;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.editorial-commerce-home .site-header--editorial-home .brand-mark {
+  color: var(--home-charcoal) !important;
+  font: 500 clamp(1.8rem, 3vw, 2.8rem)/1 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: 0.16em !important;
+}
+
+.editorial-commerce-home .site-header--editorial-home .site-nav-row {
+  display: none !important;
+  max-height: 0;
+  opacity: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+.editorial-commerce-home .site-header--editorial-home .scrolled-center-nav {
+  display: flex !important;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  gap: 1.5rem !important;
+}
+
+.editorial-commerce-home .site-header--editorial-home .desktop-lang-selector {
+  visibility: hidden;
+}
+
+.editorial-commerce-home .site-header--editorial-home .site-nav-row nav {
+  margin: 0 auto;
+  padding: 0.25rem 0 0.8rem;
+  border: 0;
+  background: transparent;
+}
+
+.editorial-commerce-home .site-header--editorial-home .nav-link-custom {
+  color: var(--home-charcoal) !important;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+}
+
+.editorial-commerce-home .ec-home {
+  background: var(--home-ivory);
+}
+
+.editorial-commerce-home .ec-home-shell {
+  width: min(100% - 3rem, 1440px);
+  margin-inline: auto;
+}
+
+.editorial-commerce-home .ec-home-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 0 0 1.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-home-heading h2 {
+  margin: 0;
+  color: var(--home-charcoal);
+  font: 500 clamp(2.4rem, 5vw, 5rem)/0.86 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.editorial-commerce-home .ec-home-heading--split .ec-home-arrow-link {
+  flex: 0 0 auto;
+  margin-bottom: 0.15rem;
+}
+
+.editorial-commerce-home .ec-home-button--outline {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--home-charcoal) !important;
+}
+
+.editorial-commerce-home .ec-home-button--outline:hover,
+.editorial-commerce-home .ec-home-button--outline:focus-visible {
+  background: var(--home-charcoal);
+  color: var(--home-paper) !important;
+}
+
+.editorial-commerce-home .ec-home-hero {
+  display: block;
+  grid-template-columns: none;
+  width: 100%;
+  min-height: min(760px, calc(100vh - 100px));
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  background: #d9d0c4;
+}
+
+.editorial-commerce-home .ec-home-hero__image {
+  object-position: center;
+}
+
+.editorial-commerce-home .ec-home-hero__copy {
+  width: min(50%, 42rem);
+  height: auto;
+  min-height: 100%;
+  justify-content: center;
+  padding: clamp(2rem, 7vw, 7rem);
+  background: linear-gradient(90deg, rgba(247, 244, 238, 0.9), rgba(247, 244, 238, 0.25));
+}
+
+.editorial-commerce-home .ec-home-hero .ec-home-kicker,
+.editorial-commerce-home .ec-home-hero__dek {
+  color: var(--home-charcoal);
+}
+
+.editorial-commerce-home .ec-home-hero h1 {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--home-charcoal);
+  font: 500 clamp(3.8rem, 6vw, 6.8rem)/0.82 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.055em;
+}
+
+.editorial-commerce-home .ec-home-hero__dek {
+  max-width: 24rem;
+  margin-top: 1.4rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.editorial-commerce-home .ec-home-actions {
+  gap: 0.65rem;
+  margin-top: 1.8rem;
+}
+
+.editorial-commerce-home .ec-home-brand-rail {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) 2.2fr;
+  align-items: center;
+  width: min(100% - 3rem, 1440px);
+  margin: 0 auto;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-home-brand-rail h2 {
+  margin: 0;
+  font: 700 0.62rem/1 var(--font-body);
+  letter-spacing: 0.16em;
+}
+
+.editorial-commerce-home .ec-home-brand-rail__list {
+  display: flex;
+  gap: clamp(1rem, 3vw, 3.5rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.editorial-commerce-home .ec-home-brand-rail__list::-webkit-scrollbar {
+  display: none;
+}
+
+.editorial-commerce-home .ec-home-brand-rail a {
+  flex: 0 0 auto;
+  color: var(--home-muted) !important;
+  font: 500 1rem/1 var(--font-display);
+  text-decoration: none;
+}
+
+.editorial-commerce-home .ec-home-brand-rail a + a::before {
+  content: "|";
+  margin-right: clamp(1rem, 3vw, 3.5rem);
+  color: rgba(23, 23, 23, 0.25);
+  pointer-events: none;
+}
+
+.editorial-commerce-home .ec-home-brand-rail a:hover,
+.editorial-commerce-home .ec-home-brand-rail a:focus-visible {
+  color: var(--home-oxblood) !important;
+}
+
+.editorial-commerce-home .ec-home-concerns,
+.editorial-commerce-home .ec-best,
+.editorial-commerce-home .ec-home-ritual,
+.editorial-commerce-home .ec-home-ritual-guide,
+.editorial-commerce-home .ec-home-reviews {
+  padding-block: clamp(4rem, 7vw, 7rem);
+}
+
+.editorial-commerce-home .ec-home-concern-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.editorial-commerce-home .ec-home-concern-card {
+  position: relative;
+  min-height: 24rem;
+  overflow: hidden;
+  color: var(--home-paper) !important;
+  text-decoration: none;
+}
+
+.editorial-commerce-home .ec-home-concern-card img,
+.editorial-commerce-home .ec-home-concern-card__veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.editorial-commerce-home .ec-home-concern-card img {
+  object-fit: cover;
+  transition: transform 260ms ease;
+}
+
+.editorial-commerce-home .ec-home-concern-card__veil {
+  background: linear-gradient(180deg, rgba(23, 23, 23, 0.02), rgba(23, 23, 23, 0.75));
+}
+
+.editorial-commerce-home .ec-home-concern-card:hover img {
+  transform: scale(1.03);
+}
+
+.editorial-commerce-home .ec-home-concern-card__copy {
+  position: absolute;
+  inset: auto 1.3rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.editorial-commerce-home .ec-home-concern-card__copy small {
+  font: 700 0.58rem/1 var(--font-body);
+  letter-spacing: 0.16em;
+}
+
+.editorial-commerce-home .ec-home-concern-card__copy strong {
+  margin-top: 0.55rem;
+  font: 500 clamp(2rem, 3.2vw, 3.6rem)/0.88 var(--font-display);
+}
+
+.editorial-commerce-home .ec-home-concern-card__copy span {
+  max-width: 15rem;
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.editorial-commerce-home .ec-home-concern-card__copy b {
+  margin-top: 0.8rem;
+  font: 500 1.2rem/1 var(--font-display);
+}
+
+.editorial-commerce-home .ec-best {
+  border-top: 1px solid var(--home-rule);
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-best .ec-product-grid,
+.editorial-commerce-home .ec-home-ritual .ec-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.editorial-commerce-home .ec-best .ec-product-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__media {
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  background: #ece9e2;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__quick-add {
+  position: absolute;
+  inset: auto 0 0;
+  min-height: 44px;
+  opacity: 1;
+  transform: none;
+  border-radius: 0;
+  background: var(--home-charcoal);
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__quick-add:hover,
+.editorial-commerce-home .ec-home .ec-product-card__quick-add:focus-visible {
+  background: var(--home-oxblood);
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__copy {
+  padding-top: 0.75rem;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__name {
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+}
+
+.editorial-commerce-home .ec-home-cover-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  min-height: 34rem;
+  margin-top: clamp(2rem, 5vw, 5rem);
+  background: var(--home-oxblood);
+  color: var(--home-paper);
+}
+
+.editorial-commerce-home .ec-home-cover-story__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 5rem);
+}
+
+.editorial-commerce-home .ec-home-cover-story__copy .ec-home-kicker,
+.editorial-commerce-home .ec-home-cover-story__copy p:not(.ec-home-kicker) {
+  color: rgba(255, 253, 248, 0.78);
+}
+
+.editorial-commerce-home .ec-home-cover-story h2 {
+  max-width: 8ch;
+  margin: 0;
+  font: 500 clamp(3rem, 5vw, 5.5rem)/0.86 "Cormorant Garamond", Georgia, serif;
+}
+
+.editorial-commerce-home .ec-home-cover-story__copy p:not(.ec-home-kicker) {
+  max-width: 24rem;
+  margin: 1.25rem 0 1.8rem;
+  font-size: 0.83rem;
+  line-height: 1.65;
+}
+
+.editorial-commerce-home .ec-home-cover-story__media {
+  min-height: 34rem;
+}
+
+.editorial-commerce-home .ec-home-cover-story__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide {
+  background: var(--home-paper);
+}
+
+.editorial-commerce-home .ec-home-ritual-guide__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-home-ritual-guide article,
+.editorial-commerce-home .ec-home-ritual-guide aside {
+  min-height: 13rem;
+  padding: 1.5rem;
+  border-right: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-home-ritual-guide > div > :last-child {
+  border-right: 0;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide article span {
+  color: var(--home-oxblood);
+  font: 500 2rem/1 var(--font-display);
+}
+
+.editorial-commerce-home .ec-home-ritual-guide h3 {
+  margin: 1.7rem 0 0;
+  font: 700 0.66rem/1.25 var(--font-body);
+  letter-spacing: 0.12em;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide p:not(.ec-home-kicker) {
+  margin: 0.8rem 0 0;
+  color: var(--home-muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide aside {
+  background: #e9e1d0;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide aside h3 {
+  margin-top: 0.8rem;
+  font: 500 1.8rem/0.95 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide aside .ec-home-button {
+  margin-top: 1rem;
+}
+
+.editorial-commerce-home .ec-home-community {
+  padding-block: clamp(4rem, 7vw, 7rem);
+}
+
+.editorial-commerce-home .ec-home-community__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--home-rule);
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-home-community__grid article {
+  padding: 2rem 1.5rem;
+  border-right: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-home-community__grid article:last-child {
+  border-right: 0;
+}
+
+.editorial-commerce-home .ec-home-community__stars {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.2rem;
+  color: var(--home-oxblood);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+.editorial-commerce-home .ec-home-community__stars span {
+  color: var(--home-muted);
+  font: 500 0.66rem/1 var(--font-body);
+}
+
+.editorial-commerce-home .ec-home-community__grid blockquote {
+  margin: 0 0 1.2rem;
+  padding: 0;
+  color: var(--home-charcoal);
+  font: 400 0.84rem/1.65 var(--font-body);
+  font-style: italic;
+}
+
+.editorial-commerce-home .ec-home-community__grid cite {
+  display: block;
+  color: var(--home-muted);
+  font: 700 0.62rem/1 var(--font-body);
+  font-style: normal;
+  letter-spacing: 0.12em;
+}
+
+.editorial-commerce-home .ec-home-newsletter {
+  display: grid;
+  grid-template-columns: 1fr minmax(20rem, 0.8fr);
+  gap: 3rem;
+  padding: clamp(3rem, 6vw, 6rem) max(1.5rem, calc((100% - 1440px) / 2));
+  background: var(--home-oxblood);
+  color: var(--home-paper);
+}
+
+.editorial-commerce-home .ec-home-newsletter h2 {
+  margin: 0;
+  font: 500 clamp(3.8rem, 7vw, 7rem)/0.8 var(--font-display);
+}
+
+.editorial-commerce-home .ec-home-newsletter .ec-home-kicker,
+.editorial-commerce-home .ec-home-newsletter p:not(.ec-home-kicker, .ec-home-newsletter__status) {
+  color: rgba(255, 253, 248, 0.76);
+}
+
+.editorial-commerce-home .ec-home-newsletter__form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  border-bottom: 1px solid rgba(255, 253, 248, 0.78);
+}
+
+.editorial-commerce-home .ec-home-newsletter__form input,
+.editorial-commerce-home .ec-home-newsletter__form button {
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--home-paper);
+}
+
+.editorial-commerce-home .ec-home-newsletter__form input::placeholder {
+  color: rgba(255, 253, 248, 0.7);
+}
+
+.editorial-commerce-home .ec-home-newsletter__form button {
+  padding-left: 1rem;
+  font: 700 0.64rem/1 var(--font-body);
+  letter-spacing: 0.14em;
+}
+
+.editorial-commerce-home .footer-editorial {
+  padding-top: 3.5rem;
+  background: #211d1a;
+}
+
+@media (max-width: 991.98px) {
+  .editorial-commerce-home .site-header--editorial-home .scrolled-center-nav {
+    display: none !important;
+  }
+
+  .editorial-commerce-home .ec-home-concern-grid,
+  .editorial-commerce-home .ec-best .ec-product-grid,
+  .editorial-commerce-home .ec-home-ritual .ec-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editorial-commerce-home .ec-home-ritual-guide__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editorial-commerce-home .ec-home-ritual-guide article:nth-child(2),
+  .editorial-commerce-home .ec-home-ritual-guide aside {
+    border-right: 0;
+  }
+
+  .editorial-commerce-home .ec-home-ritual-guide article:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--home-rule);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .editorial-commerce-home .site-header--editorial-home {
+    height: 60px;
+    min-height: 60px;
+    max-height: 60px;
+    overflow: visible;
+  }
+
+  .editorial-commerce-home .site-header--editorial-home > .container-fluid {
+    height: 60px;
+    min-height: 60px;
+    padding-inline: 0.85rem !important;
+  }
+
+  .editorial-commerce-home .site-header--editorial-home .masthead-shell {
+    height: 60px;
+    min-height: 60px;
+    padding: 0;
+  }
+
+  .editorial-commerce-home .site-header--editorial-home .brand-mark {
+    font-size: 1.7rem !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  .editorial-commerce-home .site-header--editorial-home .site-nav-row,
+  .editorial-commerce-home .site-header--editorial-home .scrolled-center-nav,
+  .editorial-commerce-home .site-header--editorial-home .desktop-lang-selector,
+  .editorial-commerce-home .site-header--editorial-home #searchModalTrigger,
+  .editorial-commerce-home .site-header--editorial-home a[aria-label="View wishlist"],
+  .editorial-commerce-home .site-header--editorial-home a[aria-label="Login or register"] {
+    display: none !important;
+  }
+
+  .editorial-commerce-home .site-header--editorial-home .masthead-shell > div:first-child {
+    flex: 0 0 auto !important;
+  }
+
+  .editorial-commerce-home .site-header--editorial-home .masthead-shell > div:nth-child(2) {
+    flex: 1 !important;
+  }
+
+  .editorial-commerce-home .site-header--editorial-home .masthead-shell > div:last-child {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    width: 44px;
+    gap: 0 !important;
+  }
+
+  .editorial-commerce-home .site-header--editorial-home a[aria-label="View shopping cart"] {
+    position: relative;
+    display: inline-flex !important;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .editorial-commerce-home .site-header--editorial-home .masthead-shell > div:last-child > a[aria-label="View shopping cart"] {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    z-index: 20;
+  }
+
+  .editorial-commerce-home .site-header--editorial-home .home-cart-icon {
+    display: block;
+    color: var(--home-charcoal);
+  }
+
+  .editorial-commerce-home .ec-home-shell,
+  .editorial-commerce-home .ec-home-brand-rail {
+    width: min(100% - 2rem, 1440px);
+  }
+
+  .editorial-commerce-home .ec-home-hero {
+    width: 100vw;
+    max-width: 100vw;
+    min-height: 590px;
+    margin-top: 0 !important;
+  }
+
+  .editorial-commerce-home .ec-home-hero__image {
+    object-position: 55% center;
+  }
+
+  .editorial-commerce-home .ec-home-hero__copy {
+    width: 100vw;
+    max-width: 100vw;
+    min-width: 0;
+    min-height: 100%;
+    justify-content: flex-end;
+    padding: 2rem 1rem 2.2rem;
+    background: linear-gradient(180deg, transparent 22%, rgba(247, 244, 238, 0.93) 72%);
+  }
+
+  .editorial-commerce-home .ec-home-hero h1 {
+    max-width: 10ch;
+    font-size: clamp(3rem, 15vw, 4.6rem);
+  }
+
+  .editorial-commerce-home .ec-home-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    width: calc(100vw - 2rem);
+  }
+
+  .editorial-commerce-home .ec-home-button {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 0.45rem;
+    font-size: 0.58rem;
+    text-align: center;
+  }
+
+  .editorial-commerce-home .ec-home-hero__dek {
+    width: calc(100vw - 2rem);
+    max-width: calc(100vw - 2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .editorial-commerce-home .ec-home-brand-rail {
+    display: block;
+    padding-block: 1.15rem;
+  }
+
+  .editorial-commerce-home .ec-home-brand-rail h2 {
+    margin-bottom: 0.9rem;
+  }
+
+  .editorial-commerce-home .ec-home-heading {
+    display: block;
+  }
+
+  .editorial-commerce-home .ec-home-heading h2 {
+    font-size: clamp(2.6rem, 12vw, 4.4rem);
+  }
+
+  .editorial-commerce-home .ec-home-heading--split .ec-home-arrow-link {
+    display: inline-flex;
+    margin-top: 1rem;
+  }
+
+  .editorial-commerce-home .ec-home-concerns,
+  .editorial-commerce-home .ec-best,
+  .editorial-commerce-home .ec-home-ritual,
+  .editorial-commerce-home .ec-home-ritual-guide,
+  .editorial-commerce-home .ec-home-reviews {
+    padding-block: 4rem;
+  }
+
+  .editorial-commerce-home .ec-home-concern-grid,
+  .editorial-commerce-home .ec-best .ec-product-grid,
+  .editorial-commerce-home .ec-home-ritual .ec-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .editorial-commerce-home .ec-home-concern-card {
+    min-height: 14rem;
+  }
+
+  .editorial-commerce-home .ec-home-concern-card__copy {
+    inset: auto 0.8rem 0.8rem;
+  }
+
+  .editorial-commerce-home .ec-home-concern-card__copy strong {
+    font-size: clamp(1.7rem, 7vw, 2.5rem);
+  }
+
+  .editorial-commerce-home .ec-home-concern-card__copy span {
+    font-size: 0.66rem;
+  }
+
+  .editorial-commerce-home .ec-home .ec-product-card__wishlist {
+    width: 38px;
+    height: 38px;
+  }
+
+  .editorial-commerce-home .ec-home .ec-product-card__brand {
+    font-size: 0.5rem;
+  }
+
+  .editorial-commerce-home .ec-home .ec-product-card__name {
+    font-size: 1rem;
+  }
+
+  .editorial-commerce-home .ec-home .ec-product-card__price,
+  .editorial-commerce-home .ec-home .ec-product-card__rating {
+    font-size: 0.62rem;
+  }
+
+  .editorial-commerce-home .ec-home .ec-product-card__quick-add {
+    min-height: 42px;
+    font-size: 0.56rem;
+  }
+
+  .editorial-commerce-home .ec-home-cover-story {
+    width: 100%;
+    grid-template-columns: 1fr;
+    margin-top: 0;
+  }
+
+  .editorial-commerce-home .ec-home-cover-story__copy {
+    min-height: 18rem;
+    padding: 2rem 1rem;
+  }
+
+  .editorial-commerce-home .ec-home-cover-story__media {
+    min-height: 22rem;
+  }
+
+  .editorial-commerce-home .ec-home-ritual-guide__grid,
+  .editorial-commerce-home .ec-home-community__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-commerce-home .ec-home-ritual-guide article,
+  .editorial-commerce-home .ec-home-ritual-guide aside,
+  .editorial-commerce-home .ec-home-community__grid article {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--home-rule);
+  }
+
+  .editorial-commerce-home .ec-home-ritual-guide > div > :last-child,
+  .editorial-commerce-home .ec-home-community__grid article:last-child {
+    border-bottom: 0;
+  }
+
+  .editorial-commerce-home .ec-home-newsletter {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3.5rem 1rem;
+  }
+
+  .editorial-commerce-home .ec-home-newsletter__form {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-commerce-home .ec-home-newsletter__form input {
+    border-bottom: 1px solid rgba(255, 253, 248, 0.78);
+  }
+
+  .editorial-commerce-home .ec-home-newsletter__form button {
+    justify-self: start;
+    padding-left: 0;
+  }
+}
+
+/* ============================================================================
+   Home.png mockup lock-in — final overrides (keep DB brands + product images)
+   ========================================================================== */
+
+/* --- Mobile menu shell (repaired markup) --- */
+.editorial-commerce-home .mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  background: rgba(23, 23, 23, 0.35);
+}
+
+.editorial-commerce-home .mobile-menu.is-open,
+.editorial-commerce-home .mobile-menu[aria-hidden="false"] {
+  display: block;
+}
+
+.editorial-commerce-home .mobile-menu__panel {
+  width: min(100%, 22rem);
+  height: 100%;
+  background: var(--home-paper);
+  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.12);
+  overflow-y: auto;
+}
+
+/* --- Header: single masthead row matching mockup --- */
+
+
+.editorial-commerce-home .site-header--editorial-home .brand-mark {
+  font: 500 clamp(1.85rem, 2.4vw, 2.35rem)/1 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: 0.28em !important;
+}
+
+.editorial-commerce-home .site-header--editorial-home #cartCount.badge-custom {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 0.55rem;
+  line-height: 16px;
+  top: -4px;
+  right: -8px;
+}
+
+/* --- Hero: full-bleed, no boxed max-width, no white text stroke --- */
+.editorial-commerce-home .ec-home-hero {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: min(720px, calc(100vh - 72px)) !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  background: #d8cfc3 !important;
+  color: var(--home-charcoal) !important;
+}
+
+.editorial-commerce-home .ec-home-hero__image {
+  object-fit: cover !important;
+  object-position: center right !important;
+}
+
+.editorial-commerce-home .ec-home-hero__copy {
+  width: min(48%, 36rem) !important;
+  min-height: 100% !important;
+  height: auto !important;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 5rem) !important;
+  justify-content: center !important;
+  background: linear-gradient(
+    90deg,
+    rgba(247, 244, 238, 0.72) 0%,
+    rgba(247, 244, 238, 0.28) 70%,
+    transparent 100%
+  ) !important;
+  color: var(--home-charcoal) !important;
+}
+
+.editorial-commerce-home .ec-home-hero h1 {
+  max-width: 9ch !important;
+  color: #171717 !important;
+  -webkit-text-fill-color: #171717 !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  font: 500 clamp(3.6rem, 6.2vw, 6.4rem)/0.88 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: -0.04em !important;
+  text-transform: uppercase;
+}
+
+.editorial-commerce-home .ec-home-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 0.65rem !important;
+  margin-top: 1.6rem !important;
+}
+
+.editorial-commerce-home .ec-home-hero .ec-home-button--ink {
+  background: #171717 !important;
+  border-color: #171717 !important;
+  color: #fffdf8 !important;
+  min-width: 9.5rem;
+  padding: 0.85rem 1.25rem !important;
+}
+
+.editorial-commerce-home .ec-home-hero .ec-home-button--outline {
+  background: transparent !important;
+  border: 1px solid #171717 !important;
+  color: #171717 !important;
+  min-width: 9.5rem;
+  padding: 0.85rem 1.25rem !important;
+}
+
+.editorial-commerce-home .ec-home-hero .ec-home-button--outline:hover {
+  background: #171717 !important;
+  color: #fffdf8 !important;
+}
+
+/* --- Brand rail --- */
+.editorial-commerce-home .ec-home-brand-rail {
+  width: min(100% - 3rem, 1440px) !important;
+  margin: 0 auto !important;
+  padding: 1.15rem 0 !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  gap: 1.5rem 2.5rem;
+  border-bottom: 1px solid var(--home-rule);
+  background: transparent;
+}
+
+.editorial-commerce-home .ec-home-brand-rail h2 {
+  display: flex !important;
+  align-items: center;
+  height: auto !important;
+  margin: 0 !important;
+  padding-right: 1.75rem !important;
+  border-right: 1px solid var(--home-rule);
+  font: 700 0.62rem/1.2 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase;
+  color: var(--home-charcoal) !important;
+  white-space: nowrap;
+}
+
+.editorial-commerce-home .ec-home-brand-rail a + a::before {
+  display: none !important;
+}
+
+.editorial-commerce-home .ec-home-brand-rail__list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.75rem;
+  min-width: 0;
+}
+
+.editorial-commerce-home .ec-home-brand-rail a {
+  color: rgba(23, 23, 23, 0.55) !important;
+  font: 500 clamp(0.95rem, 1.35vw, 1.2rem)/1 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: 0.02em;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.editorial-commerce-home .ec-home-brand-rail a:hover {
+  color: var(--home-oxblood) !important;
+}
+
+/* --- Centered section titles (mockup) --- */
+.editorial-commerce-home .ec-home-heading {
+  border-bottom: 0 !important;
+  margin-bottom: 1.75rem !important;
+  padding-bottom: 0 !important;
+}
+
+.editorial-commerce-home .ec-home-heading--center {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.editorial-commerce-home .ec-home-heading--center h2 {
+  text-align: center;
+}
+
+.editorial-commerce-home .ec-home-heading h2 {
+  font: 500 clamp(1.85rem, 3.2vw, 2.65rem)/1 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--home-charcoal) !important;
+}
+
+.editorial-commerce-home .ec-home-heading__kicker-title {
+  font: 700 0.72rem/1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+}
+
+.editorial-commerce-home .ec-home-heading--ritual {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.editorial-commerce-home .ec-home-heading--ritual h2 {
+  grid-column: 2;
+  text-align: center;
+}
+
+.editorial-commerce-home .ec-home-heading--ritual .ec-home-arrow-link {
+  grid-column: 3;
+  justify-self: end;
+  margin: 0 !important;
+  text-decoration: none !important;
+  font-size: 0.62rem !important;
+  letter-spacing: 0.14em !important;
+}
+
+/* --- Shop by Concern --- */
+.editorial-commerce-home .ec-home-concerns,
+.editorial-commerce-home .ec-best,
+.editorial-commerce-home .ec-home-ritual,
+.editorial-commerce-home .ec-home-ritual-guide,
+.editorial-commerce-home .ec-home-community {
+  padding-block: clamp(3.25rem, 6vw, 5.5rem) !important;
+}
+
+.editorial-commerce-home .ec-home-concern-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0.85rem !important;
+}
+
+.editorial-commerce-home .ec-home-concern-card {
+  min-height: 15.5rem !important;
+  aspect-ratio: 1 / 1.05;
+}
+
+.editorial-commerce-home .ec-home-concern-card__copy {
+  inset: auto 1rem 1rem !important;
+  flex-direction: row !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 0.5rem;
+  width: calc(100% - 2rem);
+}
+
+.editorial-commerce-home .ec-home-concern-card__copy strong {
+  margin: 0 !important;
+  font: 500 clamp(1.35rem, 2vw, 1.85rem)/1 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fffdf8 !important;
+}
+
+.editorial-commerce-home .ec-home-concern-card__copy b {
+  margin: 0 !important;
+  font: 400 1.1rem/1 "Cormorant Garamond", Georgia, serif !important;
+  color: #fffdf8 !important;
+}
+
+/* --- Best Sellers product grid --- */
+.editorial-commerce-home .ec-best {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+.editorial-commerce-home .ec-best .ec-product-grid,
+.editorial-commerce-home .ec-best .ec-product-grid--3,
+.editorial-commerce-home .ec-best .ec-product-grid--4 {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 1.1rem !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__media {
+  aspect-ratio: 1 / 1.12 !important;
+  border: 1px solid rgba(23, 23, 23, 0.1) !important;
+  background: #f0ebe2 !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__media img {
+  object-fit: contain !important;
+  padding: 1rem;
+  mix-blend-mode: multiply;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__badge {
+  display: none !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__wishlist {
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  border: 1px solid rgba(23, 23, 23, 0.12) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 253, 248, 0.92) !important;
+  color: var(--home-charcoal) !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__copy {
+  padding-top: 0.85rem !important;
+  flex: 1;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__brand {
+  margin: 0 0 0.25rem !important;
+  color: var(--home-charcoal) !important;
+  font: 700 0.58rem/1.2 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__name {
+  margin: 0 !important;
+  font: 500 clamp(1rem, 1.35vw, 1.2rem)/1.2 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__name a {
+  color: var(--home-charcoal) !important;
+}
+
+.editorial-commerce-home .ec-product-card__meta {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 0.75rem;
+  margin-top: 0.65rem !important;
+}
+
+.editorial-commerce-home .ec-product-card__rating {
+  margin: 0 !important;
+  color: var(--home-charcoal) !important;
+  font: 500 0.72rem/1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.04em;
+}
+
+.editorial-commerce-home .ec-product-card__rating span:last-child {
+  color: var(--home-muted);
+  font-weight: 500;
+}
+
+.editorial-commerce-home .ec-product-card__price {
+  margin: 0 !important;
+  font: 700 0.92rem/1 "Manrope", Arial, sans-serif !important;
+  color: var(--home-charcoal) !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__quick-add {
+  position: static !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  margin-top: 0.9rem !important;
+  opacity: 1 !important;
+  transform: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #171717 !important;
+  color: #fffdf8 !important;
+  font: 700 0.68rem/1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__quick-add:hover {
+  background: var(--home-oxblood) !important;
+}
+
+/* --- Cover story full-bleed --- */
+.editorial-commerce-home .ec-home-cover-story {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 26rem !important;
+  max-height: 34rem;
+  margin: clamp(1rem, 3vw, 2.5rem) 0 0 !important;
+  background: var(--home-oxblood) !important;
+  color: #fffdf8 !important;
+  overflow: hidden;
+}
+
+.editorial-commerce-home .ec-home-cover-story__copy {
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4.5rem) !important;
+  justify-content: center !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story__copy .ec-home-kicker {
+  margin: 0 0 1rem !important;
+  color: rgba(255, 253, 248, 0.78) !important;
+  font: 700 0.62rem/1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.18em !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story h2 {
+  max-width: 12ch !important;
+  margin: 0 !important;
+  font: 500 clamp(2.4rem, 4.2vw, 3.8rem)/0.95 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: -0.02em !important;
+  text-transform: uppercase;
+  color: #fffdf8 !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story__copy > p:not(.ec-home-kicker) {
+  max-width: 22rem !important;
+  margin: 1.35rem 0 1.75rem !important;
+  color: rgba(255, 253, 248, 0.82) !important;
+  font: 400 0.92rem/1.55 "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic;
+}
+
+.editorial-commerce-home .ec-home-cover-story .ec-home-button--light {
+  align-self: flex-start;
+  min-width: 10rem;
+  border: 1px solid #fffdf8 !important;
+  background: transparent !important;
+  color: #fffdf8 !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story .ec-home-button--light:hover {
+  background: #fffdf8 !important;
+  color: var(--home-oxblood) !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story__media {
+  min-height: 26rem !important;
+  max-height: 34rem;
+  overflow: hidden;
+}
+
+.editorial-commerce-home .ec-home-cover-story__media img {
+  width: 100%;
+  height: 100%;
+  max-height: 34rem;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* --- Ritual edit cards --- */
+.editorial-commerce-home .ec-ritual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 0.5rem;
+}
+
+.editorial-commerce-home .ec-ritual-card {
+  display: flex;
+  align-items: stretch;
+  min-height: 11.5rem;
+  background: #f3efe6;
+  border: 1px solid rgba(23, 23, 23, 0.12);
+}
+
+.editorial-commerce-home .ec-ritual-card__image-wrapper {
+  flex: 0 0 44%;
+  overflow: hidden;
+  border-right: 1px solid rgba(23, 23, 23, 0.12);
+  background: #ebe6db;
+}
+
+.editorial-commerce-home .ec-ritual-card__image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.editorial-commerce-home .ec-ritual-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem 1.1rem;
+}
+
+.editorial-commerce-home .ec-ritual-card__content h3 {
+  margin: 0;
+  color: var(--home-charcoal);
+  font: 700 0.62rem/1.35 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.editorial-commerce-home .ec-ritual-card__desc {
+  margin: 0.45rem 0 0.85rem;
+  color: var(--home-muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.editorial-commerce-home .ec-ritual-card__action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.editorial-commerce-home .ec-ritual-card__price {
+  margin: 0 !important;
+  color: var(--home-charcoal);
+  font: 700 0.95rem/1 "Manrope", Arial, sans-serif;
+}
+
+.editorial-commerce-home .ec-ritual-card__btn {
+  border: 0;
+  background: #171717;
+  color: #fffdf8;
+  padding: 0.55rem 0.85rem;
+  font: 700 0.58rem/1 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.editorial-commerce-home .ec-ritual-card__btn:hover {
+  background: var(--home-oxblood);
+}
+
+/* --- Ritual guide --- */
+.editorial-commerce-home .ec-home-ritual-guide {
+  background: transparent !important;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide__grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  border: 1px solid var(--home-rule);
+  background: var(--home-paper);
+}
+
+.editorial-commerce-home .ec-home-ritual-guide article {
+  min-height: 12.5rem;
+  padding: 1.4rem 1.25rem !important;
+  border-right: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-guide-num-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide article span {
+  color: rgba(23, 23, 23, 0.35) !important;
+  font: 500 1.65rem/1 "Cormorant Garamond", Georgia, serif !important;
+}
+
+.editorial-commerce-home .ec-guide-icon {
+  color: var(--home-charcoal);
+  opacity: 0.7;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide h3 {
+  margin: 0 !important;
+  font: 700 0.66rem/1.3 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide article p {
+  margin: 0.65rem 0 0 !important;
+  color: var(--home-muted) !important;
+  font-size: 0.76rem !important;
+  line-height: 1.5 !important;
+}
+
+.editorial-commerce-home .ec-quiz-aside {
+  display: flex !important;
+  align-items: stretch;
+  padding: 0 !important;
+  border-right: 0 !important;
+  background: #ebe4d4 !important;
+}
+
+.editorial-commerce-home .ec-quiz-aside__image {
+  flex: 0 0 42%;
+  overflow: hidden;
+  border-right: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-quiz-aside__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.editorial-commerce-home .ec-quiz-aside__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.1rem 1rem;
+}
+
+.editorial-commerce-home .ec-quiz-aside__content .ec-home-kicker {
+  margin: 0 !important;
+  color: var(--home-charcoal) !important;
+  font: 700 0.58rem/1.35 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.14em !important;
+}
+
+.editorial-commerce-home .ec-quiz-aside__content .ec-home-button {
+  min-height: 40px;
+  padding: 0.7rem 1rem;
+  font-size: 0.62rem !important;
+}
+
+/* --- Community --- */
+.editorial-commerce-home .ec-home-community__grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  border-top: 1px solid var(--home-rule) !important;
+  border-bottom: 1px solid var(--home-rule) !important;
+}
+
+.editorial-commerce-home .ec-home-community__grid article {
+  padding: 1.75rem 1.35rem !important;
+  border-right: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-home-community__stars {
+  margin-bottom: 0.9rem !important;
+  color: var(--home-charcoal) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.12em;
+}
+
+.editorial-commerce-home .ec-home-community__grid blockquote {
+  margin: 0 0 1rem !important;
+  color: var(--home-charcoal) !important;
+  font: italic 400 0.82rem/1.6 "Cormorant Garamond", Georgia, serif !important;
+}
+
+.editorial-commerce-home .ec-home-community__grid cite {
+  color: var(--home-muted) !important;
+  font: 700 0.6rem/1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.12em !important;
+}
+
+.editorial-commerce-home .ec-home-community__badges-col {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0.5rem;
+  padding: 1.5rem 0.75rem !important;
+  border-left: 0;
+  border-right: 0;
+}
+
+.editorial-commerce-home .ec-community-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+}
+
+.editorial-commerce-home .ec-community-badge i {
+  font-size: 1.15rem;
+  color: var(--home-charcoal);
+}
+
+.editorial-commerce-home .ec-community-badge span {
+  color: var(--home-charcoal);
+  font: 700 0.52rem/1.25 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --- Newsletter --- */
+.editorial-commerce-home .ec-home-newsletter {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: clamp(2.4rem, 4.5vw, 3.5rem) 0 !important;
+  background: var(--home-oxblood) !important;
+  color: #fffdf8 !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+  align-items: center;
+  gap: 2rem 3rem;
+  width: min(100% - 3rem, 1440px);
+  margin: 0 auto;
+}
+
+.editorial-commerce-home .ec-home-newsletter h2 {
+  margin: 0 !important;
+  font: 500 clamp(2rem, 3.5vw, 2.85rem)/1 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+  color: #fffdf8 !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__copy p {
+  margin: 0.55rem 0 0 !important;
+  color: rgba(255, 253, 248, 0.78) !important;
+  font-size: 0.82rem !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form-mockup {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  padding: 4px;
+  background: #ffffff;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form-mockup input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: #171717 !important;
+  padding: 0.75rem 1rem;
+  font-size: 0.84rem;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form-mockup input::placeholder {
+  color: rgba(23, 23, 23, 0.42);
+}
+
+.editorial-commerce-home .ec-home-newsletter__form-mockup button {
+  border: 0;
+  background: #171717;
+  color: #fffdf8;
+  padding: 0.75rem 1.5rem;
+  font: 700 0.68rem/1 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form-mockup button:hover {
+  background: #000;
+}
+
+.editorial-commerce-home .ec-home-newsletter__status {
+  min-height: 1.2rem;
+  margin: 0.55rem 0 0;
+  color: rgba(255, 253, 248, 0.75);
+  font-size: 0.68rem;
+}
+
+/* --- Footer: light cream mockup treatment --- */
+
+
+/* Nested main from header wrapper */
+.editorial-commerce-home > main.flex-grow-1 {
+  background: var(--home-ivory);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1199.98px) {
+  .editorial-commerce-home .ec-best .ec-product-grid,
+  .editorial-commerce-home .ec-best .ec-product-grid--3,
+  .editorial-commerce-home .ec-best .ec-product-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .editorial-commerce-home .ec-home-hero__copy {
+    width: min(70%, 28rem) !important;
+  }
+
+  .editorial-commerce-home .ec-home-concern-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .editorial-commerce-home .ec-ritual-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-commerce-home .ec-home-cover-story {
+    grid-template-columns: 1fr !important;
+  }
+
+  .editorial-commerce-home .ec-home-cover-story__media {
+    min-height: 20rem !important;
+  }
+
+  .editorial-commerce-home .ec-home-ritual-guide__grid,
+  .editorial-commerce-home .ec-home-community__grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .editorial-commerce-home .ec-home-ritual-guide article:nth-child(2),
+  .editorial-commerce-home .ec-quiz-aside {
+    border-right: 0 !important;
+  }
+
+  .editorial-commerce-home .ec-home-community__badges-col {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--home-rule);
+  }
+
+  .editorial-commerce-home .ec-home-newsletter__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-commerce-home .ec-home-heading--ritual {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .editorial-commerce-home .ec-home-heading--ritual h2,
+  .editorial-commerce-home .ec-home-heading--ritual .ec-home-arrow-link {
+    grid-column: 1;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .editorial-commerce-home .ec-home-hero {
+    min-height: 34rem !important;
+  }
+
+  .editorial-commerce-home .ec-home-hero__copy {
+    width: 100% !important;
+    justify-content: flex-end !important;
+    padding: 2rem 1.15rem 2.25rem !important;
+    background: linear-gradient(
+      180deg,
+      transparent 10%,
+      rgba(247, 244, 238, 0.88) 55%,
+      rgba(247, 244, 238, 0.96) 100%
+    ) !important;
+  }
+
+  .editorial-commerce-home .ec-home-actions {
+    width: 100%;
+  }
+
+  .editorial-commerce-home .ec-home-hero .ec-home-button--ink,
+  .editorial-commerce-home .ec-home-hero .ec-home-button--outline {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .editorial-commerce-home .ec-home-brand-rail {
+    display: block !important;
+    width: min(100% - 2rem, 1440px) !important;
+  }
+
+  .editorial-commerce-home .ec-home-brand-rail h2 {
+    border-right: 0;
+    padding-right: 0 !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .editorial-commerce-home .ec-home-concern-grid,
+  .editorial-commerce-home .ec-best .ec-product-grid,
+  .editorial-commerce-home .ec-best .ec-product-grid--3,
+  .editorial-commerce-home .ec-best .ec-product-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+
+  .editorial-commerce-home .ec-home-concern-card {
+    min-height: 11rem !important;
+  }
+
+  .editorial-commerce-home .ec-home-ritual-guide__grid,
+  .editorial-commerce-home .ec-home-community__grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .editorial-commerce-home .ec-home-ritual-guide article,
+  .editorial-commerce-home .ec-quiz-aside,
+  .editorial-commerce-home .ec-home-community__grid article {
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--home-rule);
+  }
+
+  .editorial-commerce-home .ec-home-newsletter__inner {
+    width: min(100% - 2rem, 1440px);
+  }
+
+  .editorial-commerce-home .ec-home-newsletter__form-mockup {
+    flex-direction: column;
+  }
+}
+
