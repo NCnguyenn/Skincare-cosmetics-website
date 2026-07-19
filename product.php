@@ -10,6 +10,14 @@ if (!$product) {
     exit();
 }
 
+$primaryImage = catalogImagePath((string) ($product['image'] ?? '')) !== null
+    ? (string) $product['image']
+    : 'images/product-placeholder.svg';
+$galleryImages = array_values(array_filter(
+    (array) ($product['gallery'] ?? []),
+    static fn ($image): bool => catalogImagePath((string) $image) !== null
+));
+
 require_once 'header.php';
 
 // Cross-sell items using Jaccard Similarity recommendations
@@ -44,11 +52,11 @@ if ($stock > 5) {
       <!-- Left: Product Media Gallery -->
       <div class="col-12 col-lg-6">
         <div class="bg-white shadow-sm overflow-hidden mb-3 border border-charcoal-10" style="aspect-ratio: 1/1;">
-          <img id="mainProductImage" src="<?php echo htmlspecialchars($product['image']); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" width="600" height="600" class="w-100 h-100 object-fit-cover" style="cursor: zoom-in; transition: transform 0.3s ease;" onclick="openLightbox()" />
+          <img id="mainProductImage" src="<?php echo htmlspecialchars($primaryImage); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" width="600" height="600" class="w-100 h-100 object-fit-cover" style="cursor: zoom-in; transition: transform 0.3s ease;" onclick="openLightbox()" />
         </div>
         <!-- Thumbnails -->
         <div class="d-flex gap-3 overflow-x-auto pb-2 hide-scrollbar">
-          <?php foreach ($product['gallery'] as $index => $imgUrl): ?>
+          <?php foreach ($galleryImages as $index => $imgUrl): ?>
             <button class="btn p-0 border-2 rounded-0 overflow-hidden <?php echo ($index === 0) ? 'border-primary-custom' : 'border-transparent opacity-50'; ?>" 
                     style="width: 80px; height: 80px; transition: all 0.3s ease; opacity: <?php echo ($index === 0) ? '1' : '0.5'; ?>;" 
                     onclick="switchGalleryImage('<?php echo htmlspecialchars($imgUrl); ?>', <?php echo $index; ?>)"
@@ -115,7 +123,7 @@ if ($stock > 5) {
             data-id="<?php echo htmlspecialchars($product['id']); ?>"
             data-name="<?php echo htmlspecialchars($product['name']); ?>"
             data-price="<?php echo htmlspecialchars($product['price']); ?>"
-            data-image="<?php echo htmlspecialchars($product['image']); ?>"
+            data-image="<?php echo htmlspecialchars($primaryImage); ?>"
             class="wishlist-btn btn border border-charcoal-20 text-charcoal px-3 py-3 d-flex align-items-center justify-content-center bg-transparent rounded-0"
             style="width: 48px; transition: all 0.3s ease;"
           >
@@ -265,14 +273,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 <?php echo json_encode($product['id']); ?>, 
                 '<?php echo addslashes($product['name']); ?>', 
                 price, 
-                '<?php echo $product['image']; ?>', 
+                '<?php echo $primaryImage; ?>', 
                 qty
             );
         }
     });
 
     // Gallery & Lightbox Logic
-    const galleryImages = <?php echo json_encode($product['gallery']); ?>;
+    const galleryImages = <?php echo json_encode($galleryImages); ?>;
     let currentImageIndex = 0;
 
     function switchGalleryImage(url, index) {

@@ -146,38 +146,17 @@ if (isset($_GET['subscribed'])) {
       </header>
       <div class="ec-ritual-grid" aria-label="Products in the Ritual Edit">
         <?php
-        $ritualData = [
-            [
-                'title' => 'NOURISH & RENEW RITUAL',
-                'desc' => 'Deep nourishment for lasting glow.',
-                'price' => '92',
-            ],
-            [
-                'title' => 'CALM & BALANCE RITUAL',
-                'desc' => 'Soothing care for sensitive skin.',
-                'price' => '86',
-            ],
-            [
-                'title' => 'PROTECT & GLOW RITUAL',
-                'desc' => 'Daily defense with botanical SPF.',
-                'price' => '88',
-            ]
-        ];
-        $headerProductImgHelper = function ($image): string {
-            $rawImage = trim((string) $image);
-            $imagePath = rawurldecode((string) (parse_url($rawImage, PHP_URL_PATH) ?? ''));
-            $imageFile = __DIR__ . '/' . ltrim(str_replace('\\', '/', $imagePath), '/');
-            return $rawImage !== '' && is_file($imageFile)
-                ? $rawImage
-                : 'images/product-placeholder.svg';
-        };
         for ($i = 0; $i < 3; $i++):
             if (isset($ritualProducts[$i])):
                 $product = $ritualProducts[$i];
-                $pimage = $headerProductImgHelper($product['image'] ?? '');
+                $rawProductImage = trim((string) ($product['image'] ?? ''));
+                $pimage = catalogImagePath($rawProductImage) !== null
+                    ? $rawProductImage
+                    : 'images/product-placeholder.svg';
                 $pid = htmlspecialchars((string)$product['id']);
                 $pname = htmlspecialchars((string)$product['name']);
-                $customRitual = $ritualData[$i];
+                $pdescription = htmlspecialchars(ecHomeExcerpt((string) ($product['description'] ?? ''), 86));
+                $pprice = number_format((float) ($product['price'] ?? 0), 2, '.', '');
         ?>
             <div class="ec-ritual-card">
               <div class="ec-ritual-card__image-wrapper">
@@ -186,16 +165,16 @@ if (isset($_GET['subscribed'])) {
                 </a>
               </div>
               <div class="ec-ritual-card__content">
-                <h3><?php echo $customRitual['title']; ?></h3>
-                <p class="ec-ritual-card__desc"><?php echo $customRitual['desc']; ?></p>
+                <h3><?php echo $pname; ?></h3>
+                <p class="ec-ritual-card__desc"><?php echo $pdescription; ?></p>
                 <div class="ec-ritual-card__action-row">
-                  <p class="ec-ritual-card__price">$<?php echo $customRitual['price']; ?></p>
+                  <p class="ec-ritual-card__price">$<?php echo $pprice; ?></p>
                   <button
                     type="button"
                     data-action="add-cart"
                     data-id="<?php echo $pid; ?>"
-                    data-name="<?php echo htmlspecialchars($customRitual['title']); ?>"
-                    data-price="<?php echo htmlspecialchars($customRitual['price']); ?>"
+                    data-name="<?php echo $pname; ?>"
+                    data-price="<?php echo htmlspecialchars($pprice); ?>"
                     data-image="<?php echo htmlspecialchars($pimage); ?>"
                     class="ec-ritual-card__btn"
                   >
