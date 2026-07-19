@@ -26,6 +26,13 @@ $password = 'ValidPassword123';
 
 $db->beginTransaction();
 try {
+    $created = createAdminAccount($db, "created-admin-{$token}@example.test", $password, 'Created Admin');
+    adminAuthAssert(($created['ok'] ?? false) === true, 'Admin bootstrap service must create a valid Admin account.');
+    $createdId = (int) ($created['user_id'] ?? 0);
+    adminAuthAssert(isAdminUser($db, $createdId), 'Bootstrapped account must have the Admin role.');
+    $duplicate = createAdminAccount($db, "created-admin-{$token}@example.test", $password, 'Created Admin');
+    adminAuthAssert(($duplicate['ok'] ?? true) === false, 'Admin bootstrap must reject duplicate email addresses.');
+
     $insert = $db->prepare(
         'INSERT INTO users (email, password_hash, full_name, role, profile_completed, status)
          VALUES (?, ?, ?, ?, 1, \'active\')'
