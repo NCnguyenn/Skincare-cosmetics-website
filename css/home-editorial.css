@@ -351,6 +351,7 @@
 }
 
 .editorial-commerce-home .ec-product-card {
+  position: relative;
   height: 100%;
   color: var(--home-ink);
 }
@@ -2018,6 +2019,7 @@
 }
 
 .editorial-commerce-home .ec-home .ec-product-card {
+  position: relative;
   display: flex;
   flex-direction: column;
 }
@@ -2642,4 +2644,531 @@
     flex-direction: column;
   }
 }
+
+/* ============================================================================
+   Home.png final parity pass (middle sections only — header/footer untouched)
+   ========================================================================== */
+
+/* Reveal must never leave middle content invisible (mockup is always painted). */
+.editorial-commerce-home .ec-home .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* --- Hero: mockup left-stack, dark ink CTAs, soft left wash --- */
+.editorial-commerce-home .ec-home-hero {
+  min-height: min(700px, calc(100vh - 72px)) !important;
+}
+
+.editorial-commerce-home .ec-home-hero__copy {
+  width: min(46%, 34rem) !important;
+  padding: clamp(2.25rem, 5.5vw, 5rem) clamp(1.5rem, 4.5vw, 4.5rem) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(247, 244, 238, 0.78) 0%,
+    rgba(247, 244, 238, 0.35) 55%,
+    transparent 100%
+  ) !important;
+}
+
+.editorial-commerce-home .ec-home-hero h1 {
+  max-width: 10ch !important;
+  font: 500 clamp(3.4rem, 5.8vw, 5.9rem) / 0.9 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: -0.035em !important;
+}
+
+.editorial-commerce-home .ec-home-hero h1 br {
+  display: block;
+}
+
+.editorial-commerce-home .ec-home-hero .ec-home-button {
+  min-height: 46px !important;
+  min-width: 10.25rem !important;
+  padding: 0.85rem 1.35rem !important;
+  font: 700 0.64rem / 1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.12em !important;
+}
+
+/* --- Brand rail: left label + trailing brands, hairline rule --- */
+.editorial-commerce-home .ec-home-brand-rail {
+  padding: 1.05rem 0 !important;
+}
+
+.editorial-commerce-home .ec-home-brand-rail h2 {
+  font: 700 0.6rem / 1.2 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.18em !important;
+}
+
+.editorial-commerce-home .ec-home-brand-rail a {
+  font: 500 clamp(1rem, 1.4vw, 1.25rem) / 1 "Cormorant Garamond", Georgia, serif !important;
+  color: rgba(23, 23, 23, 0.5) !important;
+}
+
+/* --- Section titles: centered editorial serif (mockup) --- */
+.editorial-commerce-home .ec-home-heading--center h2,
+.editorial-commerce-home .ec-home-heading--center .ec-home-heading__kicker-title,
+.editorial-commerce-home h2.ec-home-heading__kicker-title {
+  font: 500 clamp(1.85rem, 3.1vw, 2.55rem) / 1 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--home-charcoal) !important;
+  font-weight: 500 !important;
+}
+
+/* --- Shop by Concern: 4 equal tiles, bottom label + arrow --- */
+.editorial-commerce-home .ec-home-concern-grid {
+  gap: 0.75rem !important;
+}
+
+.editorial-commerce-home .ec-home-concern-card {
+  min-height: 0 !important;
+  aspect-ratio: 1 / 1.02 !important;
+}
+
+.editorial-commerce-home .ec-home-concern-card__veil {
+  background: linear-gradient(
+    180deg,
+    rgba(23, 23, 23, 0) 42%,
+    rgba(23, 23, 23, 0.55) 100%
+  ) !important;
+}
+
+.editorial-commerce-home .ec-home-concern-card__copy {
+  inset: auto 0.95rem 0.9rem !important;
+  width: calc(100% - 1.9rem) !important;
+}
+
+.editorial-commerce-home .ec-home-concern-card__copy strong {
+  font: 500 clamp(1.25rem, 1.85vw, 1.7rem) / 1 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: 0.06em !important;
+}
+
+.editorial-commerce-home .ec-home-concern-card__copy b {
+  font: 400 1rem / 1 "Cormorant Garamond", Georgia, serif !important;
+}
+
+/* --- Best Sellers product cards --- */
+.editorial-commerce-home .ec-best .ec-product-grid {
+  gap: 1rem 1.15rem !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__media {
+  aspect-ratio: 1 / 1.08 !important;
+  background: #efeae1 !important;
+  border: 1px solid rgba(23, 23, 23, 0.1) !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__media img {
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 1.15rem !important;
+  mix-blend-mode: normal !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__wishlist,
+.editorial-commerce-home .ec-home .ec-product-card__wishlist.product-icon-btn {
+  top: 0.7rem !important;
+  right: 0.7rem !important;
+  width: 2.2rem !important;
+  height: 2.2rem !important;
+  border: 1px solid rgba(23, 23, 23, 0.12) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 253, 248, 0.94) !important;
+  color: var(--home-charcoal) !important;
+  box-shadow: none !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__brand {
+  font: 700 0.56rem / 1.2 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.16em !important;
+  color: var(--home-charcoal) !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__name {
+  font: 500 clamp(1.05rem, 1.35vw, 1.22rem) / 1.18 "Cormorant Garamond", Georgia, serif !important;
+}
+
+.editorial-commerce-home .ec-product-card__meta {
+  margin-top: 0.55rem !important;
+}
+
+.editorial-commerce-home .ec-product-card__rating {
+  font: 500 0.7rem / 1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.06em !important;
+  color: var(--home-charcoal) !important;
+}
+
+.editorial-commerce-home .ec-product-card__rating .ec-product-card__stars {
+  letter-spacing: 0.08em;
+  color: var(--home-charcoal);
+}
+
+.editorial-commerce-home .ec-product-card__rating .ec-product-card__count {
+  margin-left: 0.2rem;
+  color: rgba(23, 23, 23, 0.55);
+  font-weight: 500;
+}
+
+.editorial-commerce-home .ec-product-card__price {
+  font: 700 0.88rem / 1 "Manrope", Arial, sans-serif !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__quick-add {
+  margin-top: 0.85rem !important;
+  min-height: 46px !important;
+  background: #171717 !important;
+  font: 700 0.64rem / 1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.14em !important;
+}
+
+/* --- Cover story: 40/60 oxblood + image --- */
+.editorial-commerce-home .ec-home-cover-story {
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.32fr) !important;
+  min-height: 28rem !important;
+  max-height: none;
+}
+
+.editorial-commerce-home .ec-home-cover-story__copy {
+  padding: clamp(2.5rem, 5vw, 4.75rem) clamp(2rem, 4.5vw, 4.25rem) !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story__copy .ec-home-kicker {
+  font: 700 0.6rem / 1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.2em !important;
+  color: rgba(255, 253, 248, 0.72) !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story h2 {
+  max-width: 11ch !important;
+  font: 500 clamp(2.55rem, 4vw, 3.65rem) / 0.94 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: -0.02em !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story__copy > p:not(.ec-home-kicker) {
+  max-width: 20rem !important;
+  font: italic 400 0.95rem / 1.55 "Cormorant Garamond", Georgia, serif !important;
+  color: rgba(255, 253, 248, 0.8) !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story__media {
+  min-height: 28rem !important;
+  max-height: none;
+}
+
+.editorial-commerce-home .ec-home-cover-story__media img {
+  max-height: none;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+/* --- Ritual Edit: 3 split cards --- */
+.editorial-commerce-home .ec-home-heading--ritual {
+  margin-bottom: 1.5rem !important;
+}
+
+.editorial-commerce-home .ec-home-heading--ritual h2 {
+  font: 500 clamp(1.85rem, 3.1vw, 2.55rem) / 1 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: 0.1em !important;
+}
+
+.editorial-commerce-home .ec-home-heading--ritual .ec-home-arrow-link {
+  font: 700 0.6rem / 1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.14em !important;
+  text-decoration: none !important;
+  min-height: auto;
+}
+
+.editorial-commerce-home .ec-ritual-grid {
+  gap: 1rem !important;
+}
+
+.editorial-commerce-home .ec-ritual-card {
+  min-height: 12rem;
+  background: #f2eee5 !important;
+  border: 1px solid rgba(23, 23, 23, 0.12) !important;
+}
+
+.editorial-commerce-home .ec-ritual-card__image-wrapper {
+  flex: 0 0 42%;
+  background: #ebe6db !important;
+}
+
+.editorial-commerce-home .ec-ritual-card__image-wrapper img {
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 0.85rem;
+  mix-blend-mode: normal;
+}
+
+.editorial-commerce-home .ec-ritual-card__content {
+  padding: 1.2rem 1.15rem !important;
+}
+
+.editorial-commerce-home .ec-ritual-card__content h3 {
+  font: 700 0.6rem / 1.35 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.12em !important;
+}
+
+.editorial-commerce-home .ec-ritual-card__desc {
+  font-size: 0.72rem !important;
+  line-height: 1.45 !important;
+  color: var(--home-muted) !important;
+}
+
+.editorial-commerce-home .ec-ritual-card__price {
+  font: 700 0.95rem / 1 "Manrope", Arial, sans-serif !important;
+}
+
+.editorial-commerce-home .ec-ritual-card__btn {
+  min-height: 36px;
+  padding: 0.55rem 0.9rem !important;
+  background: #171717 !important;
+  font: 700 0.56rem / 1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.12em !important;
+}
+
+/* --- Ritual guide: 4-col bordered strip --- */
+.editorial-commerce-home .ec-home-ritual-guide__grid {
+  border: 1px solid rgba(23, 23, 23, 0.16) !important;
+  background: #fffdf8 !important;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide article {
+  min-height: 13rem;
+  padding: 1.5rem 1.35rem !important;
+}
+
+.editorial-commerce-home .ec-guide-num-row {
+  margin-bottom: 1.55rem !important;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide article span {
+  color: rgba(23, 23, 23, 0.32) !important;
+  font: 500 1.75rem / 1 "Cormorant Garamond", Georgia, serif !important;
+}
+
+.editorial-commerce-home .ec-guide-icon {
+  width: 22px;
+  height: 22px;
+  opacity: 0.65;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide h3 {
+  font: 700 0.64rem / 1.3 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.12em !important;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide article p {
+  font-size: 0.74rem !important;
+  line-height: 1.5 !important;
+}
+
+.editorial-commerce-home .ec-quiz-aside {
+  background: #ebe4d4 !important;
+}
+
+.editorial-commerce-home .ec-quiz-aside__image {
+  flex: 0 0 40%;
+}
+
+.editorial-commerce-home .ec-quiz-aside__image img {
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+.editorial-commerce-home .ec-quiz-aside__content {
+  padding: 1.15rem 1.05rem !important;
+  gap: 1.1rem !important;
+}
+
+.editorial-commerce-home .ec-quiz-aside__content .ec-home-kicker {
+  font: 700 0.56rem / 1.4 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.14em !important;
+  max-width: 12ch;
+}
+
+.editorial-commerce-home .ec-quiz-aside__content .ec-home-button {
+  min-height: 42px !important;
+  padding: 0.7rem 1.05rem !important;
+  font-size: 0.6rem !important;
+  letter-spacing: 0.12em !important;
+}
+
+/* --- Community: 3 quotes + badge strip --- */
+.editorial-commerce-home .ec-home-community__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  border-top: 1px solid rgba(23, 23, 23, 0.16) !important;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.16) !important;
+}
+
+.editorial-commerce-home .ec-home-community__grid article {
+  padding: 1.85rem 1.4rem !important;
+  border-right: 1px solid rgba(23, 23, 23, 0.16) !important;
+}
+
+.editorial-commerce-home .ec-home-community__stars {
+  color: var(--home-charcoal) !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.14em !important;
+  margin-bottom: 0.85rem !important;
+}
+
+.editorial-commerce-home .ec-home-community__grid blockquote {
+  font: italic 400 0.88rem / 1.55 "Cormorant Garamond", Georgia, serif !important;
+  color: var(--home-charcoal) !important;
+}
+
+.editorial-commerce-home .ec-home-community__grid cite {
+  font: 700 0.58rem / 1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.14em !important;
+  color: rgba(23, 23, 23, 0.55) !important;
+}
+
+.editorial-commerce-home .ec-home-community__badges-col {
+  justify-content: space-evenly !important;
+  padding: 1.5rem 0.6rem !important;
+}
+
+.editorial-commerce-home .ec-community-badge i {
+  font-size: 1.05rem !important;
+  color: var(--home-charcoal) !important;
+}
+
+.editorial-commerce-home .ec-community-badge span {
+  font: 700 0.5rem / 1.25 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.1em !important;
+}
+
+/* --- Newsletter: compact oxblood bar + white field --- */
+.editorial-commerce-home .ec-home-newsletter {
+  padding: clamp(2.15rem, 3.8vw, 3rem) 0 !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__inner {
+  align-items: center !important;
+  gap: 1.5rem 2.5rem !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter h2 {
+  font: 500 clamp(1.85rem, 3vw, 2.55rem) / 1 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: 0.08em !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__copy p {
+  margin-top: 0.45rem !important;
+  font-size: 0.8rem !important;
+  color: rgba(255, 253, 248, 0.75) !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form-mockup {
+  padding: 5px !important;
+  background: #fff !important;
+  border-radius: 0 !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form-mockup input {
+  min-height: 46px !important;
+  padding: 0.7rem 1rem !important;
+  font-size: 0.82rem !important;
+  color: #171717 !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form-mockup button {
+  min-height: 46px !important;
+  padding: 0.7rem 1.45rem !important;
+  background: #171717 !important;
+  font: 700 0.64rem / 1 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.12em !important;
+}
+
+@media (max-width: 991.98px) {
+  .editorial-commerce-home .ec-home-cover-story {
+    grid-template-columns: 1fr !important;
+  }
+
+  .editorial-commerce-home .ec-home-cover-story__media {
+    min-height: 20rem !important;
+  }
+}
+
+/* --- New Ritual Section Mockup Alignment --- */
+.editorial-commerce-home .ec-home-ritual-guide__grid.ec-ritual-three-cols {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.editorial-commerce-home .ec-ritual-step {
+  display: flex !important;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.25rem 2rem !important;
+  min-height: 11rem !important;
+  border-right: 1px solid var(--home-rule);
+}
+
+.editorial-commerce-home .ec-ritual-three-cols > *:last-child {
+  border-right: 0 !important;
+}
+
+.editorial-commerce-home .ec-ritual-step__media {
+  flex: 0 0 65px;
+  width: 65px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.editorial-commerce-home .ec-ritual-step__media svg {
+  width: 100%;
+  height: 100%;
+  color: var(--home-charcoal);
+  opacity: 0.85;
+}
+
+.editorial-commerce-home .ec-ritual-step__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.editorial-commerce-home .ec-ritual-step__num {
+  color: var(--home-oxblood) !important;
+  font: 500 1.85rem/1 "Cormorant Garamond", Georgia, serif !important;
+  margin-bottom: 0.25rem;
+}
+
+.editorial-commerce-home .ec-ritual-step__title {
+  margin: 0 !important;
+  font: 700 0.72rem/1.3 "Manrope", Arial, sans-serif !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+  color: var(--home-charcoal);
+}
+
+.editorial-commerce-home .ec-ritual-step__desc {
+  margin: 0.45rem 0 0 !important;
+  color: var(--home-muted) !important;
+  font-size: 0.76rem !important;
+  line-height: 1.5 !important;
+}
+
+/* Responsiveness overrides for the 3-col layout */
+@media (max-width: 991.98px) {
+  .editorial-commerce-home .ec-home-ritual-guide__grid.ec-ritual-three-cols {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .editorial-commerce-home .ec-ritual-step {
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--home-rule);
+    padding: 2rem 1.5rem !important;
+    min-height: 0 !important;
+  }
+  
+  .editorial-commerce-home .ec-ritual-three-cols > *:last-child {
+    border-bottom: 0 !important;
+  }
+}
+
 

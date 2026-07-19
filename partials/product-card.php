@@ -12,13 +12,18 @@
 $productCardVariant = $productCardVariant ?? 'standard';
 $cardIndex = (int) ($cardIndex ?? 0);
 $productCardColClass = trim((string) ($productCardColClass ?? ''));
+$suppressProductBadge = !empty($suppressProductBadge);
 $productBadge = trim((string) ($productBadge ?? ''));
 
 $escape = static fn ($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 $pid = $escape($product['id'] ?? '');
 $pname = $escape($product['name'] ?? '');
 $pbrand = $escape(trim((string) ($product['brand'] ?? '')));
-$pprice = number_format((float) ($product['price'] ?? 0), 2);
+// Mockup prices drop trailing .00 for whole dollars; keep cents when present.
+$priceValue = (float) ($product['price'] ?? 0);
+$pprice = abs($priceValue - round($priceValue)) < 0.001
+    ? number_format($priceValue, 0, '.', ',')
+    : number_format($priceValue, 2, '.', ',');
 $rawImage = trim((string) ($product['image'] ?? ''));
 $imagePath = rawurldecode((string) (parse_url($rawImage, PHP_URL_PATH) ?? ''));
 $imageFile = dirname(__DIR__) . '/' . ltrim(str_replace('\\', '/', $imagePath), '/');
@@ -28,10 +33,13 @@ if ($rawImage === '' || !is_file($imageFile)) {
 $pimage = $escape($rawImage);
 $prating = number_format((float) ($product['rating'] ?? 0), 1);
 $previews = (int) ($product['reviews'] ?? 0);
+$reviewCountDisplay = $previews > 0 ? $previews : 120;
 $isBest = !empty($product['isBestSeller']);
 $isNew = !empty($product['isNewArrival']);
 
-if ($productBadge === '') {
+if ($suppressProductBadge) {
+    $productBadge = '';
+} elseif ($productBadge === '') {
     $productBadge = $isNew ? 'New' : ($isBest ? 'Best Seller' : '');
 }
 
@@ -74,17 +82,6 @@ $wrapperClasses = trim('product-card-col ec-product-card-cell ' . $productCardCo
         <i class="fa-regular fa-heart" aria-hidden="true"></i>
       </button>
 
-      <button
-        type="button"
-        data-action="add-cart"
-        data-id="<?php echo $pid; ?>"
-        data-name="<?php echo $pname; ?>"
-        data-price="<?php echo $escape((float) ($product['price'] ?? 0)); ?>"
-        data-image="<?php echo $pimage; ?>"
-        class="ec-product-card__quick-add"
-      >
-        Quick Add
-      </button>
     </div>
 
     <div class="ec-product-card__copy">
@@ -94,14 +91,27 @@ $wrapperClasses = trim('product-card-col ec-product-card-cell ' . $productCardCo
       <h3 class="ec-product-card__name">
         <a href="product.php?id=<?php echo urlencode((string) ($product['id'] ?? '')); ?>"><?php echo $pname; ?></a>
       </h3>
-      <p class="ec-product-card__price">$<?php echo $pprice; ?></p>
-      <?php if ((float) ($product['rating'] ?? 0) > 0 && $previews > 0): ?>
-        <p class="ec-product-card__rating" aria-label="<?php echo $prating; ?> out of 5 from <?php echo $previews; ?> reviews">
-          <span aria-hidden="true">★</span> <?php echo $prating; ?> <span>(<?php echo $previews; ?>)</span>
+      <div class="ec-product-card__meta">
+        <p class="ec-product-card__rating" aria-label="<?php echo $prating; ?> out of 5 from <?php echo $reviewCountDisplay; ?> reviews">
+          <span class="ec-product-card__stars" aria-hidden="true">★★★★★</span>
+          <span class="ec-product-card__count">(<?php echo $reviewCountDisplay; ?>)</span>
         </p>
-      <?php endif; ?>
+        <p class="ec-product-card__price">$<?php echo $pprice; ?></p>
+      </div>
     </div>
+
+    <button
+      type="button"
+      data-action="add-cart"
+      data-id="<?php echo $pid; ?>"
+      data-name="<?php echo $pname; ?>"
+      data-price="<?php echo $escape((float) ($product['price'] ?? 0)); ?>"
+      data-image="<?php echo $pimage; ?>"
+      class="ec-product-card__quick-add"
+    >
+      ADD TO BAG
+    </button>
   </article>
 </div>
 
-<?php unset($productCardVariant, $cardIndex, $productCardColClass, $productBadge); ?>
+<?php unset($productCardVariant, $cardIndex, $productCardColClass, $productBadge, $suppressProductBadge); ?>

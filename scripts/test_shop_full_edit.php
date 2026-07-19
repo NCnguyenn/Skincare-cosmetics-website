@@ -33,6 +33,8 @@ function mustNotContain(string $content, string $needle, string $label): void {
 $header = file_get_contents($files['header']);
 $card = file_get_contents($files['card']);
 $css = file_get_contents($files['css']);
+$shop = file_get_contents($files['shop']);
+$js = file_get_contents($files['js']);
 
 mustContain($header, 'css/editorial-commerce.css', 'header.php');
 mustContain($header, 'editorial-commerce-page', 'header.php');
@@ -44,4 +46,17 @@ foreach (['.editorial-commerce-page', '.ec-product-card__media', '.ec-product-ca
     mustContain($css, $needle, 'editorial-commerce.css');
 }
 
-echo "PASS editorial commerce shared card contract\n";
+foreach (['ec-shop', 'THE COMPLETE SELECTION', 'ec-shop-toolbar', 'ec-shop-grid', 'brands[]', 'brand-filter', '$selected_brands', 'No products match these filters.'] as $needle) {
+    mustContain($shop, $needle, 'shop.php');
+}
+foreach (['qam-shop-hero', 'qam-shop-chapter', 'groupProductsByChapter', 'shop-all-cover.webp', 'The Full Edit'] as $needle) {
+    mustNotContain($shop, $needle, 'shop.php');
+}
+foreach (['.ec-shop-intro', '.ec-shop-toolbar', '.ec-shop-grid', 'grid-template-columns: repeat(4', 'grid-template-columns: repeat(3', 'grid-template-columns: repeat(2'] as $needle) {
+    mustContain($css, $needle, 'editorial-commerce.css');
+}
+foreach (['openBrandFilterFromHash', "window.location.hash !== '#brand-filter'", 'focusTarget'] as $needle) {
+    mustContain($js, $needle, 'main.js');
+}
+
+echo "PASS editorial commerce Shop All contract\n";

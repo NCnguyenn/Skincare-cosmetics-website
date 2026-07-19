@@ -6,6 +6,7 @@ $files = [
     'header' => $root . '/header.php',
     'card' => $root . '/partials/product-card.php',
     'css' => $root . '/css/editorial-commerce.css',
+    'homeCss' => $root . '/css/home-editorial.css',
     'js' => $root . '/js/main.js',
 ];
 
@@ -33,12 +34,14 @@ function assertNotContains(string $haystack, string $needle, string $message): v
 $header = file_get_contents($files['header']);
 $card = file_get_contents($files['card']);
 $css = file_get_contents($files['css']);
+$homeCss = file_get_contents($files['homeCss']);
 $index = file_get_contents($files['index']);
 $js = file_get_contents($files['js']);
 
 assertContains($header, "in_array(\$current_page, ['index.php', 'shop.php'], true)", 'Header should scope editorial commerce pages.');
 assertContains($header, 'css/editorial-commerce.css', 'Header should load the editorial commerce stylesheet.');
 assertContains($header, 'editorial-commerce-page', 'Header should add the editorial page class.');
+assertContains($header, 'site-header--editorial-home', 'Header should expose the Home editorial variant.');
 assertContains($card, 'ec-product-card', 'Product card should use the shared editorial card root.');
 assertContains($card, "\$product['brand']", 'Product card should read catalog brand data.');
 assertContains($card, 'data-action="add-cart"', 'Product card should retain add-to-cart behavior.');
@@ -50,12 +53,14 @@ foreach (['--ec-paper', '--ec-ink', '--ec-oxblood', '.ec-product-card', '@media 
 
 $homeSections = [
     'class="ec-home-hero"',
-    'class="ec-standard"',
-    'class="ec-new',
-    'class="ec-feature"',
+    'class="ec-home-brand-rail"',
+    'class="ec-home-concern-grid"',
     'class="ec-best',
-    'class="ec-categories',
-    'class="ec-newsletter"',
+    'class="ec-home-cover-story',
+    'class="ec-home-ritual ',
+    'class="ec-home-ritual-guide',
+    'class="ec-home-reviews',
+    'class="ec-home-newsletter',
 ];
 $lastPosition = -1;
 foreach ($homeSections as $marker) {
@@ -67,9 +72,10 @@ foreach ($homeSections as $marker) {
     $lastPosition = $position;
 }
 
-foreach (['Beauty worth knowing.', 'THE LUMENORA SELECTION', 'SHOP THE SELECTION', 'EXPLORE BRANDS', 'AUTHENTIC PRODUCTS', 'New &amp; Noted', 'The Feature', 'Best Sellers', 'Shop by Category'] as $needle) {
+foreach (['SKIN, EDITED WITH LIGHT.', 'SHOP THE EDIT', 'TAKE THE QUIZ', 'DISCOVER THE BRANDS', 'SHOP BY CONCERN', 'BEST SELLERS', 'THE RITUAL EDIT', 'YOUR RITUAL, MADE SIMPLE', 'THE EDIT'] as $needle) {
     assertContains($index, $needle, "Home should include approved content: $needle");
 }
+assertContains($index, 'images/hero_editorial_model.png', 'Home should use the generated editorial hero asset.');
 
 foreach (['qam-folio', 'qam-pull-quote', 'qam-best-conveyor', 'quickViewModal', 'The Quiet Ritual Issue', 'Customer Reviews', 'quiet-cover.webp'] as $needle) {
     assertNotContains($index, $needle, "Home should remove legacy motif: $needle");
@@ -79,8 +85,8 @@ foreach (['initEditorialConveyor();', 'initHomeQuickView();', 'initHomeConveyorT
     assertNotContains($js, $needle, "JavaScript should stop initializing removed Home behavior: $needle");
 }
 
-foreach (['.ec-home-hero', 'grid-template-columns: 41% 59%', '.ec-standard', '.ec-feature', '.ec-category-grid', '.ec-product-grid'] as $needle) {
-    assertContains($css, $needle, "Editorial stylesheet should include Home rule: $needle");
+foreach (['.ec-home-hero', '.ec-home-concern-grid', '.ec-home-cover-story', '.ec-home-ritual', '.ec-home-ritual-guide', '.ec-home-reviews', '.ec-product-grid'] as $needle) {
+    assertContains($homeCss, $needle, "Home editorial stylesheet should include Home rule: $needle");
 }
 
 echo "PASS editorial commerce Home contract\n";

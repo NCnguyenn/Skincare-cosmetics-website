@@ -755,12 +755,18 @@ function initShopFilterDrawer() {
 
     if (!trigger || !drawer || !panel) return;
 
-    function openDrawer() {
+    function openDrawer(focusTarget = null) {
         lastActiveTrigger = document.activeElement;
         drawer.setAttribute('aria-hidden', 'false');
         trigger.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
-        window.requestAnimationFrame(() => closeButton?.focus());
+        window.requestAnimationFrame(() => {
+            if (focusTarget instanceof HTMLElement) {
+                focusTarget.focus();
+            } else {
+                closeButton?.focus();
+            }
+        });
     }
 
     function closeDrawer() {
@@ -787,6 +793,17 @@ function initShopFilterDrawer() {
             closeDrawer();
         });
     });
+
+    function openBrandFilterFromHash() {
+        if (window.location.hash !== '#brand-filter') return;
+        const brandGroup = document.getElementById('brand-filter');
+        if (!(brandGroup instanceof HTMLDetailsElement)) return;
+        brandGroup.open = true;
+        openDrawer(brandGroup.querySelector('summary'));
+    }
+
+    openBrandFilterFromHash();
+    window.addEventListener('hashchange', openBrandFilterFromHash);
 
     document.addEventListener('keydown', (event) => {
         if (drawer.getAttribute('aria-hidden') !== 'false') return;
