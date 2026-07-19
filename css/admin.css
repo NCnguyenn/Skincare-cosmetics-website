@@ -72,6 +72,7 @@
 .admin-health-meter span { display: block; height: 100%; background: var(--lumenora-oxblood); }
 .admin-page-intro--compact { align-items: center; }
 .admin-page-intro--compact .admin-display-title { font-size: clamp(2rem, 3.3vw, 3rem); }
+.admin-intro-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
 .admin-filter-bar { display: grid; grid-template-columns: minmax(220px, 1fr) repeat(2, minmax(150px, .35fr)) auto; align-items: end; gap: .8rem; margin-bottom: 1rem; padding: 1rem; background: var(--lumenora-cream); border: 1px solid var(--lumenora-rule); }
 .admin-filter-bar label, .admin-form-grid label, .admin-upload-form label { display: grid; gap: .45rem; color: var(--lumenora-muted); font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .admin-filter-bar input, .admin-filter-bar select, .admin-form-grid input, .admin-form-grid select, .admin-form-grid textarea, .admin-upload-form input { min-height: 42px; width: 100%; padding: .65rem .75rem; border: 1px solid var(--lumenora-rule); border-radius: 0; background: #fff; color: var(--lumenora-ink); font: 500 .75rem/1.4 "Manrope", Arial, sans-serif; text-transform: none; }
@@ -182,6 +183,7 @@
   .admin-topbar__actions { gap: .6rem; }
   .admin-main { padding: 1.25rem 1rem 2.5rem; }
   .admin-page-intro { align-items: flex-start; flex-direction: column; gap: 1.25rem; margin-bottom: 1.75rem; }
+  .admin-intro-actions { justify-content: flex-start; }
   .admin-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-panel-grid { grid-template-columns: 1fr; }
   .admin-filter-bar, .admin-editor-grid, .admin-form-grid, .admin-form-grid--copy, .admin-upload-form, .admin-split-grid, .admin-order-detail-grid { grid-template-columns: 1fr; }

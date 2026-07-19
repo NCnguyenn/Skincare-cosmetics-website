@@ -81,3 +81,31 @@ Admin work may begin if it preserves these rules:
 2. Admin changes product, promotion, shipping, inventory, or tax records through canonical database fields consumed by the existing services.
 3. Admin never introduces a second pricing or order-calculation implementation.
 4. All verification gates in this report remain green after each Admin increment.
+
+## Admin release gate — 2026-07-19
+
+The Admin workspace is implemented with one `admin` role and the existing `login.php` entry point. Active Admin users route to `admin/index.php`; Customer accounts cannot enter Admin routes or APIs. The visual system intentionally reuses the User identity: Cormorant Garamond and Manrope, paper/cream surfaces, charcoal navigation, oxblood actions, editorial rules, and responsive spacing.
+
+Implemented modules and data contracts:
+
+- Dashboard metrics and recent-order visibility.
+- Products, real-media upload, stock movements, activation/deactivation, and Brands/Categories/Product Types CRUD. Products become User-visible only after a valid primary image exists.
+- Orders with immutable item/address/financial snapshots, guarded status transitions, status history, and audit rows.
+- Customers with profile/address/order summaries, credential-safe payloads, and soft status changes.
+- Blog/editorial posts, related products, validated links, contact-message status, and newsletter status.
+- Shipping methods and promotions with money/date/range validation, usage/reference visibility, soft activation, and canonical quote compatibility.
+
+Admin verification evidence:
+
+| Gate | Result |
+|---|---:|
+| PHP syntax lint | Passed for all project PHP files |
+| PHP tests | Passed (User + Admin contracts) |
+| Checkout quote/cart quote regression | Passed |
+| User JS contracts | Passed |
+| User Puppeteer smoke | Passed at desktop 1440×1000 and mobile 390×844 |
+| Admin Puppeteer smoke | Passed: auth, module navigation, responsive Sidebar, product/media journey, User visibility, order/customer actions, settings/content, CSRF and API boundaries |
+| Active products without primary-image rows | 0 |
+| Admin broken images, local runtime errors, placeholder links, horizontal overflow | 0 |
+
+The Admin browser harness creates a uniquely scoped temporary fixture, exercises the journeys above, verifies User rendering of an activated product, and removes the fixture (including generated media and audit rows) on exit. Run it with `node scripts/check_admin_ui.js`; set `UI_BASE_URL`, `CHROME_PATH`, and `PHP_PATH` when local paths differ.

@@ -1,5 +1,7 @@
 # Lumenora Admin Implementation Plan
 
+> Implementation status (2026-07-19): completed inline. All ten tasks were implemented with red/green contract tests, per-task commits, User regression checks, and the final Admin browser release gate. This file remains the architectural checklist and handoff reference.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Xây dựng khu vực Admin đơn giản, server-rendered, đầy đủ nghiệp vụ cho dự án Lumenora; Admin đăng nhập qua `login.php`, được chuyển tới `/admin/`, và mọi dữ liệu Admin tạo/sửa/xóa đều an toàn với User storefront.

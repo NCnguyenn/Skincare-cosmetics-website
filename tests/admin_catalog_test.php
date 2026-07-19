@@ -106,6 +106,17 @@ try {
     adminCatalogAssert(($list['ok'] ?? false) === true, 'Product list query must succeed.');
     adminCatalogAssert(in_array($input['legacy_id'], array_column($list['items'], 'legacy_id'), true), 'Product list must find the created product.');
 
+    $allProducts = adminListProducts($db, [], 1, 100);
+    foreach ($allProducts['items'] as $listedProduct) {
+        adminCatalogAssert(
+            $listedProduct['image_path'] === null || adminCatalogImagePath($listedProduct['image_path']) !== null,
+            'Admin product list must not expose a broken local image path.'
+        );
+        if ($listedProduct['has_primary_image']) {
+            adminCatalogAssert(adminProductHasValidPrimaryImage($db, (int) $listedProduct['id']), 'Primary-media badge must reflect a real file.');
+        }
+    }
+
     $deactivated = adminSetProductStatus($db, $input['legacy_id'], 'inactive', $actorId);
     adminCatalogAssert(($deactivated['ok'] ?? false) === true, 'Referenced products must be soft-deactivated rather than hard deleted.');
     $status = $db->prepare('SELECT status FROM products WHERE id = ?');

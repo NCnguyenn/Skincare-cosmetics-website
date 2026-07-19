@@ -18,6 +18,7 @@ $sidebar = $root . '/admin/partials/sidebar.php';
 $topbar = $root . '/admin/partials/topbar.php';
 $css = $root . '/css/admin.css';
 $dashboard = $root . '/admin/index.php';
+$footer = $root . '/admin/_footer.php';
 
 adminLayoutContains($layout, 'requireAdminUser');
 adminLayoutContains($layout, 'admin-shell');
@@ -30,6 +31,8 @@ adminLayoutContains($sidebar, "'href' => 'content.php'");
 adminLayoutContains($sidebar, "'href' => 'settings.php'");
 adminLayoutContains($topbar, 'csrfToken');
 adminLayoutContains($topbar, 'adminBreadcrumbs');
+adminLayoutContains($sidebar, 'id="admin-sidebar"');
+adminLayoutContains($footer, 'querySelectorAll');
 adminLayoutContains($dashboard, "__DIR__ . '/_layout.php'");
 adminLayoutContains($css, '--lumenora-paper');
 adminLayoutContains($css, '--lumenora-ink');

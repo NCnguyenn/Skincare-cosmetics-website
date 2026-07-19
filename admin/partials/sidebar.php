@@ -10,7 +10,7 @@ $adminNav = [
 ];
 $adminCurrentPath = basename((string) ($_SERVER['PHP_SELF'] ?? 'index.php'));
 ?>
-<aside class="admin-sidebar" data-admin-sidebar aria-label="Admin navigation">
+<aside id="admin-sidebar" class="admin-sidebar" data-admin-sidebar aria-label="Admin navigation">
   <div class="admin-sidebar__head">
     <a href="index.php" class="admin-brand" aria-label="Lumenora Admin dashboard">
       <span class="admin-brand__wordmark">Lumenora</span>

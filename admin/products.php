@@ -22,7 +22,7 @@ require __DIR__ . '/_layout.php';
 ?>
 <section class="admin-page-intro admin-page-intro--compact">
   <div><p class="admin-kicker">Catalogue desk</p><h2 class="admin-display-title">Products</h2><p class="admin-muted-copy">Manage canonical product data, stock and User visibility.</p></div>
-  <a class="admin-button admin-button--primary" href="product-edit.php"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add product</a>
+  <div class="admin-intro-actions"><a class="admin-button admin-button--secondary" href="brands.php">Brands</a><a class="admin-button admin-button--secondary" href="categories.php">Categories</a><a class="admin-button admin-button--secondary" href="types.php">Types</a><a class="admin-button admin-button--primary" href="product-edit.php"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add product</a></div>
 </section>
 <form method="get" class="admin-filter-bar" role="search">
   <label><span>Search</span><input type="search" name="search" value="<?php echo $adminEscape($filters['search']); ?>" placeholder="Name, SKU or legacy ID"></label>

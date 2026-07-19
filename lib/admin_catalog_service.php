@@ -63,7 +63,8 @@ function adminListProducts(PDO $db, array $filters, int $page = 1, int $perPage 
                 b.name AS brand_name, pc.name AS category_name, pt.name AS type_name,
                 (SELECT pi.image_path FROM product_images pi WHERE pi.product_id = p.id
                  ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS image_path,
-                EXISTS(SELECT 1 FROM product_images pi2 WHERE pi2.product_id = p.id AND pi2.is_primary = 1) AS has_primary_image
+                (SELECT pi2.image_path FROM product_images pi2 WHERE pi2.product_id = p.id AND pi2.is_primary = 1
+                 ORDER BY pi2.sort_order ASC, pi2.id ASC LIMIT 1) AS primary_image_path
          FROM products p
          JOIN brands b ON b.id = p.brand_id
          JOIN product_categories pc ON pc.id = p.category_id
@@ -79,24 +80,28 @@ function adminListProducts(PDO $db, array $filters, int $page = 1, int $perPage 
     $statement->bindValue($position, $offset, PDO::PARAM_INT);
     $statement->execute();
 
-    $items = array_map(static fn (array $row): array => [
-        'id' => (int) $row['id'],
-        'sku' => (string) $row['sku'],
-        'legacy_id' => (string) $row['legacy_id'],
-        'slug' => (string) $row['slug'],
-        'name' => (string) $row['name'],
-        'price' => (string) $row['price'],
-        'stock_quantity' => (int) $row['stock_quantity'],
-        'status' => (string) $row['status'],
-        'is_best_seller' => (int) $row['is_best_seller'] === 1,
-        'is_new_arrival' => (int) $row['is_new_arrival'] === 1,
-        'brand_name' => (string) $row['brand_name'],
-        'category_name' => (string) $row['category_name'],
-        'type_name' => (string) $row['type_name'],
-        'image_path' => $row['image_path'] === null ? null : (string) $row['image_path'],
-        'has_primary_image' => (int) $row['has_primary_image'] === 1,
-        'updated_at' => (string) $row['updated_at'],
-    ], $statement->fetchAll());
+    $items = array_map(static function (array $row): array {
+        $imagePath = $row['image_path'] === null ? null : (string) $row['image_path'];
+        $primaryPath = $row['primary_image_path'] === null ? null : (string) $row['primary_image_path'];
+        return [
+            'id' => (int) $row['id'],
+            'sku' => (string) $row['sku'],
+            'legacy_id' => (string) $row['legacy_id'],
+            'slug' => (string) $row['slug'],
+            'name' => (string) $row['name'],
+            'price' => (string) $row['price'],
+            'stock_quantity' => (int) $row['stock_quantity'],
+            'status' => (string) $row['status'],
+            'is_best_seller' => (int) $row['is_best_seller'] === 1,
+            'is_new_arrival' => (int) $row['is_new_arrival'] === 1,
+            'brand_name' => (string) $row['brand_name'],
+            'category_name' => (string) $row['category_name'],
+            'type_name' => (string) $row['type_name'],
+            'image_path' => $imagePath !== null && adminCatalogImagePath($imagePath) !== null ? $imagePath : null,
+            'has_primary_image' => $primaryPath !== null && adminCatalogImagePath($primaryPath) !== null,
+            'updated_at' => (string) $row['updated_at'],
+        ];
+    }, $statement->fetchAll());
 
     return ['ok' => true, 'items' => $items, 'pagination' => [
         'page' => $page,
