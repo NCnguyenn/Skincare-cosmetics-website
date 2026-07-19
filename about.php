@@ -28,13 +28,13 @@ require __DIR__ . '/partials/breadcrumb.php';
       <h1 class="font-serif text-charcoal mb-4 fs-1" style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700;">Crafted for Radiance</h1>
       <div class="bg-secondary-custom mx-auto mt-2 mb-4" style="height: 2px; width: 60px;"></div>
       <p class="text-charcoal-70 mx-auto" style="font-size: 15px; max-width: 600px; line-height: 1.8;">
-        GlowCare was born out of a desire for simplicity, purity, and mindful indulgence. We bridge dermatological precision with botanical elements to support your skin's natural longevity.
+        Lumenora was born out of a desire for simplicity, purity, and mindful indulgence. We bridge dermatological precision with botanical elements to support your skin's natural longevity.
       </p>
     </div>
   </section>
 
   <!-- Philosophy & Values Grid -->
-  <section class="py-5 border-top border-bottom border-charcoal-10">
+  <section id="standards" class="py-5 border-top border-bottom border-charcoal-10">
     <div class="container-xxl px-4 py-3">
       <div class="text-center mb-5">
         <span class="text-uppercase text-xxs tracking-widest text-secondary-custom fw-bold d-block mb-2" style="letter-spacing: 0.2em !important;">How We Formulate</span>
@@ -85,7 +85,7 @@ require __DIR__ . '/partials/breadcrumb.php';
   </section>
 
   <!-- Editorial Brand Story -->
-  <section class="py-5 bg-white">
+  <section id="partners" class="py-5 bg-white">
     <div class="container-xxl px-4 py-4">
       <div class="row g-5 align-items-center">
         <!-- Left Column: Story Text -->
@@ -94,7 +94,7 @@ require __DIR__ . '/partials/breadcrumb.php';
             <span class="text-uppercase text-xs tracking-widest text-primary-custom fw-bold mb-3 d-block" style="letter-spacing: 0.15em !important;">Slow Skincare Movement</span>
             <h2 class="font-serif text-charcoal mb-4 fs-1" style="line-height: 1.25;">Crafted for rituals, not routines.</h2>
             <p class="text-charcoal-70 mb-4" style="font-size: 14px; line-height: 1.8;">
-              Modern life demands constant speed, but beautiful skin thrives on patient care. At GlowCare, we advocate for the <em>Slow Skincare Movement</em>—the art of building a targeted, mindful daily ritual that delivers lasting skin longevity.
+              Modern life demands constant speed, but beautiful skin thrives on patient care. At Lumenora, we advocate for the <em>Slow Skincare Movement</em>—the art of building a targeted, mindful daily ritual that delivers lasting skin longevity.
             </p>
             <p class="text-charcoal-70 mb-4" style="font-size: 14px; line-height: 1.8;">
               Founded in 2021 by dermatologists and organic chemists, we embarked on a mission to simplify skincare. Rather than chasing fleeting trends, we develop stable, high-potency formulations that target the root causes of inflammation and dryness.
@@ -160,7 +160,7 @@ require __DIR__ . '/partials/breadcrumb.php';
         <div class="col-12 col-md-6 h-auto position-relative" style="min-height: 300px;">
           <img 
             src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6ece?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
-            alt="GlowCare skincare formulation model" 
+            alt="Lumenora skincare formulation model"
             class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
           />
         </div>
