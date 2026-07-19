@@ -39,6 +39,7 @@
 
 **Interfaces:**
 - `authenticateUser(PDO $db, string $email, string $password): ?array` trả thêm `role` nhưng giữ nguyên các field User hiện tại.
+- `adminFindActiveUser(PDO $db, int $userId): ?array` là core prepared lookup dùng chung cho HTML/API guard.
 - `requireAdminUser(PDO $db): array` trả user active có `id`, `email`, `full_name`, `role`; unauthorized HTML requests redirect `login.php`.
 - `requireAdminApiUser(PDO $db): array` dùng cùng core lookup nhưng trả JSON `401/403` thay vì redirect để API client không nhận HTML.
 - `isAdminUser(PDO $db, int $userId): bool` trả true duy nhất khi user active và role đúng `admin`.
@@ -97,12 +98,7 @@ CREATE TABLE IF NOT EXISTS admin_audit_logs (
 function requireAdminUser(PDO $db): array {
     $userId = currentUserId();
     if ($userId === null) redirectTo('../login.php');
-    $statement = $db->prepare(
-        "SELECT id, email, full_name, role FROM users
-         WHERE id = ? AND status = 'active' LIMIT 1"
-    );
-    $statement->execute([$userId]);
-    $user = $statement->fetch();
+    $user = adminFindActiveUser($db, $userId);
     if (!$user || $user['role'] !== 'admin') redirectTo('../login.php');
     return $user;
 }

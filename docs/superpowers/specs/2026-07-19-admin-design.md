@@ -142,7 +142,7 @@ No migration changes existing customer roles, order snapshots, or product legacy
 
 ### Admin auth service
 
-`lib/admin_auth.php` owns `requireAdminUser()`, `requireAdminApiUser()`, `adminJsonError()`, and a small `isAdminUser()` helper. It must not contain CRUD logic.
+`lib/admin_auth.php` owns `adminFindActiveUser()`, `requireAdminUser()`, `requireAdminApiUser()`, `adminJsonError()`, and a small `isAdminUser()` helper. It must not contain CRUD logic.
 
 ### Admin services
 
