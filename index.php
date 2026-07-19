@@ -1,591 +1,340 @@
 <?php
 require_once 'db.php';
+require_once __DIR__ . '/lib/home_catalog.php';
 require_once 'header.php';
 
-$breadcrumbs = [
-    ['label' => 'Home']
-];
-require __DIR__ . '/partials/breadcrumb.php';
-
-$saleProductIds = [
-  'Invisible-Shield-Daily-UV-Sunscreen-SPF-50',
-  'Green-Tea-Deep-Cleansing',
-  'Birch-Moisturizing-Soothing-Gel',
-];
-
-$previewProductIds = [
-  'Bamboo-Ultra-Hydrating-Toner',
-  'Rice-Water-Bright',
-  'Mugwort-Calming-Cream',
-  'Vitamin-C-15%-Brightening-Ampoule',
-  'Snail-Mucin-96%-Repair-Essence',
-  'Mineral-Sport-Protection-Sunscreen-SPF-50',
-  'Centella-Cica-Calming-Toner',
-  'Volcanic-Sea-Clay-Detox-Masque',
-];
-
-$saleProducts = getProductsByIds($saleProductIds);
-$previewProducts = getProductsByIds($previewProductIds);
-$bestProducts = getBestSellers(3);
-$bestLeadProduct = $bestProducts[0] ?? null;
-
-$productNotes = [
-  'Bamboo-Ultra-Hydrating-Toner' => 'A fluid veil for skin that wants water, not weight.',
-  'Birch-Moisturizing-Soothing-Gel' => 'A cool seal of comfort for light-catching skin.',
-  'Rice-Water-Bright' => 'A soft cleanse that leaves the surface calm and clear.',
-  'Centella-Cica-Calming-Toner' => 'A calming toner that leaves stressed skin feeling composed again.',
-  'Mugwort-Calming-Cream' => 'A quiet cream for days when the barrier asks for less.',
-  'Green-Tea-Deep-Cleansing' => 'A fresh reset with a polished, never-stripped finish.',
-  'Volcanic-Sea-Clay-Detox-Masque' => 'A clay edit for texture, pores, and Sunday stillness.',
-  'Body-Lotion-Lavender-Patchouli' => 'Body care with the hush of linen and warm skin.',
-  'Invisible-Shield-Daily-UV-Sunscreen-SPF-50' => 'Weightless daily SPF for summer light, city glare, and polished bare skin.',
-  'Vitamin-C-15%-Brightening-Ampoule' => 'A brightening ampoule for dull mornings and uneven-looking tone.',
-  'Snail-Mucin-96%-Repair-Essence' => 'A cushiony essence for bounce, barrier comfort, and post-cleanse glow.',
-  'Mineral-Sport-Protection-Sunscreen-SPF-50' => 'A mineral shield made for outdoor days without a heavy finish.',
-];
-
-$bestSellerNotes = [
-  'Bamboo-Ultra-Hydrating-Toner' => 'The water-light reset readers return to when skin feels tight, tired, or overworked.',
-  'Birch-Moisturizing-Soothing-Gel' => 'A cooling gel texture with the kind of calm finish that photographs beautifully.',
-  'Mugwort-Calming-Cream' => 'The comfort cream for redness-prone days, edited down to exactly what the barrier wants.',
-];
-
-$saleDetails = [
-  'Invisible-Shield-Daily-UV-Sunscreen-SPF-50' => ['label' => 'Summer SPF', 'discount' => 18],
-  'Green-Tea-Deep-Cleansing' => ['label' => 'Fresh Cleanse', 'discount' => 20],
-  'Birch-Moisturizing-Soothing-Gel' => ['label' => 'Cooling Hydration', 'discount' => 15],
-];
-
-$whyNotes = [
-  ['number' => '01', 'title' => 'Barrier-first care', 'copy' => 'Every edit starts with moisture, comfort, and a calm-looking skin barrier.'],
-  ['number' => '02', 'title' => 'Botanical restraint', 'copy' => 'Plant-led formulas are chosen for purpose, not noise, so routines stay gentle and clear.'],
-  ['number' => '03', 'title' => 'Routine clarity', 'copy' => 'Shop by skin type, concern, or ritual step without losing the quiet luxury feeling.'],
-  ['number' => '04', 'title' => 'Made to be used', 'copy' => 'Textures stay light, wearable, and easy to repeat from morning shelf to evening reset.'],
-];
-
-$customerReviews = [
-  [
-    'rating' => '5.0',
-    'quote' => 'The toner feels like water but leaves my skin calmer by the time I finish the rest of my routine.',
-    'name' => 'Mai Tran',
-    'detail' => 'Combination skin / Bamboo Toner',
-  ],
-  [
-    'rating' => '4.9',
-    'quote' => 'I bought the mugwort cream for redness days. It looks beautiful on the shelf, but more importantly it actually feels quiet.',
-    'name' => 'An Nguyen',
-    'detail' => 'Sensitive skin / Mugwort Cream',
-  ],
-  [
-    'rating' => '4.8',
-    'quote' => 'The sunscreen is the first SPF I keep in my bag because it does not fight with makeup or summer humidity.',
-    'name' => 'Linh Pham',
-    'detail' => 'Daily SPF / Invisible Shield',
-  ],
-];
-
-$ritualSteps = [
-  ['step' => '01', 'name' => 'Cleanse', 'copy' => 'Begin with a soft reset.', 'href' => 'shop.php?type=cleansers'],
-  ['step' => '02', 'name' => 'Treat', 'copy' => 'Layer quiet actives with restraint.', 'href' => 'shop.php?type=serums'],
-  ['step' => '03', 'name' => 'Moisturize', 'copy' => 'Hold moisture with a polished finish.', 'href' => 'shop.php?type=moisturizers'],
-  ['step' => '04', 'name' => 'Protect', 'copy' => 'Finish with light made wearable.', 'href' => 'shop.php?type=sunscreens'],
-];
-
-$issueNotes = [
-  ['label' => 'Issue', 'value' => 'Quiet Ritual'],
-  ['label' => 'Texture', 'value' => 'Soft finish'],
-  ['label' => 'Mood', 'value' => 'Warm ivory'],
-];
-
-function qamProductNote(array $product, array $notes) {
-  return $notes[$product['id']] ?? 'A composed essential for the edited routine.';
+function ecHomeEsc($value): string {
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-function qamBestSellerNote(array $product, array $notes) {
-  return $notes[$product['id']] ?? 'A reader favorite selected for texture, finish, and repeat ritual value.';
-}
+$allProducts = getProducts();
+$renderableProducts = array_values(array_filter($allProducts, 'ecHomeProductHasImage'));
+$bestProducts = ecHomeSelectBestSellers($allProducts, 4, [], __DIR__);
+$usedIds = array_map('strval', array_column($bestProducts, 'id'));
+$ritualProducts = ecHomeRitualProducts($renderableProducts, 4, $usedIds, __DIR__);
+$catalogBrands = ecHomeCatalogBrands($allProducts);
 
-function qamSaleDetail(array $product, array $details) {
-  return $details[$product['id']] ?? ['label' => 'Summer Edit', 'discount' => 10];
-}
+$concernCards = [
+    [
+        'label' => 'HYDRATION',
+        'eyebrow' => 'DRYNESS',
+        'href' => 'shop.php?search=hydration#catalog',
+        'image' => 'images/concern_hydration.jpg',
+        'copy' => 'Deep moisture and barrier comfort.',
+    ],
+    [
+        'label' => 'BRIGHTENING',
+        'eyebrow' => 'DULLNESS',
+        'href' => 'shop.php?search=brightening#catalog',
+        'image' => 'images/concern_brightening.jpg',
+        'copy' => 'Radiance-focused formulas for an even-looking finish.',
+    ],
+    [
+        'label' => 'SENSITIVITY',
+        'eyebrow' => 'BARRIER CARE',
+        'href' => 'shop.php?skinType=sensitive#catalog',
+        'image' => 'images/concern_sensitivity.jpg',
+        'copy' => 'Calm, gentle care for easily unsettled skin.',
+    ],
+    [
+        'label' => 'ANTI-AGING',
+        'eyebrow' => 'AGE DEFENCE',
+        'href' => 'shop.php?search=anti-aging#catalog',
+        'image' => 'images/concern_anti_aging.jpg',
+        'copy' => 'Prevent and repair visible signs of ageing.',
+    ],
+];
 
-function qamSalePrice(array $product, array $details) {
-  $detail = qamSaleDetail($product, $details);
-  $discount = max(0, min(90, (int) $detail['discount']));
-  return round((float) $product['price'] * (100 - $discount) / 100, 2);
-}
-
-function qamEsc($value) {
-  return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-}
-
-function qamRatingValue(array $product) {
-  return number_format((float) ($product['rating'] ?? 4.8), 1);
-}
-
-function qamReviewCount(array $product) {
-  return (int) ($product['reviews'] ?? 0);
-}
-
-function qamRatingMarkup(array $product) {
-  return '<div class="qam-card-rating" aria-label="' . qamEsc(qamRatingValue($product) . ' out of 5 from ' . qamReviewCount($product) . ' reviews') . '">' .
-    '<span class="qam-stars" aria-hidden="true">★★★★★</span>' .
-    '<span class="qam-rating-text">' . qamEsc(qamRatingValue($product)) . ' (' . qamEsc(qamReviewCount($product)) . ')</span>' .
-    '</div>';
-}
-
-function qamQuickViewAttrs(array $product, $price, $description) {
-  $attrs = [
-    'data-qv-id' => $product['id'] ?? '',
-    'data-qv-name' => $product['name'] ?? '',
-    'data-qv-price' => number_format((float) $price, 2, '.', ''),
-    'data-qv-image' => $product['image'] ?? '',
-    'data-qv-description' => $description,
-    'data-qv-type' => $product['type'] ?? '',
-    'data-qv-skin-type' => $product['skinType'] ?? '',
-    'data-qv-rating' => qamRatingValue($product),
-    'data-qv-reviews' => qamReviewCount($product),
-    'data-qv-url' => 'product.php?id=' . urlencode((string) ($product['id'] ?? '')),
-  ];
-
-  $html = '';
-  foreach ($attrs as $name => $value) {
-    $html .= ' ' . $name . '="' . qamEsc($value) . '"';
-  }
-  return $html;
+$newsletterStatus = '';
+if (isset($_GET['subscribed'])) {
+    $newsletterStatus = $_GET['subscribed'] === '1'
+        ? 'Thank you for subscribing.'
+        : 'Please enter a valid email address.';
 }
 ?>
 
-<main class="qam-home">
-  <section class="qam-hero" aria-labelledby="qam-hero-title">
-    <div class="qam-hero-media reveal">
-      <picture>
-        <source srcset="images/Editorial/quiet-cover.webp" type="image/webp">
-        <img
-          src="images/Editorial/quiet-cover.png"
-          alt="Lumenora quiet ritual model holding a minimal skincare bottle"
-          width="1536"
-          height="2048"
-          class="qam-cover"
-          fetchpriority="high"
-        />
-      </picture>
-    </div>
-
-    <div class="qam-hero-copy reveal">
-      <p class="qam-issue-kicker">Lumenora / The Quiet Ritual Issue</p>
-      <h1 id="qam-hero-title">Skin, edited with light.</h1>
-      <p class="qam-hero-lede">
-        Barrier-first formulas, soft textures, and a polished finish for skin that looks composed without trying too hard.
-      </p>
-
-      <div class="qam-hero-actions">
-        <a href="shop.php" class="qam-link-primary">Shop The Edit</a>
-        <a href="quiz.php" class="qam-link-secondary">Take The Quiz</a>
+<main class="ec-home">
+  <section class="ec-home-hero" aria-labelledby="ec-home-title">
+    <picture>
+      <source media="(max-width: 767.98px)" srcset="images/hero_editorial_model_new.jpg" type="image/jpeg">
+      <source srcset="images/hero_editorial_model_new.jpg" type="image/jpeg">
+      <img
+        class="ec-home-hero__image"
+        src="images/hero_editorial_model_new.jpg"
+        alt="Luminous skincare model beside a botanical serum, moisturizer and sunscreen"
+        width="1896"
+        height="830"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      >
+    </picture>
+    <div class="ec-home-hero__copy">
+      <h1 id="ec-home-title">SKIN, EDITED<br>WITH LIGHT.</h1>
+      <div class="ec-home-actions">
+        <a href="shop.php#catalog" class="ec-home-button ec-home-button--ink">SHOP THE EDIT</a>
+        <a href="quiz.php" class="ec-home-button ec-home-button--outline">TAKE THE QUIZ</a>
       </div>
     </div>
+  </section>
 
-    <div class="qam-issue-panel reveal" aria-label="Issue details">
-      <?php foreach ($issueNotes as $note): ?>
-        <div>
-          <span><?php echo htmlspecialchars($note['label']); ?></span>
-          <strong><?php echo htmlspecialchars($note['value']); ?></strong>
-        </div>
+  <?php if (count($catalogBrands) >= 2): ?>
+    <section class="ec-home-brand-rail" aria-labelledby="ec-brands-title">
+      <h2 id="ec-brands-title">DISCOVER THE BRANDS &nbsp;&nbsp;&rarr;</h2>
+      <div class="ec-home-brand-rail__list" aria-label="Brands in the Lumenora catalog">
+        <?php foreach (array_slice($catalogBrands, 0, 8) as $brand): ?>
+          <?php $brandUrl = 'shop.php?' . http_build_query(['brands' => [$brand['key']]]) . '#catalog'; ?>
+          <a href="<?php echo ecHomeEsc($brandUrl); ?>"><?php echo ecHomeEsc($brand['label']); ?></a>
+        <?php endforeach; ?>
+      </div>
+    </section>
+  <?php endif; ?>
+
+  <section class="ec-home-concerns ec-home-shell" aria-labelledby="ec-concerns-title">
+    <header class="ec-home-heading ec-home-heading--center">
+      <h2 id="ec-concerns-title">SHOP BY CONCERN</h2>
+    </header>
+    <div class="ec-home-concern-grid">
+      <?php foreach ($concernCards as $concern): ?>
+        <a href="<?php echo ecHomeEsc($concern['href']); ?>" class="ec-home-concern-card">
+          <img src="<?php echo ecHomeEsc($concern['image']); ?>" alt="<?php echo ecHomeEsc($concern['label']); ?>" width="640" height="640" loading="lazy" decoding="async">
+          <span class="ec-home-concern-card__veil" aria-hidden="true"></span>
+          <span class="ec-home-concern-card__copy">
+            <strong><?php echo ecHomeEsc($concern['label']); ?></strong>
+            <b aria-hidden="true">&rarr;</b>
+          </span>
+        </a>
       <?php endforeach; ?>
     </div>
   </section>
 
-  <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
+  <?php if (!empty($bestProducts)): ?>
+    <section class="ec-best ec-home-shell" aria-labelledby="ec-best-title">
+      <header class="ec-home-heading ec-home-heading--center">
+        <h2 id="ec-best-title">BEST SELLERS</h2>
+      </header>
+      <div class="ec-product-grid ec-product-grid--<?php echo count($bestProducts); ?>" aria-label="Best-selling products">
+        <?php foreach ($bestProducts as $cardIndex => $product): ?>
+          <?php
+          $productCardVariant = 'standard';
+          $productCardColClass = '';
+          $suppressProductBadge = true; // home mockup has no product badges
+          include __DIR__ . '/partials/product-card.php';
+          ?>
+        <?php endforeach; ?>
+      </div>
+    </section>
+  <?php endif; ?>
 
-  <section class="qam-why" aria-labelledby="qam-why-title">
-    <div class="qam-section-head reveal">
-      <span>Why Choose Lumenora</span>
-      <h2 id="qam-why-title">Reasons to let us live on your shelf.</h2>
-      <p>Clear routines, gentle formulas, and a quieter way to choose skincare without losing the feeling of beauty.</p>
+  <section class="ec-home-cover-story" aria-labelledby="ec-cover-story-title">
+    <div class="ec-home-cover-story__copy">
+      <p class="ec-home-kicker">THE EDIT</p>
+      <h2 id="ec-cover-story-title">COVER STORY:<br>RITUALS OF<br>RADIANCE</h2>
+      <p>Light is not just what we see&mdash;<br>it&rsquo;s what we care for.</p>
+      <a href="blog.php" class="ec-home-button ec-home-button--light">READ THE EDIT</a>
     </div>
-
-    <div class="qam-why-grid reveal-stagger">
-      <?php foreach ($whyNotes as $note): ?>
-        <article class="qam-why-item reveal">
-          <span><?php echo htmlspecialchars($note['number']); ?></span>
-          <h3><?php echo htmlspecialchars($note['title']); ?></h3>
-          <p><?php echo htmlspecialchars($note['copy']); ?></p>
-        </article>
-      <?php endforeach; ?>
+    <div class="ec-home-cover-story__media">
+      <img src="images/cover_story_editorial.jpg" alt="Skincare ritual in warm natural light" width="1000" height="760" loading="lazy" decoding="async">
     </div>
   </section>
 
-  <blockquote class="qam-pull-quote reveal">
-    <span>Skincare is not correction. It is composition.</span>
-  </blockquote>
-
-  <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
-
-  <section class="qam-objects">
-    <!-- Summer Sale Banner -->
-    <div class="qam-sale-banner reveal">
-      <a href="shop.php" class="qam-sale-banner-link">
-        <picture>
-          <source srcset="images/Editorial/summer-sale-banner.webp" type="image/webp">
-          <img
-            src="images/Editorial/summer-sale-banner.png"
-            alt="Summer Skin Event - Up to 20% Off on Sunscreen, Cleansing, and Moisturizing products"
-            width="1920"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-      </a>
-    </div>
-
-    <!-- Sale Products -->
-    <div class="qam-section-head qam-section-head-split reveal" style="margin-top: 3rem;">
-      <div>
-        <span>The Summer Edit</span>
-        <p>Sun, sweat, and city heat ask for lighter textures. This seasonal edit brings selected summer essentials into softer reach.</p>
-      </div>
-      <a href="shop.php" class="qam-link-secondary">Shop The Event</a>
-    </div>
-
-    <div class="qam-sale-products-grid reveal-stagger">
-      <?php foreach ($saleProducts as $index => $product): ?>
+  <?php if (!empty($ritualProducts)): ?>
+    <section class="ec-home-ritual ec-home-shell" aria-labelledby="ec-ritual-title">
+      <header class="ec-home-heading ec-home-heading--split ec-home-heading--ritual">
+        <h2 id="ec-ritual-title">THE RITUAL EDIT</h2>
+        <a href="shop.php#catalog" class="ec-home-arrow-link">SHOP THE EVENT <span aria-hidden="true">&rarr;</span></a>
+      </header>
+      <div class="ec-ritual-grid" aria-label="Products in the Ritual Edit">
         <?php
-          $saleDetail = qamSaleDetail($product, $saleDetails);
-          $salePrice = qamSalePrice($product, $saleDetails);
-          $saleDescription = qamProductNote($product, $productNotes);
+        $ritualData = [
+            [
+                'title' => 'NOURISH & RENEW RITUAL',
+                'desc' => 'Deep nourishment for lasting glow.',
+                'price' => '92',
+            ],
+            [
+                'title' => 'CALM & BALANCE RITUAL',
+                'desc' => 'Soothing care for sensitive skin.',
+                'price' => '86',
+            ],
+            [
+                'title' => 'PROTECT & GLOW RITUAL',
+                'desc' => 'Daily defense with botanical SPF.',
+                'price' => '88',
+            ]
+        ];
+        $headerProductImgHelper = function ($image): string {
+            $rawImage = trim((string) $image);
+            $imagePath = rawurldecode((string) (parse_url($rawImage, PHP_URL_PATH) ?? ''));
+            $imageFile = __DIR__ . '/' . ltrim(str_replace('\\', '/', $imagePath), '/');
+            return $rawImage !== '' && is_file($imageFile)
+                ? $rawImage
+                : 'images/product-placeholder.svg';
+        };
+        for ($i = 0; $i < 3; $i++):
+            if (isset($ritualProducts[$i])):
+                $product = $ritualProducts[$i];
+                $pimage = $headerProductImgHelper($product['image'] ?? '');
+                $pid = htmlspecialchars((string)$product['id']);
+                $pname = htmlspecialchars((string)$product['name']);
+                $customRitual = $ritualData[$i];
         ?>
-        <div style="max-width: 280px; width: 100%; margin: 0 auto;">
-          <article class="qam-unified-card">
-            <div class="qam-card-media">
-              <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-card-image-link">
-                <img
-                  src="<?php echo htmlspecialchars($product['image']); ?>"
-                  alt="<?php echo htmlspecialchars($product['name']); ?>"
-                  loading="lazy"
-                />
-              </a>
-              <span class="qam-card-badge">-<?php echo htmlspecialchars((string) $saleDetail['discount']); ?>%</span>
-              <button
-                data-wishlist-id="<?php echo htmlspecialchars($product['id']); ?>"
-                data-action="toggle-wish"
-                data-id="<?php echo htmlspecialchars($product['id']); ?>"
-                data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
-                data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                class="qam-card-wish-btn"
-                type="button"
-                aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to wishlist"
-              >
-                <i class="fa-regular fa-heart"></i>
-              </button>
-              <div class="qam-quick-view-trigger">
-                <button
-                  class="qam-quick-view-btn"
-                  type="button"
-                  <?php echo qamQuickViewAttrs($product, $salePrice, $saleDescription); ?>
-                >
-                  QUICK VIEW
-                </button>
-              </div>
-            </div>
-
-            <div class="qam-card-info">
-              <span class="qam-card-category">
-                <?php echo str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); ?> / <?php echo htmlspecialchars($saleDetail['label']); ?>
-              </span>
-              <?php echo qamRatingMarkup($product); ?>
-              <h3 class="qam-card-title">
+            <div class="ec-ritual-card">
+              <div class="ec-ritual-card__image-wrapper">
                 <a href="product.php?id=<?php echo urlencode($product['id']); ?>">
-                  <?php echo htmlspecialchars($product['name']); ?>
+                  <img src="<?php echo htmlspecialchars($pimage); ?>" alt="<?php echo htmlspecialchars($pname); ?>" loading="lazy" decoding="async">
                 </a>
-              </h3>
-              <div class="qam-card-price">
-                <strong>$<?php echo number_format($salePrice, 2); ?></strong>
-                <del>$<?php echo number_format((float) $product['price'], 2); ?></del>
               </div>
-            </div>
-
-            <button
-              data-action="add-cart"
-              data-id="<?php echo htmlspecialchars($product['id']); ?>"
-              data-name="<?php echo htmlspecialchars($product['name']); ?>"
-              data-price="<?php echo htmlspecialchars((string) $salePrice); ?>"
-              data-image="<?php echo htmlspecialchars($product['image']); ?>"
-              class="qam-card-add-btn"
-              type="button"
-            >
-              Add To Cart
-            </button>
-          </article>
-        </div>
-      <?php endforeach; ?>
-    </div>
-  </section>
-
-  <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
-
-  <section class="qam-best" aria-labelledby="qam-best-title">
-    <!-- Top Introduction -->
-    <div class="qam-best-heading reveal">
-      <div class="qam-best-intro">
-        <span class="qam-issue-kicker">The Proven Edit</span>
-        <h2 id="qam-best-title">Best Sellers, treated like cover stars.</h2>
-      </div>
-      <p class="qam-best-description">
-        A ranked beauty desk edit of the formulas with the strongest repeat ritual energy: tactile, calm, and made for skin that catches light. The products readers keep on the shelf after the first bottle is finished.
-      </p>
-    </div>
-
-    <!-- Bottom Conveyor Belt -->
-    <div class="qam-best-conveyor reveal" data-editorial-conveyor>
-      <div class="qam-best-track">
-        <?php
-        // Duplicate products to create seamless infinite scroll loop
-        $conveyorProducts = array_merge($bestProducts, $bestProducts); 
-        foreach ($conveyorProducts as $index => $product): 
-          $bestDescription = qamBestSellerNote($product, $bestSellerNotes);
-        ?>
-          <div class="qam-conveyor-card">
-            <article class="qam-unified-card">
-              <div class="qam-card-media">
-                <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-card-image-link">
-                  <img src="<?php echo htmlspecialchars($product['image']); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" loading="lazy" />
-                </a>
-                <span class="qam-card-badge">BEST</span>
-                <button
-                  data-wishlist-id="<?php echo htmlspecialchars($product['id']); ?>"
-                  data-action="toggle-wish"
-                  data-id="<?php echo htmlspecialchars($product['id']); ?>"
-                  data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                  data-price="<?php echo htmlspecialchars($product['price']); ?>"
-                  data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                  class="qam-card-wish-btn"
-                  aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to wishlist"
-                >
-                  <i class="fa-regular fa-heart"></i>
-                </button>
-                <div class="qam-quick-view-trigger">
+              <div class="ec-ritual-card__content">
+                <h3><?php echo $customRitual['title']; ?></h3>
+                <p class="ec-ritual-card__desc"><?php echo $customRitual['desc']; ?></p>
+                <div class="ec-ritual-card__action-row">
+                  <p class="ec-ritual-card__price">$<?php echo $customRitual['price']; ?></p>
                   <button
-                    class="qam-quick-view-btn"
                     type="button"
-                    <?php echo qamQuickViewAttrs($product, $product['price'], $bestDescription); ?>
+                    data-action="add-cart"
+                    data-id="<?php echo $pid; ?>"
+                    data-name="<?php echo htmlspecialchars($customRitual['title']); ?>"
+                    data-price="<?php echo htmlspecialchars($customRitual['price']); ?>"
+                    data-image="<?php echo htmlspecialchars($pimage); ?>"
+                    class="ec-ritual-card__btn"
                   >
-                    QUICK VIEW
+                    ADD TO BAG
                   </button>
                 </div>
               </div>
-              <div class="qam-card-info">
-                <span class="qam-card-category"><?php echo htmlspecialchars($product['type']); ?> / <?php echo htmlspecialchars($product['skinType']); ?></span>
-                <?php echo qamRatingMarkup($product); ?>
-                <h3 class="qam-card-title">
-                  <a href="product.php?id=<?php echo urlencode($product['id']); ?>"><?php echo htmlspecialchars($product['name']); ?></a>
-                </h3>
-                <div class="qam-card-price">
-                  <strong>$<?php echo number_format((float) $product['price'], 2); ?></strong>
-                </div>
-              </div>
-              <button
-                data-action="add-cart"
-                data-id="<?php echo htmlspecialchars($product['id']); ?>"
-                data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                data-price="<?php echo htmlspecialchars($product['price']); ?>"
-                data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                class="qam-card-add-btn"
-                type="button"
-              >
-                ADD TO CART
-              </button>
-            </article>
-          </div>
-        <?php endforeach; ?>
-      </div>
-      <button class="qam-conveyor-toggle" type="button" aria-label="Pause best seller carousel" data-conveyor-toggle>
-        <i class="fa-solid fa-pause" aria-hidden="true"></i>
-      </button>
-    </div>
-  </section>
-
-  <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
-
-  <section class="qam-products" aria-labelledby="qam-products-title">
-    <div class="qam-section-head qam-section-head-split reveal">
-      <div>
-        <span>Lumenora Products</span>
-        <h2 id="qam-products-title">A composed shelf, edited for skin.</h2>
-        <p>Eight essentials from the Lumenora catalog, previewed like a beauty desk spread before the full shop opens.</p>
-      </div>
-      <a href="shop.php" class="qam-link-secondary">Show More</a>
-    </div>
-
-    <div class="qam-product-gallery reveal-stagger">
-      <?php foreach ($previewProducts as $product): ?>
-        <?php $previewDescription = qamProductNote($product, $productNotes); ?>
-        <div style="max-width: 280px; width: 100%; margin: 0 auto;">
-          <article class="qam-unified-card">
-            <div class="qam-card-media">
-              <a href="product.php?id=<?php echo urlencode($product['id']); ?>" class="qam-card-image-link">
-                <img
-                  src="<?php echo htmlspecialchars($product['image']); ?>"
-                  alt="<?php echo htmlspecialchars($product['name']); ?>"
-                  loading="lazy"
-                />
-              </a>
-              <button
-                data-wishlist-id="<?php echo htmlspecialchars($product['id']); ?>"
-                data-action="toggle-wish"
-                data-id="<?php echo htmlspecialchars($product['id']); ?>"
-                data-name="<?php echo htmlspecialchars($product['name']); ?>"
-                data-price="<?php echo htmlspecialchars($product['price']); ?>"
-                data-image="<?php echo htmlspecialchars($product['image']); ?>"
-                class="qam-card-wish-btn"
-                type="button"
-                aria-label="Add <?php echo htmlspecialchars($product['name']); ?> to wishlist"
-              >
-                <i class="fa-regular fa-heart"></i>
-              </button>
-              <div class="qam-quick-view-trigger">
-                <button
-                  class="qam-quick-view-btn"
-                  type="button"
-                  <?php echo qamQuickViewAttrs($product, $product['price'], $previewDescription); ?>
-                >
-                  QUICK VIEW
-                </button>
-              </div>
             </div>
+        <?php
+            endif;
+        endfor;
+        ?>
+      </div>
+    </section>
+  <?php endif; ?>
 
-            <div class="qam-card-info">
-              <span class="qam-card-category"><?php echo htmlspecialchars($product['type']); ?> / <?php echo htmlspecialchars($product['skinType']); ?></span>
-              <?php echo qamRatingMarkup($product); ?>
-              <h3 class="qam-card-title">
-                <a href="product.php?id=<?php echo urlencode($product['id']); ?>">
-                  <?php echo htmlspecialchars($product['name']); ?>
-                </a>
-              </h3>
-              <div class="qam-card-price">
-                <strong>$<?php echo number_format((float) $product['price'], 2); ?></strong>
-              </div>
-            </div>
-
-            <button
-              data-action="add-cart"
-              data-id="<?php echo htmlspecialchars($product['id']); ?>"
-              data-name="<?php echo htmlspecialchars($product['name']); ?>"
-              data-price="<?php echo htmlspecialchars($product['price']); ?>"
-              data-image="<?php echo htmlspecialchars($product['image']); ?>"
-              class="qam-card-add-btn"
-              type="button"
-            >
-              Add To Cart
-            </button>
-          </article>
+  <section class="ec-home-ritual-guide ec-home-shell" aria-labelledby="ec-ritual-guide-title">
+    <!-- YOUR RITUAL, MADE SIMPLE -->
+    <header class="ec-home-heading ec-home-heading--center">
+      <h2 id="ec-ritual-guide-title" data-original-title="YOUR RITUAL, MADE SIMPLE">THE RITUAL</h2>
+    </header>
+    <div class="ec-home-ritual-guide__grid ec-ritual-three-cols">
+      <article class="ec-ritual-step">
+        <div class="ec-ritual-step__media">
+          <svg class="ec-ritual-svg" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Tall pump bottle -->
+            <path d="M28,45 L48,45 A4,4 0 0,1 52,49 L52,102 A4,4 0 0,1 48,106 L28,106 A4,4 0 0,1 24,102 L24,49 A4,4 0 0,1 28,45 Z" />
+            <path d="M33,45 L33,39 L43,39 L43,45" />
+            <rect x="31" y="35" width="14" height="4" rx="0.5" />
+            <path d="M38,35 L38,24 L46,24 C48,24 49,25 49,27" />
+            <path d="M38,28 L30,28 A2,2 0 0,0 28,30" />
+            
+            <!-- Smaller dropper bottle in front/right -->
+            <path d="M58,68 L74,68 A3,3 0 0,1 77,71 L77,103 A3,3 0 0,1 74,106 L58,106 A3,3 0 0,1 55,103 L55,71 A3,3 0 0,1 58,68 Z" fill="var(--home-paper, #fffdf8)" />
+            <path d="M61,68 L61,63 L71,63 L71,68" />
+            <rect x="59" y="58" width="18" height="5" rx="0.5" fill="var(--home-paper, #fffdf8)" />
+            <path d="M63,58 C63,51 73,51 73,58 Z" />
+          </svg>
         </div>
-      <?php endforeach; ?>
+        <div class="ec-ritual-step__content">
+          <span class="ec-ritual-step__num">01</span>
+          <h3 class="ec-ritual-step__title">CLEANSE</h3>
+          <p class="ec-ritual-step__desc">Purify and prep with intention.</p>
+        </div>
+      </article>
+      
+      <article class="ec-ritual-step">
+        <div class="ec-ritual-step__media">
+          <svg class="ec-ritual-svg" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Dropper tilted at 35 degrees -->
+            <g transform="translate(52, 45) rotate(35)">
+              <path d="M-8,-26 C-8,-38 8,-38 8,-26 C8,-22 -8,-22 -8,-26 Z" />
+              <rect x="-10" y="-22" width="20" height="7" rx="1" fill="var(--home-paper, #fffdf8)" />
+              <path d="M-6,-15 L-6,28 C-6,32 -3,35 0,37 C3,35 6,32 6,28 L6,-15" fill="var(--home-paper, #fffdf8)" />
+              <line x1="-3" y1="-5" x2="-3" y2="20" stroke-dasharray="1 3" />
+              <line x1="3" y1="-5" x2="3" y2="20" stroke-dasharray="1 3" />
+            </g>
+            <!-- Falling droplet -->
+            <path d="M22,90 C22,90 18,95 18,99 C18,103 21,106 25,106 C29,106 32,103 32,99 C32,95 28,90 28,90 Z" />
+          </svg>
+        </div>
+        <div class="ec-ritual-step__content">
+          <span class="ec-ritual-step__num">02</span>
+          <h3 class="ec-ritual-step__title">TREAT</h3>
+          <p class="ec-ritual-step__desc">Deliver botanicals where skin needs it.</p>
+        </div>
+      </article>
+      
+      <article class="ec-ritual-step">
+        <div class="ec-ritual-step__media">
+          <svg class="ec-ritual-svg" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Cream jar -->
+            <path d="M22,66 L78,66 A5,5 0 0,1 83,71 L83,96 A10,10 0 0,1 73,106 L27,106 A10,10 0 0,1 17,96 L17,71 A5,5 0 0,1 22,66 Z" />
+            <path d="M22,48 L78,48 A4,4 0 0,1 82,52 L82,62 A2,2 0 0,1 80,64 L20,64 A2,2 0 0,1 18,62 L18,52 A4,4 0 0,1 22,48 Z" fill="var(--home-paper, #fffdf8)" />
+            <rect x="27" y="76" width="46" height="20" rx="2" stroke-dasharray="2 3" />
+          </svg>
+        </div>
+        <div class="ec-ritual-step__content">
+          <span class="ec-ritual-step__num">03</span>
+          <h3 class="ec-ritual-step__title">MOISTURIZE</h3>
+          <p class="ec-ritual-step__desc">Seal in nourishment and protect.</p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
-
-  <section class="qam-ritual" aria-labelledby="qam-ritual-title">
-    <div class="qam-ritual-image reveal">
-      <picture>
-        <source srcset="images/Editorial/ritual-edit.webp" type="image/webp">
-        <img
-          src="images/Editorial/ritual-edit.png"
-          alt="Lumenora morning skincare ritual with cream jar"
-          width="1536"
-          height="2048"
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
-    </div>
-
-    <div class="qam-ritual-copy reveal">
-      <span class="qam-issue-kicker">The Ritual Edit</span>
-      <h2 id="qam-ritual-title">A routine with fewer, better gestures.</h2>
-      <p>
-        Lumenora edits the bathroom shelf into a calm sequence: one reset, one treatment, one veil of comfort, one layer of light.
-      </p>
-
-      <div class="qam-ritual-grid">
-        <?php foreach ($ritualSteps as $step): ?>
-          <a href="<?php echo htmlspecialchars($step['href']); ?>" class="qam-ritual-step">
-            <span><?php echo htmlspecialchars($step['step']); ?></span>
-            <strong><?php echo htmlspecialchars($step['name']); ?></strong>
-            <small><?php echo htmlspecialchars($step['copy']); ?></small>
-          </a>
-        <?php endforeach; ?>
+  <section class="ec-home-community ec-home-shell" aria-labelledby="ec-community-title">
+    <header class="ec-home-heading ec-home-heading--center">
+      <h2 id="ec-community-title">LOVED BY OUR COMMUNITY</h2>
+    </header>
+    <div class="ec-home-community__grid">
+      <article>
+        <div class="ec-home-community__stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>&ldquo;The textures are beautiful, the ingredients are clean, and my skin has never looked more balanced.&rdquo;</blockquote>
+        <cite>&mdash; AVA L.</cite>
+      </article>
+      <article>
+        <div class="ec-home-community__stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>&ldquo;Lumenora makes it easy to discover products that truly work. My new go-to for conscious skincare.&rdquo;</blockquote>
+        <cite>&mdash; MIA R.</cite>
+      </article>
+      <article>
+        <div class="ec-home-community__stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>&ldquo;Every product feels so intentional. It&rsquo;s luxury, but rooted in nature.&rdquo;</blockquote>
+        <cite>&mdash; SOPHIE T.</cite>
+      </article>
+      <div class="ec-home-community__badges-col">
+        <div class="ec-community-badge">
+          <i class="fa-solid fa-leaf"></i>
+          <span>CLEAN<br>INGREDIENTS</span>
+        </div>
+        <div class="ec-community-badge">
+          <i class="fa-solid fa-flask"></i>
+          <span>CLINICALLY<br>THOUGHTFUL</span>
+        </div>
+        <div class="ec-community-badge">
+          <i class="fa-solid fa-globe"></i>
+          <span>CONSCIOUS<br>BY CHOICE</span>
+        </div>
       </div>
-
-      <a href="quiz.php" class="qam-link-secondary reveal" style="margin-top: 3rem; display: inline-block;">
-        Take the Skin Quiz
-      </a>
     </div>
   </section>
 
-  <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
-
-  <section class="qam-reviews" aria-labelledby="qam-reviews-title">
-    <div class="qam-section-head reveal">
-      <span>Customer Reviews</span>
-      <h2 id="qam-reviews-title">Notes from routines already in motion.</h2>
-      <p>Real shelf notes, rewritten with the same quiet editorial voice as the rest of the issue.</p>
-    </div>
-
-    <div class="qam-review-grid reveal-stagger">
-      <?php foreach ($customerReviews as $review): ?>
-        <article class="qam-review-card reveal">
-          <div class="qam-quote-wrapper">
-            <span class="qam-quote-bg">“</span>
-            <span class="qam-review-stars"><?php echo htmlspecialchars($review['rating']); ?> rating</span>
-            <blockquote><?php echo htmlspecialchars($review['quote']); ?></blockquote>
-          </div>
-          <div class="d-flex align-items-center gap-3">
-            <div class="qam-review-avatar">
-              <?php echo htmlspecialchars(substr($review['name'], 0, 1)); ?>
-            </div>
-            <div>
-              <strong><?php echo htmlspecialchars($review['name']); ?></strong>
-              <small><?php echo htmlspecialchars($review['detail']); ?></small>
-            </div>
-          </div>
-        </article>
-      <?php endforeach; ?>
+  <section class="ec-home-newsletter" aria-labelledby="ec-newsletter-title">
+    <div class="ec-home-newsletter__inner">
+      <div class="ec-home-newsletter__copy">
+        <h2 id="ec-newsletter-title">BE THE FIRST TO KNOW</h2>
+        <p>Early access to new arrivals, exclusive offers, and more.</p>
+      </div>
+      <div class="ec-home-newsletter__form-wrap">
+        <form action="subscribe.php" method="post" class="ec-home-newsletter__form-mockup">
+          <label class="visually-hidden" for="ec-home-email">Email address</label>
+          <input id="ec-home-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required>
+          <button type="submit">SUBSCRIBE</button>
+        </form>
+        <p class="ec-home-newsletter__status" role="status" aria-live="polite"><?php echo ecHomeEsc($newsletterStatus); ?></p>
+      </div>
     </div>
   </section>
-
-  <div class="qam-folio" aria-hidden="true"><span>Lumenora &middot; The Quiet Ritual Issue</span></div>
-
-  <section class="qam-letter" aria-labelledby="qam-letter-title">
-    <div class="qam-letter-inner reveal">
-      <span>The Lumenora Letter</span>
-      <h2 id="qam-letter-title">Notes on skin, texture, and light.</h2>
-      <p>Receive quiet routine edits, new launches, and private offers from the Lumenora studio.</p>
-      <form action="subscribe.php" method="POST" class="qam-letter-form">
-        <input
-          type="email"
-          name="email"
-          placeholder="your@email.com"
-          required
-          aria-label="Email address for newsletter"
-        />
-        <button type="submit">Subscribe</button>
-      </form>
-    </div>
-  </section>
-
-  <div class="qam-qv-modal" id="quickViewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle">
-    <button class="qam-qv-backdrop" type="button" data-qv-close aria-label="Close quick view"></button>
-    <div class="qam-qv-content" role="document">
-      <button class="qam-qv-close" type="button" data-qv-close aria-label="Close quick view">&times;</button>
-      <div class="qam-qv-image" data-qv-image></div>
-      <div class="qam-qv-info" data-qv-info></div>
-    </div>
-  </div>
 </main>
 
-<?php
-require_once 'footer.php';
-?>
+<?php require_once 'footer.php'; ?>

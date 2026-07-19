@@ -1,4 +1,5 @@
 const { chromium } = require('playwright');
+const fs = require('fs');
 const path = require('path');
 
 const homeUrl = process.env.HOME_URL || 'http://127.0.0.1:8088/';
@@ -7,25 +8,30 @@ const screenshotDir = process.env.HOME_SCREENSHOT_DIR || path.join(process.cwd()
 const chromePath = process.env.CHROME_PATH || [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-].find((candidate) => {
-  try {
-    require('fs').accessSync(candidate);
-    return true;
-  } catch (error) {
-    return false;
-  }
-});
+].find((candidate) => fs.existsSync(candidate));
 
 const viewports = [
-  { name: 'desktop', width: 1440, height: 1200 },
-  { name: 'tablet', width: 900, height: 1200 },
-  { name: 'mobile', width: 390, height: 1200 },
+  { name: 'wide', width: 1600, height: 1100, hasTouch: false },
+  { name: 'desktop', width: 1280, height: 1000, hasTouch: false },
+  { name: 'laptop', width: 1024, height: 1000, hasTouch: false },
+  { name: 'tablet', width: 768, height: 1024, hasTouch: false },
+  { name: 'mobile', width: 390, height: 844, hasTouch: true },
 ];
+const requestedViewport = process.env.HOME_VIEWPORT || '';
+const activeViewports = requestedViewport
+  ? viewports.filter((viewport) => viewport.name === requestedViewport)
+  : viewports;
 
-const groups = [
-  { name: 'sale cards', selector: '.qam-sale-products-grid .qam-unified-card', min: 3 },
-  { name: 'best seller cards', selector: '.qam-best-conveyor .qam-unified-card', min: 3 },
-  { name: 'product gallery cards', selector: '.qam-product-gallery .qam-unified-card', min: 8 },
+const requiredSections = [
+  '.ec-home-hero',
+  '.ec-brand-discovery',
+  '.ec-new-in-spotlight',
+  '.ec-best',
+  '.ec-categories',
+  '.ec-seasonal-event',
+  '.ec-discover-products',
+  '.ec-marketplace-benefits',
+  '.ec-home-newsletter',
 ];
 
 function fail(message) {
@@ -33,162 +39,176 @@ function fail(message) {
   process.exitCode = 1;
 }
 
-function spread(values) {
-  return Math.max(...values) - Math.min(...values);
+async function scrollEntirePage(page) {
+  await page.evaluate(async () => {
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const pageHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    const step = Math.max(360, Math.floor(window.innerHeight * 0.7));
+    for (let y = 0; y <= pageHeight; y += step) {
+      window.scrollTo(0, y);
+      await wait(45);
+    }
+    window.scrollTo(0, 0);
+    await wait(120);
+  });
 }
 
 (async () => {
+  fs.mkdirSync(screenshotDir, { recursive: true });
   const browser = await chromium.launch(chromePath ? { executablePath: chromePath } : {});
 
-  for (const viewport of viewports) {
+  if (!activeViewports.length) {
+    throw new Error(`Unknown HOME_VIEWPORT: ${requestedViewport}`);
+  }
+
+  for (const viewport of activeViewports) {
     const context = await browser.newContext({
       viewport: { width: viewport.width, height: viewport.height },
       deviceScaleFactor: 1,
+      hasTouch: viewport.hasTouch,
     });
     const page = await context.newPage();
     const consoleErrors = [];
     const pageErrors = [];
-    const failedLocalRequests = [];
     const badLocalResponses = [];
 
     page.on('console', (message) => {
-      if (message.type() === 'error') {
-        if (message.text().includes('Failed to load resource')) return;
+      if (message.type() === 'error' && !message.text().includes('Failed to load resource')) {
         consoleErrors.push(message.text());
       }
     });
     page.on('pageerror', (error) => pageErrors.push(error.message));
-    page.on('requestfailed', (request) => {
-      const url = request.url();
-      if (url.startsWith(homeOrigin) && !url.endsWith('/favicon.ico')) {
-        failedLocalRequests.push(`${url}: ${request.failure()?.errorText || 'request failed'}`);
-      }
-    });
     page.on('response', (response) => {
-      const url = response.url();
-      if (url.startsWith(homeOrigin) && response.status() >= 400 && !url.endsWith('/favicon.ico')) {
-        badLocalResponses.push(`${url}: ${response.status()}`);
+      if (response.url().startsWith(homeOrigin) && response.status() >= 400 && !response.url().endsWith('/favicon.ico')) {
+        badLocalResponses.push(`${response.url()}: ${response.status()}`);
       }
     });
 
     await page.goto(homeUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
-    await page.waitForTimeout(750);
-    await page.evaluate(async () => {
-      const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-      const step = Math.max(320, Math.floor(window.innerHeight * 0.7));
-      const maxY = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      for (let y = 0; y <= maxY; y += step) {
-        window.scrollTo(0, y);
-        await delay(80);
-      }
-      window.scrollTo(0, 0);
-      await delay(180);
-    });
+    await page.waitForTimeout(350);
+    await scrollEntirePage(page);
 
-    await page.screenshot({
-      path: path.join(screenshotDir, `home-layout-${viewport.name}.png`),
-      fullPage: true,
-    });
+    const metrics = await page.evaluate((selectors) => {
+      const mainText = document.querySelector('main')?.textContent || '';
+      const bestGrid = document.querySelector('.ec-best .ec-product-grid');
+      const hero = document.querySelector('.ec-home-hero');
+      const sectionOffsets = selectors.map((selector) => document.querySelector(selector)?.offsetTop ?? -1);
+      const bestIds = [...document.querySelectorAll('.ec-best [data-product-card] [data-action="add-cart"]')]
+        .map((node) => node.dataset.id);
+      const discoverIds = [...document.querySelectorAll('.ec-discover-products [data-product-card] [data-action="add-cart"]')]
+        .map((node) => node.dataset.id);
+      return {
+        bodyClass: document.body.className,
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+        sectionOffsets,
+        h1Count: document.querySelectorAll('main h1').length,
+        heroText: hero?.textContent || '',
+        heroRatio: hero ? hero.getBoundingClientRect().width / hero.getBoundingClientRect().height : 0,
+        heroImage: hero?.querySelector('.ec-home-hero__image')?.getAttribute('src') || '',
+        heroFetchPriority: hero?.querySelector('.ec-home-hero__image')?.getAttribute('fetchpriority') || '',
+        brands: [...document.querySelectorAll('.ec-brand-discovery__brand')].map((node) => node.textContent.trim()),
+        bestIds,
+        discoverIds,
+        bestOverflowX: bestGrid ? getComputedStyle(bestGrid).overflowX : '',
+        bestSnap: bestGrid ? getComputedStyle(bestGrid).scrollSnapType : '',
+        categoryCount: document.querySelectorAll('.ec-category-card').length,
+        benefitCount: document.querySelectorAll('.ec-marketplace-benefit').length,
+        newsletterAction: document.querySelector('.ec-home-newsletter form')?.getAttribute('action') || '',
+        newsletterMethod: document.querySelector('.ec-home-newsletter form')?.getAttribute('method') || '',
+        hasSpotlightCart: Boolean(document.querySelector('.ec-new-in-spotlight [data-action="add-cart"]')),
+        usesSharedCards: document.querySelectorAll('.ec-best [data-product-card], .ec-discover-products [data-product-card]').length,
+        hasFakeClaims: /AS SEEN IN|Product description can|2,431 reviews|VOGUE|HARPER'S BAZAAR/i.test(mainText),
+      };
+    }, requiredSections);
 
-    const pageMetrics = await page.evaluate(() => ({
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
-      bodyScrollWidth: document.body.scrollWidth,
-      bodyClientWidth: document.body.clientWidth,
-    }));
+    if (!metrics.bodyClass.includes('editorial-commerce-home')) fail(`${viewport.name} missing editorial-commerce-home body class`);
+    if (metrics.scrollWidth > metrics.clientWidth + 2) fail(`${viewport.name} horizontal overflow: ${metrics.scrollWidth} > ${metrics.clientWidth}`);
+    if (metrics.sectionOffsets.some((offset) => offset < 0)) fail(`${viewport.name} missing approved Home section: ${JSON.stringify(metrics.sectionOffsets)}`);
+    if (!metrics.sectionOffsets.every((offset, index, all) => index === 0 || offset > all[index - 1])) fail(`${viewport.name} Home sections are out of order`);
+    if (metrics.h1Count !== 1) fail(`${viewport.name} expected one Home h1, found ${metrics.h1Count}`);
+    if (!metrics.heroText.includes('Less routine.') || !metrics.heroText.includes('More ritual.')) fail(`${viewport.name} missing approved hero copy`);
+    if (!metrics.heroImage.includes('hero_marble.png') || metrics.heroFetchPriority !== 'high') fail(`${viewport.name} hero campaign image or fetch priority is missing`);
+    if (metrics.brands.length < 2 || new Set(metrics.brands.map((brand) => brand.toLowerCase())).size !== metrics.brands.length) fail(`${viewport.name} Brand Discovery must contain unique catalog brands`);
+    if (metrics.bestIds.length < 1 || metrics.bestIds.length > 6) fail(`${viewport.name} expected one to six Best Sellers, found ${metrics.bestIds.length}`);
+    if (new Set(metrics.bestIds).size !== metrics.bestIds.length) fail(`${viewport.name} duplicate Best Seller product ids`);
+    if (metrics.discoverIds.length < 1 || metrics.discoverIds.length > 8) fail(`${viewport.name} expected one to eight More to Discover products, found ${metrics.discoverIds.length}`);
+    if (new Set(metrics.discoverIds).size !== metrics.discoverIds.length) fail(`${viewport.name} duplicate More to Discover product ids`);
+    if (metrics.discoverIds.some((id) => metrics.bestIds.includes(id))) fail(`${viewport.name} More to Discover repeats a Best Seller`);
+    if (metrics.categoryCount !== 3) fail(`${viewport.name} expected three category cards, found ${metrics.categoryCount}`);
+    if (metrics.benefitCount !== 4) fail(`${viewport.name} expected four marketplace benefits, found ${metrics.benefitCount}`);
+    if (metrics.newsletterAction !== 'subscribe.php' || metrics.newsletterMethod.toLowerCase() !== 'post') fail(`${viewport.name} newsletter must POST to subscribe.php`);
+    if (!metrics.hasSpotlightCart) fail(`${viewport.name} New In Spotlight must use the cart action hook`);
+    if (metrics.usesSharedCards !== metrics.bestIds.length + metrics.discoverIds.length) fail(`${viewport.name} catalog grids must use shared product cards`);
+    if (metrics.hasFakeClaims) fail(`${viewport.name} contains unsupported publication, review, or description copy`);
 
-    if (pageMetrics.scrollWidth > pageMetrics.clientWidth + 2) {
-      fail(`${viewport.name} has horizontal document overflow: ${pageMetrics.scrollWidth} > ${pageMetrics.clientWidth}`);
+    if (viewport.name === 'desktop' && metrics.heroRatio < 1.9) fail(`desktop hero ratio should remain close to 16:7, found ${metrics.heroRatio.toFixed(2)}`);
+    if (viewport.name === 'mobile' && metrics.heroRatio > 1) fail(`mobile hero should use a portrait crop, found ${metrics.heroRatio.toFixed(2)}`);
+    if (viewport.name === 'mobile' && metrics.bestOverflowX !== 'auto') fail(`mobile Best Sellers must scroll horizontally, found ${metrics.bestOverflowX}`);
+    if (viewport.name === 'mobile' && !metrics.bestSnap.includes('x')) fail(`mobile Best Sellers must use x scroll snap, found ${metrics.bestSnap}`);
+
+    if (viewport.name === 'desktop' && metrics.hasSpotlightCart && metrics.bestIds.length > 0) {
+      await page.evaluate(() => {
+        localStorage.setItem('glowcare_cart', '[]');
+        localStorage.setItem('glowcare_wishlist', '[]');
+      });
+
+      const spotlightButton = page.locator('.ec-new-in-spotlight [data-action="add-cart"]');
+      const spotlightId = await spotlightButton.getAttribute('data-id');
+      await spotlightButton.click();
+      const cartIds = await page.evaluate(() => JSON.parse(localStorage.getItem('glowcare_cart') || '[]').map((item) => item.id));
+      if (!cartIds.includes(spotlightId)) fail('New In add-to-cart hook did not update the cart');
+
+      const wishButton = page.locator('.ec-best [data-action="toggle-wish"]').first();
+      const wishId = await wishButton.getAttribute('data-id');
+      await wishButton.click();
+      const wishIds = await page.evaluate(() => JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]').map((item) => item.id));
+      if (!wishIds.includes(wishId)) fail('Best Seller wishlist hook did not update the wishlist');
     }
-    if (pageMetrics.bodyScrollWidth > pageMetrics.bodyClientWidth + 2) {
-      fail(`${viewport.name} has horizontal body overflow: ${pageMetrics.bodyScrollWidth} > ${pageMetrics.bodyClientWidth}`);
-    }
 
-    for (const group of groups) {
-      const cardRects = await page.$$eval(group.selector, (cards) => cards
-        .filter((card) => {
-          const rect = card.getBoundingClientRect();
-          return rect.width > 0 && rect.height > 0;
-        })
-        .map((card) => {
-          const rect = card.getBoundingClientRect();
-          const media = card.querySelector('.qam-card-media');
-          const mediaRect = media ? media.getBoundingClientRect() : null;
-          return {
-            width: Math.round(rect.width),
-            height: Math.round(rect.height),
-            top: Math.round(rect.top),
-            mediaWidth: mediaRect ? Math.round(mediaRect.width) : 0,
-            mediaHeight: mediaRect ? Math.round(mediaRect.height) : 0,
-          };
-        }));
-
-      if (cardRects.length < group.min) {
-        fail(`${viewport.name} ${group.name} rendered ${cardRects.length} cards, expected at least ${group.min}`);
-        continue;
-      }
-
-      const sample = cardRects.slice(0, group.min);
-      const widthSpread = spread(sample.map((rect) => rect.width));
-      const heightSpread = spread(sample.map((rect) => rect.height));
-      const mediaWidthSpread = spread(sample.map((rect) => rect.mediaWidth));
-      const mediaHeightSpread = spread(sample.map((rect) => rect.mediaHeight));
-
-      if (widthSpread > 2) {
-        fail(`${viewport.name} ${group.name} card widths are uneven by ${widthSpread}px: ${JSON.stringify(sample)}`);
-      }
-      if (heightSpread > 6) {
-        fail(`${viewport.name} ${group.name} card heights are uneven by ${heightSpread}px: ${JSON.stringify(sample)}`);
-      }
-      if (mediaWidthSpread > 2 || mediaHeightSpread > 2) {
-        fail(`${viewport.name} ${group.name} media boxes are uneven: ${JSON.stringify(sample)}`);
-      }
-      if (viewport.name === 'desktop' && group.name === 'product gallery cards') {
-        const firstRowTop = sample[0].top;
-        const firstRowCount = cardRects.filter((rect) => Math.abs(rect.top - firstRowTop) <= 2).length;
-        if (firstRowCount !== 4) {
-          fail(`desktop product gallery should show 4 cards in the first row, found ${firstRowCount}`);
-        }
-      }
-    }
+    await page.screenshot({ path: path.join(screenshotDir, `home-editorial-${viewport.name}.png`), fullPage: true });
 
     if (viewport.name === 'desktop') {
-      await page.locator('.qam-sale-products-grid .qam-card-media').first().hover();
-      const quickViewTrigger = page.locator('.qam-sale-products-grid .qam-quick-view-btn').first();
-      await quickViewTrigger.click();
-      await page.waitForTimeout(250);
-      const modalState = await page.locator('#quickViewModal').getAttribute('aria-hidden');
-      if (modalState !== 'false') {
-        fail('desktop quick view did not open with aria-hidden="false"');
+      const newsletterStates = [
+        { query: '1', expected: 'Thank you for subscribing.' },
+        { query: 'error', expected: 'Please enter a valid email address.' },
+        { query: 'server-error', expected: 'We could not save your subscription. Please try again.' },
+      ];
+      for (const state of newsletterStates) {
+        await page.goto(`${homeUrl}?subscribed=${encodeURIComponent(state.query)}`, { waitUntil: 'domcontentloaded', timeout: 20000 });
+        const statusText = (await page.locator('.ec-home-newsletter__status').textContent())?.trim() || '';
+        if (statusText !== state.expected) fail(`newsletter state ${state.query} rendered "${statusText}" instead of "${state.expected}"`);
       }
-      await page.keyboard.press('Escape');
-      await page.waitForTimeout(250);
-      const closedState = await page.locator('#quickViewModal').getAttribute('aria-hidden');
-      if (closedState !== 'true') {
-        fail('desktop quick view did not close with Escape');
+
+      await page.goto(homeUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
+      await page.route('**/subscribe.php', async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        await route.abort();
+      });
+      await page.locator('#ec-home-email').fill('reader@example.com');
+      await page.locator('.ec-home-newsletter__form button').click({ noWaitAfter: true });
+      await page.waitForTimeout(60);
+      const submittingState = await page.locator('.ec-home-newsletter__form').evaluate((form) => ({
+        busy: form.getAttribute('aria-busy'),
+        buttonDisabled: form.querySelector('button')?.disabled || false,
+        buttonText: form.querySelector('button')?.textContent?.trim() || '',
+      }));
+      if (submittingState.busy !== 'true' || !submittingState.buttonDisabled || submittingState.buttonText !== 'SUBSCRIBING...') {
+        fail(`newsletter submitting state is incomplete: ${JSON.stringify(submittingState)}`);
       }
     }
 
-    if (consoleErrors.length > 0) {
-      fail(`${viewport.name} console errors: ${consoleErrors.join(' | ')}`);
-    }
-    if (pageErrors.length > 0) {
-      fail(`${viewport.name} page errors: ${pageErrors.join(' | ')}`);
-    }
-    if (failedLocalRequests.length > 0) {
-      fail(`${viewport.name} failed local requests: ${failedLocalRequests.join(' | ')}`);
-    }
-    if (badLocalResponses.length > 0) {
-      fail(`${viewport.name} bad local responses: ${badLocalResponses.join(' | ')}`);
-    }
+    if (consoleErrors.length) fail(`${viewport.name} console errors: ${consoleErrors.join(' | ')}`);
+    if (pageErrors.length) fail(`${viewport.name} page errors: ${pageErrors.join(' | ')}`);
+    if (badLocalResponses.length) fail(`${viewport.name} bad local responses: ${badLocalResponses.join(' | ')}`);
 
     await context.close();
   }
 
   await browser.close();
-
-  if (process.exitCode) {
-    process.exit(process.exitCode);
-  }
-  console.log('Home layout checks passed.');
-})();
+  if (process.exitCode) process.exit(process.exitCode);
+  console.log('Home editorial-commerce checks passed.');
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

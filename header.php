@@ -7,6 +7,11 @@ require_once __DIR__ . '/lib/avatar_service.php';
 startSecureSession();
 $headerUserId = currentUserId();
 $current_page = basename($_SERVER['PHP_SELF']);
+$isEditorialCommercePage = in_array($current_page, ['index.php', 'shop.php'], true);
+$bodyClasses = 'd-flex flex-column min-h-screen';
+if ($isEditorialCommercePage) {
+    $bodyClasses .= ' editorial-commerce-page editorial-commerce-' . ($current_page === 'index.php' ? 'home' : 'shop');
+}
 
 if ($headerUserId !== null) {
     $headerUser = findUserById(getDB(), $headerUserId);
@@ -22,6 +27,14 @@ if ($headerUserId !== null) {
 $navAvatarUrl = $headerUserId !== null
     ? resolveUserAvatarUrl($headerUserId, avatarUploadDirectory(__DIR__))
     : 'images/default_avatar.png';
+$headerProductImage = static function ($image): string {
+    $rawImage = trim((string) $image);
+    $imagePath = rawurldecode((string) (parse_url($rawImage, PHP_URL_PATH) ?? ''));
+    $imageFile = __DIR__ . '/' . ltrim(str_replace('\\', '/', $imagePath), '/');
+    return $rawImage !== '' && is_file($imageFile)
+        ? $rawImage
+        : 'images/product-placeholder.svg';
+};
 ?>
 <!DOCTYPE html>
 <html lang="en" class="no-js">
@@ -48,13 +61,19 @@ $navAvatarUrl = $headerUserId !== null
     
     <!-- Custom stylesheet -->
     <link rel="stylesheet" href="css/custom.css?v=<?php echo filemtime(__DIR__ . '/css/custom.css'); ?>">
+    <?php if ($isEditorialCommercePage): ?>
+    <link rel="stylesheet" href="css/editorial-commerce.css?v=<?php echo filemtime(__DIR__ . '/css/editorial-commerce.css'); ?>">
+    <?php endif; ?>
+    <?php if ($current_page === 'index.php'): ?>
+    <link rel="stylesheet" href="css/home-editorial.css?v=<?php echo filemtime(__DIR__ . '/css/home-editorial.css'); ?>">
+    <?php endif; ?>
     
     <script>
         window.VALID_PRODUCT_IDS = <?php require_once 'db.php'; echo json_encode(array_column(getProducts(), 'id')); ?>;
         window.PRODUCT_MAP = <?php echo json_encode(array_combine(array_column(getProducts(), 'id'), getProducts())); ?>;
     </script>
 </head>
-<body class="d-flex flex-column min-h-screen">
+<body class="<?php echo htmlspecialchars($bodyClasses, ENT_QUOTES, 'UTF-8'); ?>">
 
     <!-- Header / Navbar -->
     <header class="site-header sticky-top w-100">
@@ -214,7 +233,7 @@ $navAvatarUrl = $headerUserId !== null
                   <div class="col">
                     <a href="product.php?id=<?php echo htmlspecialchars($popularProduct['id']); ?>" class="text-decoration-none text-charcoal group d-block text-center text-lg-start">
                       <div class="position-relative overflow-hidden mb-3 border border-charcoal-10 rounded" style="aspect-ratio: 1/1; background-color: #FFF;">
-                        <img src="<?php echo htmlspecialchars($popularProduct['image']); ?>" alt="<?php echo htmlspecialchars($popularProduct['name']); ?>" class="w-100 h-100 object-fit-cover search-product-img" style="transition: transform 0.3s ease;">
+                  <img src="<?php echo htmlspecialchars($headerProductImage($popularProduct['image'] ?? '')); ?>" alt="<?php echo htmlspecialchars($popularProduct['name']); ?>" class="w-100 h-100 object-fit-cover search-product-img" style="transition: transform 0.3s ease;">
                       </div>
                       <h6 class="font-serif fw-bold mb-1 text-truncate" style="font-size: 13px;"><?php echo htmlspecialchars($popularProduct['name']); ?></h6>
                       <p class="text-charcoal-70 m-0" style="font-size: 12px;">$<?php echo number_format($popularProduct['price'], 2); ?></p>
@@ -468,7 +487,7 @@ $navAvatarUrl = $headerUserId !== null
                 <div class="col">
                   <a href="product.php?id=${escapeHTML(product.id)}" class="text-decoration-none text-charcoal group d-block text-center text-lg-start">
                     <div class="position-relative overflow-hidden mb-3 border border-charcoal-10 rounded" style="aspect-ratio: 1/1; background-color: #FFF;">
-                      <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" class="w-100 h-100 object-fit-cover search-product-img" style="transition: transform 0.3s ease;">
+                <img src="${escapeHTML(product.image)}" onerror="this.onerror=null;this.src='images/product-placeholder.svg'" alt="${escapeHTML(product.name)}" class="w-100 h-100 object-fit-cover search-product-img" style="transition: transform 0.3s ease;">
                     </div>
                     <h6 class="font-serif fw-bold mb-1 text-truncate" style="font-size: 13px;">${escapeHTML(product.name)}</h6>
                     <p class="text-charcoal-70 m-0" style="font-size: 12px;">$${priceFormatted}</p>

@@ -8778,3 +8778,210 @@ button,
     position: static;
   }
 }
+
+
+/* --- Homepage Redesign Overrides --- */
+
+/* Hero Section Fullwidth */
+.ec-home-hero--fullwidth {
+  padding: 6rem 4rem !important;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  min-height: 80vh;
+}
+.ec-home-hero--fullwidth .ec-home-hero__copy {
+  max-width: 600px;
+  background: rgba(0,0,0,0.2);
+  padding: 3rem;
+  backdrop-filter: blur(4px);
+}
+.ec-home-hero--fullwidth .ec-home-hero__title {
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.ec-home-hero--fullwidth .ec-button--dark {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+}
+.ec-home-hero--fullwidth .ec-button--dark:hover {
+  background: #fff;
+  color: #000;
+}
+.ec-home-hero--fullwidth .ec-text-link {
+  color: #fff;
+}
+
+/* As Seen In Section */
+.ec-as-seen-in {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+.ec-as-seen-in__logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  font-family: "Playfair Display", serif;
+  color: #888;
+  font-size: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+/* New In Split Section */
+.ec-new-in-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding: 4rem 2rem;
+  align-items: center;
+}
+.ec-new-in-split__media img {
+  width: 100%;
+  height: auto;
+  max-width: 500px;
+  margin: 0 auto;
+  display: block;
+}
+.ec-new-in-brand {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+.ec-new-in-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.ec-new-in-price {
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+.ec-new-in-desc {
+  color: #666;
+  margin-bottom: 1.5rem;
+  max-width: 400px;
+  line-height: 1.6;
+}
+.ec-rating {
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+/* Categories Section 3 Columns Full Bleed */
+.ec-category-grid--3cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0; /* Full bleed */
+  margin: 0 -2rem; /* Negate section padding if necessary, or just rely on layout */
+}
+.ec-category-grid--3cols .ec-category-card {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+.ec-category-grid--3cols .ec-category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.ec-category-grid--3cols .ec-category-card:hover img {
+  transform: scale(1.05);
+}
+.ec-category-grid--3cols .ec-category-card__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 3rem 2rem 1.5rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.ec-category-grid--3cols .ec-category-card__overlay h2 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
+/* Trust Badges */
+.ec-trust-badges {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding: 4rem 2rem;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+.ec-trust-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ec-trust-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 1rem;
+}
+.ec-trust-badge .ec-kicker {
+  margin-bottom: 0.5rem;
+}
+
+/* Newsletter The Edit */
+.ec-newsletter-the-edit {
+  background: #000;
+  color: #fff;
+  padding: 6rem 2rem;
+  text-align: center;
+  display: flex;
+  justify-content: flex-end;
+}
+.ec-newsletter-the-edit__content {
+  max-width: 500px;
+  margin-right: 10%;
+}
+.ec-newsletter-the-edit h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+.ec-newsletter-the-edit p {
+  color: #aaa;
+  margin-bottom: 2rem;
+}
+.ec-newsletter-the-edit form {
+  display: flex;
+  gap: 1rem;
+}
+.ec-newsletter-the-edit input {
+  flex: 1;
+  background: transparent;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+.ec-newsletter-the-edit button {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+}
+.ec-newsletter-the-edit button:hover {
+  background: #fff;
+  color: #000;
+}

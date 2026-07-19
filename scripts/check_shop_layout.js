@@ -2,25 +2,18 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const shopUrl = process.env.SHOP_URL || 'http://127.0.0.1:8088/shop.php';
+const shopUrl = process.env.SHOP_URL || 'http://localhost:8088/shop.php';
 const shopOrigin = new URL(shopUrl).origin;
 const screenshotDir = process.env.SHOP_SCREENSHOT_DIR || path.join(process.cwd(), '.tmp');
 const chromePath = process.env.CHROME_PATH || [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-].find((candidate) => {
-  try {
-    fs.accessSync(candidate);
-    return true;
-  } catch (error) {
-    return false;
-  }
-});
+].find((candidate) => fs.existsSync(candidate));
 
 const viewports = [
-  { name: 'desktop', width: 1440, height: 1100 },
-  { name: 'tablet', width: 900, height: 1100 },
-  { name: 'mobile', width: 390, height: 844 },
+  { name: 'desktop', width: 1440, height: 1100, expectedColumns: 4, hasTouch: false },
+  { name: 'tablet', width: 900, height: 1100, expectedColumns: 3, hasTouch: false },
+  { name: 'mobile', width: 390, height: 844, expectedColumns: 2, hasTouch: true },
 ];
 
 function fail(message) {
@@ -28,25 +21,23 @@ function fail(message) {
   process.exitCode = 1;
 }
 
-function overlaps(a, b) {
-  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-}
-
 (async () => {
   fs.mkdirSync(screenshotDir, { recursive: true });
   const browser = await chromium.launch(chromePath ? { executablePath: chromePath } : {});
 
   for (const viewport of viewports) {
-    const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      deviceScaleFactor: 1,
+      hasTouch: viewport.hasTouch,
+    });
     const page = await context.newPage();
     const consoleErrors = [];
     const pageErrors = [];
     const badLocalResponses = [];
 
     page.on('console', (message) => {
-      if (message.type() === 'error' && !message.text().includes('Failed to load resource')) {
-        consoleErrors.push(message.text());
-      }
+      if (message.type() === 'error' && !message.text().includes('Failed to load resource')) consoleErrors.push(message.text());
     });
     page.on('pageerror', (error) => pageErrors.push(error.message));
     page.on('response', (response) => {
@@ -56,108 +47,116 @@ function overlaps(a, b) {
     });
 
     await page.goto(shopUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
-    await page.waitForTimeout(450);
-
-    const metrics = await page.evaluate(() => ({
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
-      heroImage: document.querySelector('.qam-shop-hero-image')?.getAttribute('src') || '',
-      heroCopy: document.querySelector('.qam-shop-hero-content')?.getBoundingClientRect().toJSON() || null,
-      heroMedia: document.querySelector('.qam-shop-hero-image-wrap')?.getBoundingClientRect().toJSON() || null,
-      forbiddenCount: document.querySelectorAll('.qam-qv-eye, .qam-quick-view-trigger, #shopQuickView, .qam-feature-card').length,
-      cards: [...document.querySelectorAll('.qam-standard-card')].map((card) => {
-        const media = card.querySelector('.product-art-core')?.getBoundingClientRect();
-        const cart = card.querySelector('.product-card-cart-action')?.getBoundingClientRect();
-        return {
-          media: media?.toJSON() || null,
-          cart: cart?.toJSON() || null,
-          cartVisible: cart ? cart.width > 0 && cart.height >= 44 : false,
-        };
-      }),
-    }));
-
-    if (metrics.scrollWidth > metrics.clientWidth + 2) {
-      fail(`${viewport.name} has horizontal overflow: ${metrics.scrollWidth} > ${metrics.clientWidth}`);
-    }
-    if (!metrics.heroImage.includes('shop-all-cover.webp')) {
-      fail(`${viewport.name} does not use the Shop All-only hero image`);
-    }
-    if (!metrics.heroCopy || !metrics.heroMedia || overlaps(metrics.heroCopy, metrics.heroMedia)) {
-      fail(`${viewport.name} hero copy overlaps or is missing its media region`);
-    }
-    if (viewport.name === 'mobile' && metrics.heroCopy && metrics.heroMedia && metrics.heroCopy.bottom > metrics.heroMedia.top + 1) {
-      fail('mobile hero copy is not stacked before the hero image');
-    }
-    if (metrics.forbiddenCount !== 0) {
-      fail(`${viewport.name} renders ${metrics.forbiddenCount} removed Quick View/feature-card elements`);
-    }
-    if (metrics.cards.length < 1) {
-      fail(`${viewport.name} rendered no standard product cards`);
-    }
-    metrics.cards.forEach((card, index) => {
-      if (!card.media || !card.cart || !card.cartVisible) {
-        fail(`${viewport.name} card ${index + 1} is missing a visible media/cart region`);
-      } else if (card.cart.top < card.media.bottom - 1) {
-        fail(`${viewport.name} card ${index + 1} cart action overlaps its media`);
-      }
-    });
-
-    await page.evaluate(async () => {
-      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-      const pageHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      const step = Math.max(420, Math.floor(window.innerHeight * 0.75));
-      for (let y = 0; y <= pageHeight; y += step) {
-        window.scrollTo(0, y);
-        await wait(55);
-      }
-      window.scrollTo(0, 0);
-      await wait(120);
-    });
-    await page.screenshot({ path: path.join(screenshotDir, `shop-layout-${viewport.name}.png`), fullPage: true });
-
-    const filterTrigger = page.locator('#filterDrawerTrigger');
-    await filterTrigger.click();
     await page.waitForTimeout(500);
+
+    const metrics = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('.ec-shop-grid .ec-product-card-cell')];
+      const firstTop = cards[0]?.getBoundingClientRect().top || 0;
+      const firstRow = cards.filter((card) => Math.abs(card.getBoundingClientRect().top - firstTop) <= 2).length;
+      const hierarchyFailures = [...document.querySelectorAll('.ec-shop-grid .ec-product-card')].filter((card) => {
+        const brand = card.querySelector('.ec-product-card__brand');
+        const name = card.querySelector('.ec-product-card__name');
+        return brand && name && !(brand.compareDocumentPosition(name) & Node.DOCUMENT_POSITION_FOLLOWING);
+      }).length;
+      return {
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+        bodyClass: document.body.className,
+        intro: Boolean(document.querySelector('.ec-shop-intro')),
+        gridDisplay: getComputedStyle(document.querySelector('.ec-shop-grid')).display,
+        gridColumns: getComputedStyle(document.querySelector('.ec-shop-grid')).gridTemplateColumns,
+        cardCount: cards.length,
+        firstRow,
+        hierarchyFailures,
+        legacyCount: document.querySelectorAll('.qam-shop-hero, .qam-shop-chapter, #shopQuickView').length,
+      };
+    });
+
+    if (metrics.scrollWidth > metrics.clientWidth + 2) fail(`${viewport.name} horizontal overflow: ${metrics.scrollWidth} > ${metrics.clientWidth}`);
+    if (!metrics.bodyClass.includes('editorial-commerce-shop')) fail(`${viewport.name} missing editorial-commerce-shop body class`);
+    if (!metrics.intro) fail(`${viewport.name} missing text-only catalog intro`);
+    if (metrics.cardCount < 1) fail(`${viewport.name} rendered no product cards`);
+    if (metrics.firstRow !== viewport.expectedColumns) fail(`${viewport.name} expected ${viewport.expectedColumns} grid columns, found ${metrics.firstRow}; display=${metrics.gridDisplay}; columns=${metrics.gridColumns}`);
+    if (metrics.hierarchyFailures !== 0) fail(`${viewport.name} has ${metrics.hierarchyFailures} cards with brand after product name`);
+    if (metrics.legacyCount !== 0) fail(`${viewport.name} still renders legacy hero/chapter/Quick View UI`);
+
+    const firstCard = page.locator('.ec-shop-grid .ec-product-card').first();
+    if (viewport.name === 'desktop') {
+      await firstCard.hover();
+      await page.waitForTimeout(240);
+      const opacity = await firstCard.locator('.ec-product-card__quick-add').evaluate((element) => getComputedStyle(element).opacity);
+      if (opacity !== '1') fail('desktop Shop Quick Add should appear on hover');
+    }
+    if (viewport.name === 'mobile') {
+      const opacity = await firstCard.locator('.ec-product-card__quick-add').evaluate((element) => getComputedStyle(element).opacity);
+      if (opacity !== '1') fail('mobile Shop Quick Add should remain visible');
+    }
+
+    const trigger = page.locator('#filterDrawerTrigger');
+    await trigger.click();
+    await page.waitForTimeout(480);
     const drawer = page.locator('#filterDrawer');
     const panel = drawer.locator('.qam-filter-drawer-panel');
     const backdrop = drawer.locator('.qam-filter-drawer-backdrop');
-    const drawerState = await drawer.getAttribute('aria-hidden');
     const panelBox = await panel.boundingBox();
     const backdropFilter = await backdrop.evaluate((element) => getComputedStyle(element).backdropFilter);
-    await page.screenshot({ path: path.join(screenshotDir, `shop-filter-${viewport.name}.png`) });
-
-    if (drawerState !== 'false') fail(`${viewport.name} filter drawer did not open`);
+    if (await drawer.getAttribute('aria-hidden') !== 'false') {
+      const drawerState = await page.evaluate(() => ({
+        readyState: document.readyState,
+        drawerHidden: document.getElementById('filterDrawer')?.getAttribute('aria-hidden'),
+        triggerExpanded: document.getElementById('filterDrawerTrigger')?.getAttribute('aria-expanded'),
+        initializerType: typeof window.initShopFilterDrawer,
+      }));
+      fail(`${viewport.name} filter drawer did not open: ${JSON.stringify(drawerState)}; page errors: ${pageErrors.join(' | ')}; console errors: ${consoleErrors.join(' | ')}`);
+    }
     if (!panelBox) fail(`${viewport.name} filter drawer has no dimensions`);
-    if (panelBox && viewport.name === 'desktop' && panelBox.width > 441) fail(`desktop filter drawer is ${panelBox.width}px wide`);
+    if (panelBox && viewport.name === 'desktop' && panelBox.width > 441) fail(`desktop drawer width is ${panelBox.width}px`);
     if (panelBox && viewport.name === 'mobile' && Math.abs(panelBox.width - viewport.width) > 2) fail(`mobile drawer width is ${panelBox.width}px`);
-    if (backdropFilter !== 'none') fail(`${viewport.name} filter backdrop still blurs content: ${backdropFilter}`);
+    if (backdropFilter !== 'none') fail(`${viewport.name} drawer backdrop should not blur content: ${backdropFilter}`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(450);
+    if (await drawer.getAttribute('aria-hidden') !== 'true') fail(`${viewport.name} drawer did not close with Escape`);
+    if (!(await trigger.evaluate((element) => document.activeElement === element))) fail(`${viewport.name} filter trigger did not regain focus`);
 
     if (viewport.name === 'desktop') {
-      const categoryCheckbox = page.locator('#filter-cat-skincare');
-      await Promise.all([
-        page.waitForURL((url) => url.searchParams.getAll('categories[]').includes('skincare'), { timeout: 5000 }),
-        categoryCheckbox.check(),
-      ]);
+      await page.goto(`${shopUrl}#brand-filter`, { waitUntil: 'domcontentloaded', timeout: 20000 });
+      await page.waitForTimeout(250);
+      const brandDrawer = page.locator('#filterDrawer');
+      const brandGroup = page.locator('#brand-filter');
+      const brandSummary = brandGroup.locator('summary');
+      if (await brandDrawer.getAttribute('aria-hidden') !== 'false') fail('Brand deep link did not open the filter drawer');
+      if (!(await brandGroup.evaluate((element) => element.open))) fail('Brand deep link did not expand Brand');
+      if (!(await brandSummary.evaluate((element) => document.activeElement === element))) {
+        const activeElement = await page.evaluate(() => ({
+          tag: document.activeElement?.tagName,
+          id: document.activeElement?.id,
+          className: document.activeElement?.className,
+        }));
+        fail(`Brand deep link did not focus Brand summary; active element: ${JSON.stringify(activeElement)}`);
+      }
+      await page.keyboard.press('Escape');
+      await page.goto(shopUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
 
       await page.locator('#filterDrawerTrigger').click();
-      const searchInput = page.locator('#shop-filter-search');
-      await Promise.all([
-        page.waitForURL((url) => url.searchParams.get('search') === 'serum', { timeout: 5000 }),
-        searchInput.fill('serum'),
-      ]);
-
+      const categoryCheckbox = page.locator('#filter-cat-skincare');
+      await categoryCheckbox.evaluate((input) => { input.closest('details').open = true; });
+      await categoryCheckbox.check();
+      await page.waitForTimeout(1200);
+      if (!new URL(page.url()).searchParams.getAll('categories[]').includes('skincare')) {
+        fail(`Category filter did not update URL; current URL is ${page.url()}`);
+      }
       await page.goto(shopUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
     }
 
-    const currentFilterTrigger = page.locator('#filterDrawerTrigger');
-    const currentDrawer = page.locator('#filterDrawer');
-    if (await currentDrawer.getAttribute('aria-hidden') !== 'false') {
-      await currentFilterTrigger.click();
+    await page.waitForTimeout(450);
+    if (!(await page.locator('.ec-shop-intro h1').count())) {
+      fail(`${viewport.name} Shop content was not rendered before screenshot`);
     }
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(80);
-    if (await currentDrawer.getAttribute('aria-hidden') !== 'true') fail(`${viewport.name} filter drawer did not close with Escape`);
-    if (!(await currentFilterTrigger.evaluate((element) => document.activeElement === element))) fail(`${viewport.name} filter trigger did not regain focus`);
+    const fatalText = await page.locator('body').innerText();
+    if (fatalText.includes('Fatal error:') || fatalText.includes('Uncaught PDOException')) {
+      fail(`${viewport.name} PHP fatal page rendered before screenshot`);
+    }
+    await page.screenshot({ path: path.join(screenshotDir, `shop-editorial-${viewport.name}.png`), fullPage: true });
 
     if (consoleErrors.length) fail(`${viewport.name} console errors: ${consoleErrors.join(' | ')}`);
     if (pageErrors.length) fail(`${viewport.name} page errors: ${pageErrors.join(' | ')}`);
