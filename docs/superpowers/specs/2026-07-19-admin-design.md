@@ -23,7 +23,7 @@ The `users.role` column already exists, but the current authentication layer tre
 - Keep one login page: `login.php`.
 - Extend `authenticateUser()` to return the current `role`. After successful authentication, route `role = 'admin'` to `admin/index.php` regardless of `profile_completed`; all other active users keep the existing User redirect/profile-completion flow.
 - Update the already-authenticated branch at the top of `login.php` to apply the same role-first redirect, so an authenticated Admin never gets sent through the User profile setup path.
-- Add `requireAdminUser(PDO $db): array` in `lib/admin_auth.php`. It must require an active session, load the current active user, require the exact role `admin`, and redirect unauthorized sessions to `login.php` without revealing whether an account exists.
+- Add `requireAdminUser(PDO $db): array` and `requireAdminApiUser(PDO $db): array` in `lib/admin_auth.php`. Both must require an active session, load the current active user, and require the exact role `admin`; the HTML guard redirects unauthorized sessions to `login.php`, while the API guard returns JSON `401/403` without revealing whether an account exists.
 - Admin logout uses the existing `logout.php` and CSRF/session behavior.
 - Do not create RBAC tables in this phase. The single role is intentionally represented by the existing `users.role` value so the later addition of permission tables remains possible without changing the route contract.
 
@@ -142,7 +142,7 @@ No migration changes existing customer roles, order snapshots, or product legacy
 
 ### Admin auth service
 
-`lib/admin_auth.php` owns `requireAdminUser()` and a small `isAdminUser()` helper. It must not contain CRUD logic.
+`lib/admin_auth.php` owns `requireAdminUser()`, `requireAdminApiUser()`, `adminJsonError()`, and a small `isAdminUser()` helper. It must not contain CRUD logic.
 
 ### Admin services
 
@@ -164,7 +164,7 @@ All write functions return a consistent result shape:
 
 ### JSON endpoints
 
-Every endpoint requires `requireAdminUser()`, validates `POST`, verifies CSRF, returns JSON with an explicit HTTP status, and uses the same service as the corresponding HTML form. Endpoint names and payloads are:
+Every endpoint requires `requireAdminApiUser()` (the same core lookup as the HTML guard), validates `POST`, verifies CSRF, returns JSON with an explicit HTTP status, and uses the same service as the corresponding HTML form. Endpoint names and payloads are:
 
 ```text
 POST admin-api/product-status.php
