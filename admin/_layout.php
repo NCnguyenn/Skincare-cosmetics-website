@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../lib/auth.php';
 require_once __DIR__ . '/../lib/admin_auth.php';
 
-$adminUser = requireAdminUser(getDB());
+$adminUser = isset($adminUser) && is_array($adminUser) ? $adminUser : requireAdminUser(getDB());
 $adminPageTitle = trim((string) ($adminPageTitle ?? 'Admin Dashboard'));
 $adminBreadcrumbs = is_array($adminBreadcrumbs ?? null) ? $adminBreadcrumbs : [];
 $adminEscape = static fn (mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
