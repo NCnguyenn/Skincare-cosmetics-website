@@ -29,6 +29,17 @@ function adminCatalogProductRow(PDO $db, int $productId): ?array {
     return $row ?: null;
 }
 
+function adminListProductTags(PDO $db, ?string $currentCode = null): array {
+    $statement = $db->prepare(
+        'SELECT code, label, is_active, sort_order
+         FROM product_tags
+         WHERE is_active = 1 OR code = ?
+         ORDER BY sort_order ASC, label ASC'
+    );
+    $statement->execute([$currentCode]);
+    return $statement->fetchAll();
+}
+
 function adminListProducts(PDO $db, array $filters, int $page = 1, int $perPage = 20): array {
     $page = max(1, $page);
     $perPage = max(1, min(100, $perPage));
@@ -59,7 +70,7 @@ function adminListProducts(PDO $db, array $filters, int $page = 1, int $perPage 
 
     $statement = $db->prepare(
         'SELECT p.id, p.sku, p.legacy_id, p.slug, p.name, p.price, p.stock_quantity,
-                p.status, p.is_best_seller, p.is_new_arrival, p.updated_at,
+                p.status, p.display_tag_code, ptag.label AS display_tag_label, p.updated_at,
                 b.name AS brand_name, pc.name AS category_name, pt.name AS type_name,
                 (SELECT pi.image_path FROM product_images pi WHERE pi.product_id = p.id
                  ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS image_path,
@@ -68,7 +79,8 @@ function adminListProducts(PDO $db, array $filters, int $page = 1, int $perPage 
          FROM products p
          JOIN brands b ON b.id = p.brand_id
          JOIN product_categories pc ON pc.id = p.category_id
-         JOIN product_types pt ON pt.id = p.product_type_id' . $whereSql . '
+         JOIN product_types pt ON pt.id = p.product_type_id
+         LEFT JOIN product_tags ptag ON ptag.code = p.display_tag_code' . $whereSql . '
          ORDER BY p.updated_at DESC, p.id DESC
          LIMIT ? OFFSET ?'
     );
@@ -92,8 +104,8 @@ function adminListProducts(PDO $db, array $filters, int $page = 1, int $perPage 
             'price' => (string) $row['price'],
             'stock_quantity' => (int) $row['stock_quantity'],
             'status' => (string) $row['status'],
-            'is_best_seller' => (int) $row['is_best_seller'] === 1,
-            'is_new_arrival' => (int) $row['is_new_arrival'] === 1,
+            'display_tag_code' => $row['display_tag_code'] === null ? null : (string) $row['display_tag_code'],
+            'display_tag_label' => $row['display_tag_label'] === null ? null : (string) $row['display_tag_label'],
             'brand_name' => (string) $row['brand_name'],
             'category_name' => (string) $row['category_name'],
             'type_name' => (string) $row['type_name'],
@@ -134,8 +146,7 @@ function adminCatalogNormalizeProductInput(PDO $db, array $input, ?array $existi
         'product_detail' => trim((string) ($input['product_detail'] ?? '')),
         'benefits' => trim((string) ($input['benefits'] ?? '')),
         'how_to_use' => trim((string) ($input['how_to_use'] ?? '')),
-        'is_best_seller' => !empty($input['is_best_seller']) ? 1 : 0,
-        'is_new_arrival' => !empty($input['is_new_arrival']) ? 1 : 0,
+        'display_tag_code' => strtoupper(trim((string) ($input['display_tag_code'] ?? ''))) ?: null,
         'published_at' => trim((string) ($input['published_at'] ?? '')) ?: null,
         'status' => trim((string) ($input['status'] ?? 'inactive')),
     ];
@@ -152,6 +163,16 @@ function adminCatalogNormalizeProductInput(PDO $db, array $input, ?array $existi
     if (!in_array($data['status'], ['active', 'inactive'], true)) $errors['status'] = 'Status must be active or inactive.';
     if ($data['published_at'] !== null && DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $data['published_at']) === false) $errors['published_at'] = 'Publication time must use YYYY-MM-DD HH:MM:SS.';
     if ($existing !== null && $data['legacy_id'] !== (string) $existing['legacy_id']) $errors['legacy_id'] = 'Legacy ID cannot be changed after product creation.';
+    if ($data['display_tag_code'] !== null) {
+        $tagStatement = $db->prepare('SELECT is_active FROM product_tags WHERE code = ? LIMIT 1');
+        $tagStatement->execute([$data['display_tag_code']]);
+        $tagActive = $tagStatement->fetchColumn();
+        $unchangedInactive = $existing !== null
+            && (string) ($existing['display_tag_code'] ?? '') === $data['display_tag_code'];
+        if ($tagActive === false || ((int) $tagActive !== 1 && !$unchangedInactive)) {
+            $errors['display_tag_code'] = 'Select an active product tag or no tag.';
+        }
+    }
 
     foreach (['sku', 'legacy_id', 'slug'] as $field) {
         if (isset($errors[$field])) continue;
@@ -187,15 +208,15 @@ function adminSaveProduct(PDO $db, ?int $productId, array $input, int $actorUser
                 'INSERT INTO products
                     (sku, legacy_id, slug, name, brand_id, category_id, product_type_id, skin_type,
                      price, stock_quantity, short_description, product_detail, benefits, how_to_use,
-                     is_best_seller, is_new_arrival, published_at, status)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                     display_tag_code, published_at, status)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
             );
             $statement->execute([
                 $data['sku'], $data['legacy_id'], $data['slug'], $data['name'], $data['brand_id'],
                 $data['category_id'], $data['product_type_id'], $data['skin_type'], $data['price'],
                 $data['stock_quantity'], $data['short_description'], $data['product_detail'],
-                $data['benefits'], $data['how_to_use'], $data['is_best_seller'], $data['is_new_arrival'],
-                $data['published_at'], $data['status'],
+                $data['benefits'], $data['how_to_use'], $data['display_tag_code'], $data['published_at'],
+                $data['status'],
             ]);
             $productId = (int) $db->lastInsertId();
             if ($data['stock_quantity'] > 0) {
@@ -210,14 +231,14 @@ function adminSaveProduct(PDO $db, ?int $productId, array $input, int $actorUser
             $statement = $db->prepare(
                 'UPDATE products SET sku = ?, slug = ?, name = ?, brand_id = ?, category_id = ?,
                     product_type_id = ?, skin_type = ?, price = ?, stock_quantity = ?, short_description = ?,
-                    product_detail = ?, benefits = ?, how_to_use = ?, is_best_seller = ?, is_new_arrival = ?,
+                    product_detail = ?, benefits = ?, how_to_use = ?, display_tag_code = ?,
                     published_at = ?, status = ? WHERE id = ?'
             );
             $statement->execute([
                 $data['sku'], $data['slug'], $data['name'], $data['brand_id'], $data['category_id'],
                 $data['product_type_id'], $data['skin_type'], $data['price'], $data['stock_quantity'],
                 $data['short_description'], $data['product_detail'], $data['benefits'], $data['how_to_use'],
-                $data['is_best_seller'], $data['is_new_arrival'], $data['published_at'], $data['status'], $productId,
+                $data['display_tag_code'], $data['published_at'], $data['status'], $productId,
             ]);
             $delta = $data['stock_quantity'] - (int) $existing['stock_quantity'];
             if ($delta !== 0) {

@@ -38,7 +38,8 @@ function ecHomeSelectBestSellers(
     ?string $projectRoot = null
 ): array {
     $eligible = array_values(array_filter($products, static function (array $product) use ($projectRoot): bool {
-        return !empty($product['isBestSeller']) && ecHomeProductHasImage($product, $projectRoot);
+        return ($product['tag']['code'] ?? null) === 'BEST_SELLER'
+            && ecHomeProductHasImage($product, $projectRoot);
     }));
 
     $selected = ecHomeUniqueProducts($eligible, $limit, $excludedIds);

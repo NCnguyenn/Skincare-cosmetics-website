@@ -33,7 +33,7 @@ require __DIR__ . '/_layout.php';
 <section class="admin-data-card">
   <div class="admin-table-wrap">
     <table class="admin-table">
-      <thead><tr><th>Product</th><th>Taxonomy</th><th>Price</th><th>Stock</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+      <thead><tr><th>Product</th><th>Taxonomy</th><th>Price</th><th>Stock</th><th>Tag</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
       <tbody>
       <?php foreach ($products['items'] as $product): ?>
         <tr>
@@ -41,11 +41,12 @@ require __DIR__ . '/_layout.php';
           <td><strong><?php echo $adminEscape($product['brand_name']); ?></strong><small><?php echo $adminEscape($product['category_name']); ?> / <?php echo $adminEscape($product['type_name']); ?></small></td>
           <td>$<?php echo number_format((float) $product['price'], 2); ?></td>
           <td><span class="<?php echo $product['stock_quantity'] <= 5 ? 'admin-stock-low' : ''; ?>"><?php echo (int) $product['stock_quantity']; ?></span></td>
+          <td><?php if ($product['display_tag_label']): ?><span class="admin-product-tag"><?php echo $adminEscape($product['display_tag_label']); ?></span><?php else: ?><span aria-label="No tag">&mdash;</span><?php endif; ?></td>
           <td><span class="admin-status-badge admin-status-badge--<?php echo $adminEscape($product['status']); ?>"><?php echo $adminEscape($product['status']); ?></span><?php if (!$product['has_primary_image']): ?><small class="admin-warning-copy">Primary image required</small><?php endif; ?></td>
           <td class="admin-table-actions"><a href="product-edit.php?id=<?php echo (int) $product['id']; ?>" class="admin-inline-link">Edit</a></td>
         </tr>
       <?php endforeach; ?>
-      <?php if ($products['items'] === []): ?><tr><td colspan="6"><div class="admin-empty-state"><h3>No products found</h3><p>Adjust the filters or add a new catalogue item.</p></div></td></tr><?php endif; ?>
+      <?php if ($products['items'] === []): ?><tr><td colspan="7"><div class="admin-empty-state"><h3>No products found</h3><p>Adjust the filters or add a new catalogue item.</p></div></td></tr><?php endif; ?>
       </tbody>
     </table>
   </div>

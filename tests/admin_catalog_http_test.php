@@ -29,5 +29,7 @@ $writeSources = implode("\n", array_map(static fn (string $path): string => (str
 ]));
 if (!str_contains($writeSources, 'verifyCsrfToken')) adminCatalogHttpFail('Admin catalog write routes must verify CSRF.');
 if (preg_match('/DELETE\s+FROM\s+products/i', $writeSources)) adminCatalogHttpFail('Admin catalog routes must never hard-delete products.');
+if (!str_contains((string) file_get_contents($files['editor']), 'display_tag_code')) adminCatalogHttpFail('Admin product editor must expose the canonical display tag field.');
+if (!str_contains((string) file_get_contents($files['products']), 'display_tag_label')) adminCatalogHttpFail('Admin product list must render the canonical display tag.');
 
 echo "PASS Admin catalog route and security contract\n";

@@ -26,11 +26,14 @@ mysql -u root lumenora < database/seeds/002_blog.sql
 mysql -u root lumenora < database/seeds/003_store_configuration.sql
 mysql -u root lumenora < database/migrations/006_user_catalog_quality.sql
 mysql -u root lumenora < database/migrations/007_admin_foundation.sql
+mysql -u root lumenora < database/migrations/008_product_tags.sql
 ```
 
 Migration `006_user_catalog_quality.sql` is intentionally applied after the catalog seed: it repairs legacy UTF-8 data and keeps products without complete media inactive until Admin supplies their assets.
 
 Migration `007_admin_foundation.sql` adds the Admin audit contract, the `users(role,status,created_at)` lookup index, and the shared `product_sales` schema. Apply it after migration 006 before using the Admin workspace.
+
+Migration `008_product_tags.sql` upgrades legacy New/Best Seller flags to the canonical optional product tag and removes the deprecated flag columns.
 
 ## Run locally
 

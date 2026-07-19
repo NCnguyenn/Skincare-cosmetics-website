@@ -35,6 +35,23 @@ CREATE TABLE IF NOT EXISTS product_types (
     updated_at DATETIME        DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+CREATE TABLE IF NOT EXISTS product_tags (
+    code       VARCHAR(32) PRIMARY KEY,
+    label      VARCHAR(64) NOT NULL,
+    is_active  TINYINT(1)  NOT NULL DEFAULT 1,
+    sort_order INT         NOT NULL DEFAULT 0,
+    created_at DATETIME    DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME    DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+INSERT INTO product_tags (code, label, is_active, sort_order) VALUES
+    ('NEW', 'NEW', 1, 10),
+    ('SALE', 'SALE', 1, 20),
+    ('BEST_SELLER', 'BEST SELLER', 1, 30)
+ON DUPLICATE KEY UPDATE
+    label = VALUES(label),
+    sort_order = VALUES(sort_order);
+
 CREATE TABLE IF NOT EXISTS products (
     id                   BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     sku                  VARCHAR(50)     NOT NULL UNIQUE,
@@ -53,8 +70,7 @@ CREATE TABLE IF NOT EXISTS products (
     how_to_use           TEXT            NULL,
     rating_cached        DECIMAL(2,1)    NOT NULL DEFAULT 0.0,
     review_count_cached  INT             NOT NULL DEFAULT 0,
-    is_best_seller       TINYINT(1)      NOT NULL DEFAULT 0,
-    is_new_arrival       TINYINT(1)      NOT NULL DEFAULT 0,
+    display_tag_code     VARCHAR(32)     NULL,
     published_at         DATETIME        NULL,
     status               VARCHAR(20)     NOT NULL DEFAULT 'active',
     created_at           DATETIME        DEFAULT CURRENT_TIMESTAMP,
@@ -67,7 +83,11 @@ CREATE TABLE IF NOT EXISTS products (
     CONSTRAINT fk_products_category
         FOREIGN KEY (category_id) REFERENCES product_categories (id) ON DELETE RESTRICT,
     CONSTRAINT fk_products_type
-        FOREIGN KEY (product_type_id) REFERENCES product_types (id) ON DELETE RESTRICT
+        FOREIGN KEY (product_type_id) REFERENCES product_types (id) ON DELETE RESTRICT,
+
+    CONSTRAINT fk_products_display_tag
+        FOREIGN KEY (display_tag_code) REFERENCES product_tags (code)
+        ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE IF NOT EXISTS product_images (

@@ -46,8 +46,7 @@ try {
         'product_detail' => 'Created through the canonical Admin service.',
         'benefits' => 'Testing',
         'how_to_use' => 'Use during automated verification.',
-        'is_best_seller' => 0,
-        'is_new_arrival' => 1,
+        'display_tag_code' => 'NEW',
         'published_at' => null,
         'status' => 'inactive',
     ];
@@ -56,6 +55,18 @@ try {
     adminCatalogAssert(($created['ok'] ?? false) === true, 'Valid inactive product creation must succeed.');
     $productId = (int) ($created['data']['id'] ?? 0);
     adminCatalogAssert($productId > 0, 'Product creation must return a database ID.');
+    adminCatalogAssert(($created['data']['display_tag_code'] ?? null) === 'NEW', 'Admin must persist the selected product tag.');
+
+    $invalidTag = $input;
+    $invalidTag['sku'] .= '-TAG';
+    $invalidTag['legacy_id'] .= '-tag';
+    $invalidTag['slug'] .= '-tag';
+    $invalidTag['display_tag_code'] = 'FORGED';
+    $invalidTagResult = adminSaveProduct($db, null, $invalidTag, $actorId);
+    adminCatalogAssert(
+        isset($invalidTagResult['errors']['display_tag_code']),
+        'Unknown product tags must return a field-level validation error.'
+    );
 
     $duplicate = $input;
     $duplicate['legacy_id'] .= '-duplicate';
@@ -89,9 +100,11 @@ try {
     $updatedInput['name'] = $input['name'] . ' Updated';
     $updatedInput['price'] = '29.75';
     $updatedInput['stock_quantity'] = 8;
+    $updatedInput['display_tag_code'] = 'SALE';
     $updatedInput['status'] = 'active';
     $updated = adminSaveProduct($db, $productId, $updatedInput, $actorId);
     adminCatalogAssert(($updated['ok'] ?? false) === true, 'Valid product update must succeed.');
+    adminCatalogAssert(($updated['data']['display_tag_code'] ?? null) === 'SALE', 'Admin must replace the product tag.');
 
     $movement = $db->prepare(
         "SELECT quantity_delta, movement_type FROM inventory_movements
@@ -105,6 +118,17 @@ try {
     $list = adminListProducts($db, ['search' => $token, 'status' => 'active'], 1, 20);
     adminCatalogAssert(($list['ok'] ?? false) === true, 'Product list query must succeed.');
     adminCatalogAssert(in_array($input['legacy_id'], array_column($list['items'], 'legacy_id'), true), 'Product list must find the created product.');
+    $listedIndex = array_search($input['legacy_id'], array_column($list['items'], 'legacy_id'), true);
+    adminCatalogAssert(($list['items'][$listedIndex]['display_tag_code'] ?? null) === 'SALE', 'Admin list must expose tag code.');
+    adminCatalogAssert(($list['items'][$listedIndex]['display_tag_label'] ?? null) === 'SALE', 'Admin list must expose tag label.');
+
+    $updatedInput['display_tag_code'] = '';
+    $cleared = adminSaveProduct($db, $productId, $updatedInput, $actorId);
+    adminCatalogAssert(($cleared['ok'] ?? false) === true, 'Admin must allow clearing a product tag.');
+    adminCatalogAssert(
+        array_key_exists('display_tag_code', $cleared['data']) && $cleared['data']['display_tag_code'] === null,
+        'Cleared product tag must persist NULL.'
+    );
 
     $allProducts = adminListProducts($db, [], 1, 100);
     foreach ($allProducts['items'] as $listedProduct) {

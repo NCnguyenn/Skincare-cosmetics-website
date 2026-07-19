@@ -12,19 +12,19 @@ $fixture = [
     [
         'id' => 'best-valid',
         'name' => 'Best Valid',
-        'isBestSeller' => true,
+        'tag' => ['code' => 'BEST_SELLER', 'label' => 'BEST SELLER'],
         'image' => 'images/product-placeholder.svg',
     ],
     [
         'id' => 'ordinary-valid',
         'name' => 'Ordinary Valid',
-        'isBestSeller' => false,
+        'tag' => null,
         'image' => 'images/product-placeholder.svg',
     ],
     [
         'id' => 'best-missing-image',
         'name' => 'Best Missing Image',
-        'isBestSeller' => true,
+        'tag' => ['code' => 'BEST_SELLER', 'label' => 'BEST SELLER'],
         'image' => 'images/does-not-exist.png',
     ],
 ];

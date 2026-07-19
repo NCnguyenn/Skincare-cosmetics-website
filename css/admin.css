@@ -164,6 +164,7 @@
 .admin-status-badge--pending, .admin-status-badge--processing { border-color: rgba(126,45,50,.28); color: var(--lumenora-oxblood); background: rgba(126,45,50,.06); }
 .admin-status-badge--delivered { color: #47664f; background: #edf4ee; }
 .admin-status-badge--cancelled { color: #8a3d3d; background: #f8eceb; }
+.admin-product-tag { display: inline-flex; padding: .38rem .52rem; background: var(--lumenora-oxblood); color: #fff8ef; font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 
 @media (max-width: 991.98px) {
   .admin-sidebar { transform: translateX(-100%); transition: transform .25s ease; box-shadow: 20px 0 50px rgba(0,0,0,.18); }
