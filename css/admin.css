@@ -70,6 +70,14 @@
 .admin-empty-state p { max-width: 300px; margin: .65rem 0 0; color: var(--lumenora-muted); font-size: .72rem; line-height: 1.6; }
 .admin-health-meter { height: 6px; margin: 2.2rem 0 1rem; overflow: hidden; background: #e3ddd5; }
 .admin-health-meter span { display: block; height: 100%; background: var(--lumenora-oxblood); }
+.admin-dashboard-list { display: grid; }
+.admin-dashboard-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(90px, auto); align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--lumenora-rule); color: var(--lumenora-ink); text-decoration: none; font-size: .7rem; }
+.admin-dashboard-row > span:first-child { display: grid; gap: .2rem; min-width: 0; }
+.admin-dashboard-row small { overflow: hidden; color: var(--lumenora-muted); text-overflow: ellipsis; white-space: nowrap; }
+.admin-status-badge { display: inline-flex; align-items: center; min-height: 24px; padding: .2rem .5rem; border: 1px solid var(--lumenora-rule); border-radius: 999px; color: var(--lumenora-muted); font-size: .58rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.admin-status-badge--pending, .admin-status-badge--processing { border-color: rgba(126,45,50,.28); color: var(--lumenora-oxblood); background: rgba(126,45,50,.06); }
+.admin-status-badge--delivered { color: #47664f; background: #edf4ee; }
+.admin-status-badge--cancelled { color: #8a3d3d; background: #f8eceb; }
 
 @media (max-width: 991.98px) {
   .admin-sidebar { transform: translateX(-100%); transition: transform .25s ease; box-shadow: 20px 0 50px rgba(0,0,0,.18); }
