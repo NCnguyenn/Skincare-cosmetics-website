@@ -134,49 +134,21 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function renderCartPage() {
-    let cart = [];
-    try {
-        cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
-        if (!Array.isArray(cart)) cart = [];
-    } catch(e) {
-        cart = [];
-    }
-    
-    // Auto-clean invalid IDs
-    if (window.VALID_PRODUCT_IDS && Array.isArray(window.VALID_PRODUCT_IDS)) {
-        const cleanedCart = cart.filter(item => {
-            if (!item) return false;
-            const id = typeof item === 'string' ? item : item.id;
-            return id && window.VALID_PRODUCT_IDS.includes(id);
-        });
-        if (cart.length !== cleanedCart.length) {
-            cart = cleanedCart;
-            localStorage.setItem('glowcare_cart', JSON.stringify(cart));
-            // Update navbar badge count
-            const cartCountEl = document.getElementById('cartCount');
-            if (cartCountEl) {
-                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
-                cartCountEl.innerText = totalItems;
-            }
-        }
-    }
+    const storage = window.LumenoraStorage;
+    const productMap = window.PRODUCT_MAP || {};
+    const normalized = storage
+        ? storage.normalizeCartItems(storage.readJsonStorage('glowcare_cart', []), productMap)
+        : [];
+    if (storage) storage.writeJsonStorage('glowcare_cart', normalized);
+    const cart = normalized.map(item => ({
+        ...productMap[item.id],
+        id: item.id,
+        quantity: item.quantity,
+    }));
     
     const emptyState = document.getElementById('emptyCartState');
     const cartContent = document.getElementById('cartContent');
     const cartList = document.getElementById('cartList');
-    
-    // Filter out items missing critical render properties
-    const validItems = cart.filter(item => item && item.id && item.name && typeof item.price !== 'undefined');
-    
-    if (cart.length !== validItems.length) {
-        cart = validItems;
-        localStorage.setItem('glowcare_cart', JSON.stringify(cart));
-        const cartCountEl = document.getElementById('cartCount');
-        if (cartCountEl) {
-            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
-            cartCountEl.innerText = totalItems;
-        }
-    }
     
     if (cart.length === 0) {
         if (cartList) cartList.innerHTML = '';

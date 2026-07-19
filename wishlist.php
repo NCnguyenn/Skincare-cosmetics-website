@@ -65,70 +65,17 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function renderWishlistPage() {
-    let wishlist = [];
-    try {
-        wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
-        if (!Array.isArray(wishlist)) wishlist = [];
-    } catch(e) {
-        wishlist = [];
-    }
-    
-    // Auto-clean invalid IDs and hydrate legacy formats (like strings or missing name/price)
-    if (window.PRODUCT_MAP && typeof window.PRODUCT_MAP === 'object') {
-        let needsSave = false;
-        const cleanedWishlist = [];
-        
-        wishlist.forEach(item => {
-            if (!item) {
-                needsSave = true;
-                return;
-            }
-            const id = typeof item === 'string' ? item : item.id;
-            if (id && window.PRODUCT_MAP[id]) {
-                const dbProduct = window.PRODUCT_MAP[id];
-                // Hydrate if it's a string, or is missing critical properties
-                if (typeof item === 'string' || !item.name || item.price === undefined || !item.image) {
-                    cleanedWishlist.push({
-                        id: dbProduct.id,
-                        name: dbProduct.name,
-                        price: dbProduct.price,
-                        image: dbProduct.image
-                    });
-                    needsSave = true;
-                } else {
-                    cleanedWishlist.push(item);
-                }
-            } else {
-                needsSave = true; // Invalid or legacy ID not in DB
-            }
-        });
-        
-        if (needsSave) {
-            wishlist = cleanedWishlist;
-            localStorage.setItem('glowcare_wishlist', JSON.stringify(wishlist));
-            // Update navbar badge count
-            const wishlistCountEl = document.getElementById('wishlistCount');
-            if (wishlistCountEl) {
-                wishlistCountEl.innerText = wishlist.length;
-            }
-        }
-    }
+    const storage = window.LumenoraStorage;
+    const productMap = window.PRODUCT_MAP || {};
+    const normalized = storage
+        ? storage.normalizeWishlistItems(storage.readJsonStorage('glowcare_wishlist', []), productMap)
+        : [];
+    if (storage) storage.writeJsonStorage('glowcare_wishlist', normalized);
+    const wishlist = normalized.map(item => ({ ...productMap[item.id], id: item.id }));
     
     const emptyState = document.getElementById('emptyWishlistState');
     const contentState = document.getElementById('wishlistContent');
     const grid = document.getElementById('wishlistGrid');
-    
-    // Filter out items missing critical render properties (double check)
-    const validItems = wishlist.filter(item => item && item.id && item.name);
-    
-    if (wishlist.length !== validItems.length) {
-        wishlist = validItems;
-        localStorage.setItem('glowcare_wishlist', JSON.stringify(wishlist));
-        const wishlistCountEl = document.getElementById('wishlistCount');
-        if (wishlistCountEl) {
-            wishlistCountEl.innerText = wishlist.length;
-        }
-    }
     
     if (wishlist.length === 0) {
         if (grid) grid.innerHTML = ''; // Clear skeleton loaders

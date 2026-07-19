@@ -128,6 +128,9 @@
       }
     </script>
 
+    <!-- Shared browser storage normalization must load before page/global handlers. -->
+    <script src="js/storage.js"></script>
+
     <!-- Global Client JS -->
     <script src="js/main.js"></script>
 
