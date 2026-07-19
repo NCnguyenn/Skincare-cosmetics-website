@@ -141,7 +141,7 @@ function populateGrid(items) {
           </div>
           
           <div class="d-flex flex-column flex-grow-1 text-center">
-            <p class="text-charcoal-50 text-uppercase tracking-widest fw-bold mb-1" style="font-size: 11px; letter-spacing: 0.15em !important;">GLOWCARE</p>
+            <p class="text-charcoal-50 text-uppercase tracking-widest fw-bold mb-1" style="font-size: 11px; letter-spacing: 0.15em !important;">LUMENORA</p>
             <a href="product.php?id=${product.id}" class="font-serif text-charcoal text-decoration-none mb-1 fs-5" style="line-height: 1.25;">
               ${product.name}
             </a>

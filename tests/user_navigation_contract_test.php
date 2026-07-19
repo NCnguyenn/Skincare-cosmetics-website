@@ -14,7 +14,7 @@ $footerPlaceholderCount = preg_match_all('/href\s*=\s*["\']#["\']/', $footer);
 navigationAssert($footerPlaceholderCount === 0, 'Footer contains placeholder href="#" links.');
 navigationAssert(str_contains($htaccess, 'ErrorDocument 404 /Lumenora/404.php'), 'Apache ErrorDocument does not target Lumenora 404.');
 
-foreach (['about.php', 'contact.php', 'footer.php'] as $file) {
+foreach (['about.php', 'contact.php', 'footer.php', 'wishlist.php'] as $file) {
     $source = (string) file_get_contents(__DIR__ . '/../' . $file);
     $visibleSource = preg_replace('/glowcare_[a-z_]+/i', '', $source) ?? $source;
     navigationAssert(!preg_match('/GlowCare|Glow Care/', $visibleSource), "Legacy visible branding remains in {$file}.");

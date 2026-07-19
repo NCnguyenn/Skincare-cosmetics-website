@@ -1,4 +1,6 @@
 const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
 const { normalizeCartItems, normalizeWishlistItems } = require('../js/storage.js');
 
 const products = {
@@ -22,5 +24,9 @@ assert.deepStrictEqual(
   [{ id: 'serum' }],
   'Wishlist normalization must deduplicate IDs and remove stale products.'
 );
+
+const quizSource = fs.readFileSync(path.join(__dirname, '..', 'quiz.php'), 'utf8');
+assert(!quizSource.includes('cart.push({ id: item.id, name:'), 'Quiz routine must not persist stale product snapshots.');
+assert(quizSource.includes('normalizeCartItems'), 'Quiz routine must normalize ID-only Cart storage.');
 
 console.log('PASS ID-only cart and wishlist storage normalization');
