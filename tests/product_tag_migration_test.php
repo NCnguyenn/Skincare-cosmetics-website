@@ -14,6 +14,11 @@ function productTagMigrationAssert(bool $condition, string $message): void {
 
 $migrationPath = __DIR__ . '/../database/migrations/008_product_tags.sql';
 productTagMigrationAssert(is_file($migrationPath), 'Migration 008_product_tags.sql must exist.');
+$migrationSource = (string) file_get_contents($migrationPath);
+productTagMigrationAssert(
+    str_contains($migrationSource, 'SET @curate_bundled_tags = IF('),
+    'Bundled tag curation must be guarded so migration reruns do not overwrite Admin changes.'
+);
 
 $db = getDB();
 $tables = $db->query(

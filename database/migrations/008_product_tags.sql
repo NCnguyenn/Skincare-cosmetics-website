@@ -51,13 +51,14 @@ DEALLOCATE PREPARE migration_statement;
 
 -- The bundled legacy seed marked every default item as new. Curate that known
 -- fixture so tags remain exceptional while preserving unrelated Admin products.
-UPDATE products
-SET display_tag_code = CASE
-    WHEN sku = 'GC-001' THEN 'NEW'
-    WHEN sku IN ('GC-005', 'GC-006', 'GC-009') THEN 'BEST_SELLER'
-    ELSE NULL
-END
-WHERE sku REGEXP '^GC-[0-9]{3}$';
+SET @curate_bundled_tags = IF(
+    @has_new_flag = 1 AND @has_best_flag = 1,
+    'UPDATE products SET display_tag_code = CASE WHEN sku = ''GC-001'' THEN ''NEW'' WHEN sku IN (''GC-005'', ''GC-006'', ''GC-009'') THEN ''BEST_SELLER'' ELSE NULL END WHERE sku REGEXP ''^GC-[0-9]{3}$''',
+    'SELECT 1'
+);
+PREPARE migration_statement FROM @curate_bundled_tags;
+EXECUTE migration_statement;
+DEALLOCATE PREPARE migration_statement;
 
 SET @has_tag_foreign_key = (
     SELECT COUNT(*) FROM information_schema.KEY_COLUMN_USAGE
