@@ -48,7 +48,7 @@ function authenticateUser(PDO $db, string $email, string $password): ?array {
     }
 
     $statement = $db->prepare(
-        "SELECT id, email, password_hash, full_name, phone, date_of_birth, gender, profile_completed
+        "SELECT id, email, password_hash, full_name, phone, date_of_birth, gender, role, profile_completed
          FROM users
          WHERE email = ? AND status = 'active'
          LIMIT 1"
@@ -71,7 +71,7 @@ function authenticateUser(PDO $db, string $email, string $password): ?array {
 
 function findUserById(PDO $db, int $userId): ?array {
     $statement = $db->prepare(
-        "SELECT id, email, full_name, phone, date_of_birth, gender, profile_completed
+        "SELECT id, email, full_name, phone, date_of_birth, gender, role, profile_completed
          FROM users
          WHERE id = ? AND status = 'active'
          LIMIT 1"
