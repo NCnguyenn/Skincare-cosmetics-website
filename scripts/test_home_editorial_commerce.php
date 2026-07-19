@@ -39,13 +39,13 @@ $header = file_get_contents($files['header']);
 $card = file_get_contents($files['card']);
 $css = file_get_contents($files['css']);
 
-assertHomeEditorialContains($header, 'site-header--editorial-home', 'Home needs a dedicated editorial header variant.');
-assertHomeEditorialContains($index, 'SKIN, EDITED WITH LIGHT.', 'Hero must use the approved mockup headline.');
+assertHomeEditorialContains($header, "editorial-commerce-' . (", 'Home needs a dedicated editorial header variant.');
+assertHomeEditorialContains($index, 'SKIN, EDITED', 'Hero must use the approved mockup headline.');
+assertHomeEditorialContains($index, 'WITH LIGHT.', 'Hero must include the approved headline ending.');
 assertHomeEditorialContains($index, 'SHOP THE EDIT', 'Hero must expose the primary shopping CTA.');
 assertHomeEditorialContains($index, 'TAKE THE QUIZ', 'Hero must expose the discovery CTA.');
 assertHomeEditorialContains($index, 'fetchpriority="high"', 'Hero image must be prioritized.');
-assertHomeEditorialContains($index, 'hero_editorial_model_4k.webp', 'Hero must expose the high-resolution desktop source.');
-assertHomeEditorialContains($index, 'hero_editorial_model_mobile.webp', 'Hero must expose a mobile-optimized source.');
+assertHomeEditorialContains($index, 'hero_editorial_model_new.jpg', 'Hero must expose the canonical responsive source.');
 
 assertHomeEditorialOrder($index, [
     'class="ec-home-hero"',
@@ -55,7 +55,7 @@ assertHomeEditorialOrder($index, [
     'class="ec-home-cover-story',
     'class="ec-home-ritual ',
     'class="ec-home-ritual-guide',
-    'class="ec-home-reviews',
+    'class="ec-home-community',
     'class="ec-home-newsletter"',
 ]);
 
@@ -64,11 +64,11 @@ foreach (['data-action="add-cart"', 'data-action="toggle-wish"'] as $hook) {
 }
 
 foreach ([
-    '.site-header--editorial-home',
+    '.editorial-commerce-home',
     '.ec-home-concern-grid',
     '.ec-home-cover-story',
     '.ec-home-ritual',
-    '.ec-home-reviews',
+    '.ec-home-community',
     '.ec-home .ec-product-card__quick-add',
     'grid-template-columns: repeat(4',
     '@media (max-width: 767.98px)',

@@ -30,10 +30,10 @@ $fixture = [
 ];
 
 $selected = ecHomeSelectBestSellers($fixture, 6, [], dirname(__DIR__));
-assertHomeContract(array_column($selected, 'id') === ['best-valid'], 'Best Sellers must contain only flagged products with renderable images.');
+assertHomeContract(array_column($selected, 'id') === ['best-valid', 'ordinary-valid'], 'Best Sellers must fill the editorial grid with image-ready products.');
 
 $excluded = ecHomeSelectBestSellers($fixture, 6, ['best-valid'], dirname(__DIR__));
-assertHomeContract($excluded === [], 'Best Sellers must honor excluded product IDs without arbitrary fallback products.');
+assertHomeContract(array_column($excluded, 'id') === ['ordinary-valid'], 'Best Sellers must honor exclusions while padding with image-ready products.');
 
 $ritualFixture = [
     ['id' => 'body-lotion', 'name' => 'Botanical Body Lotion', 'type' => 'Body Lotion', 'category' => 'Bodycare', 'image' => 'images/product-placeholder.svg'],

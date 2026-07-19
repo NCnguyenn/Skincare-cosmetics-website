@@ -48,7 +48,7 @@ require __DIR__ . '/partials/breadcrumb.php';
     <!-- Header -->
     <div class="text-center mb-5 mt-lg-3">
       <span class="text-uppercase text-xs tracking-widest text-primary-custom fw-bold mb-3 d-block" style="letter-spacing: 0.3em !important;">Get in Touch</span>
-      <h1 class="font-serif text-charcoal mb-2" style="font-size: clamp(2rem, 4vw, 3rem);">Contact GlowCare</h1>
+      <h1 class="font-serif text-charcoal mb-2" style="font-size: clamp(2rem, 4vw, 3rem);">Contact Lumenora</h1>
       <div class="bg-secondary-custom mx-auto mt-2 mb-4" style="height: 2px; width: 60px;"></div>
       <p class="text-charcoal-70 mx-auto" style="font-size: 14px; max-width: 500px;">
         Questions about our ingredients, order tracking, or finding the perfect ritual? Our skincare specialists are here to guide you.
@@ -89,7 +89,7 @@ require __DIR__ . '/partials/breadcrumb.php';
             <div>
               <h3 class="font-serif text-charcoal mb-1" style="font-size: 16px;">Skincare Concierge</h3>
               <p class="text-charcoal-70 text-xs mb-1" style="font-size: 13px;">Our advisors are available for general enquiries and skincare consultations.</p>
-              <a href="mailto:support@glowcare.com" class="text-charcoal text-xs fw-bold text-decoration-none border-bottom border-charcoal-30 pb-0.5 hover:text-secondary-custom transition-colors" style="font-size: 13px;">support@glowcare.com</a>
+              <a href="mailto:support@lumenora.com" class="text-charcoal text-xs fw-bold text-decoration-none border-bottom border-charcoal-30 pb-0.5 hover:text-secondary-custom transition-colors" style="font-size: 13px;">support@lumenora.com</a>
             </div>
           </div>
 
@@ -114,7 +114,7 @@ require __DIR__ . '/partials/breadcrumb.php';
               <i class="fa-solid fa-map-pin fs-5"></i>
             </div>
             <div>
-              <h3 class="font-serif text-charcoal mb-1" style="font-size: 16px;">GlowCare Headquarters</h3>
+              <h3 class="font-serif text-charcoal mb-1" style="font-size: 16px;">Lumenora Headquarters</h3>
               <p class="text-charcoal-70 text-xs mb-0" style="font-size: 13px; line-height: 1.6;">
                 1420 Botanical Avenue, Suite 400<br>
                 Seattle, WA 98101<br>
@@ -229,7 +229,7 @@ require __DIR__ . '/partials/breadcrumb.php';
           </h3>
           <div id="faq-collapse-2" class="accordion-collapse collapse" aria-labelledby="faq-heading-2" data-bs-parent="#contactFaq">
             <div class="accordion-body px-0 text-charcoal-70" style="font-size: 14px; line-height: 1.7;">
-              Yes, absolutely. GlowCare is certified cruelty-free. 100% of our products are formulation-tested without animal products or byproducts, ensuring completely vegan formulas.
+              Yes, absolutely. Lumenora is certified cruelty-free. 100% of our products are formulation-tested without animal products or byproducts, ensuring completely vegan formulas.
             </div>
           </div>
         </div>

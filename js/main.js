@@ -11,69 +11,16 @@ document.addEventListener('DOMContentLoaded', () => {
  * Initializes local storage and updates UI counters
  */
 function initApp() {
-    if (!localStorage.getItem('glowcare_cart')) {
-        localStorage.setItem('glowcare_cart', JSON.stringify([]));
-    }
-    if (!localStorage.getItem('glowcare_wishlist')) {
-        localStorage.setItem('glowcare_wishlist', JSON.stringify([]));
-    }
-
-    // Auto-clean ghost items with legacy/invalid IDs
-    if ((window.VALID_PRODUCT_IDS && Array.isArray(window.VALID_PRODUCT_IDS)) || (window.PRODUCT_MAP && typeof window.PRODUCT_MAP === 'object')) {
-        try {
-            const cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
-            const wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
-
-            if (Array.isArray(cart)) {
-                const cleanedCart = cart.filter(item => {
-                    if (!item) return false;
-                    const id = typeof item === 'string' ? item : item.id;
-                    return id && window.VALID_PRODUCT_IDS && window.VALID_PRODUCT_IDS.includes(id);
-                });
-                if (cart.length !== cleanedCart.length) {
-                    localStorage.setItem('glowcare_cart', JSON.stringify(cleanedCart));
-                }
-            } else {
-                localStorage.setItem('glowcare_cart', JSON.stringify([]));
-            }
-
-            if (Array.isArray(wishlist)) {
-                let needsSave = false;
-                const cleanedWishlist = [];
-                wishlist.forEach(item => {
-                    if (!item) {
-                        needsSave = true;
-                        return;
-                    }
-                    const id = typeof item === 'string' ? item : item.id;
-                    if (id && window.PRODUCT_MAP && window.PRODUCT_MAP[id]) {
-                        const dbProduct = window.PRODUCT_MAP[id];
-                        if (typeof item === 'string' || !item.name || item.price === undefined || !item.image) {
-                            cleanedWishlist.push({
-                                id: dbProduct.id,
-                                name: dbProduct.name,
-                                price: dbProduct.price,
-                                image: dbProduct.image
-                            });
-                            needsSave = true;
-                        } else {
-                            cleanedWishlist.push(item);
-                        }
-                    } else if (id && window.VALID_PRODUCT_IDS && window.VALID_PRODUCT_IDS.includes(id)) {
-                        cleanedWishlist.push(item);
-                    } else {
-                        needsSave = true;
-                    }
-                });
-                if (needsSave) {
-                    localStorage.setItem('glowcare_wishlist', JSON.stringify(cleanedWishlist));
-                }
-            } else {
-                localStorage.setItem('glowcare_wishlist', JSON.stringify([]));
-            }
-        } catch (e) {
-            console.error("Error cleaning localStorage:", e);
-        }
+    const storage = window.LumenoraStorage;
+    const productMap = window.PRODUCT_MAP || {};
+    if (storage) {
+        const cart = storage.normalizeCartItems(storage.readJsonStorage('glowcare_cart', []), productMap);
+        const wishlist = storage.normalizeWishlistItems(storage.readJsonStorage('glowcare_wishlist', []), productMap);
+        storage.writeJsonStorage('glowcare_cart', cart);
+        storage.writeJsonStorage('glowcare_wishlist', wishlist);
+    } else {
+        if (!localStorage.getItem('glowcare_cart')) localStorage.setItem('glowcare_cart', JSON.stringify([]));
+        if (!localStorage.getItem('glowcare_wishlist')) localStorage.setItem('glowcare_wishlist', JSON.stringify([]));
     }
 
     // Default to light theme explicitly
@@ -469,22 +416,29 @@ function pulseBadge(el) {
  * @param {number} quantity - Quantity to add
  */
 function addToCart(id, name, price, image, quantity = 1) {
-    let cart = [];
-    try {
-        cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
-        if (!Array.isArray(cart)) cart = [];
-    } catch(e) {
-        cart = [];
+    const storage = window.LumenoraStorage;
+    const productMap = window.PRODUCT_MAP || {};
+    let cart = storage
+        ? storage.normalizeCartItems(storage.readJsonStorage('glowcare_cart', []), productMap)
+        : [];
+
+    if (storage && !productMap[id]) {
+        showToast('This product is no longer available.', 'error');
+        return;
     }
 
     const existingIndex = cart.findIndex(item => item && item.id === id);
     if (existingIndex > -1) {
-        cart[existingIndex].quantity = (cart[existingIndex].quantity || 0) + quantity;
+        cart[existingIndex].quantity = Math.min(99, cart[existingIndex].quantity + quantity);
     } else {
-        cart.push({ id, name, price: parseFloat(price) || 0, image, quantity });
+        cart.push({ id, quantity: Math.min(99, Math.max(1, Number.parseInt(quantity, 10) || 1)) });
     }
 
-    localStorage.setItem('glowcare_cart', JSON.stringify(cart));
+    if (storage) {
+        storage.writeJsonStorage('glowcare_cart', storage.normalizeCartItems(cart, productMap));
+    } else {
+        localStorage.setItem('glowcare_cart', JSON.stringify(cart));
+    }
     updateCounters();
 
     showToast(`Added "${name}" to cart!`);
@@ -498,15 +452,13 @@ function addToCart(id, name, price, image, quantity = 1) {
  * @param {string} id - Product ID
  */
 function removeFromCart(id) {
-    let cart = [];
-    try {
-        cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
-        if (!Array.isArray(cart)) cart = [];
-    } catch(e) {
-        cart = [];
-    }
+    const storage = window.LumenoraStorage;
+    let cart = storage
+        ? storage.normalizeCartItems(storage.readJsonStorage('glowcare_cart', []), window.PRODUCT_MAP || {})
+        : [];
     cart = cart.filter(item => item && item.id !== id);
-    localStorage.setItem('glowcare_cart', JSON.stringify(cart));
+    if (storage) storage.writeJsonStorage('glowcare_cart', cart);
+    else localStorage.setItem('glowcare_cart', JSON.stringify(cart));
     updateCounters();
     window.dispatchEvent(new CustomEvent('cartUpdated'));
 }
@@ -521,17 +473,15 @@ function updateCartQuantity(id, newQty) {
         removeFromCart(id);
         return;
     }
-    let cart = [];
-    try {
-        cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
-        if (!Array.isArray(cart)) cart = [];
-    } catch(e) {
-        cart = [];
-    }
+    const storage = window.LumenoraStorage;
+    let cart = storage
+        ? storage.normalizeCartItems(storage.readJsonStorage('glowcare_cart', []), window.PRODUCT_MAP || {})
+        : [];
     const index = cart.findIndex(item => item && item.id === id);
     if (index > -1) {
-        cart[index].quantity = parseInt(newQty);
-        localStorage.setItem('glowcare_cart', JSON.stringify(cart));
+        cart[index].quantity = Math.min(99, parseInt(newQty, 10));
+        if (storage) storage.writeJsonStorage('glowcare_cart', cart);
+        else localStorage.setItem('glowcare_cart', JSON.stringify(cart));
         updateCounters();
         window.dispatchEvent(new CustomEvent('cartUpdated'));
     }
@@ -550,12 +500,14 @@ function clearCart() {
  * Toggles a product in/out of the wishlist
  */
 function toggleWishlist(id, name, price, image) {
-    let wishlist = [];
-    try {
-        wishlist = JSON.parse(localStorage.getItem('glowcare_wishlist') || '[]');
-        if (!Array.isArray(wishlist)) wishlist = [];
-    } catch(e) {
-        wishlist = [];
+    const storage = window.LumenoraStorage;
+    const productMap = window.PRODUCT_MAP || {};
+    let wishlist = storage
+        ? storage.normalizeWishlistItems(storage.readJsonStorage('glowcare_wishlist', []), productMap)
+        : [];
+    if (storage && !productMap[id]) {
+        showToast('This product is no longer available.', 'error');
+        return;
     }
     const existingIndex = wishlist.findIndex(item => item && item.id === id);
 
@@ -563,11 +515,12 @@ function toggleWishlist(id, name, price, image) {
         wishlist = wishlist.filter(item => item && item.id !== id);
         showToast(`Removed "${name}" from wishlist.`);
     } else {
-        wishlist.push({ id, name, price: parseFloat(price) || 0, image });
+        wishlist.push({ id });
         showToast(`Added "${name}" to wishlist!`);
     }
 
-    localStorage.setItem('glowcare_wishlist', JSON.stringify(wishlist));
+    if (storage) storage.writeJsonStorage('glowcare_wishlist', storage.normalizeWishlistItems(wishlist, productMap));
+    else localStorage.setItem('glowcare_wishlist', JSON.stringify(wishlist));
     updateCounters();
     syncWishlistUI();
     window.dispatchEvent(new CustomEvent('wishlistUpdated'));

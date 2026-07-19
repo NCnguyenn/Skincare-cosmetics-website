@@ -546,7 +546,11 @@ document.addEventListener('DOMContentLoaded', () => {
         addAllBtn.innerText = `Add Routine to Cart — $${totalVal.toFixed(2)}`;
         
         addAllBtn.onclick = () => {
-            let cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
+            const storage = window.LumenoraStorage;
+            const productMap = window.PRODUCT_MAP || {};
+            let cart = storage
+                ? storage.normalizeCartItems(storage.readJsonStorage('glowcare_cart', []), productMap)
+                : [];
             
             routine.forEach(item => {
                 if (!item) return;
@@ -554,11 +558,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (existingIndex > -1) {
                     cart[existingIndex].quantity += 1;
                 } else {
-                    cart.push({ id: item.id, name: item.name, price: item.price, image: item.image, quantity: 1 });
+                    cart.push({ id: item.id, quantity: 1 });
                 }
             });
             
-            localStorage.setItem('glowcare_cart', JSON.stringify(cart));
+            if (storage) {
+                storage.writeJsonStorage('glowcare_cart', storage.normalizeCartItems(cart, productMap));
+            }
             updateCounters();
             showToast('Full signature routine added to cart!', 'success');
             

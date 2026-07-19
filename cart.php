@@ -122,66 +122,124 @@ require __DIR__ . '/partials/breadcrumb.php';
 </div>
 
 <script>
-const PROMO_CODES = {
-    'GLOW10': { type: 'percent', value: 0.10, label: '10% Off' },
-    'FREESHIP': { type: 'shipping', value: 0, label: 'Free Shipping' },
-    'WELCOME5': { type: 'flat', value: 5.00, label: '$5 Off' }
-};
+let cartRenderSequence = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
     renderCartPage();
     window.addEventListener('cartUpdated', renderCartPage);
 });
 
-function renderCartPage() {
-    let cart = [];
-    try {
-        cart = JSON.parse(localStorage.getItem('glowcare_cart') || '[]');
-        if (!Array.isArray(cart)) cart = [];
-    } catch(e) {
-        cart = [];
+function cartEscape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    }[char]));
+}
+
+function currentCartItems() {
+    const storage = window.LumenoraStorage;
+    const productMap = window.PRODUCT_MAP || {};
+    const normalized = storage
+        ? storage.normalizeCartItems(storage.readJsonStorage('glowcare_cart', []), productMap)
+        : [];
+    if (storage) storage.writeJsonStorage('glowcare_cart', normalized);
+    return normalized.map(item => ({
+        ...productMap[item.id],
+        id: item.id,
+        quantity: item.quantity,
+    }));
+}
+
+function setCheckoutEnabled(enabled) {
+    const checkout = document.querySelector('a[href="checkout.php"]');
+    if (!checkout) return;
+    checkout.classList.toggle('disabled', !enabled);
+    checkout.setAttribute('aria-disabled', enabled ? 'false' : 'true');
+    checkout.style.pointerEvents = enabled ? '' : 'none';
+    checkout.tabIndex = enabled ? 0 : -1;
+}
+
+function renderCartRows(items) {
+    const cartList = document.getElementById('cartList');
+    if (!cartList) return;
+    cartList.innerHTML = '';
+    items.forEach(item => {
+        const safePrice = Number.parseFloat(item.unit_price ?? item.price) || 0;
+        const safeQty = Number.parseInt(item.quantity, 10) || 0;
+        const itemTotal = Number.parseFloat(item.line_total ?? (safePrice * safeQty)) || 0;
+        const id = cartEscape(item.legacy_id ?? item.id);
+        const name = cartEscape(item.name);
+        const image = cartEscape(item.image || 'images/product-placeholder.svg');
+        const row = document.createElement('div');
+        row.className = 'row g-0 p-3 p-md-4 align-items-center border-bottom border-charcoal-10';
+        row.innerHTML = `
+          <div class="col-12 col-md-6 d-flex align-items-center gap-3">
+            <img src="${image}" alt="${name}" width="80" height="100" loading="lazy" class="object-fit-cover border border-charcoal-10" style="width: 80px; height: 100px;" />
+            <div class="d-flex flex-column">
+              <div class="text-charcoal-50 fw-bold text-uppercase tracking-wider mb-1" style="font-size: 10px;">LUMENORA</div>
+              <a href="product.php?id=${encodeURIComponent(item.legacy_id ?? item.id)}" class="font-serif text-charcoal text-decoration-none mb-1 fs-5" style="line-height: 1.25;">${name}</a>
+              <button onclick="removeFromCart('${id}')" class="btn btn-link p-0 text-decoration-none text-charcoal-50 hover:text-charcoal mt-1 d-flex align-items-center transition-colors text-uppercase fw-bold border-0" style="font-size: 11px; letter-spacing: 0.05em; width: fit-content; height: auto;">
+                <i class="fa-regular fa-trash-can me-1 text-danger" style="font-size: 12px;"></i> Remove
+              </button>
+            </div>
+          </div>
+          <div class="d-none d-md-block col-md-2 text-center text-charcoal-70" style="font-size: 13px;">$${safePrice.toFixed(2)}</div>
+          <div class="col-6 col-md-2 d-flex align-items-center justify-content-between justify-content-md-center mt-3 mt-md-0">
+            <span class="d-md-none text-charcoal-50 fw-bold text-uppercase" style="font-size: 10px; letter-spacing: 0.05em;">Quantity:</span>
+            <div class="d-flex align-items-center border border-charcoal-20" style="width: 90px; height: 36px;">
+              <button onclick="updateCartQuantity('${id}', ${safeQty - 1})" class="btn btn-link text-decoration-none text-charcoal-50 hover:text-charcoal p-0 w-25 h-100 d-flex align-items-center justify-content-center border-0"><i class="fa-solid fa-minus" style="font-size: 10px;"></i></button>
+              <div class="flex-grow-1 text-center text-xs fw-bold" style="font-size: 12px;">${safeQty}</div>
+              <button onclick="updateCartQuantity('${id}', ${safeQty + 1})" class="btn btn-link text-decoration-none text-charcoal-50 hover:text-charcoal p-0 w-25 h-100 d-flex align-items-center justify-content-center border-0"><i class="fa-solid fa-plus" style="font-size: 10px;"></i></button>
+            </div>
+          </div>
+          <div class="col-6 col-md-2 text-end text-charcoal d-flex justify-content-between d-md-block mt-3 mt-md-0" style="font-size: 13px;">
+            <span class="d-md-none text-charcoal-50 fw-bold text-uppercase" style="font-size: 10px; letter-spacing: 0.05em;">Total:</span>
+            <span class="fw-bold">$${itemTotal.toFixed(2)}</span>
+          </div>`;
+        cartList.appendChild(row);
+    });
+}
+
+function renderSummary(quote) {
+    const totals = quote?.totals || {};
+    const subtotalEl = document.getElementById('summarySubtotal');
+    const shippingEl = document.getElementById('summaryShipping');
+    const taxEl = document.getElementById('summaryTax');
+    const totalEl = document.getElementById('summaryTotal');
+    const promoRow = document.getElementById('promoRow');
+    const promoLabel = document.getElementById('promoLabel');
+    const summaryDiscount = document.getElementById('summaryDiscount');
+    const code = sessionStorage.getItem('glowcare_applied_promo') || '';
+    const format = value => `$${Number.parseFloat(value || 0).toFixed(2)}`;
+
+    if (subtotalEl) subtotalEl.innerText = format(totals.subtotal);
+    if (shippingEl) shippingEl.innerText = Number.parseFloat(totals.shipping || 0) === 0 ? 'Free' : format(totals.shipping);
+    if (taxEl) taxEl.innerText = format(totals.tax);
+    if (totalEl) totalEl.innerText = format(totals.total);
+    if (promoRow && quote?.promotion) {
+        promoRow.classList.remove('d-none');
+        promoRow.classList.add('d-flex');
+        promoLabel.innerText = `Discount (${quote.promotion.code})`;
+        summaryDiscount.innerText = `-${format(quote.promotion.discount)}`;
+    } else if (promoRow) {
+        promoRow.classList.add('d-none');
+        promoRow.classList.remove('d-flex');
     }
-    
-    // Auto-clean invalid IDs
-    if (window.VALID_PRODUCT_IDS && Array.isArray(window.VALID_PRODUCT_IDS)) {
-        const cleanedCart = cart.filter(item => {
-            if (!item) return false;
-            const id = typeof item === 'string' ? item : item.id;
-            return id && window.VALID_PRODUCT_IDS.includes(id);
-        });
-        if (cart.length !== cleanedCart.length) {
-            cart = cleanedCart;
-            localStorage.setItem('glowcare_cart', JSON.stringify(cart));
-            // Update navbar badge count
-            const cartCountEl = document.getElementById('cartCount');
-            if (cartCountEl) {
-                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
-                cartCountEl.innerText = totalItems;
-            }
-        }
-    }
+    const input = document.getElementById('promoInput');
+    if (input && code) input.value = code;
+}
+
+async function renderCartPage() {
+    const sequence = ++cartRenderSequence;
+    const cart = currentCartItems();
     
     const emptyState = document.getElementById('emptyCartState');
     const cartContent = document.getElementById('cartContent');
-    const cartList = document.getElementById('cartList');
-    
-    // Filter out items missing critical render properties
-    const validItems = cart.filter(item => item && item.id && item.name && typeof item.price !== 'undefined');
-    
-    if (cart.length !== validItems.length) {
-        cart = validItems;
-        localStorage.setItem('glowcare_cart', JSON.stringify(cart));
-        const cartCountEl = document.getElementById('cartCount');
-        if (cartCountEl) {
-            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
-            cartCountEl.innerText = totalItems;
-        }
-    }
     
     if (cart.length === 0) {
-        if (cartList) cartList.innerHTML = '';
         emptyState.classList.remove('d-none');
         cartContent.classList.add('d-none');
+        renderSummary({ totals: { subtotal: '0.00', discount: '0.00', shipping: '0.00', tax: '0.00', total: '0.00' } });
+        setCheckoutEnabled(false);
         return;
     }
     
@@ -195,125 +253,30 @@ function renderCartPage() {
         cartHeaderQty.innerText = `(${totalItems})`;
     }
     
-    if (cartList) cartList.innerHTML = '';
-    
-    let subtotal = 0;
-    
+    renderCartRows(cart);
+    const promoCode = sessionStorage.getItem('glowcare_applied_promo') || '';
+    const feedback = document.getElementById('promoFeedback');
     try {
-        cart.forEach(item => {
-            const safePrice = parseFloat(item.price) || 0;
-            const safeQty = parseInt(item.quantity) || 0;
-            const itemTotal = safePrice * safeQty;
-            subtotal += itemTotal;
-            
-            const row = document.createElement('div');
-            row.className = 'row g-0 p-3 p-md-4 align-items-center border-bottom border-charcoal-10';
-            row.innerHTML = `
-              <!-- Image & Name -->
-              <div class="col-12 col-md-6 d-flex align-items-center gap-3">
-                <img src="${item.image || ''}" alt="${item.name || ''}" width="80" height="100" loading="lazy" class="object-fit-cover border border-charcoal-10" style="width: 80px; height: 100px;" />
-                <div class="d-flex flex-column">
-                  <div class="text-charcoal-50 fw-bold text-uppercase tracking-wider mb-1" style="font-size: 10px;">GLOWCARE</div>
-                  <a href="product.php?id=${item.id}" class="font-serif text-charcoal text-decoration-none mb-1 fs-5" style="line-height: 1.25;">
-                    ${item.name || ''}
-                  </a>
-                  <button onclick="removeFromCart('${item.id}')" class="btn btn-link p-0 text-decoration-none text-charcoal-50 hover:text-charcoal mt-1 d-flex align-items-center transition-colors text-uppercase fw-bold border-0" style="font-size: 11px; letter-spacing: 0.05em; width: fit-content; height: auto;">
-                    <i class="fa-regular fa-trash-can me-1 text-danger" style="font-size: 12px;"></i> Remove
-                  </button>
-                </div>
-              </div>
-    
-              <!-- Price -->
-              <div class="d-none d-md-block col-md-2 text-center text-charcoal-70" style="font-size: 13px;">
-                $${safePrice.toFixed(2)}
-              </div>
-    
-              <!-- Quantity -->
-              <div class="col-6 col-md-2 d-flex align-items-center justify-content-between justify-content-md-center mt-3 mt-md-0">
-                <span class="d-md-none text-charcoal-50 fw-bold text-uppercase" style="font-size: 10px; letter-spacing: 0.05em;">Quantity:</span>
-                <div class="d-flex align-items-center border border-charcoal-20" style="width: 90px; height: 36px;">
-                  <button onclick="updateCartQuantity('${item.id}', ${safeQty - 1})" class="btn btn-link text-decoration-none text-charcoal-50 hover:text-charcoal p-0 w-25 h-100 d-flex align-items-center justify-content-center border-0">
-                    <i class="fa-solid fa-minus" style="font-size: 10px;"></i>
-                  </button>
-                  <div class="flex-grow-1 text-center text-xs fw-bold" style="font-size: 12px;">${safeQty}</div>
-                  <button onclick="updateCartQuantity('${item.id}', ${safeQty + 1})" class="btn btn-link text-decoration-none text-charcoal-50 hover:text-charcoal p-0 w-25 h-100 d-flex align-items-center justify-content-center border-0">
-                    <i class="fa-solid fa-plus" style="font-size: 10px;"></i>
-                  </button>
-                </div>
-              </div>
-    
-              <!-- Item Total -->
-              <div class="col-6 col-md-2 text-end text-charcoal d-flex justify-content-between d-md-block mt-3 mt-md-0" style="font-size: 13px;">
-                <span class="d-md-none text-charcoal-50 fw-bold text-uppercase" style="font-size: 10px; letter-spacing: 0.05em;">Total:</span>
-                <span class="fw-bold">$${itemTotal.toFixed(2)}</span>
-              </div>
-            `;
-            if (cartList) cartList.appendChild(row);
+        const response = await fetch('cart-quote-api.php', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ items: cart.map(item => ({ id: item.id, quantity: item.quantity })), shipping_code: 'standard', promotion_code: promoCode }),
         });
-    } catch (err) {
-        console.error("Error populating cart list:", err);
-        if (cartList) cartList.innerHTML = '';
-        emptyState.classList.remove('d-none');
-        cartContent.classList.add('d-none');
-        return;
+        const body = await response.json();
+        if (sequence !== cartRenderSequence) return;
+        if (!response.ok || !body.ok) {
+            if (feedback) { feedback.className = 'text-danger text-xs mt-2'; feedback.innerText = body.error || 'The cart quote could not be loaded.'; }
+            renderSummary({ totals: { subtotal: '0.00', shipping: '0.00', tax: '0.00', total: '0.00' } });
+            setCheckoutEnabled(false);
+            return;
+        }
+        renderCartRows(body.items);
+        renderSummary(body);
+        if (feedback) { feedback.className = 'text-success text-xs mt-2'; feedback.innerText = body.promotion ? `Promo code ${body.promotion.code} applied successfully!` : ''; }
+        setCheckoutEnabled(true);
+    } catch (_) {
+        if (feedback) { feedback.className = 'text-danger text-xs mt-2'; feedback.innerText = 'The cart quote could not be loaded. Please retry.'; }
+        setCheckoutEnabled(false);
     }
-    
-    // Summary Calculations
-    let discount = 0;
-    let shipping = subtotal > 50 ? 0 : 5.99;
-    
-    const appliedPromoCode = sessionStorage.getItem('glowcare_applied_promo');
-    const promoRow = document.getElementById('promoRow');
-    const promoLabel = document.getElementById('promoLabel');
-    const summaryDiscount = document.getElementById('summaryDiscount');
-    const promoInput = document.getElementById('promoInput');
-    const promoFeedback = document.getElementById('promoFeedback');
-    
-    if (appliedPromoCode && PROMO_CODES[appliedPromoCode.toUpperCase()]) {
-        const promo = PROMO_CODES[appliedPromoCode.toUpperCase()];
-        if (promo.type === 'percent') {
-            discount = subtotal * promo.value;
-        } else if (promo.type === 'flat') {
-            discount = Math.min(subtotal, promo.value);
-        } else if (promo.type === 'shipping') {
-            shipping = 0;
-        }
-        
-        if (promoRow) {
-            promoRow.classList.remove('d-none');
-            promoRow.classList.add('d-flex');
-            promoLabel.innerText = `Discount (${appliedPromoCode.toUpperCase()})`;
-            summaryDiscount.innerText = `-$${discount.toFixed(2)}`;
-        }
-        if (promoFeedback) {
-            promoFeedback.className = 'text-success text-xs mt-2';
-            promoFeedback.innerText = `Promo code ${appliedPromoCode.toUpperCase()} applied successfully!`;
-        }
-        if (promoInput) {
-            promoInput.value = appliedPromoCode.toUpperCase();
-        }
-    } else {
-        if (promoRow) {
-            promoRow.classList.add('d-none');
-            promoRow.classList.remove('d-flex');
-        }
-        if (promoFeedback && !promoFeedback.innerText.includes('invalid')) {
-            promoFeedback.innerText = '';
-        }
-    }
-    
-    const tax = Math.max(0, (subtotal - discount) * 0.08);
-    const total = Math.max(0, subtotal - discount + shipping + tax);
-    
-    const subtotalEl = document.getElementById('summarySubtotal');
-    const shippingEl = document.getElementById('summaryShipping');
-    const taxEl = document.getElementById('summaryTax');
-    const totalEl = document.getElementById('summaryTotal');
-    
-    if (subtotalEl) subtotalEl.innerText = `$${subtotal.toFixed(2)}`;
-    if (shippingEl) shippingEl.innerText = shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`;
-    if (taxEl) taxEl.innerText = `$${tax.toFixed(2)}`;
-    if (totalEl) totalEl.innerText = `$${total.toFixed(2)}`;
 }
 
 function applyPromoCode() {
@@ -328,24 +291,8 @@ function applyPromoCode() {
         renderCartPage();
         return;
     }
-    
-    if (PROMO_CODES[code]) {
-        sessionStorage.setItem('glowcare_applied_promo', code);
-        if (feedback) {
-            feedback.className = 'text-success text-xs mt-2';
-            feedback.innerText = `Promo code ${code} applied successfully!`;
-        }
-        showToast(`Promo code "${code}" applied!`);
-        renderCartPage();
-    } else {
-        sessionStorage.removeItem('glowcare_applied_promo');
-        if (feedback) {
-            feedback.className = 'text-danger text-xs mt-2';
-            feedback.innerText = 'Promo code is invalid';
-        }
-        showToast('Invalid promo code', 'error');
-        renderCartPage();
-    }
+    sessionStorage.setItem('glowcare_applied_promo', code);
+    renderCartPage();
 }
 </script>
 

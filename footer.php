@@ -27,17 +27,17 @@
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
               <li><a href="blog.php" class="footer-link">Journal</a></li>
               <li><a href="quiz.php" class="footer-link">Ingredients</a></li>
-              <li><a href="#" class="footer-link">Skin Guide</a></li>
-              <li><a href="#" class="footer-link">Sustainability</a></li>
+              <li><a href="quiz.php" class="footer-link">Skin Guide</a></li>
+              <li><a href="about.php#standards" class="footer-link">Sustainability</a></li>
             </ul>
           </div>
 
           <div class="col-6 col-md-4 col-lg-2">
             <h3 class="footer-heading">CUSTOMER CARE</h3>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-              <li><a href="#" class="footer-link">Help Center</a></li>
-              <li><a href="#" class="footer-link">Shipping & Returns</a></li>
-              <li><a href="#" class="footer-link">Orders & Tracking</a></li>
+              <li><a href="contact.php#contactForm" class="footer-link">Help Center</a></li>
+              <li><a href="contact.php#contactForm" class="footer-link">Shipping & Returns</a></li>
+              <li><a href="profile.php" class="footer-link">Orders & Tracking</a></li>
               <li><a href="contact.php" class="footer-link">Contact Us</a></li>
             </ul>
           </div>
@@ -46,9 +46,9 @@
             <h3 class="footer-heading">ABOUT</h3>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
               <li><a href="about.php" class="footer-link">Our Story</a></li>
-              <li><a href="#" class="footer-link">Our Standards</a></li>
-              <li><a href="#" class="footer-link">Partners</a></li>
-              <li><a href="#" class="footer-link">Careers</a></li>
+              <li><a href="about.php#standards" class="footer-link">Our Standards</a></li>
+              <li><a href="about.php#partners" class="footer-link">Partners</a></li>
+              <li><a href="contact.php#contactForm" class="footer-link">Careers</a></li>
             </ul>
           </div>
         </div>
@@ -57,15 +57,15 @@
         <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
           <p class="mb-0">&copy; <?php echo date('Y'); ?> LUMENORA, ALL RIGHTS RESERVED.</p>
           <div class="d-flex gap-3">
-            <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" class="social-link" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
-            <a href="#" class="social-link" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+            <span class="social-link" role="img" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></span>
+            <span class="social-link" role="img" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></span>
+            <span class="social-link" role="img" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></span>
+            <a href="mailto:support@lumenora.com" class="social-link" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
           </div>
           <div class="d-flex gap-3 footer-legal">
-            <a href="#" class="footer-link">TERMS</a>
-            <a href="#" class="footer-link">PRIVACY</a>
-            <a href="#" class="footer-link">ACCESSIBILITY</a>
+            <a href="contact.php?topic=terms" class="footer-link">TERMS</a>
+            <a href="contact.php?topic=privacy" class="footer-link">PRIVACY</a>
+            <a href="contact.php?topic=accessibility" class="footer-link">ACCESSIBILITY</a>
           </div>
         </div>
       </div>
@@ -127,6 +127,9 @@
         });
       }
     </script>
+
+    <!-- Shared browser storage normalization must load before page/global handlers. -->
+    <script src="js/storage.js"></script>
 
     <!-- Global Client JS -->
     <script src="js/main.js"></script>

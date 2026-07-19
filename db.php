@@ -5,6 +5,21 @@
  */
 require_once __DIR__ . '/config/database.php';
 
+/**
+ * Resolve a catalog media URL to a local file using one URL-decoding pass.
+ * Catalog paths may contain encoded percent signs such as %25.
+ */
+function catalogImagePath(string $rawPath, string $root = __DIR__): ?string {
+    $path = rawurldecode((string) (parse_url($rawPath, PHP_URL_PATH) ?? ''));
+    if ($path === '') {
+        return null;
+    }
+
+    $relativePath = ltrim(str_replace('\\', '/', $path), '/');
+    $filePath = rtrim($root, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relativePath);
+    return is_file($filePath) ? $filePath : null;
+}
+
 // Load all active products from database
 $db = getDB();
 $productStmt = $db->query("
@@ -56,10 +71,16 @@ foreach ($rawProducts as $row) {
     $gallery = [];
     foreach ($images as $img) {
         if ($img['is_primary'] || $img['sort_order'] == 0) {
-            $primaryImage = $img['image_path'];
-        } else {
+            if ($primaryImage === '' && catalogImagePath((string) $img['image_path']) !== null) {
+                $primaryImage = (string) $img['image_path'];
+            }
+        } elseif (catalogImagePath((string) $img['image_path']) !== null) {
             $gallery[] = $img['image_path'];
         }
+    }
+
+    if ($primaryImage === '') {
+        continue;
     }
 
     $products[] = [
