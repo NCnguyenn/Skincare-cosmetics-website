@@ -130,6 +130,7 @@
 
     <!-- Shared browser storage normalization must load before page/global handlers. -->
     <script src="js/storage.js"></script>
+    <script src="js/product-tags.js"></script>
 
     <!-- Global Client JS -->
     <script src="js/main.js"></script>

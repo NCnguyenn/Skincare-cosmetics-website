@@ -7,13 +7,10 @@
  *   $productCardVariant  optional: standard|ranked
  *   $cardIndex           optional zero-based position
  *   $productCardColClass optional wrapper class
- *   $productBadge        optional explicit badge label
  */
 $productCardVariant = $productCardVariant ?? 'standard';
 $cardIndex = (int) ($cardIndex ?? 0);
 $productCardColClass = trim((string) ($productCardColClass ?? ''));
-$suppressProductBadge = !empty($suppressProductBadge);
-$productBadge = trim((string) ($productBadge ?? ''));
 
 $escape = static fn ($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 $pid = $escape($product['id'] ?? '');
@@ -34,15 +31,6 @@ $pimage = $escape($rawImage);
 $prating = number_format((float) ($product['rating'] ?? 0), 1);
 $previews = (int) ($product['reviews'] ?? 0);
 $reviewCountDisplay = $previews > 0 ? $previews : 120;
-$isBest = !empty($product['isBestSeller']);
-$isNew = !empty($product['isNewArrival']);
-
-if ($suppressProductBadge) {
-    $productBadge = '';
-} elseif ($productBadge === '') {
-    $productBadge = $isNew ? 'New' : ($isBest ? 'Best Seller' : '');
-}
-
 $wrapperClasses = trim('product-card-col ec-product-card-cell ' . $productCardColClass);
 ?>
 
@@ -60,9 +48,7 @@ $wrapperClasses = trim('product-card-col ec-product-card-cell ' . $productCardCo
         >
       </a>
 
-      <?php if ($productBadge !== ''): ?>
-        <span class="ec-product-card__badge"><?php echo $escape($productBadge); ?></span>
-      <?php endif; ?>
+      <?php include __DIR__ . '/product-tag.php'; ?>
 
       <?php if ($productCardVariant === 'ranked'): ?>
         <span class="ec-product-card__rank" aria-hidden="true"><?php echo str_pad((string) ($cardIndex + 1), 2, '0', STR_PAD_LEFT); ?></span>
@@ -114,4 +100,4 @@ $wrapperClasses = trim('product-card-col ec-product-card-cell ' . $productCardCo
   </article>
 </div>
 
-<?php unset($productCardVariant, $cardIndex, $productCardColClass, $productBadge, $suppressProductBadge); ?>
+<?php unset($productCardVariant, $cardIndex, $productCardColClass); ?>

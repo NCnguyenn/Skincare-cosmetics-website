@@ -522,6 +522,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     <div class="position-relative overflow-hidden border border-charcoal-10 mb-3 rounded flex-grow-1 d-flex align-items-center justify-content-center p-3 bg-white" style="aspect-ratio: 1/1;">
                         <img src="${item.image}" alt="${item.name}" loading="lazy" class="img-fluid object-fit-contain transition-transform duration-700" style="max-height: 100%; transition: transform 0.7s ease;" />
+                        ${window.LumenoraProductTags.render(item.tag)}
                     </div>
                     
                     <h3 class="font-serif text-charcoal mb-2" style="font-size: 15px; line-height: 1.3; min-height: 40px;">${item.name}</h3>

@@ -51,6 +51,8 @@ Backfill `display_tag_code` with the current display precedence:
 
 Products with both legacy flags set therefore become `NEW`. No existing product is automatically assigned `SALE`.
 
+The bundled `GC-001` through `GC-018` seed requires a one-time curation exception because its legacy data marks every item as New. Keep `GC-001` as `NEW`, map the three former Best Seller fixtures (`GC-005`, `GC-006`, and `GC-009`) to `BEST_SELLER`, and clear the tag from the other bundled products. This preserves the product requirement that tags remain exceptional. Products created independently through Admin retain the general backfill rule above.
+
 After application queries, seed data, services, and tests have moved to `display_tag_code`, remove `is_new_arrival` and `is_best_seller`. This leaves the display tag as the only source for tag presentation and New/Best Seller catalog behavior.
 
 ## Catalog Contract

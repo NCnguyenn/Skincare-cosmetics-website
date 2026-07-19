@@ -148,8 +148,9 @@ require __DIR__ . '/partials/breadcrumb.php';
             <?php foreach ($relatedProducts as $product): ?>
                 <div class="col">
                     <div class="product-card">
-                        <a href="product.php?id=<?= $product['id'] ?>" class="text-decoration-none d-block mb-3 bg-background" style="aspect-ratio: 1/1;">
+                        <a href="product.php?id=<?= $product['id'] ?>" class="position-relative text-decoration-none d-block mb-3 bg-background" style="aspect-ratio: 1/1;">
                             <img src="<?= $product['image'] ?>" alt="<?= htmlspecialchars($product['name']) ?>" class="w-100 h-100 object-fit-contain mix-blend-multiply p-3">
+                            <?php include __DIR__ . '/partials/product-tag.php'; ?>
                         </a>
                         <div class="d-flex flex-column flex-grow-1">
                             <h3 class="font-serif text-charcoal fs-5 mb-2" style="line-height: 1.3;">

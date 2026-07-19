@@ -51,8 +51,9 @@ if ($stock > 5) {
       
       <!-- Left: Product Media Gallery -->
       <div class="col-12 col-lg-6">
-        <div class="bg-white shadow-sm overflow-hidden mb-3 border border-charcoal-10" style="aspect-ratio: 1/1;">
+        <div class="position-relative bg-white shadow-sm overflow-hidden mb-3 border border-charcoal-10" style="aspect-ratio: 1/1;">
           <img id="mainProductImage" src="<?php echo htmlspecialchars($primaryImage); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" width="600" height="600" class="w-100 h-100 object-fit-cover" style="cursor: zoom-in; transition: transform 0.3s ease;" onclick="openLightbox()" />
+          <?php include __DIR__ . '/partials/product-tag.php'; ?>
         </div>
         <!-- Thumbnails -->
         <div class="d-flex gap-3 overflow-x-auto pb-2 hide-scrollbar">
@@ -188,7 +189,7 @@ if ($stock > 5) {
       <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 reveal-stagger">
          <?php foreach ($cross_sell_items as $item): ?>
             <div class="col group d-flex flex-column text-center text-sm reveal">
-              <a href="product.php?id=<?php echo $item['id']; ?>" class="block relative mb-4 overflow-hidden border border-charcoal-10 bg-white" style="aspect-ratio: 4/5;">
+              <a href="product.php?id=<?php echo $item['id']; ?>" class="position-relative d-block mb-4 overflow-hidden border border-charcoal-10 bg-white" style="aspect-ratio: 4/5;">
                 <img 
                   src="<?php echo $item['image']; ?>" 
                   alt="<?php echo htmlspecialchars($item['name']); ?>" 
@@ -200,6 +201,7 @@ if ($stock > 5) {
                   onmouseover="this.style.transform='scale(1.05)'"
                   onmouseout="this.style.transform='scale(1)'"
                 />
+                <?php $productTagSource = $item; include __DIR__ . '/partials/product-tag.php'; ?>
               </a>
               <p class="text-charcoal-50 text-uppercase tracking-widest fw-bold mb-1" style="font-size: 11px; letter-spacing: 0.15em !important;"><?php echo $item['category']; ?></p>
               <a href="product.php?id=<?php echo $item['id']; ?>" class="font-serif text-charcoal text-decoration-none hover-text-secondary-custom mb-1 fs-5" style="line-height: 1.25;"><?php echo htmlspecialchars($item['name']); ?></a>
@@ -367,9 +369,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     card.style.aspectRatio = '4/5.5';
                     card.innerHTML = `
                         <div class="position-relative overflow-hidden mb-3" style="aspect-ratio: 4/5;">
-                            <a href="product.php?id=${prod.id}">
-                                <img src="${prod.image}" alt="${prod.name}" width="300" height="375" loading="lazy" class="w-100 h-100 object-fit-cover transition-transform duration-700" style="transition: transform 0.7s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-                            </a>
+                             <a href="product.php?id=${prod.id}">
+                                 <img src="${prod.image}" alt="${prod.name}" width="300" height="375" loading="lazy" class="w-100 h-100 object-fit-cover transition-transform duration-700" style="transition: transform 0.7s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+                             </a>
+                             ${window.LumenoraProductTags.render(prod.tag)}
                         </div>
                         <div class="d-flex flex-column flex-grow-1">
                             <p class="text-charcoal-50 text-uppercase tracking-widest fw-bold mb-1" style="font-size: 10px; letter-spacing: 0.1em !important;">${prod.category}</p>

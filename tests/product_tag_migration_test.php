@@ -41,4 +41,15 @@ $foreignKey = $db->query(
 )->fetchColumn();
 productTagMigrationAssert($foreignKey === 'product_tags', 'display_tag_code must reference product_tags.');
 
+$seedCoverage = $db->query(
+    "SELECT COUNT(*) AS total_count,
+            SUM(CASE WHEN display_tag_code IS NOT NULL THEN 1 ELSE 0 END) AS tagged_count
+     FROM products WHERE sku REGEXP '^GC-[0-9]{3}$'"
+)->fetch();
+productTagMigrationAssert((int) $seedCoverage['total_count'] > 0, 'Default catalog products must exist.');
+productTagMigrationAssert(
+    (int) $seedCoverage['tagged_count'] < ((int) $seedCoverage['total_count'] / 2),
+    'Most default catalog products must remain untagged.'
+);
+
 echo "PASS canonical product tag migration contract\n";

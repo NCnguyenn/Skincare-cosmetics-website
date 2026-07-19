@@ -74,7 +74,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types, including sensitive skin.\nTarget concerns:\n- Dryness\n- Chapped Hands\n- Damaged Skin Barrier\nScent: 100% Natural Kindscent™ (A delicate, low-allergen aromatic blend of Juniper Berries, Eucalyptus, Petitgrain, and Patchouli).\nTexture: Fast-absorbing.\nSize: 60ml / 2.0 fl. oz.\nCruelty Free, Vegan, and Cosmos Natural certified.',
  '- Biomimicking Ceramide Complex: Essential for a healthy barrier to keep irritation at bay. Includes fatty acids from Argan, Meadowfoam, Macadamia, and Shea Butter to mimic skin''s natural composition for optimum strength.\n- Colloidal Oat: Renowned for soothing, anti-inflammatory, and moisturising properties. Supports the skin barrier and reduces trans-epidermal water loss (TEWL) to keep skin calm and hydrated.\n- Natural Moisturising Factor (NMF) Sugar Complex: Plant-derived carbohydrate complex that binds to the skin like a magnet to deeply hydrate and strengthen the barrier for long-lasting comfort.',
  'Massage liberally onto the hands, focusing on dry or chapped areas that need intensive moisture and barrier repair.',
- 4.9, 344, 'NEW', NOW(), 'active')
+ 4.9, 344, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -92,7 +92,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types.\nTarget concerns:\n- Dullness\n- Dryness\n- Daily impurities\nScent: Invigorating and spa-like blend of eucalyptus, lemon, fir, petitgrain, and lemongrass.\nTexture: Silky lather.\nSize: 16 fl oz.\nPackaging: Soft-touch plastic bottle with an easy-to-use pump.\nFormulated without parabens, sulfates, dyes, and phthalates.',
  '- Refresh & Replenish: Infused with niacinamide, sodium hyaluronate, and panthenol to leave skin feeling refreshed and replenished.\n- Benefit-Driven & Skin-Loving: Clean formula designed for a daily, gentle cleanse without harsh chemicals.\n- Spa-Like Experience: Elevates your daily shower routine with a revitalizing experience to awaken your senses.',
  'Apply onto wet skin, work into a silky lather, and massage over the body. Rinse thoroughly. Pairs perfectly with our Eucalyptus Replenishing Body Lotion.',
- 4.5, 439, 'NEW', NOW(), 'active')
+ 4.5, 439, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -110,7 +110,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types, including Indian skin tones.\nTarget concerns:\n- Dryness\n- Cracked Skin\n- Rough Skin\n- Flaking\nTexture: Luxurious and rich.\nCruelty Free and 100% natural.',
  '- Intense Moisturization: Made from the finest quality shea butter and pure oils like almond oil to deeply hydrate the skin.\n- Skin Healing: Effectively heals dry, cracked skin while preventing flaking.\n- Softens & Smooths: Transforms rough patches into smooth, soft, and healthy-looking skin.',
  'Scoop a generous amount of body butter and massage it gently onto clean skin, focusing on dry, rough, or cracked areas.',
- 4.7, 34, 'NEW', NOW(), 'active')
+ 4.7, 34, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -128,7 +128,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types, including sensitive skin.\nTarget concerns:\n- Dehydration\n- Dullness\n- Poor Product Absorption\nScent: Fragrance-Free.\nTexture: Light, airy, and non-sticky fluid.\nSize: 150ml / 5.07fl oz.\nFeatures: Clean, Cruelty-Free, Paraben-Free, Vegan, and Originates from Taiwan.',
  '- Instant Hydration Shot: Formulated with Bamboo extract, Snow Mushroom, Glycerin, and Hyaluronic Acid to provide a major hydration boost.\n- Enhances Skincare Routine: Prepares and primes the skin, significantly improving the absorption of your follow-on skincare products.\n- Irritation-Free Experience: Offers a comfortable, lightweight, and sensorial experience that balances oil and water to nourish, heal, and protect the skin.',
  'Immediately after cleansing, apply an appropriate amount to a cotton pad or directly onto your skin and gently massage and pat skin until fully absorbed.',
- 4.8, 310, 'NEW', NOW(), 'active')
+ 4.8, 310, 'BEST_SELLER', NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -146,7 +146,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types, including irritated and sensitive skin.\nTarget concerns:\n- Skin Irritation\n- High Skin Temperature\n- Dehydration\nTexture: Non-sticky water jelly gel.\nFeatures: Contains 520,000ppm Betula Platyphylla Japonica Juice (Birch Tree Sap) and a patented Soothing Cooler complex.',
  '- Anti-Inflammatory & Purifying: Birch Tree Sap, rich in 17 amino acids, minerals, and vitamins, works to decrease inflammation, purify, and deeply hydrate the skin.\n- Heat Relief & Calming: Patented Soothing Cooler ingredient (made of 5 plant extracts including Aloe and Kelp) effectively removes excess heat from the skin.\n- Moisture Lock Barrier: Vita Hyaluronic Acid and Glyceryl Glucoside form a moisture defense barrier to seal in hydration, leading to plumper, smoother, and long-lasting water retention.',
  'Apply a moderate amount to face, hair, nails, or any part of the body that needs extra care. Store in the fridge for an extra cooling effect.',
- 4.8, 352, 'NEW', NOW(), 'active')
+ 4.8, 352, 'BEST_SELLER', NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -164,7 +164,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types, including sensitive skin.\nTarget concerns:\n- Skin Irritation\n- Damaged Skin Barrier\n- Rough Skin Texture\n- Dehydration\nScent: Fragrance-free.\nTexture: Lightweight fluid.\nSize: 150ml.\nFeatures: EWG Green Grade certified, Made in Korea, utilizes Delasome (Cica Liposome) technology for enhanced absorption.',
  '- Advanced Calming & Soothing: Super Centella (Madecassoside, Asiaticoside, Madecassic Acid, Asiatic Acid) and Centella Asiatica Leaf Extract quickly calm irritated skin.\n- Gentle Texture Refinement: 2% PHA safely removes dead skin cells and smooths skin texture without causing redness.\n- Multi-Layer Hydration & Barrier Support: 8 types of Hyaluronic Acid deliver long-lasting moisture to multiple skin layers, while D-Panthenol strengthens the skin barrier.',
  'After cleansing, dispense an appropriate amount onto a cotton pad and gently wipe along the skin''s texture.',
- 5.0, 44, 'NEW', NOW(), 'active')
+ 5.0, 44, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -182,7 +182,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types.\nTarget concerns:\n- Stubborn Makeup\n- Clogged Pores\n- Dullness\nScent: Refreshing green tea scent.\nTexture: Cleansing gel with ultra-fine konjac particles.\nSize: 70g.\nFeatures: 100% Oil-free, paraben-free, mineral oil free, petroleum-based surfactant free, formulated with premium Kyoto Uji Tea.',
  '- Anti-Aging & Antioxidant: Rich in Green Tea Polyphenols, Vitamin C, Hatomugi, and Hamamelis to protect skin from UV damage and combat premature aging.\n- Deep Pore Cleansing: Ultra-fine konjac particles and natural AHA provide gentle exfoliation, washing away impurities and promoting skin metabolism.\n- Soothing Hydration: Contains Chamomile essence and Osmotic Collagen to reduce inflammation, soothe the skin, and keep it deeply moisturized post-cleanse.',
  'Take an appropriate amount (quarter size) and apply it to the entire face. Gently massage in a circular motion to remove makeup and dirt. Rinse with lukewarm water and continue on to your next skincare step.',
- 4.7, 465, 'NEW', NOW(), 'active')
+ 4.7, 465, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -200,7 +200,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types, including sensitive and acne-prone skin.\nTarget concerns:\n- Skin Irritation\n- Redness\n- Acne & Breakouts\n- Dryness\nTexture: Creamy and soothing texture.\nSize: 2.7 fl.oz (80ml).\nFeatures: Potent anti-inflammatory properties, builds up skin resilience and strength.',
  '- Calming & Redness Reduction: Artemisia Vulgaris (Mugwort) Extract helps calm irritated skin, reduces redness, and effectively tackles acne or breakouts.\n- Intense Hydration & Barrier: Panthenol and Allantoin prevent moisture loss and rapidly hydrate the skin, resulting in a more supple feel and appearance.\n- Inflammation & Condition Relief: Madecassoside smooths skin over by reducing inflammation, dryness, and helps soothe skin conditions such as acne or rosacea.',
  'Apply an appropriate amount unto skin, gently spread across face as if creating a moisture barrier.',
- 4.7, 342, 'NEW', NOW(), 'active')
+ 4.7, 342, 'BEST_SELLER', NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -218,7 +218,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types.\nTarget concerns:\n- Clogged Pores\n- Dullness\n- Makeup & SPF Residue\nTexture: Creamy formula that lathers into a rich foam.\nSize: 5.0 fl. oz.\nFeatures: Gentle vegan formula, dermatologist tested, manufactured and imported directly from Korea, from the global best-selling Rice Water Bright collection.',
  '- Ultimate Pore Cleansing: Removes 99.9% of pore-clogging impurities, waterproof makeup, and sunscreens effectively in one step.\n- Brightening & Radiance: Enriched with Rice Water containing Vitamins A, B, and E to clarify the complexion and help the skin look radiant.\n- Moisture & Barrier Support: Formulated with Ceramides to ensure the skin feels moisturized and its natural barrier stays protected after cleansing.',
  'Take an appropriate amount into wet hands and lather up into a rich foam. Gently massage onto the entire face in circular motions, then rinse thoroughly with lukewarm water.',
- 4.8, 487, 'NEW', NOW(), 'active')
+ 4.8, 487, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -236,7 +236,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types, including damaged and sensitive skin.\nTarget concerns:\n- Dehydration\n- Damaged Skin Barrier\n- Uneven Skin Tone\n- Dullness\nScent: Unscented.\nTexture: Lightweight, high-concentrated fast-absorbing fluid.\nSize: 100ml.\nFeatures: Eco-friendly certified, cruelty-free snail mucin extraction process, premium Korean skincare product.',
  '- Optimum Hydration & Glow: Locks in deep moisture to prevent hydration loss, leaving the skin plump, radiant, and glowing without stickiness.\n- Skin Repair & Healing: Highly effective at soothing, calming, and accelerating the healing process of damaged skin.\n- Tone Correction & Antioxidants: Rich in antioxidants that defend the skin from environmental stressors while promoting a brighter and more even skin tone.',
  'After cleansing and toning, apply a small amount onto your entire face. Gently pat using fingertips to aid absorption, and then proceed with your moisturizers.',
- 4.9, 413, 'NEW', NOW(), 'active')
+ 4.9, 413, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -254,7 +254,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types.\nTarget concerns:\n- Acne & Breakouts\n- Dark Spots & Hyperpigmentation\n- Excess Oil & Sebum\n- Redness & Inflammation\nScent: Fragrance-free.\nTexture: Lightweight fluid serum.\nFeatures: Suitable for daily use, antioxidant and anti-aging properties, controls oil production.',
  '- Blemish Control & Brightening: 10% Niacinamide (Vitamin B3) minimizes dark spots, blemishes, acne scars, reduces redness, and brightens skin tone.\n- Sebum Regulation: 1% Zinc PCA provides anti-inflammatory benefits, repairs the skin, and significantly decreases excess oil secretion to prevent acne.\n- Hydration & Protection: Tamarindus Indica Seed Gum and Pentylene Glycol intensely hydrate and smooth the skin while shielding it against UV environmental factors.',
  'Apply 2 times a day, in the morning and evening, after cleansing and toning. Dispense a suitable amount into your palm or apply directly to key points on the face. Gently smooth across the face and pat lightly to aid fast absorption before applying other skincare products.',
- 4.8, 114, 'NEW', NOW(), 'active')
+ 4.8, 114, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -272,7 +272,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types, including sensitive and dehydrated skin.\nTarget concerns:\n- Dullness\n- Dryness & Dehydration\n- Signs of Aging\n- Damaged Skin\nScent: Unscented.\nTexture: Lightweight fluid with effortless absorption.\nSize: 3.38 Fl Oz.\nFeatures: 100% natural, hypoallergenic, dermatologist-tested, ethically sourced, and cruelty-free snail mucin extraction process from COSRX.',
  '- Ultimate Rejuvenation & Repair: 96.3% Snail Secretion Filtrate works deep within the skin to soothe damaged areas and restore overall skin health.\n- Weightless Hydration: Delivers an instant burst of moisture that keeps the skin feeling refreshed, nourished, and naturally glowing all day.\n- Safe for Sensitive Skin: Clinically tested for skin irritation to ensure total compatibility and comfort for vulnerable skin barriers.',
  'After cleansing and toning, apply a small amount onto your entire face. Gently pat using fingertips to aid absorption, then follow with your moisturizers. A patch test on a small area is recommended before initial use.',
- 4.8, 350, 'NEW', NOW(), 'active')
+ 4.8, 350, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -290,7 +290,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types.\nTarget concerns:\n- Clogged Pores & Decongestion\n- Excess Oil & Sebum\n- Blemishes\n- Stressed Skin\nScent: No synthetic fragrance.\nTexture: Rich, smooth clay masque.\nSize: 50ml.\nFeatures: Gluten-free, cruelty-free, alcohol-free, paraben-free, silicone-free, Leaping Bunny Certified, clinically and dermatologist tested.',
  '- Deep Pore Detox: Formulated with Mediterranean sea clay, purifying kaolin, and bentonite clays to gently exfoliate, absorb excess oil, and unclog pores.\n- Blemish & Sebum Defense: Infrared-infused volcanic ash from Jeju Island contains active enzymes that help ward off blemishes and tighten skin appearance.\n- Soothe & Revitalize: Ashwagandha, green tea, and ethically-sourced honey calm stressed skin, while MARA''s signature algae blend delivers vital nutrients.',
  'Apply a thin layer to clean skin. Leave on for 10-15 minutes, then rinse off thoroughly to reveal a natural glow. Follow with MARA Universal Face Oil or your favorite moisturizer.',
- 4.8, 152, 'NEW', NOW(), 'active')
+ 4.8, 152, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -308,7 +308,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types.\nTarget concerns:\n- Sun Damage\n- Excess Shine\n- Dehydration\nScent: Fresh and clean.\nTexture: Ultra-lightweight, water-like fluid with a weightless matte finish.\nSize: 50ml.\nFeatures: Zero white cast, zero stickiness, and zero heavy sweating.',
  '- Ultimate UV Defense: Provides SPF 50+ PA++++ broad-spectrum protection to prevent tanning and sun damage.\n- Weightless Texture: Lightweight, non-greasy fluid texture that absorbs instantly without leaving a white cast.\n- Skin Care Infused: Hydrates and soothes the skin while helping to delay signs of premature ageing.',
  'Apply a liberal amount evenly on face, neck, and all sun-exposed areas 15-20 minutes before sun exposure. Reapply every 2-3 hours, especially after sweating or swimming. Suitable for daily indoor use as well.',
- 4.8, 453, 'NEW', NOW(), 'active')
+ 4.8, 453, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -326,7 +326,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types, ideal for active and sport use.\nTarget concerns:\n- Sunburn\n- Sun Damage\nScent: Natural coconut vanilla scent.\nTexture: Lightweight lotion, non-whitening formula.\nSize: 5 Fl Oz.\nFeatures: 80 minutes water resistant, Hawaii Reef Compliant (Act 104), vegan, free of chemical actives, synthetic fragrances, and parabens.',
  '- Physical Sun Protection: Uses Zinc Oxide and Titanium Dioxide for chemical-free, broad-spectrum UVA/UVB protection.\n- Sport & Water Resistant: Offers up to 80 minutes of water and sweat resistance, perfect for outdoor activities.\n- Eco-Friendly & Clean: Reef-safe and vegan formula that helps preserve marine ecosystems while remaining safe for the entire family.',
  'Apply liberally and evenly to the body 15 minutes before sun exposure. Reapply after 80 minutes of swimming or sweating, immediately after towel drying, and at least every 2 hours.',
- 4.9, 332, 'NEW', NOW(), 'active')
+ 4.9, 332, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -344,7 +344,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types.\nTarget concerns:\n- Sun-stressed Skin\n- Dehydration\n- Dryness\nTexture: Lightweight, non-sticky, fast-absorbing gel.\nSize: 200ml.\nKey Ingredient: Aloe Vera.',
  '- Soothing & Cooling: Helps to instantly cool, calm, and soothe skin after sun exposure.\n- Deep Hydration: Enriched with aloe vera to effectively restore essential moisture and prevent dryness.\n- Weightless Comfort: Lightweight gel formula absorbs quickly into the skin without leaving a sticky residue.',
  'Apply generously to clean, dry skin after sun exposure. Gently massage into the skin until fully absorbed. Reapply as needed to maintain a cooling and hydrating effect.',
- 4.6, 433, 'NEW', NOW(), 'active')
+ 4.6, 433, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),
@@ -362,7 +362,7 @@ INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product
  'Recommended for all skin types, including acne-prone and normal skin.\nTarget concerns:\n- Dullness\n- Hyperpigmentation\n- Excess Sebum\nScent: Unscented.\nTexture: Silky matte finish, non-sticky cream.\nSun Protection Factor: SPF 50.\nSize: 50ml / 1.69 fl oz.\nFeatures: Water resistant, mild tone-up effect, paraben-free, contains Tannin Complex for pore refinement.',
  '- Brightening & Even Skin Tone: Infused with Vitamin C and Niacinamide to help brighten dull skin and support hyperpigmentation.\n- High UV & Antioxidant Protection: Provides strong broad-spectrum protection along with Pycnogenol benefits to safeguard the skin.\n- Sebum & Pore Control: Features a Tannin Complex that offers all-day sebum support and pore refinement for a clean, matte look.',
  'Apply an index finger-length amount evenly to the face, neck, and other areas exposed to sunlight as the last step of your skincare routine.',
- 4.8, 162, 'NEW', NOW(), 'active')
+ 4.8, 162, NULL, NOW(), 'active')
 ON DUPLICATE KEY UPDATE
   name=VALUES(name), brand_id=VALUES(brand_id), category_id=VALUES(category_id), product_type_id=VALUES(product_type_id),
   skin_type=VALUES(skin_type), price=VALUES(price), stock_quantity=VALUES(stock_quantity),

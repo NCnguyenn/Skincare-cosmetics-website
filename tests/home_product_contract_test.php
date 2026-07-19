@@ -29,6 +29,8 @@ preg_match_all(
 );
 
 homeAssert($matches !== [], 'Home has no add-to-cart product controls.');
+homeAssert(str_contains($html, 'product-tag'), 'Home product cards must render canonical product tags.');
+homeAssert(!str_contains((string) file_get_contents(__DIR__ . '/../index.php'), 'suppressProductBadge'), 'Home must not suppress product tags.');
 foreach ($matches as $match) {
     $id = html_entity_decode($match[1], ENT_QUOTES, 'UTF-8');
     $product = getProductById($id);

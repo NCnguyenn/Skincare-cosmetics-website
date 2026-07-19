@@ -118,7 +118,6 @@ if (isset($_GET['subscribed'])) {
           <?php
           $productCardVariant = 'standard';
           $productCardColClass = '';
-          $suppressProductBadge = true; // home mockup has no product badges
           include __DIR__ . '/partials/product-card.php';
           ?>
         <?php endforeach; ?>
