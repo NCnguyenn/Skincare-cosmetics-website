@@ -29,4 +29,16 @@ foreach ($sharedFragments as $fragment) {
     assertHomeLayoutFragment($css, $fragment, "Missing shared Home parity fragment: {$fragment}");
 }
 
+$editorialFragments = [
+    '.editorial-commerce-home .ec-best .ec-product-grid { gap: clamp(0.75rem, 1.2vw, 1.1rem) !important; }',
+    'aspect-ratio: 1.18 / 1 !important',
+    '.editorial-commerce-home .ec-home-cover-story { width: min(calc(100% - (var(--home-gutter) * 2)), var(--home-content-max)) !important;',
+    'grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr) !important',
+    'min-height: clamp(24rem, 36vw, 32rem) !important',
+];
+
+foreach ($editorialFragments as $fragment) {
+    assertHomeLayoutFragment($css, $fragment, "Missing product/Cover Story parity fragment: {$fragment}");
+}
+
 echo "PASS Home main responsive layout contract\n";

@@ -3234,3 +3234,41 @@
   aspect-ratio: 1.45 / 1;
 }
 
+.editorial-commerce-home .ec-best .ec-product-grid {
+  gap: clamp(0.75rem, 1.2vw, 1.1rem) !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__media {
+  aspect-ratio: 1.18 / 1 !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__copy {
+  padding-top: clamp(0.6rem, 1vw, 0.85rem) !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__quick-add {
+  min-height: 44px !important;
+  margin-top: clamp(0.65rem, 1vw, 0.9rem) !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story {
+  width: min(calc(100% - (var(--home-gutter) * 2)), var(--home-content-max)) !important;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr) !important;
+  min-height: clamp(24rem, 36vw, 32rem) !important;
+  max-height: 32rem !important;
+  margin: clamp(1rem, 2.5vw, 2rem) auto 0 !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story__copy {
+  padding: clamp(2rem, 4vw, 3.75rem) !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story h2 {
+  font-size: clamp(2.25rem, 3.8vw, 3.5rem) !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story__media {
+  min-height: clamp(24rem, 36vw, 32rem) !important;
+  max-height: 32rem !important;
+}
+
