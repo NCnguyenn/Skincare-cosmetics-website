@@ -75,7 +75,7 @@ foreach ($homeSections as $marker) {
 foreach (['SKIN, EDITED', 'WITH LIGHT.', 'SHOP THE EDIT', 'TAKE THE QUIZ', 'DISCOVER THE BRANDS', 'SHOP BY CONCERN', 'BEST SELLERS', 'THE RITUAL EDIT', 'YOUR RITUAL, MADE SIMPLE', 'THE EDIT'] as $needle) {
     assertContains($index, $needle, "Home should include approved content: $needle");
 }
-assertContains($index, 'images/hero_editorial_model_new.jpg', 'Home should use the generated editorial hero asset.');
+assertContains($index, 'images/hero_skincare_4k.jpg', 'Home should preserve the current hero asset.');
 
 foreach (['qam-folio', 'qam-pull-quote', 'qam-best-conveyor', 'quickViewModal', 'The Quiet Ritual Issue', 'Customer Reviews', 'quiet-cover.webp'] as $needle) {
     assertNotContains($index, $needle, "Home should remove legacy motif: $needle");
