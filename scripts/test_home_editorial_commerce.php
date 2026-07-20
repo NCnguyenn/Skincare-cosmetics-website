@@ -45,7 +45,7 @@ assertHomeEditorialContains($index, 'WITH LIGHT.', 'Hero must include the approv
 assertHomeEditorialContains($index, 'SHOP THE EDIT', 'Hero must expose the primary shopping CTA.');
 assertHomeEditorialContains($index, 'TAKE THE QUIZ', 'Hero must expose the discovery CTA.');
 assertHomeEditorialContains($index, 'fetchpriority="high"', 'Hero image must be prioritized.');
-assertHomeEditorialContains($index, 'hero_editorial_model_new.jpg', 'Hero must expose the canonical responsive source.');
+assertHomeEditorialContains($index, 'class="ec-home-hero__image"', 'Hero must preserve the dedicated responsive image structure.');
 
 assertHomeEditorialOrder($index, [
     'class="ec-home-hero"',

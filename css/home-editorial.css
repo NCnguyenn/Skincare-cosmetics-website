@@ -2883,7 +2883,7 @@
 }
 
 .editorial-commerce-home .ec-ritual-card {
-  min-height: 12rem;
+  min-height: 16rem;
   background: #f2eee5 !important;
   border: 1px solid rgba(23, 23, 23, 0.12) !important;
 }
@@ -2896,34 +2896,34 @@
 .editorial-commerce-home .ec-ritual-card__image-wrapper img {
   object-fit: contain !important;
   object-position: center !important;
-  padding: 0.85rem;
+  padding: 1.25rem;
   mix-blend-mode: normal;
 }
 
 .editorial-commerce-home .ec-ritual-card__content {
-  padding: 1.2rem 1.15rem !important;
+  padding: 1.75rem 1.5rem !important;
 }
 
 .editorial-commerce-home .ec-ritual-card__content h3 {
-  font: 700 0.6rem / 1.35 "Manrope", Arial, sans-serif !important;
+  font: 700 0.95rem / 1.35 "Manrope", Arial, sans-serif !important;
   letter-spacing: 0.12em !important;
 }
 
 .editorial-commerce-home .ec-ritual-card__desc {
-  font-size: 0.72rem !important;
+  font-size: 0.95rem !important;
   line-height: 1.45 !important;
   color: var(--home-muted) !important;
 }
 
 .editorial-commerce-home .ec-ritual-card__price {
-  font: 700 0.95rem / 1 "Manrope", Arial, sans-serif !important;
+  font: 700 1.2rem / 1 "Manrope", Arial, sans-serif !important;
 }
 
 .editorial-commerce-home .ec-ritual-card__btn {
-  min-height: 36px;
-  padding: 0.55rem 0.9rem !important;
+  min-height: 44px;
+  padding: 0.75rem 1.2rem !important;
   background: #171717 !important;
-  font: 700 0.56rem / 1 "Manrope", Arial, sans-serif !important;
+  font: 700 0.75rem / 1 "Manrope", Arial, sans-serif !important;
   letter-spacing: 0.12em !important;
 }
 
@@ -3002,24 +3002,24 @@
 }
 
 .editorial-commerce-home .ec-home-community__grid article {
-  padding: 1.85rem 1.4rem !important;
+  padding: 3rem 2.5rem !important;
   border-right: 1px solid rgba(23, 23, 23, 0.16) !important;
 }
 
 .editorial-commerce-home .ec-home-community__stars {
   color: var(--home-charcoal) !important;
-  font-size: 0.68rem !important;
-  letter-spacing: 0.14em !important;
-  margin-bottom: 0.85rem !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 0.1em !important;
+  margin-bottom: 1.25rem !important;
 }
 
 .editorial-commerce-home .ec-home-community__grid blockquote {
-  font: italic 400 0.88rem / 1.55 "Cormorant Garamond", Georgia, serif !important;
+  font: italic 400 1.2rem / 1.55 "Cormorant Garamond", Georgia, serif !important;
   color: var(--home-charcoal) !important;
 }
 
 .editorial-commerce-home .ec-home-community__grid cite {
-  font: 700 0.58rem / 1 "Manrope", Arial, sans-serif !important;
+  font: 700 0.85rem / 1 "Manrope", Arial, sans-serif !important;
   letter-spacing: 0.14em !important;
   color: rgba(23, 23, 23, 0.55) !important;
 }
@@ -3099,9 +3099,9 @@
 .editorial-commerce-home .ec-ritual-step {
   display: flex !important;
   align-items: center;
-  gap: 1.5rem;
-  padding: 2.25rem 2rem !important;
-  min-height: 11rem !important;
+  gap: 2rem;
+  padding: 3rem 2.5rem !important;
+  min-height: 14rem !important;
   border-right: 1px solid var(--home-rule);
 }
 
@@ -3110,9 +3110,9 @@
 }
 
 .editorial-commerce-home .ec-ritual-step__media {
-  flex: 0 0 65px;
-  width: 65px;
-  height: 78px;
+  flex: 0 0 85px;
+  width: 85px;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3134,22 +3134,22 @@
 
 .editorial-commerce-home .ec-ritual-step__num {
   color: var(--home-oxblood) !important;
-  font: 500 1.85rem/1 "Cormorant Garamond", Georgia, serif !important;
-  margin-bottom: 0.25rem;
+  font: 500 2.5rem/1 "Cormorant Garamond", Georgia, serif !important;
+  margin-bottom: 0.5rem;
 }
 
 .editorial-commerce-home .ec-ritual-step__title {
   margin: 0 !important;
-  font: 700 0.72rem/1.3 "Manrope", Arial, sans-serif !important;
+  font: 700 1.1rem/1.3 "Manrope", Arial, sans-serif !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase;
   color: var(--home-charcoal);
 }
 
 .editorial-commerce-home .ec-ritual-step__desc {
-  margin: 0.45rem 0 0 !important;
+  margin: 0.6rem 0 0 !important;
   color: var(--home-muted) !important;
-  font-size: 0.76rem !important;
+  font-size: 1rem !important;
   line-height: 1.5 !important;
 }
 
@@ -3168,6 +3168,307 @@
   
   .editorial-commerce-home .ec-ritual-three-cols > *:last-child {
     border-bottom: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   Home main responsive parity system
+   ========================================================================== */
+.editorial-commerce-home .ec-home {
+  --home-content-max: 1440px;
+  --home-gutter: clamp(1rem, 2.2vw, 1.5rem);
+  --home-section-space: clamp(2.75rem, 4.8vw, 4.5rem);
+  --home-heading-gap: clamp(1.1rem, 1.8vw, 1.5rem);
+}
+
+.editorial-commerce-home .ec-home .ec-home-shell {
+  width: min(calc(100% - (var(--home-gutter) * 2)), var(--home-content-max)) !important;
+}
+
+.editorial-commerce-home .ec-home-concerns,
+.editorial-commerce-home .ec-best,
+.editorial-commerce-home .ec-home-ritual,
+.editorial-commerce-home .ec-home-ritual-guide,
+.editorial-commerce-home .ec-home-community {
+  padding-block: var(--home-section-space) !important;
+}
+
+.editorial-commerce-home .ec-home .ec-home-heading {
+  margin-bottom: var(--home-heading-gap) !important;
+}
+
+.editorial-commerce-home .ec-home .ec-home-heading h2 {
+  font-size: clamp(1.85rem, 2.8vw, 2.5rem) !important;
+}
+
+.editorial-commerce-home .ec-home-hero {
+  min-height: clamp(32rem, 45vw, 43rem) !important;
+  height: clamp(32rem, 45vw, 43rem) !important;
+}
+
+.editorial-commerce-home .ec-home-hero__copy {
+  width: min(46%, 34rem) !important;
+  padding: clamp(2.25rem, 4.5vw, 4.5rem) !important;
+}
+
+.editorial-commerce-home .ec-home-hero h1 {
+  font-size: clamp(3.35rem, 5.3vw, 5.7rem) !important;
+}
+
+.editorial-commerce-home .ec-home-actions {
+  margin-top: clamp(1.1rem, 2vw, 1.6rem) !important;
+}
+
+.editorial-commerce-home .ec-home-brand-rail {
+  width: min(calc(100% - (var(--home-gutter) * 2)), var(--home-content-max)) !important;
+  padding-block: clamp(0.8rem, 1.4vw, 1.1rem) !important;
+}
+
+.editorial-commerce-home .ec-home-concern-grid {
+  gap: clamp(0.65rem, 1.1vw, 0.95rem) !important;
+}
+
+.editorial-commerce-home .ec-home-concern-card {
+  min-height: 0 !important;
+  aspect-ratio: 1.45 / 1 !important;
+}
+
+.editorial-commerce-home .ec-best .ec-product-grid {
+  gap: clamp(0.75rem, 1.2vw, 1.1rem) !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__media {
+  aspect-ratio: 1.18 / 1 !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__copy {
+  padding-top: clamp(0.6rem, 1vw, 0.85rem) !important;
+}
+
+.editorial-commerce-home .ec-home .ec-product-card__quick-add {
+  min-height: 44px !important;
+  margin-top: clamp(0.65rem, 1vw, 0.9rem) !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story {
+  width: min(calc(100% - (var(--home-gutter) * 2)), var(--home-content-max)) !important;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr) !important;
+  min-height: clamp(24rem, 36vw, 32rem) !important;
+  max-height: 32rem !important;
+  margin: clamp(1rem, 2.5vw, 2rem) auto 0 !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story__copy {
+  padding: clamp(2rem, 4vw, 3.75rem) !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story h2 {
+  font-size: clamp(2.25rem, 3.8vw, 3.5rem) !important;
+}
+
+.editorial-commerce-home .ec-home-cover-story__media {
+  min-height: clamp(24rem, 36vw, 32rem) !important;
+  max-height: 32rem !important;
+}
+
+.editorial-commerce-home .ec-ritual-card {
+  min-height: clamp(13.5rem, 18vw, 16rem);
+}
+
+.editorial-commerce-home .ec-ritual-card__image-wrapper {
+  flex-basis: clamp(38%, 41%, 42%);
+}
+
+.editorial-commerce-home .ec-ritual-card__content {
+  padding: clamp(1.25rem, 2vw, 1.75rem) !important;
+}
+
+.editorial-commerce-home .ec-ritual-card__content h3 {
+  font-size: clamp(0.72rem, 1vw, 0.95rem) !important;
+}
+
+.editorial-commerce-home .ec-ritual-card__desc {
+  font-size: clamp(0.78rem, 1vw, 0.95rem) !important;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide__grid.ec-ritual-three-cols {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.editorial-commerce-home .ec-ritual-step {
+  min-height: clamp(11.5rem, 15.5vw, 14rem) !important;
+  gap: clamp(1.25rem, 2vw, 2rem);
+  padding: clamp(2rem, 3vw, 3rem) clamp(1.5rem, 2.5vw, 2.5rem) !important;
+}
+
+.editorial-commerce-home .ec-ritual-step__media {
+  flex-basis: clamp(4.25rem, 6vw, 5.3rem);
+  width: clamp(4.25rem, 6vw, 5.3rem);
+  height: clamp(5rem, 7vw, 6.25rem);
+}
+
+.editorial-commerce-home .ec-ritual-step__num {
+  font-size: clamp(1.9rem, 2.7vw, 2.5rem) !important;
+}
+
+.editorial-commerce-home .ec-ritual-step__title {
+  font-size: clamp(0.82rem, 1.15vw, 1.1rem) !important;
+}
+
+.editorial-commerce-home .ec-ritual-step__desc {
+  font-size: clamp(0.82rem, 1.05vw, 1rem) !important;
+}
+
+.editorial-commerce-home .ec-home-community__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.editorial-commerce-home .ec-home-community__grid article {
+  padding: clamp(2rem, 3vw, 3rem) clamp(1.5rem, 2.5vw, 2.5rem) !important;
+}
+
+.editorial-commerce-home .ec-home-community__grid blockquote {
+  font-size: clamp(0.95rem, 1.35vw, 1.2rem) !important;
+}
+
+.editorial-commerce-home .ec-home-community__badges-col {
+  padding: clamp(1.25rem, 2.2vw, 2rem) clamp(0.6rem, 1vw, 1rem) !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter {
+  padding: clamp(1.75rem, 3vw, 2.75rem) 0 !important;
+}
+
+.editorial-commerce-home .ec-ritual-card__btn {
+  white-space: nowrap;
+}
+
+@media (min-width: 1200px) {
+  .editorial-commerce-home .ec-home-concern-grid,
+  .editorial-commerce-home .ec-best .ec-product-grid,
+  .editorial-commerce-home .ec-best .ec-product-grid--3,
+  .editorial-commerce-home .ec-best .ec-product-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .editorial-commerce-home .ec-home {
+    --home-section-space: clamp(2.5rem, 4.2vw, 3.75rem);
+  }
+
+  .editorial-commerce-home .ec-home-concern-grid,
+  .editorial-commerce-home .ec-best .ec-product-grid,
+  .editorial-commerce-home .ec-best .ec-product-grid--3,
+  .editorial-commerce-home .ec-best .ec-product-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .editorial-commerce-home .ec-home-concern-card {
+    aspect-ratio: 1.32 / 1 !important;
+  }
+
+  .editorial-commerce-home .ec-home-cover-story {
+    max-height: none !important;
+  }
+
+  .editorial-commerce-home .ec-ritual-card {
+    min-height: clamp(12.5rem, 24vw, 14.5rem);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .editorial-commerce-home .ec-home {
+    --home-gutter: 1rem;
+    --home-section-space: 2.35rem;
+    --home-heading-gap: 1rem;
+  }
+
+  .editorial-commerce-home .ec-home-hero {
+    min-height: 34rem !important;
+    height: 34rem !important;
+  }
+
+  .editorial-commerce-home .ec-home-hero__copy {
+    width: 100% !important;
+    padding: 2rem 1.15rem 2.25rem !important;
+  }
+
+  .editorial-commerce-home .ec-home-hero h1 {
+    font-size: clamp(2.75rem, 14vw, 4rem) !important;
+  }
+
+  .editorial-commerce-home .ec-home-concern-card {
+    aspect-ratio: 1.2 / 1 !important;
+  }
+
+  .editorial-commerce-home .ec-home .ec-product-card__media {
+    aspect-ratio: 1 / 1.08 !important;
+  }
+
+  .editorial-commerce-home .ec-home-cover-story {
+    width: calc(100% - 2rem) !important;
+    grid-template-columns: 1fr !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  .editorial-commerce-home .ec-home-cover-story__media {
+    height: 18rem !important;
+    min-height: 18rem !important;
+    max-height: none !important;
+  }
+
+  .editorial-commerce-home .ec-ritual-card {
+    min-height: 11.5rem;
+  }
+
+  .editorial-commerce-home .ec-ritual-card__content {
+    padding: 1.05rem !important;
+  }
+
+  .editorial-commerce-home .ec-ritual-card__content h3 {
+    font-size: 0.68rem !important;
+  }
+
+  .editorial-commerce-home .ec-ritual-card__desc {
+    font-size: 0.74rem !important;
+  }
+
+  .editorial-commerce-home .ec-ritual-card__btn {
+    min-height: 44px;
+    padding: 0.65rem 0.75rem !important;
+    font-size: 0.6rem !important;
+  }
+
+  .editorial-commerce-home .ec-home-ritual-guide__grid.ec-ritual-three-cols,
+  .editorial-commerce-home .ec-home-community__grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .editorial-commerce-home .ec-ritual-step {
+    min-height: 0 !important;
+    gap: 1.15rem;
+    padding: 1.4rem 1.15rem !important;
+  }
+
+  .editorial-commerce-home .ec-ritual-step__media {
+    flex-basis: 3.75rem;
+    width: 3.75rem;
+    height: 4.5rem;
+  }
+
+  .editorial-commerce-home .ec-home-community__grid article {
+    padding: 1.5rem 1.15rem !important;
+  }
+
+  .editorial-commerce-home .ec-home-community__grid blockquote {
+    font-size: 0.95rem !important;
+  }
+
+  .editorial-commerce-home .ec-home-newsletter {
+    min-height: 0 !important;
+    padding: 1.75rem 0 !important;
   }
 }
 

@@ -122,6 +122,7 @@ function populateGrid(items) {
             <a href="product.php?id=${product.id}">
               <img src="${safeImage}" alt="${product.name}" width="300" height="375" loading="lazy" class="w-100 h-100 object-fit-cover transition-transform duration-700" style="transition: transform 0.7s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
             </a>
+            ${window.LumenoraProductTags.render(product.tag)}
             
             <!-- Remove from wishlist button -->
             <button 

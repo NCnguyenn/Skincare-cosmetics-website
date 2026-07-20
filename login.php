@@ -7,6 +7,9 @@ require_once __DIR__ . '/lib/auth_service.php';
 
 if (($userId = currentUserId()) !== null) {
     $currentUser = findUserById(getDB(), $userId);
+    if ($currentUser && ($currentUser['role'] ?? '') === 'admin') {
+        redirectTo('admin/index.php');
+    }
     redirectTo($currentUser && (int) $currentUser['profile_completed'] === 1 ? 'index.php' : 'profile-setup.php');
 }
 
@@ -25,6 +28,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errorMessage = 'Email or password is incorrect.';
         } else {
             loginUser((int) $user['id']);
+            if (($user['role'] ?? '') === 'admin') {
+                redirectTo('admin/index.php');
+            }
             redirectTo((int) $user['profile_completed'] === 1 ? 'index.php' : 'profile-setup.php');
         }
     }

@@ -802,13 +802,9 @@ function initShopQuickView() {
 
         if (!mediaContainer || !copyContainer) return;
 
-        let badgesHtml = '';
-        if (productData.isBestSeller === 'true' || productData.isBestSeller === true) {
-            badgesHtml += '<span class="qam-badge qam-badge-best">Best Seller</span>';
-        }
-        if (productData.isNewArrival === 'true' || productData.isNewArrival === true) {
-            badgesHtml += '<span class="qam-badge qam-badge-new">New</span>';
-        }
+        let badgesHtml = window.LumenoraProductTags
+            ? window.LumenoraProductTags.render(productData.tag)
+            : '';
         if (parseFloat(productData.rating) > 0) {
             badgesHtml += `<span class="qam-badge qam-badge-rating"><i class="fa-solid fa-star"></i> ${productData.rating}</span>`;
         }

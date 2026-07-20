@@ -25,9 +25,15 @@ mysql -u root lumenora < database/seeds/001_catalog.sql
 mysql -u root lumenora < database/seeds/002_blog.sql
 mysql -u root lumenora < database/seeds/003_store_configuration.sql
 mysql -u root lumenora < database/migrations/006_user_catalog_quality.sql
+mysql -u root lumenora < database/migrations/007_admin_foundation.sql
+mysql -u root lumenora < database/migrations/008_product_tags.sql
 ```
 
 Migration `006_user_catalog_quality.sql` is intentionally applied after the catalog seed: it repairs legacy UTF-8 data and keeps products without complete media inactive until Admin supplies their assets.
+
+Migration `007_admin_foundation.sql` adds the Admin audit contract, the `users(role,status,created_at)` lookup index, and the shared `product_sales` schema. Apply it after migration 006 before using the Admin workspace.
+
+Migration `008_product_tags.sql` upgrades legacy New/Best Seller flags to the canonical optional product tag and removes the deprecated flag columns.
 
 ## Run locally
 
@@ -41,6 +47,19 @@ New-Item -ItemType Directory -Force '.tmp\sessions' | Out-Null
 ```
 
 Set `UI_BASE_URL=http://127.0.0.1:8088/` when running browser checks against this server. The default is the Apache URL above.
+
+## Admin access
+
+Admin uses the same `login.php` entry point. A user with `role = 'admin'` is routed to `admin/index.php`; all other users remain in the User storefront flow. For local setup, create the single Admin account from the CLI (never commit the password):
+
+```powershell
+$env:LUMENORA_ADMIN_EMAIL = 'admin@example.test'
+$env:LUMENORA_ADMIN_PASSWORD = 'replace-with-a-strong-password'
+$env:LUMENORA_ADMIN_NAME = 'Lumenora Admin'
+& 'D:\laragon\bin\php\php-8.3.30-Win32-vs16-x64\php.exe' scripts\create_admin.php
+```
+
+The Admin workspace covers dashboard, catalog/media and taxonomy, orders, customers, editorial content, contact/newsletter status, shipping and promotions. Product activation requires a real primary image; historical products, orders, snapshots and customer records are never hard-deleted.
 
 ## Commerce data boundaries
 
@@ -62,8 +81,9 @@ Get-ChildItem scripts -Filter test_*.php | ForEach-Object { & $php $_.FullName; 
 node tests/storage_sync_test.js
 node tests/checkout_js_test.js
 node scripts/check_user_ui.js
+node scripts/check_admin_ui.js
 ```
 
-The browser harness checks desktop and mobile rendering, public navigation, product/article details, the complete Quiz recommendation flow, ID-only Cart/Wishlist persistence, canonical Cart quote rendering, protected-route redirects, broken images, runtime errors, and horizontal overflow.
+The User browser harness checks desktop and mobile rendering, public navigation, product/article details, the complete Quiz recommendation flow, ID-only Cart/Wishlist persistence, canonical Cart quote rendering, protected-route redirects, broken images, runtime errors, and horizontal overflow. The Admin harness adds role routing, Customer rejection, responsive Sidebar navigation, catalog/media CRUD, User visibility after activation, order/customer status actions, settings/content journeys, CSRF/API boundaries, broken-image detection, runtime errors, and horizontal-overflow checks.
 
 The most recent User release-gate evidence is recorded in [docs/user-ui-stability-report.md](docs/user-ui-stability-report.md).

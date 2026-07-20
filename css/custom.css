@@ -994,6 +994,39 @@ body::after {
   width: 100%;
 }
 
+/* Canonical product display tag shared by every User product surface. */
+.product-tag {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: .55rem .85rem;
+  background: #8f1830;
+  color: #fff8ef;
+  font-family: var(--font-body, "Manrope", sans-serif);
+  font-size: .7rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+@media (max-width: 575.98px) {
+  .product-tag {
+    top: .55rem;
+    left: .55rem;
+    min-height: 1.9rem;
+    padding: .4rem .5rem;
+    font-size: .54rem;
+    letter-spacing: .1em;
+    white-space: nowrap;
+  }
+}
+
 .product-art-shell {
   position: relative;
   display: flex;

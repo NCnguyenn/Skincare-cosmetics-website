@@ -65,7 +65,6 @@
   transform: scale(1.015);
 }
 
-.ec-product-card__badge,
 .ec-product-card__rank {
   position: absolute;
   top: 0.75rem;
@@ -81,10 +80,6 @@
 
 .ec-product-card__rank {
   background: var(--ec-ink);
-}
-
-.ec-product-card__badge + .ec-product-card__rank {
-  top: 2.6rem;
 }
 
 .ec-product-card__wishlist {

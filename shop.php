@@ -227,12 +227,15 @@ if ($sort_by === 'price_low') {
 } elseif ($sort_by === 'price_high') {
     usort($filtered_products, static fn (array $a, array $b): int => (float) $b['price'] <=> (float) $a['price']);
 } elseif ($sort_by === 'new') {
-    usort($filtered_products, static fn (array $a, array $b): int => (int) ($b['isNewArrival'] ?? false) <=> (int) ($a['isNewArrival'] ?? false));
+    usort($filtered_products, static fn (array $a, array $b): int =>
+        (int) (($b['tag']['code'] ?? null) === 'NEW') <=> (int) (($a['tag']['code'] ?? null) === 'NEW')
+    );
 } elseif ($sort_by === 'rating') {
     usort($filtered_products, static fn (array $a, array $b): int => (float) ($b['rating'] ?? 0) <=> (float) ($a['rating'] ?? 0));
 } else {
     usort($filtered_products, static function (array $a, array $b): int {
-        $bestOrder = (int) ($b['isBestSeller'] ?? false) <=> (int) ($a['isBestSeller'] ?? false);
+        $bestOrder = (int) (($b['tag']['code'] ?? null) === 'BEST_SELLER')
+            <=> (int) (($a['tag']['code'] ?? null) === 'BEST_SELLER');
         return $bestOrder !== 0 ? $bestOrder : (float) ($b['rating'] ?? 0) <=> (float) ($a['rating'] ?? 0);
     });
 }

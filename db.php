@@ -30,8 +30,7 @@ $productStmt = $db->query("
         p.name,
         p.price,
         p.skin_type,
-        p.is_best_seller,
-        p.is_new_arrival,
+        p.display_tag_code,
         p.short_description,
         p.product_detail,
         p.benefits,
@@ -41,11 +40,13 @@ $productStmt = $db->query("
         p.review_count_cached,
         b.name AS brand_name,
         pc.name AS category_name,
-        pt.name AS type_name
+        pt.name AS type_name,
+        ptag.label AS display_tag_label
     FROM products p
     JOIN brands b ON p.brand_id = b.id
     JOIN product_categories pc ON p.category_id = pc.id
     JOIN product_types pt ON p.product_type_id = pt.id
+    LEFT JOIN product_tags ptag ON p.display_tag_code = ptag.code
     WHERE p.status = 'active'
     ORDER BY p.id ASC
 ");
@@ -89,8 +90,10 @@ foreach ($rawProducts as $row) {
         'price' => (float)$row['price'],
         'type' => $row['type_name'],
         'skinType' => $row['skin_type'],
-        'isBestSeller' => (bool)$row['is_best_seller'],
-        'isNewArrival' => (bool)$row['is_new_arrival'],
+        'tag' => $row['display_tag_code'] === null ? null : [
+            'code' => (string) $row['display_tag_code'],
+            'label' => (string) $row['display_tag_label'],
+        ],
         'description' => $row['short_description'],
         'productDetail' => $row['product_detail'],
         'benefits' => $row['benefits'],
@@ -221,7 +224,7 @@ function getBestSellers($limit = 4) {
     global $products;
     $res = [];
     foreach ($products as $p) {
-        if (!empty($p['isBestSeller'])) {
+        if (($p['tag']['code'] ?? null) === 'BEST_SELLER') {
             $res[] = $p;
         }
     }
@@ -243,7 +246,7 @@ function getNewArrivals($limit = 4) {
     global $products;
     $res = [];
     foreach ($products as $p) {
-        if ($p['isNewArrival']) {
+        if (($p['tag']['code'] ?? null) === 'NEW') {
             $res[] = $p;
         }
     }
