@@ -7,6 +7,13 @@ if (!is_file($cssPath)) {
 }
 
 $css = preg_replace('/\s+/', ' ', file_get_contents($cssPath));
+$parityMarker = 'Home main responsive parity system';
+$parityPosition = strpos($css, $parityMarker);
+if ($parityPosition === false) {
+    fwrite(STDERR, "FAIL: Missing Home main responsive parity system\n");
+    exit(1);
+}
+$parityCss = substr($css, $parityPosition);
 
 function assertHomeLayoutFragment(string $css, string $fragment, string $message): void {
     $normalized = preg_replace('/\s+/', ' ', trim($fragment));
@@ -22,11 +29,11 @@ $sharedFragments = [
     '--home-gutter: clamp(1rem, 2.2vw, 1.5rem)',
     '--home-section-space: clamp(2.75rem, 4.8vw, 4.5rem)',
     '--home-heading-gap: clamp(1.1rem, 1.8vw, 1.5rem)',
-    '.editorial-commerce-home .ec-home-concern-card { min-height: 0 !important; aspect-ratio: 1.45 / 1; }',
+    '.editorial-commerce-home .ec-home-concern-card { min-height: 0 !important; aspect-ratio: 1.45 / 1 !important; }',
 ];
 
 foreach ($sharedFragments as $fragment) {
-    assertHomeLayoutFragment($css, $fragment, "Missing shared Home parity fragment: {$fragment}");
+    assertHomeLayoutFragment($parityCss, $fragment, "Missing shared Home parity fragment: {$fragment}");
 }
 
 $editorialFragments = [
@@ -38,7 +45,7 @@ $editorialFragments = [
 ];
 
 foreach ($editorialFragments as $fragment) {
-    assertHomeLayoutFragment($css, $fragment, "Missing product/Cover Story parity fragment: {$fragment}");
+    assertHomeLayoutFragment($parityCss, $fragment, "Missing product/Cover Story parity fragment: {$fragment}");
 }
 
 $lowerFragments = [
@@ -51,7 +58,25 @@ $lowerFragments = [
 ];
 
 foreach ($lowerFragments as $fragment) {
-    assertHomeLayoutFragment($css, $fragment, "Missing lower Home parity fragment: {$fragment}");
+    assertHomeLayoutFragment($parityCss, $fragment, "Missing lower Home parity fragment: {$fragment}");
+}
+
+$responsiveFragments = [
+    '@media (min-width: 1200px)',
+    '@media (min-width: 768px) and (max-width: 1199.98px)',
+    '@media (max-width: 767.98px)',
+    '--home-section-space: clamp(2.5rem, 4.2vw, 3.75rem)',
+    '--home-section-space: 2.35rem',
+    'aspect-ratio: 1.32 / 1 !important',
+    'aspect-ratio: 1.2 / 1 !important',
+    '.editorial-commerce-home .ec-ritual-card__btn { white-space: nowrap; }',
+    '.editorial-commerce-home .ec-home-cover-story { width: calc(100% - 2rem) !important; grid-template-columns: 1fr !important; min-height: 0 !important;',
+    '.editorial-commerce-home .ec-home-cover-story__media { height: 18rem !important; min-height: 18rem !important;',
+    '.editorial-commerce-home .ec-home-newsletter { min-height: 0 !important; padding: 1.75rem 0 !important; }',
+];
+
+foreach ($responsiveFragments as $fragment) {
+    assertHomeLayoutFragment($parityCss, $fragment, "Missing responsive Home parity fragment: {$fragment}");
 }
 
 echo "PASS Home main responsive layout contract\n";

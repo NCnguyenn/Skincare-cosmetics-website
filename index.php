@@ -56,11 +56,11 @@ if (isset($_GET['subscribed'])) {
 <main class="ec-home">
   <section class="ec-home-hero" aria-labelledby="ec-home-title">
     <picture>
-      <source media="(max-width: 767.98px)" srcset="images/hero_editorial_model_new.jpg" type="image/jpeg">
-      <source srcset="images/hero_editorial_model_new.jpg" type="image/jpeg">
+      <source media="(max-width: 767.98px)" srcset="images/hero_skincare_4k.jpg" type="image/jpeg">
+      <source srcset="images/hero_skincare_4k.jpg" type="image/jpeg">
       <img
         class="ec-home-hero__image"
-        src="images/hero_editorial_model_new.jpg"
+        src="images/hero_skincare_4k.jpg"
         alt="Luminous skincare model beside a botanical serum, moisturizer and sunscreen"
         width="1896"
         height="830"
