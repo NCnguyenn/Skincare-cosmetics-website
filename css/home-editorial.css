@@ -3272,3 +3272,71 @@
   max-height: 32rem !important;
 }
 
+.editorial-commerce-home .ec-ritual-card {
+  min-height: clamp(13.5rem, 18vw, 16rem);
+}
+
+.editorial-commerce-home .ec-ritual-card__image-wrapper {
+  flex-basis: clamp(38%, 41%, 42%);
+}
+
+.editorial-commerce-home .ec-ritual-card__content {
+  padding: clamp(1.25rem, 2vw, 1.75rem) !important;
+}
+
+.editorial-commerce-home .ec-ritual-card__content h3 {
+  font-size: clamp(0.72rem, 1vw, 0.95rem) !important;
+}
+
+.editorial-commerce-home .ec-ritual-card__desc {
+  font-size: clamp(0.78rem, 1vw, 0.95rem) !important;
+}
+
+.editorial-commerce-home .ec-home-ritual-guide__grid.ec-ritual-three-cols {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.editorial-commerce-home .ec-ritual-step {
+  min-height: clamp(11.5rem, 15.5vw, 14rem) !important;
+  gap: clamp(1.25rem, 2vw, 2rem);
+  padding: clamp(2rem, 3vw, 3rem) clamp(1.5rem, 2.5vw, 2.5rem) !important;
+}
+
+.editorial-commerce-home .ec-ritual-step__media {
+  flex-basis: clamp(4.25rem, 6vw, 5.3rem);
+  width: clamp(4.25rem, 6vw, 5.3rem);
+  height: clamp(5rem, 7vw, 6.25rem);
+}
+
+.editorial-commerce-home .ec-ritual-step__num {
+  font-size: clamp(1.9rem, 2.7vw, 2.5rem) !important;
+}
+
+.editorial-commerce-home .ec-ritual-step__title {
+  font-size: clamp(0.82rem, 1.15vw, 1.1rem) !important;
+}
+
+.editorial-commerce-home .ec-ritual-step__desc {
+  font-size: clamp(0.82rem, 1.05vw, 1rem) !important;
+}
+
+.editorial-commerce-home .ec-home-community__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.editorial-commerce-home .ec-home-community__grid article {
+  padding: clamp(2rem, 3vw, 3rem) clamp(1.5rem, 2.5vw, 2.5rem) !important;
+}
+
+.editorial-commerce-home .ec-home-community__grid blockquote {
+  font-size: clamp(0.95rem, 1.35vw, 1.2rem) !important;
+}
+
+.editorial-commerce-home .ec-home-community__badges-col {
+  padding: clamp(1.25rem, 2.2vw, 2rem) clamp(0.6rem, 1vw, 1rem) !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter {
+  padding: clamp(1.75rem, 3vw, 2.75rem) 0 !important;
+}
+

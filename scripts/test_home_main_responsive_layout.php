@@ -41,4 +41,17 @@ foreach ($editorialFragments as $fragment) {
     assertHomeLayoutFragment($css, $fragment, "Missing product/Cover Story parity fragment: {$fragment}");
 }
 
+$lowerFragments = [
+    'min-height: clamp(13.5rem, 18vw, 16rem)',
+    'flex-basis: clamp(38%, 41%, 42%)',
+    'min-height: clamp(11.5rem, 15.5vw, 14rem) !important',
+    'grid-template-columns: repeat(4, minmax(0, 1fr)) !important',
+    'padding: clamp(2rem, 3vw, 3rem) clamp(1.5rem, 2.5vw, 2.5rem) !important',
+    '.editorial-commerce-home .ec-home-newsletter { padding: clamp(1.75rem, 3vw, 2.75rem) 0 !important; }',
+];
+
+foreach ($lowerFragments as $fragment) {
+    assertHomeLayoutFragment($css, $fragment, "Missing lower Home parity fragment: {$fragment}");
+}
+
 echo "PASS Home main responsive layout contract\n";
