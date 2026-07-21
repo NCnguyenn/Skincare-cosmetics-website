@@ -18,7 +18,8 @@
         "stock": 45,
         "image": "images/Bodycare/Body-Lotion-Lavender-Patchouli/Body-Lotion-Lavender-Patchouli-1.png",
         "gallery": [
-            "images/Bodycare/Body-Lotion-Lavender-Patchouli/Body-Lotion-Lavender-Patchouli-2.png"
+            "images/Bodycare/Body-Lotion-Lavender-Patchouli/Body-Lotion-Lavender-Patchouli-2.png",
+            "images/Bodycare/Body-Lotion-Lavender-Patchouli/Body-Lotion-Lavender-Patchouli-3.png"
         ]
     },
     {
@@ -138,7 +139,7 @@
     },
     {
         "name": "Papa Recipe Real Centella Cica Soothing Toner 150ml",
-        "price": 0.0,
+        "price": 18.0,
         "type": "Toners",
         "skinType": "All Skin Types",
         "isBestSeller": false,
@@ -162,7 +163,7 @@
     },
     {
         "name": "Green Tea Deep Cleansing",
-        "price": 0.0,
+        "price": 15.0,
         "type": "Cleansers",
         "skinType": "All Skin Types",
         "isBestSeller": false,
@@ -208,7 +209,7 @@
     },
     {
         "name": "Rice Water Bright Foaming Cleanser",
-        "price": 0.0,
+        "price": 12.5,
         "type": "Cleansers",
         "skinType": "All Skin Types",
         "isBestSeller": false,
@@ -247,15 +248,15 @@
         "rating": 4.9,
         "reviews": 413,
         "stock": 11,
-        "image": "images/Skincare/Snail-Mucin-96%25-Repair-Essence/Snail-Mucin-96%25-Repair-Essence-1.png",
+        "image": "images/Skincare/Snail-Mucin-96%-Repair-Essence/Snail-Mucin-96%-Repair-Essence-1.png",
         "gallery": [
-            "images/Skincare/Snail-Mucin-96%25-Repair-Essence/Snail-Mucin-96%25-Repair-Essence-2.png",
-            "images/Skincare/Snail-Mucin-96%25-Repair-Essence/Snail-Mucin-96%25-Repair-Essence-3.png"
+            "images/Skincare/Snail-Mucin-96%-Repair-Essence/Snail-Mucin-96%-Repair-Essence-2.png",
+            "images/Skincare/Snail-Mucin-96%-Repair-Essence/Snail-Mucin-96%-Repair-Essence-3.png"
         ]
     },
     {
         "name": "The Ordinary Niacinamide 10% + Zinc 1%",
-        "price": 0.0,
+        "price": 10.8,
         "type": "Serums",
         "skinType": "All Skin Types",
         "isBestSeller": false,
@@ -270,34 +271,34 @@
         "rating": 4.8,
         "reviews": 114,
         "stock": 11,
-        "image": "images/Skincare/The-Ordinary-Niacinamide-10%25/The-Ordinary-Niacinamide-10%25-1.png",
+        "image": "images/Skincare/The-Ordinary-Niacinamide-10%/The-Ordinary-Niacinamide-10%-1.png",
         "gallery": [
-            "images/Skincare/The-Ordinary-Niacinamide-10%25/The-Ordinary-Niacinamide-10%25-2.png",
-            "images/Skincare/The-Ordinary-Niacinamide-10%25/The-Ordinary-Niacinamide-10%25-3.png"
+            "images/Skincare/The-Ordinary-Niacinamide-10%/The-Ordinary-Niacinamide-10%-2.png",
+            "images/Skincare/The-Ordinary-Niacinamide-10%/The-Ordinary-Niacinamide-10%-3.png"
         ]
     },
     {
-        "name": "Snail Mucin 96% Repair Essence 3.38 Fl Oz Hydrating Serum for Dull Skin",
+        "name": "By Wishtrend Pure Vitamin C 15% with Ferulic Acid",
         "price": 27.95,
         "type": "Serums",
         "skinType": "All Skin Types",
         "isBestSeller": false,
         "isNewArrival": true,
-        "description": "Transform your skin with the power of snail mucin. Formulated with an impressive 96.3% Snail Secretion Filtrate, this essence works wonders to repair and revitalize your skin, effectively combating dryness and signs of aging. It restores your skin’s vitality, leaving you with a radiant, hydrated, and youthful complexion without any heavy or sticky feeling.",
-        "productDetail": "Recommended for all skin types, including sensitive and dehydrated skin.\nTarget concerns:\n- Dullness\n- Dryness & Dehydration\n- Signs of Aging\n- Damaged Skin\nScent: Unscented.\nTexture: Lightweight fluid with effortless absorption.\nSize: 3.38 Fl Oz.\nFeatures: 100% natural, hypoallergenic, dermatologist-tested, ethically sourced, and cruelty-free snail mucin extraction process from COSRX.",
-        "benefits": "- Ultimate Rejuvenation & Repair: 96.3% Snail Secretion Filtrate works deep within the skin to soothe damaged areas and restore overall skin health.\n- Weightless Hydration: Delivers an instant burst of moisture that keeps the skin feeling refreshed, nourished, and naturally glowing all day.\n- Safe for Sensitive Skin: Clinically tested for skin irritation to ensure total compatibility and comfort for vulnerable skin barriers.",
-        "howToUse": "After cleansing and toning, apply a small amount onto your entire face. Gently pat using fingertips to aid absorption, then follow with your moisturizers. A patch test on a small area is recommended before initial use.",
+        "description": "By Wishtrend Pure Vitamin C 15% with Ferulic Acid is an advanced, potent brightening ampoule designed for those with oily, combination, or sensitive skin. It harnesses 15% pure Vitamin C and the antibacterial properties of Ferulic Acid. Instead of standard water, it utilizes 43% mineral-rich Vitamin Tree Water (Sea Buckthorn) for deep hydration. This formula efficiently fades hyperpigmentation, illuminates a dull complexion, and leaves a lightweight, non-sticky, refreshing finish.",
+        "productDetail": "Recommended for oily, combination, and sensitive skin.\nTarget concerns:\n- Hyperpigmentation\n- Dullness & uneven skin tone\n- Lack of elasticity\nScent: Mild, natural scent characteristic of Vitamin C and Ferulic Acid.\nTexture: Lightweight, watery, and fast-absorbing.\nSize: 30ml.\nFeatures: Contains 15% L-Ascorbic Acid, Ferulic Acid, and 43% Vitamin Tree Water. Vegan and cruelty-free.",
+        "benefits": "- Visibly brightens the overall complexion and diminishes dark spots/acne scars.\n- Delivers strong antioxidant protection against environmental free radicals.\n- Deeply hydrates and nourishes the skin barrier.\n- Antibacterial properties help prevent future breakouts.\n- Fast-absorbing texture works exceptionally well for oily and acne-prone skin types.",
+        "howToUse": "After cleansing and toning, dispense 3-4 drops of the ampoule onto your palm. Gently pat it over your face and neck, avoiding the delicate eye and mouth areas. For sensitive skin, you can mix a few drops into your daily moisturizer. Always follow up with a broad-spectrum sunscreen during the day to protect the skin and maximize the efficacy of the Vitamin C.",
         "id": "Vitamin-C-15%-Brightening-Ampoule",
         "category": "Skincare",
         "brand": "GlowCare",
         "rating": 4.8,
         "reviews": 350,
         "stock": 22,
-        "image": "images/Skincare/Vitamin-C-15%25-Brightening-Ampoule/Vitamin-C-15%25-Brightening-Ampoule-1.png",
+        "image": "images/Skincare/Vitamin-C-15%-Brightening-Ampoule/Vitamin-C-15%-Brightening-Ampoule-1.png",
         "gallery": [
-            "images/Skincare/Vitamin-C-15%25-Brightening-Ampoule/Vitamin-C-15%25-Brightening-Ampoule-2.png",
-            "images/Skincare/Vitamin-C-15%25-Brightening-Ampoule/Vitamin-C-15%25-Brightening-Ampoule-3.png",
-            "images/Skincare/Vitamin-C-15%25-Brightening-Ampoule/Vitamin-C-15%25-Brightening-Ampoule-4.png"
+            "images/Skincare/Vitamin-C-15%-Brightening-Ampoule/Vitamin-C-15%-Brightening-Ampoule-2.png",
+            "images/Skincare/Vitamin-C-15%-Brightening-Ampoule/Vitamin-C-15%-Brightening-Ampoule-3.png",
+            "images/Skincare/Vitamin-C-15%-Brightening-Ampoule/Vitamin-C-15%-Brightening-Ampoule-4.png"
         ]
     },
     {
@@ -348,7 +349,7 @@
     },
     {
         "name": "Bare Republic Sport Mineral Sunscreen SPF 50 Sunblock Body Lotion",
-        "price": 0.0,
+        "price": 22.0,
         "type": "Sunscreens",
         "skinType": "All Skin Types",
         "isBestSeller": false,
@@ -387,11 +388,14 @@
         "reviews": 433,
         "stock": 32,
         "image": "images/Suncare/Soothing-Aloe-Vera-After-Sun-Gel/Soothing-Aloe-Vera-After-Sun-Gel-1.png",
-        "gallery": []
+        "gallery": [
+            "images/Suncare/Soothing-Aloe-Vera-After-Sun-Gel/Soothing-Aloe-Vera-After-Sun-Gel-2.jpg",
+            "images/Suncare/Soothing-Aloe-Vera-After-Sun-Gel/Soothing-Aloe-Vera-After-Sun-Gel-3.jpg"
+        ]
     },
     {
         "name": "Dr. G Bright Toning Up Tinted Sunscreen",
-        "price": 0.0,
+        "price": 28.5,
         "type": "Sunscreens",
         "skinType": "All Skin Types",
         "isBestSeller": false,

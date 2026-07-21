@@ -266,7 +266,7 @@ ON DUPLICATE KEY UPDATE
 -- Product 13: Snail Mucin 96% Repair Essence (Vitamin C 15% Brightening Ampoule legacy)
 INSERT INTO products (sku, legacy_id, slug, name, brand_id, category_id, product_type_id, skin_type, price, stock_quantity, short_description, product_detail, benefits, how_to_use, rating_cached, review_count_cached, display_tag_code, published_at, status) VALUES
 ('GC-013', 'Vitamin-C-15%-Brightening-Ampoule', 'vitamin-c-15-brightening-ampoule',
- 'Snail Mucin 96% Repair Essence 3.38 Fl Oz Hydrating Serum for Dull Skin',
+ 'By Wishtrend Pure Vitamin C 15% with Ferulic Acid',
  @brand_id, @cat_skincare, @type_serums, 'All Skin Types', 27.95, 22,
  'Transform your skin with the power of snail mucin. Formulated with an impressive 96.3% Snail Secretion Filtrate, this essence works wonders to repair and revitalize your skin, effectively combating dryness and signs of aging. It restores your skin''s vitality, leaving you with a radiant, hydrated, and youthful complexion without any heavy or sticky feeling.',
  'Recommended for all skin types, including sensitive and dehydrated skin.\nTarget concerns:\n- Dullness\n- Dryness & Dehydration\n- Signs of Aging\n- Damaged Skin\nScent: Unscented.\nTexture: Lightweight fluid with effortless absorption.\nSize: 3.38 Fl Oz.\nFeatures: 100% natural, hypoallergenic, dermatologist-tested, ethically sourced, and cruelty-free snail mucin extraction process from COSRX.',
@@ -443,22 +443,22 @@ INSERT INTO product_images (product_id, image_path, alt_text, sort_order, is_pri
 
 -- Product 11 images (3)
 INSERT INTO product_images (product_id, image_path, alt_text, sort_order, is_primary) VALUES
-((SELECT id FROM products WHERE legacy_id = 'Snail-Mucin-96%-Repair-Essence'), 'images/Skincare/Snail-Mucin-96%25-Repair-Essence/Snail-Mucin-96%25-Repair-Essence-1.png', 'Snail Mucin 96% Repair Essence - Main', 0, 1),
-((SELECT id FROM products WHERE legacy_id = 'Snail-Mucin-96%-Repair-Essence'), 'images/Skincare/Snail-Mucin-96%25-Repair-Essence/Snail-Mucin-96%25-Repair-Essence-2.png', 'Snail Mucin 96% Repair Essence - Gallery 1', 1, 0),
-((SELECT id FROM products WHERE legacy_id = 'Snail-Mucin-96%-Repair-Essence'), 'images/Skincare/Snail-Mucin-96%25-Repair-Essence/Snail-Mucin-96%25-Repair-Essence-3.png', 'Snail Mucin 96% Repair Essence - Gallery 2', 2, 0);
+((SELECT id FROM products WHERE legacy_id = 'Snail-Mucin-96%-Repair-Essence'), 'images/Skincare/Snail-Mucin-96%-Repair-Essence/Snail-Mucin-96%-Repair-Essence-1.png', 'Snail Mucin 96% Repair Essence - Main', 0, 1),
+((SELECT id FROM products WHERE legacy_id = 'Snail-Mucin-96%-Repair-Essence'), 'images/Skincare/Snail-Mucin-96%-Repair-Essence/Snail-Mucin-96%-Repair-Essence-2.png', 'Snail Mucin 96% Repair Essence - Gallery 1', 1, 0),
+((SELECT id FROM products WHERE legacy_id = 'Snail-Mucin-96%-Repair-Essence'), 'images/Skincare/Snail-Mucin-96%-Repair-Essence/Snail-Mucin-96%-Repair-Essence-3.png', 'Snail Mucin 96% Repair Essence - Gallery 2', 2, 0);
 
 -- Product 12 images (3)
 INSERT INTO product_images (product_id, image_path, alt_text, sort_order, is_primary) VALUES
-((SELECT id FROM products WHERE legacy_id = 'The-Ordinary-Niacinamide-10%'), 'images/Skincare/The-Ordinary-Niacinamide-10%25/The-Ordinary-Niacinamide-10%25-1.png', 'The Ordinary Niacinamide 10% - Main', 0, 1),
-((SELECT id FROM products WHERE legacy_id = 'The-Ordinary-Niacinamide-10%'), 'images/Skincare/The-Ordinary-Niacinamide-10%25/The-Ordinary-Niacinamide-10%25-2.png', 'The Ordinary Niacinamide 10% - Gallery 1', 1, 0),
-((SELECT id FROM products WHERE legacy_id = 'The-Ordinary-Niacinamide-10%'), 'images/Skincare/The-Ordinary-Niacinamide-10%25/The-Ordinary-Niacinamide-10%25-3.png', 'The Ordinary Niacinamide 10% - Gallery 2', 2, 0);
+((SELECT id FROM products WHERE legacy_id = 'The-Ordinary-Niacinamide-10%'), 'images/Skincare/The-Ordinary-Niacinamide-10%/The-Ordinary-Niacinamide-10%-1.png', 'The Ordinary Niacinamide 10% - Main', 0, 1),
+((SELECT id FROM products WHERE legacy_id = 'The-Ordinary-Niacinamide-10%'), 'images/Skincare/The-Ordinary-Niacinamide-10%/The-Ordinary-Niacinamide-10%-2.png', 'The Ordinary Niacinamide 10% - Gallery 1', 1, 0),
+((SELECT id FROM products WHERE legacy_id = 'The-Ordinary-Niacinamide-10%'), 'images/Skincare/The-Ordinary-Niacinamide-10%/The-Ordinary-Niacinamide-10%-3.png', 'The Ordinary Niacinamide 10% - Gallery 2', 2, 0);
 
 -- Product 13 images (4)
 INSERT INTO product_images (product_id, image_path, alt_text, sort_order, is_primary) VALUES
-((SELECT id FROM products WHERE legacy_id = 'Vitamin-C-15%-Brightening-Ampoule'), 'images/Skincare/Vitamin-C-15%25-Brightening-Ampoule/Vitamin-C-15%25-Brightening-Ampoule-1.png', 'Vitamin C 15% Brightening Ampoule - Main', 0, 1),
-((SELECT id FROM products WHERE legacy_id = 'Vitamin-C-15%-Brightening-Ampoule'), 'images/Skincare/Vitamin-C-15%25-Brightening-Ampoule/Vitamin-C-15%25-Brightening-Ampoule-2.png', 'Vitamin C 15% Brightening Ampoule - Gallery 1', 1, 0),
-((SELECT id FROM products WHERE legacy_id = 'Vitamin-C-15%-Brightening-Ampoule'), 'images/Skincare/Vitamin-C-15%25-Brightening-Ampoule/Vitamin-C-15%25-Brightening-Ampoule-3.png', 'Vitamin C 15% Brightening Ampoule - Gallery 2', 2, 0),
-((SELECT id FROM products WHERE legacy_id = 'Vitamin-C-15%-Brightening-Ampoule'), 'images/Skincare/Vitamin-C-15%25-Brightening-Ampoule/Vitamin-C-15%25-Brightening-Ampoule-4.png', 'Vitamin C 15% Brightening Ampoule - Gallery 3', 3, 0);
+((SELECT id FROM products WHERE legacy_id = 'Vitamin-C-15%-Brightening-Ampoule'), 'images/Skincare/Vitamin-C-15%-Brightening-Ampoule/Vitamin-C-15%-Brightening-Ampoule-1.png', 'Vitamin C 15% Brightening Ampoule - Main', 0, 1),
+((SELECT id FROM products WHERE legacy_id = 'Vitamin-C-15%-Brightening-Ampoule'), 'images/Skincare/Vitamin-C-15%-Brightening-Ampoule/Vitamin-C-15%-Brightening-Ampoule-2.png', 'Vitamin C 15% Brightening Ampoule - Gallery 1', 1, 0),
+((SELECT id FROM products WHERE legacy_id = 'Vitamin-C-15%-Brightening-Ampoule'), 'images/Skincare/Vitamin-C-15%-Brightening-Ampoule/Vitamin-C-15%-Brightening-Ampoule-3.png', 'Vitamin C 15% Brightening Ampoule - Gallery 2', 2, 0),
+((SELECT id FROM products WHERE legacy_id = 'Vitamin-C-15%-Brightening-Ampoule'), 'images/Skincare/Vitamin-C-15%-Brightening-Ampoule/Vitamin-C-15%-Brightening-Ampoule-4.png', 'Vitamin C 15% Brightening Ampoule - Gallery 3', 3, 0);
 
 -- Product 14 images (3)
 INSERT INTO product_images (product_id, image_path, alt_text, sort_order, is_primary) VALUES

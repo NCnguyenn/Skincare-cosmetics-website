@@ -32,7 +32,7 @@ require __DIR__ . '/_layout.php';
 </form>
 <section class="admin-data-card">
   <div class="admin-table-wrap">
-    <table class="admin-table">
+    <table class="admin-table admin-table--products">
       <thead><tr><th>Product</th><th>Taxonomy</th><th>Price</th><th>Stock</th><th>Tag</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
       <tbody>
       <?php foreach ($products['items'] as $product): ?>
