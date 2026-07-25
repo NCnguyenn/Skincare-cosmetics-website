@@ -3473,3 +3473,98 @@
 }
 
 
+/* --- Brands Marquee --- */
+.ec-marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  width: 100%;
+  padding: 3rem 0;
+  border-top: 1px solid var(--home-border, #e5e5e5);
+  border-bottom: 1px solid var(--home-border, #e5e5e5);
+}
+.ec-marquee-content {
+  display: flex;
+  width: max-content;
+  animation: ec-marquee 30s linear infinite;
+  gap: 4rem;
+}
+.ec-marquee-content:hover {
+  animation-play-state: paused;
+}
+.ec-brand-item {
+  font-family: var(--home-font-heading, "Times New Roman", Times, serif);
+  font-size: 2rem;
+  color: var(--home-ink, #1a1a1a);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: opacity 0.3s ease;
+}
+.ec-brand-item:hover {
+  opacity: 0.6;
+}
+@keyframes ec-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 2rem)); }
+}
+
+/* --- Category Grid --- */
+.ec-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+.ec-category-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+}
+.ec-category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.ec-category-card:hover img {
+  transform: scale(1.05);
+}
+.ec-category-card::after {
+  content: ";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 40%);
+  pointer-events: none;
+}
+.ec-category-card__label {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  color: white;
+  font-family: var(--home-font-heading, "Times New Roman", Times, serif);
+  font-size: 1.5rem;
+  z-index: 2;
+  letter-spacing: 0.1em;
+}
+
+/* --- Product Grid 8 (2 rows) --- */
+.ec-product-grid--8 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--home-gap, 1.5rem);
+}
+@media (max-width: 991px) {
+  .ec-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ec-product-grid--8 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 575px) {
+  .ec-category-grid {
+    grid-template-columns: 1fr;
+  }
+}

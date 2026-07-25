@@ -79,34 +79,25 @@ if (isset($_GET['subscribed'])) {
   </section>
 
   <?php if (count($catalogBrands) >= 2): ?>
-    <section class="ec-home-brand-rail" aria-labelledby="ec-brands-title">
-      <h2 id="ec-brands-title">DISCOVER THE BRANDS &nbsp;&nbsp;&rarr;</h2>
-      <div class="ec-home-brand-rail__list" aria-label="Brands in the Lumenora catalog">
-        <?php foreach (array_slice($catalogBrands, 0, 8) as $brand): ?>
-          <?php $brandUrl = 'shop.php?' . http_build_query(['brands' => [$brand['key']]]) . '#catalog'; ?>
-          <a href="<?php echo ecHomeEsc($brandUrl); ?>"><?php echo ecHomeEsc($brand['label']); ?></a>
-        <?php endforeach; ?>
+    <section class="ec-home-brands ec-home-shell" aria-labelledby="ec-brands-title">
+      <header class="ec-home-heading ec-home-heading--center">
+        <h2 id="ec-brands-title">DISCOVER THE BRANDS</h2>
+      </header>
+      <div class="ec-marquee-container">
+        <div class="ec-marquee-content">
+          <?php foreach ($catalogBrands as $brand): ?>
+            <?php $brandUrl = 'shop.php?' . http_build_query(['brands' => [$brand['key']]]) . '#catalog'; ?>
+            <a href="<?php echo ecHomeEsc($brandUrl); ?>" class="ec-brand-item"><?php echo ecHomeEsc($brand['label']); ?></a>
+          <?php endforeach; ?>
+          <!-- Duplicate for infinite scroll effect -->
+          <?php foreach ($catalogBrands as $brand): ?>
+            <?php $brandUrl = 'shop.php?' . http_build_query(['brands' => [$brand['key']]]) . '#catalog'; ?>
+            <a href="<?php echo ecHomeEsc($brandUrl); ?>" class="ec-brand-item" aria-hidden="true"><?php echo ecHomeEsc($brand['label']); ?></a>
+          <?php endforeach; ?>
+        </div>
       </div>
     </section>
   <?php endif; ?>
-
-  <section class="ec-home-concerns ec-home-shell" aria-labelledby="ec-concerns-title">
-    <header class="ec-home-heading ec-home-heading--center">
-      <h2 id="ec-concerns-title">SHOP BY CONCERN</h2>
-    </header>
-    <div class="ec-home-concern-grid">
-      <?php foreach ($concernCards as $concern): ?>
-        <a href="<?php echo ecHomeEsc($concern['href']); ?>" class="ec-home-concern-card">
-          <img src="<?php echo ecHomeEsc($concern['image']); ?>" alt="<?php echo ecHomeEsc($concern['label']); ?>" width="640" height="640" loading="lazy" decoding="async">
-          <span class="ec-home-concern-card__veil" aria-hidden="true"></span>
-          <span class="ec-home-concern-card__copy">
-            <strong><?php echo ecHomeEsc($concern['label']); ?></strong>
-            <b aria-hidden="true">&rarr;</b>
-          </span>
-        </a>
-      <?php endforeach; ?>
-    </div>
-  </section>
 
   <?php if (!empty($bestProducts)): ?>
     <section class="ec-best ec-home-shell" aria-labelledby="ec-best-title">
@@ -137,58 +128,37 @@ if (isset($_GET['subscribed'])) {
     </div>
   </section>
 
-  <?php if (!empty($ritualProducts)): ?>
-    <section class="ec-home-ritual ec-home-shell" aria-labelledby="ec-ritual-title">
-      <header class="ec-home-heading ec-home-heading--split ec-home-heading--ritual">
-        <h2 id="ec-ritual-title">THE RITUAL EDIT</h2>
-        <a href="shop.php#catalog" class="ec-home-arrow-link">SHOP THE EVENT <span aria-hidden="true">&rarr;</span></a>
-      </header>
-      <div class="ec-ritual-grid" aria-label="Products in the Ritual Edit">
-        <?php
-        for ($i = 0; $i < 3; $i++):
-            if (isset($ritualProducts[$i])):
-                $product = $ritualProducts[$i];
-                $rawProductImage = trim((string) ($product['image'] ?? ''));
-                $pimage = catalogImagePath($rawProductImage) !== null
-                    ? $rawProductImage
-                    : 'images/product-placeholder.svg';
-                $pid = htmlspecialchars((string)$product['id']);
-                $pname = htmlspecialchars((string)$product['name']);
-                $pdescription = htmlspecialchars(ecHomeExcerpt((string) ($product['description'] ?? ''), 86));
-                $pprice = number_format((float) ($product['price'] ?? 0), 2, '.', '');
-        ?>
-            <div class="ec-ritual-card">
-              <div class="ec-ritual-card__image-wrapper">
-                <a href="product.php?id=<?php echo urlencode($product['id']); ?>">
-                  <img src="<?php echo htmlspecialchars($pimage); ?>" alt="<?php echo htmlspecialchars($pname); ?>" loading="lazy" decoding="async">
-                </a>
-              </div>
-              <div class="ec-ritual-card__content">
-                <h3><?php echo $pname; ?></h3>
-                <p class="ec-ritual-card__desc"><?php echo $pdescription; ?></p>
-                <div class="ec-ritual-card__action-row">
-                  <p class="ec-ritual-card__price">$<?php echo $pprice; ?></p>
-                  <button
-                    type="button"
-                    data-action="add-cart"
-                    data-id="<?php echo $pid; ?>"
-                    data-name="<?php echo $pname; ?>"
-                    data-price="<?php echo htmlspecialchars($pprice); ?>"
-                    data-image="<?php echo htmlspecialchars($pimage); ?>"
-                    class="ec-ritual-card__btn"
-                  >
-                    ADD TO BAG
-                  </button>
-                </div>
-              </div>
-            </div>
-        <?php
-            endif;
-        endfor;
-        ?>
-      </div>
-    </section>
-  <?php endif; ?>
+  <section class="ec-home-categories ec-home-shell" aria-labelledby="ec-categories-title">
+    <header class="ec-home-heading ec-home-heading--split ec-home-heading--ritual">
+      <h2 id="ec-categories-title">SHOP BY CATEGORY</h2>
+      <a href="shop.php#catalog" class="ec-home-arrow-link">SHOP ALL <span aria-hidden="true">&rarr;</span></a>
+    </header>
+    <div class="ec-category-grid">
+      <a href="shop.php?category=Suncare#catalog" class="ec-category-card">
+        <img src="images/cat_suncare_new.jpg" alt="Suncare" loading="lazy">
+        <span class="ec-category-card__label">SUNCARE</span>
+      </a>
+      <a href="shop.php?category=Skincare#catalog" class="ec-category-card">
+        <img src="images/cat_skincare_new.jpg" alt="Skincare" loading="lazy">
+        <span class="ec-category-card__label">SKINCARE</span>
+      </a>
+      <a href="shop.php?category=Bodycare#catalog" class="ec-category-card">
+        <img src="images/cat_bodycare_new.jpg" alt="Bodycare" loading="lazy">
+        <span class="ec-category-card__label">BODYCARE</span>
+      </a>
+    </div>
+    
+    <div class="ec-product-grid ec-product-grid--8" style="margin-top: 4rem;">
+      <?php 
+      $categoryProducts = array_slice($renderableProducts, 0, 8);
+      foreach ($categoryProducts as $cardIndex => $product): 
+          $productCardVariant = 'standard';
+          $productCardColClass = '';
+          include __DIR__ . '/partials/product-card.php';
+      endforeach; 
+      ?>
+    </div>
+  </section>
 
   <section class="ec-home-ritual-guide ec-home-shell" aria-labelledby="ec-ritual-guide-title">
     <!-- YOUR RITUAL, MADE SIMPLE -->
