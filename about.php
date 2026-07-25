@@ -15,7 +15,7 @@ require __DIR__ . '/partials/breadcrumb.php';
     <!-- Background image with blur and blend -->
     <div class="position-absolute top-0 start-0 w-100 h-100 z-0">
       <img 
-        src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+        src="images/botanical_illustration.jpg"
         alt="Botanical skincare elements" 
         class="w-100 h-100 object-fit-cover opacity-25"
         style="transform: scale(1.05); filter: grayscale(20%);"
@@ -114,7 +114,7 @@ require __DIR__ . '/partials/breadcrumb.php';
             <div class="col-6">
               <div class="overflow-hidden border border-charcoal-10 mb-3" style="aspect-ratio: 3/4;">
                 <img 
-                  src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                  src="images/concern_hydration.jpg"
                   alt="Rose Petal Toner" 
                   class="w-100 h-100 object-fit-cover hover-scale"
                   style="transition: transform 0.6s ease;"
@@ -126,7 +126,7 @@ require __DIR__ . '/partials/breadcrumb.php';
             <div class="col-6">
               <div class="overflow-hidden border border-charcoal-10 mt-4" style="aspect-ratio: 3/4;">
                 <img 
-                  src="https://images.unsplash.com/photo-1556229174-5e42a09e45af?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                  src="images/hero_editorial_model_new.jpg"
                   alt="Applying Serum" 
                   class="w-100 h-100 object-fit-cover hover-scale"
                   style="transition: transform 0.6s ease;"
@@ -159,7 +159,7 @@ require __DIR__ . '/partials/breadcrumb.php';
         </div>
         <div class="col-12 col-md-6 h-auto position-relative" style="min-height: 300px;">
           <img 
-            src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6ece?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+            src="images/cat_skincare.png"
             alt="Lumenora skincare formulation model"
             class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
           />
