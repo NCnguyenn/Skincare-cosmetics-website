@@ -165,7 +165,7 @@ require __DIR__ . '/partials/breadcrumb.php';
         <section class="border border-charcoal-10 p-3 p-md-4">
           <h2 class="font-serif fs-4">Payment</h2>
           <label class="checkout-choice d-block border p-3"><input type="radio" name="payment_method" value="cod" checked required> <span>Cash on delivery</span></label>
-          <label class="checkout-choice d-block border p-3 mt-2"><input type="radio" name="payment_method" value="bank_transfer" required> <span>Bank transfer</span></label>
+          <label class="checkout-choice d-block border p-3 mt-2"><input type="radio" name="payment_method" value="bank_transfer" required> <span>Chuyển khoản Ngân hàng qua VietQR (Tự động 24/7 với SePay)</span></label>
         </section>
       </div>
       <aside class="checkout-summary-col col-12 col-lg-4">
