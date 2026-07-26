@@ -19,7 +19,114 @@ function adminSettingsDate(?string $value, string $field, array &$errors): ?stri
 function adminListStoreSettings(PDO $db): array {
     $shipping = $db->query('SELECT *, (SELECT COUNT(*) FROM orders o WHERE o.shipping_method_id = shipping_methods.id) AS order_count FROM shipping_methods ORDER BY id')->fetchAll();
     $promotions = $db->query("SELECT p.*, (SELECT COUNT(*) FROM orders o WHERE o.promotion_code = p.code AND o.status <> 'cancelled') AS usage_count, (SELECT COUNT(*) FROM orders o WHERE o.promotion_code = p.code) AS referenced_order_count FROM promotions p ORDER BY p.created_at DESC, p.id DESC")->fetchAll();
-    return ['ok' => true, 'shipping_methods' => $shipping, 'promotions' => $promotions];
+    $sepay = adminGetSepaySettings($db);
+    return ['ok' => true, 'shipping_methods' => $shipping, 'promotions' => $promotions, 'sepay' => $sepay];
+}
+
+function adminGetSepaySettings(PDO $db): array {
+    $fileConfig = [
+        'bank' => 'MB',
+        'account_number' => '123456789',
+        'account_name' => 'NGUYEN VAN A',
+        'api_token' => 'YOUR_SEPAY_API_TOKEN_HERE',
+    ];
+    $configPath = __DIR__ . '/../config/sepay.php';
+    if (file_exists($configPath)) {
+        $loaded = require $configPath;
+        if (is_array($loaded)) {
+            $fileConfig = array_merge($fileConfig, $loaded);
+        }
+    }
+
+    try {
+        $db->exec("CREATE TABLE IF NOT EXISTS site_settings (
+            setting_key   VARCHAR(100) PRIMARY KEY,
+            setting_value TEXT         NULL,
+            updated_at    DATETIME     DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;");
+
+        $stmt = $db->query("SELECT setting_key, setting_value FROM site_settings WHERE setting_key LIKE 'sepay_%'");
+        if ($stmt) {
+            $rows = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+            if (!empty($rows)) {
+                if (isset($rows['sepay_bank']) && $rows['sepay_bank'] !== '') {
+                    $fileConfig['bank'] = $rows['sepay_bank'];
+                }
+                if (isset($rows['sepay_account_number']) && $rows['sepay_account_number'] !== '') {
+                    $fileConfig['account_number'] = $rows['sepay_account_number'];
+                }
+                if (isset($rows['sepay_account_name']) && $rows['sepay_account_name'] !== '') {
+                    $fileConfig['account_name'] = $rows['sepay_account_name'];
+                }
+                if (isset($rows['sepay_api_token']) && $rows['sepay_api_token'] !== '') {
+                    $fileConfig['api_token'] = $rows['sepay_api_token'];
+                }
+            }
+        }
+    } catch (Throwable $e) {
+        // Fallback to array defaults if DB table error
+    }
+
+    return $fileConfig;
+}
+
+function adminSaveSepaySettings(PDO $db, array $input, int $actorUserId): array {
+    $bank = strtoupper(trim((string) ($input['bank'] ?? '')));
+    $accountNumber = trim((string) ($input['account_number'] ?? ''));
+    $accountName = strtoupper(trim((string) ($input['account_name'] ?? '')));
+    $apiToken = trim((string) ($input['api_token'] ?? ''));
+
+    $errors = [];
+    if ($bank === '') {
+        $errors['bank'] = 'Bank Code is required (e.g. MB, VCB, TCB, ACB).';
+    }
+    if ($accountNumber === '' || !preg_match('/^[0-9A-Za-z]+$/', $accountNumber)) {
+        $errors['account_number'] = 'Account Number is required and must contain alphanumeric characters.';
+    }
+    if ($accountName === '') {
+        $errors['account_name'] = 'Account Holder Name is required.';
+    }
+    if ($apiToken === '') {
+        $errors['api_token'] = 'API Token is required.';
+    }
+
+    if ($errors !== []) {
+        return ['ok' => false, 'code' => 'validation_error', 'errors' => $errors];
+    }
+
+    $existing = adminGetSepaySettings($db);
+
+    $owns = !$db->inTransaction();
+    if ($owns) $db->beginTransaction();
+
+    try {
+        $db->exec("CREATE TABLE IF NOT EXISTS site_settings (
+            setting_key   VARCHAR(100) PRIMARY KEY,
+            setting_value TEXT         NULL,
+            updated_at    DATETIME     DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;");
+
+        $stmt = $db->prepare("INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value), updated_at = NOW()");
+        $stmt->execute(['sepay_bank', $bank]);
+        $stmt->execute(['sepay_account_number', $accountNumber]);
+        $stmt->execute(['sepay_account_name', $accountName]);
+        $stmt->execute(['sepay_api_token', $apiToken]);
+
+        $after = [
+            'bank' => $bank,
+            'account_number' => $accountNumber,
+            'account_name' => $accountName,
+            'api_token' => $apiToken,
+        ];
+
+        recordAdminAudit($db, $actorUserId, 'sepay_settings.updated', 'sepay_settings', 'sepay', $existing, $after);
+
+        if ($owns) $db->commit();
+        return ['ok' => true, 'data' => $after];
+    } catch (Throwable $e) {
+        if ($owns && $db->inTransaction()) $db->rollBack();
+        throw $e;
+    }
 }
 
 function adminSaveShippingMethod(PDO $db, ?int $id, array $input, int $actorUserId): array {
@@ -58,3 +165,4 @@ function adminSetSettingStatus(PDO $db, string $entity, int $id, bool $active, i
     $statement=$db->prepare("SELECT * FROM {$config['table']} WHERE id=? LIMIT 1");$statement->execute([$id]);$before=$statement->fetch();if(!$before)return['ok'=>false,'code'=>'not_found'];
     $owns=!$db->inTransaction();if($owns)$db->beginTransaction();try{$db->prepare("UPDATE {$config['table']} SET is_active=? WHERE id=?")->execute([$active?1:0,$id]);$after=$before;$after['is_active']=$active?1:0;recordAdminAudit($db,$actorUserId,"{$config['type']}.status_changed",$config['type'],$id,$before,$after);if($owns)$db->commit();return['ok'=>true,'data'=>$after];}catch(Throwable$e){if($owns&&$db->inTransaction())$db->rollBack();throw$e;}
 }
+
