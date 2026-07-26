@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Generate and visually verify one professional desktop full-page Lumenora Home mockup that balances luxury storytelling with clear cosmetic-product commerce.
+**Goal:** Generate and visually verify one professional desktop full-page Lumenora Home mockup that balances luxury storytelling with a sixteen-product cosmetic merchandising experience.
 
-**Architecture:** Use the approved design spec as the source of truth, shape it into one production-oriented ImageGen prompt, then visually inspect the generated bitmap against a fixed checklist. Preserve the current header as an explicit visual invariant and use a visible four-product Best Sellers row to make the commerce purpose unmistakable.
+**Architecture:** Edit the accepted mockup rather than restarting its visual direction. Preserve its header, hero, concern cards, editorial treatment, trust content, newsletter, and footer; replace the merchandising area with an eight-product single-row Best Sellers carousel and an eight-product New & Curated grid, then visually inspect the revised bitmap against a fixed checklist.
 
 **Tech Stack:** OpenAI built-in ImageGen, Codex image inspection, PNG output.
 
@@ -13,7 +13,9 @@
 - Generate one flat, front-facing desktop full-page webpage mockup at a visual width of 1440 pixels.
 - Preserve the current Lumenora header without redesigning its structure, spacing, navigation, logo placement, or utility icons.
 - Use the approved Quiet Luxury Commerce direction: warm ivory, charcoal, restrained oxblood, muted sage, editorial serif headings, readable sans-serif UI.
-- Include a clearly visible Best Sellers row with four cosmetic products, product imagery, names, prices, ratings, wishlist controls, and add-to-bag actions.
+- Include eight Best Sellers in one horizontal carousel that shows four complete cards at once and visually indicates more products continue horizontally.
+- Include eight New & Curated products in a four-column by two-row grid with meaningful skincare, bodycare, and suncare variety.
+- Every visible product card includes product imagery, name, price, rating, wishlist control, and add-to-bag action.
 - Do not include a device frame, browser chrome, annotations, watermark, marquee, duplicated product grid, or dense ritual cards.
 
 ---
@@ -22,11 +24,13 @@
 
 **Files:**
 - Read: `docs/superpowers/specs/2026-07-26-lumenora-home-mockup-design.md`
+- Read: `docs/mockups/lumenora-home-quiet-luxury-commerce-desktop.png`
 - Create: built-in ImageGen preview output
+- Create: `docs/mockups/lumenora-home-quiet-luxury-commerce-desktop-v2.png`
 
 **Interfaces:**
-- Consumes: approved layout, visual direction, copy, exclusions, and header invariant from the design spec.
-- Produces: one portrait-oriented full-page desktop website mockup bitmap.
+- Consumes: the accepted first mockup plus the revised merchandising requirements from the design spec.
+- Produces: one non-destructive portrait-oriented full-page desktop website mockup bitmap.
 
 - [ ] **Step 1: Build the generation prompt**
 
@@ -35,21 +39,23 @@ Use this exact structured intent:
 ```text
 Use case: ui-mockup
 Asset type: polished desktop full-page ecommerce website mockup
-Primary request: redesign only the Lumenora Home content below its existing header using the approved Quiet Luxury Commerce direction; make the result visibly a premium cosmetics ecommerce website
-Header invariant: retain the current two-row Lumenora header unchanged, including centered LUMENORA wordmark, language selector, navigation, search, wishlist, bag, and account utilities
-Required sections in order: luminous split hero; three-card Shop by Concern; four-card Best Sellers cosmetics row; oxblood editorial skin-quiz banner; three-point brand promise; restrained community testimonial; newsletter; minimal dark footer
-Product requirement: show four distinct premium skincare products with realistic cosmetic packaging, product names, prices, ratings, wishlist icons, and add-to-bag actions
+Primary request: edit the accepted Lumenora Home mockup only to expand and improve its product merchandising while preserving the approved Quiet Luxury Commerce art direction
+Visual invariants: keep the current two-row header, hero, Shop by Concern cards, oxblood editorial quiz banner, brand promise, community testimonial, newsletter and footer visually unchanged
+Best Sellers requirement: provide eight products in one horizontal carousel; desktop visibly shows four complete cards at once, a partial next-card cue, previous/next arrow controls and restrained pagination; the carousel must read as a controlled one-card-at-a-time slider rather than a continuous marquee
+New & Curated requirement: add a separate section below Best Sellers containing exactly eight product cards in a four-column by two-row grid and one centered “SHOP ALL PRODUCTS” action
+Product variety: mix serum, toner, moisturizer, facial cream, cleanser, body lotion, suncare and one treatment product
+Product card requirement: realistic premium cosmetic packaging, readable short product name, price, star rating, wishlist heart, compact “ADD TO BAG” action; use “NEW”, “BEST SELLER” and “LIMITED” badges selectively
 Style/medium: high-fidelity front-facing web UI design, fashion editorial art direction, realistic skincare photography
 Color palette: warm ivory, charcoal, restrained oxblood, muted botanical sage
 Typography: elegant high-contrast serif display type paired with clean readable sans-serif UI text
 Composition/framing: 1440-pixel desktop visual proportions, long full-page portrait canvas, consistent content grid, generous whitespace, strong hierarchy
-Text (verbatim where prominent): "SKIN, EDITED WITH LIGHT.", "SHOP THE EDIT", "TAKE THE QUIZ", "SHOP BY CONCERN", "HYDRATION", "BRIGHTENING", "SENSITIVE SKIN", "BEST SELLERS"
-Avoid: device frame, browser chrome, presentation background, annotations, watermark, marquee, duplicate product grids, tiny unreadable product cards, excessive uppercase microcopy, competing section styles
+Text (verbatim where prominent): "SKIN, EDITED WITH LIGHT.", "SHOP THE EDIT", "TAKE THE QUIZ", "SHOP BY CONCERN", "HYDRATION", "BRIGHTENING", "SENSITIVE SKIN", "BEST SELLERS", "NEW & CURATED", "SHOP ALL PRODUCTS"
+Avoid: changing accepted non-product sections, device frame, browser chrome, presentation background, annotations, watermark, continuous marquee, unlabeled or duplicate product grids, tiny unreadable product cards, excessive uppercase microcopy, competing section styles
 ```
 
 - [ ] **Step 2: Generate one image**
 
-Run one built-in ImageGen call with the structured prompt. Generate a new image rather than editing an existing local screenshot, while treating the current header description as an invariant.
+Run one built-in ImageGen edit call using the accepted mockup as the edit target. Preserve all non-merchandising areas and expand only the product sections.
 
 - [ ] **Step 3: Render the output inline**
 
@@ -72,7 +78,8 @@ Confirm the image visibly includes, in order:
 unchanged current header
 hero
 Shop by Concern
-four-product Best Sellers row
+eight-product single-row Best Sellers carousel showing four cards at once
+eight-product New & Curated grid in two rows
 single editorial quiz banner
 brand promise
 community or testimonial
@@ -82,7 +89,14 @@ footer
 
 - [ ] **Step 2: Check commerce clarity**
 
-Confirm that at least four cosmetics products are clearly visible and recognizable as skincare merchandise, with card-level shopping UI rather than decorative product photography alone.
+Confirm the composition communicates sixteen products in total:
+
+```text
+Best Sellers: eight products represented in one carousel, four complete cards visible at once
+New & Curated: eight complete products visible in a four-column by two-row grid
+Variety: serum, toner, moisturizer, cream, cleanser, bodycare, suncare and treatment
+Cards: image, name, price, rating, wishlist and add-to-bag action
+```
 
 - [ ] **Step 3: Check visual direction**
 
@@ -90,7 +104,7 @@ Confirm the page uses one coherent ivory/charcoal/oxblood/sage system, consisten
 
 - [ ] **Step 4: Check exclusions**
 
-Reject the output if it contains a redesigned header, device frame, duplicated product grid, marquee, illegible product section, or unrelated UI.
+Reject the output if it contains a redesigned header, changed non-product section, device frame, duplicated or unlabeled product grid, continuous marquee, fewer than eight visible New & Curated cards, illegible product section, or unrelated UI.
 
 - [ ] **Step 5: Apply at most one targeted iteration if needed**
 
@@ -98,4 +112,4 @@ If a required visual fails, regenerate once while changing only that defect. Pre
 
 - [ ] **Step 6: Deliver**
 
-Render the final accepted mockup inline and state that it is a visual concept, not implemented HTML/CSS.
+Copy the accepted output non-destructively to `docs/mockups/lumenora-home-quiet-luxury-commerce-desktop-v2.png`, render it inline, and state that it is a visual concept rather than implemented HTML/CSS.
