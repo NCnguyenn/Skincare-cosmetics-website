@@ -49,26 +49,41 @@ redesign begins directly below the existing header.
   text treatment.
 - This is the first product-discovery step.
 
-### 3. Best Sellers
+### 3. Best Sellers Carousel
 
-- Four uniform product cards in one row.
-- Large product photography, clear product name, price, rating, wishlist
-  control, and compact add-to-bag action.
-- Information must remain readable without overpowering the imagery.
+- Eight products are available in one horizontal carousel.
+- Desktop shows four complete product cards at once, with the next products
+  continuing horizontally rather than wrapping onto a second row.
+- The carousel advances one card every 4 to 5 seconds, pauses on hover, and
+  includes previous/next controls plus a restrained pagination indicator.
+- Cards remain fully interactive and include large product photography, clear
+  product name, price, rating, wishlist control, and compact add-to-bag action.
+- The interaction must read as a controlled product carousel, not a
+  continuously moving marquee.
 
-### 4. Editorial Quiz Banner
+### 4. New & Curated Product Grid
+
+- Eight products appear in a four-column by two-row desktop grid.
+- The assortment intentionally mixes serum, toner, moisturizer, cleanser,
+  bodycare, and suncare to communicate catalog variety.
+- Use `NEW`, `BEST SELLER`, or `LIMITED` badges selectively; do not badge every
+  product.
+- Product cards use the same component system as Best Sellers.
+- End the section with one `SHOP ALL PRODUCTS` action.
+
+### 5. Editorial Quiz Banner
 
 - One horizontal oxblood editorial band with supporting lifestyle imagery.
 - Combines the skin quiz and ritual guidance into one focused section.
 - Includes a concise headline and one clear quiz CTA.
 
-### 5. Brand Promise
+### 6. Brand Promise
 
 - Three concise trust points for clean ingredients, curated formulas, and
   conscious beauty.
 - Minimal line icons and short copy; visually subordinate to commerce sections.
 
-### 6. Community and Newsletter
+### 7. Community and Newsletter
 
 - One restrained testimonial area rather than multiple competing cards.
 - Newsletter signup directly below or alongside it.
@@ -81,9 +96,10 @@ The intended reading sequence is:
 1. understand Lumenora;
 2. choose a skin concern;
 3. browse proven products;
-4. get personalized help;
-5. confirm brand trust;
-6. subscribe or continue shopping.
+4. discover a broader and more varied new assortment;
+5. get personalized help;
+6. confirm brand trust;
+7. subscribe or continue shopping.
 
 Only one dominant CTA is allowed per section.
 
@@ -91,6 +107,7 @@ Only one dominant CTA is allowed per section.
 
 - No marquee.
 - No duplicated or unlabeled product grid.
+- No continuous product marquee that prevents comfortable card interaction.
 - No oversized block of generic testimonials.
 - No dense ritual step cards.
 - No excessive uppercase microcopy.
@@ -105,5 +122,10 @@ Only one dominant CTA is allowed per section.
 - Brand storytelling and shopping actions feel equally intentional.
 - The visual hierarchy is understandable at a glance.
 - Product discovery starts before editorial content.
+- The page visibly presents sixteen products in total: eight Best Sellers in
+  one carousel and eight New & Curated products in a two-row grid.
+- Best Sellers visually remains a single horizontal row on desktop.
+- New & Curated shows meaningful category variety rather than repeated package
+  types.
 - The mockup preserves recognizable Lumenora colors and typography.
 - The existing header is visibly retained without redesign.
