@@ -20,13 +20,29 @@ async function run() {
 
     const target = await page.evaluate(() => {
       const quickAdd = document.querySelector('.ec-product-card__quick-add');
-      quickAdd.scrollIntoView({ block: 'center' });
+      const drawer = document.querySelector('#filterDrawer');
+      quickAdd.scrollIntoView({ block: 'center', behavior: 'instant' });
       const rect = quickAdd.getBoundingClientRect();
       const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      const drawerStyle = getComputedStyle(drawer);
+      const quickAddStyle = getComputedStyle(quickAdd);
 
       return {
-        ariaHidden: document.querySelector('#filterDrawer').getAttribute('aria-hidden'),
+        ariaHidden: drawer.getAttribute('aria-hidden'),
         hitIsQuickAdd: hit === quickAdd || quickAdd.contains(hit),
+        hit: hit ? { tag: hit.tagName, id: hit.id, className: hit.className } : null,
+        drawer: {
+          pointerEvents: drawerStyle.pointerEvents,
+          visibility: drawerStyle.visibility,
+          opacity: drawerStyle.opacity,
+        },
+        quickAdd: {
+          rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+          display: quickAddStyle.display,
+          pointerEvents: quickAddStyle.pointerEvents,
+          visibility: quickAddStyle.visibility,
+          opacity: quickAddStyle.opacity,
+        },
       };
     });
 
