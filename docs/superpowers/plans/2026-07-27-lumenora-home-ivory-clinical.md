@@ -25,7 +25,7 @@ stylesheet, and add a dependency-free accessible conveyor to `js/main.js`.
 **Files:**
 - Modify: `products.json`
 - Modify: `database/seeds/001_catalog.sql`
-- Create: `database/migrations/003_lumenora_brand.sql`
+- Create: `database/migrations/010_lumenora_brand.sql`
 - Test: `scripts/test_lumenora_brand.php`
 
 - [ ] Write a test that scans JSON and the SQL migration/seed, requiring
@@ -70,7 +70,7 @@ stylesheet, and add a dependency-free accessible conveyor to `js/main.js`.
 ### Task 4: Licensed hero and accessible conveyor
 
 **Files:**
-- Create: `images/home/lumenora-hero-pexels-17150052.jpg`
+- Create: `images/home/lumenora-hero-pexels-7690307.jpg`
 - Create: `docs/asset-credits.md`
 - Modify: `js/main.js`
 - Test: `scripts/test_home_interactions.php`
@@ -81,4 +81,3 @@ stylesheet, and add a dependency-free accessible conveyor to `js/main.js`.
 - [ ] Download the Pexels source, record its page/author/license, and add the
   dependency-free conveyor controller.
 - [ ] Run all Home tests, PHP syntax checks, and image integrity checks.
-

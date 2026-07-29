@@ -1,7 +1,7 @@
 const puppeteer = require('puppeteer-core');
 const fs = require('fs');
 
-const baseUrl = process.env.UI_BASE_URL || 'http://localhost/Lumenora/';
+const baseUrl = process.env.UI_BASE_URL || 'http://Lumenora.test/';
 const origin = new URL(baseUrl).origin;
 const chromePath = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const viewports = [

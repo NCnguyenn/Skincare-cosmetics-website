@@ -5,6 +5,7 @@ $categoryOptions = [
     'skincare' => 'Skincare',
     'bodycare' => 'Bodycare',
     'suncare' => 'Suncare',
+    'fragrance' => 'Fragrance',
 ];
 
 $typeOptions = [
@@ -257,6 +258,16 @@ require_once 'header.php';
 
 $isAllActive = $selected_categories === [];
 $categoryTabState = static fn (string $key): bool => count($selected_categories) === 1 && $selected_categories[0] === $key;
+$hydrationProducts = array_slice($filtered_products, 0, 3);
+if (count($hydrationProducts) < 3) {
+    $hydrationProducts = array_slice($all_products, 0, 3);
+}
+$hydrationProductImage = static function (array $product): string {
+    $rawImage = trim((string) ($product['image'] ?? ''));
+    $imagePath = rawurldecode((string) (parse_url($rawImage, PHP_URL_PATH) ?? ''));
+    $imageFile = __DIR__ . '/' . ltrim(str_replace('\\', '/', $imagePath), '/');
+    return $rawImage !== '' && is_file($imageFile) ? $rawImage : 'images/product-placeholder.svg';
+};
 ?>
 
 <main class="ec-shop" data-shop-magazine>
@@ -264,7 +275,7 @@ $categoryTabState = static fn (string $key): bool => count($selected_categories)
     <div class="ec-shop-intro__content">
       <p class="ec-kicker">THE COMPLETE SELECTION</p>
       <h1 id="ec-shop-title">Shop All</h1>
-      <p class="ec-shop-intro__desc">Independent and established beauty selected across skin, body and sun.</p>
+      <p class="ec-shop-intro__desc">Independent and established beauty selected across skin, body, sun, and fragrance — curated for how formulas work together.</p>
       
       <div class="ec-shop-intro__stats">
         <div>
@@ -279,7 +290,7 @@ $categoryTabState = static fn (string $key): bool => count($selected_categories)
       </div>
     </div>
     <div class="ec-shop-intro__image">
-      <img src="images/shop_banner_model.jpg" alt="Editorial model with glowing, natural skin" loading="lazy" decoding="async">
+      <img src="images/editorial-reference/shop-hero.webp" alt="Lumenora botanical skincare still life on pale stone" loading="eager" fetchpriority="high" decoding="async">
     </div>
   </section>
 
@@ -289,20 +300,22 @@ $categoryTabState = static fn (string $key): bool => count($selected_categories)
       <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['skincare']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('skincare') ? 'is-active' : ''; ?>">SKIN</a>
       <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['bodycare']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('bodycare') ? 'is-active' : ''; ?>">BODY</a>
       <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['suncare']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('suncare') ? 'is-active' : ''; ?>">SUN</a>
+      <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['fragrance']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('fragrance') ? 'is-active' : ''; ?>">FRAGRANCE</a>
     </nav>
     <div class="ec-shop-actions">
+      <button type="button" class="ec-shop-filter-trigger" id="filterDrawerTrigger" aria-expanded="false" aria-controls="filterDrawer">
+        <span aria-hidden="true">&#9776;</span> ALL FILTERS
+        <?php if ($activeFilterTags !== []): ?><b><?php echo count($activeFilterTags); ?></b><?php endif; ?>
+      </button>
+      <span class="ec-shop-product-count"><?php echo count($filtered_products); ?> products</span>
       <label class="visually-hidden" for="desktop-sort-select">Sort products</label>
       <select id="desktop-sort-select" name="sort" form="filterForm" onchange="document.getElementById('filterForm').requestSubmit()" class="ec-shop-sort">
-        <option value="best" <?php echo $sort_by === 'best' ? 'selected' : ''; ?>>Best Sellers</option>
+        <option value="best" <?php echo $sort_by === 'best' ? 'selected' : ''; ?>>SORT: FEATURED</option>
         <option value="price_low" <?php echo $sort_by === 'price_low' ? 'selected' : ''; ?>>Price: Low to High</option>
         <option value="price_high" <?php echo $sort_by === 'price_high' ? 'selected' : ''; ?>>Price: High to Low</option>
         <option value="new" <?php echo $sort_by === 'new' ? 'selected' : ''; ?>>New Arrivals</option>
         <option value="rating" <?php echo $sort_by === 'rating' ? 'selected' : ''; ?>>Top Rated</option>
       </select>
-      <button type="button" class="ec-shop-filter-trigger" id="filterDrawerTrigger" aria-expanded="false" aria-controls="filterDrawer">
-        FILTER <span aria-hidden="true">+</span>
-        <?php if ($activeFilterTags !== []): ?><b><?php echo count($activeFilterTags); ?></b><?php endif; ?>
-      </button>
     </div>
   </section>
 
@@ -333,6 +346,18 @@ $categoryTabState = static fn (string $key): bool => count($selected_categories)
         include __DIR__ . '/partials/product-card.php';
         ?>
       <?php endforeach; ?>
+    </section>
+
+    <section class="ec-shop-hydration-edit" aria-labelledby="ec-shop-hydration-title">
+      <div class="ec-shop-hydration-edit__copy">
+        <p class="ec-kicker">THE LUMENORA EDIT</p>
+        <h2 id="ec-shop-hydration-title">Thoughtful rituals for radiant skin.</h2>
+        <p>A considered edit of formulas from independent and established houses, chosen to work beautifully together.</p>
+        <a class="ec-button ec-button--dark" href="<?php echo shopEsc(buildShopUrl(['categories' => ['skincare']])); ?>">EXPLORE THE EDIT</a>
+      </div>
+      <div class="ec-shop-hydration-edit__image">
+        <img src="images/editorial-reference/shop-campaign.webp" alt="Dark botanical leaves with oxblood veins" loading="lazy" decoding="async">
+      </div>
     </section>
   <?php endif; ?>
 

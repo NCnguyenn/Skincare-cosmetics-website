@@ -8,40 +8,57 @@ function ecHomeEsc($value): string {
 }
 
 $allProducts = getProducts();
-$renderableProducts = array_values(array_filter($allProducts, 'ecHomeProductHasImage'));
-$bestProducts = ecHomeSelectBestSellers($allProducts, 4, [], __DIR__);
-$usedIds = array_map('strval', array_column($bestProducts, 'id'));
-$ritualProducts = ecHomeRitualProducts($renderableProducts, 4, $usedIds, __DIR__);
-$catalogBrands = ecHomeCatalogBrands($allProducts);
+$brandOptions = ecHomeBrandOptions($allProducts);
+$recommendedProducts = ecHomeRecommendedProducts($allProducts, 8, __DIR__);
+$sequenceProducts = array_slice($recommendedProducts, 0, 3);
+$compositionProducts = array_slice($recommendedProducts, 3, 2);
+$newEditProducts = ecHomeNewEditProducts($allProducts, 5, [], __DIR__);
+$journalPosts = array_slice(getBlogPosts(), 0, 3);
 
-$concernCards = [
+$skinGoals = [
     [
-        'label' => 'HYDRATION',
-        'eyebrow' => 'DRYNESS',
-        'href' => 'shop.php?search=hydration#catalog',
-        'image' => 'images/concern_hydration.jpg',
-        'copy' => 'Deep moisture and barrier comfort.',
+        'title' => 'SKINCARE',
+        'image' => 'images/editorial-reference/collection-skincare.webp',
+        'href' => 'shop.php?categories[]=skincare#catalog',
     ],
     [
-        'label' => 'BRIGHTENING',
-        'eyebrow' => 'DULLNESS',
-        'href' => 'shop.php?search=brightening#catalog',
-        'image' => 'images/concern_brightening.jpg',
-        'copy' => 'Radiance-focused formulas for an even-looking finish.',
+        'title' => 'BODYCARE',
+        'image' => 'images/editorial-reference/collection-bodycare.webp',
+        'href' => 'shop.php?categories[]=bodycare#catalog',
     ],
     [
-        'label' => 'SENSITIVITY',
-        'eyebrow' => 'BARRIER CARE',
-        'href' => 'shop.php?skinType=sensitive#catalog',
-        'image' => 'images/concern_sensitivity.jpg',
-        'copy' => 'Calm, gentle care for easily unsettled skin.',
+        'title' => 'SUNCARE',
+        'image' => 'images/editorial-reference/collection-suncare.webp',
+        'href' => 'shop.php?categories[]=suncare#catalog',
     ],
     [
-        'label' => 'ANTI-AGING',
-        'eyebrow' => 'AGE DEFENCE',
-        'href' => 'shop.php?search=anti-aging#catalog',
-        'image' => 'images/concern_anti_aging.jpg',
-        'copy' => 'Prevent and repair visible signs of ageing.',
+        'title' => 'FRAGRANCE',
+        'image' => 'images/editorial-reference/collection-fragrance.webp',
+        'href' => 'shop.php#catalog',
+    ],
+];
+
+$ritualTiles = [
+    [
+        'eyebrow' => '01. CLEANSE',
+        'title' => 'Polish gently. Remove what you don’t need.',
+        'image' => 'images/editorial-reference/ritual-cleanse.webp',
+        'href' => 'shop.php?categories[]=skincare#catalog',
+        'link' => 'SHOP CLEANSERS',
+    ],
+    [
+        'eyebrow' => '02. TREAT',
+        'title' => 'Nourish and support. Target what your skin needs most.',
+        'image' => 'images/editorial-reference/ritual-treat.webp',
+        'href' => 'shop.php?categories[]=skincare#catalog',
+        'link' => 'SHOP TREATMENTS',
+    ],
+    [
+        'eyebrow' => '03. PROTECT',
+        'title' => 'Shield and defend. Support your skin better all day.',
+        'image' => 'images/editorial-reference/ritual-protect.webp',
+        'href' => 'shop.php?categories[]=suncare#catalog',
+        'link' => 'SHOP SUNCARE',
     ],
 ];
 
@@ -53,236 +70,230 @@ if (isset($_GET['subscribed'])) {
 }
 ?>
 
-<main class="ec-home">
+<div class="ec-home editorial-commerce-home">
   <section class="ec-home-hero" aria-labelledby="ec-home-title">
-    <picture>
-      <source media="(max-width: 767.98px)" srcset="images/hero_skincare_4k.jpg" type="image/jpeg">
-      <source srcset="images/hero_skincare_4k.jpg" type="image/jpeg">
+    <div class="ec-home-hero__media">
       <img
         class="ec-home-hero__image"
-        src="images/hero_skincare_4k.jpg"
-        alt="Luminous skincare model beside a botanical serum, moisturizer and sunscreen"
-        width="1896"
-        height="830"
+        src="images/editorial-reference/home-hero.webp"
+        alt="A considered skincare ritual arranged on warm stone"
+        width="1920"
+        height="1080"
         loading="eager"
         fetchpriority="high"
         decoding="async"
       >
-    </picture>
-    <div class="ec-home-hero__copy">
-      <h1 id="ec-home-title">SKIN, EDITED<br>WITH LIGHT.</h1>
-      <div class="ec-home-actions">
-        <a href="shop.php#catalog" class="ec-home-button ec-home-button--ink">SHOP THE EDIT</a>
-        <a href="quiz.php" class="ec-home-button ec-home-button--outline">TAKE THE QUIZ</a>
-      </div>
+    </div>
+    <div class="ec-home-hero__content">
+      <p class="ec-home-kicker">THE CURATED EDIT</p>
+      <h1 id="ec-home-title">Less routine.<br>More ritual.</h1>
+      <p class="ec-home-hero__intro">Independent and established houses, chosen for how they work, not in isolation.</p>
+      <a href="shop.php#catalog" class="ec-home-button ec-home-button--light">SHOP THE EDIT</a>
     </div>
   </section>
 
-  <?php if (count($catalogBrands) >= 2): ?>
-    <section class="ec-home-brands ec-home-shell" aria-labelledby="ec-brands-title">
-      <header class="ec-home-heading ec-home-heading--center">
-        <h2 id="ec-brands-title">DISCOVER THE BRANDS</h2>
-      </header>
-      <div class="ec-marquee-container">
-        <div class="ec-marquee-content">
-          <?php foreach ($catalogBrands as $brand): ?>
-            <?php $brandUrl = 'shop.php?' . http_build_query(['brands' => [$brand['key']]]) . '#catalog'; ?>
-            <a href="<?php echo ecHomeEsc($brandUrl); ?>" class="ec-brand-item"><?php echo ecHomeEsc($brand['label']); ?></a>
+  <section class="ec-home-collection-intro ec-home-shell" aria-labelledby="ec-home-collection-title">
+    <p class="ec-home-kicker">THE COMPLETE SELECTION</p>
+    <h2 id="ec-home-collection-title">Four shelves. Many houses.</h2>
+    <p>Skin, body, sun, and fragrance — curated across independent and established brands for how they work in ritual, not in isolation.</p>
+  </section>
+
+  <section class="ec-home-skin-goals ec-home-section ec-home-shell" aria-labelledby="ec-skin-goals-title">
+    <div class="ec-home-skin-goals__grid">
+      <?php foreach ($skinGoals as $goal): ?>
+        <a class="ec-home-goal-card" href="<?php echo ecHomeEsc($goal['href']); ?>">
+          <img src="<?php echo ecHomeEsc($goal['image']); ?>" alt="" width="640" height="480" loading="lazy" decoding="async">
+          <span><?php echo ecHomeEsc($goal['title']); ?></span>
+        </a>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
+  <section class="ec-home-trust" aria-label="Lumenora standards">
+    <div class="ec-home-trust__grid ec-home-shell">
+      <div><strong>AUTHENTIC &amp; INDEPENDENT</strong><span>Curated with care</span></div>
+      <div><strong>FREE SHIPPING $50+</strong><span>On all orders</span></div>
+      <div><strong>SAMPLES WITH EVERY ORDER</strong><span>Try before you commit</span></div>
+      <div><strong>EASY 30-DAY RETURNS</strong><span>Shop with confidence</span></div>
+    </div>
+  </section>
+
+  <section class="ec-home-brand-rail ec-home-shell" aria-labelledby="ec-home-brand-title">
+    <div class="ec-home-brand-rail__heading">
+      <p class="ec-home-kicker">THE HOUSES WE CURATE</p>
+    </div>
+    <nav class="ec-home-brand-rail__list" aria-label="Brands we carry">
+      <?php foreach ($brandOptions as $brandKey => $brandName): ?>
+        <a href="<?php echo ecHomeEsc('shop.php?' . http_build_query(['brands' => [$brandKey]]) . '#catalog'); ?>"><?php echo ecHomeEsc($brandName); ?></a>
+      <?php endforeach; ?>
+      <a class="ec-home-brand-rail__all" href="shop.php#catalog">EXPLORE ALL BRANDS <span aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </section>
+
+  <?php if ($sequenceProducts !== []): ?>
+    <section class="ec-home-sequence ec-home-section ec-home-shell" aria-labelledby="ec-home-sequence-title">
+      <div class="ec-home-sequence__media">
+        <img src="images/editorial-reference/morning-sequence.webp" alt="Morning skincare products arranged in soft botanical light" width="1200" height="800" loading="lazy" decoding="async">
+      </div>
+      <div class="ec-home-sequence__copy">
+        <p class="ec-home-kicker">THE DAILY RITUAL</p>
+        <h2 id="ec-home-sequence-title">Morning Sequence</h2>
+        <p>Three intentional steps designed to awaken and protect — your skin can meet the day with calm and clarity.</p>
+        <ol class="ec-home-sequence__products">
+          <?php foreach ($sequenceProducts as $sequenceProduct): ?>
+            <li>
+              <a href="product.php?id=<?php echo urlencode((string) ($sequenceProduct['id'] ?? '')); ?>">
+                <span>
+                  <small><?php echo ecHomeEsc($sequenceProduct['brand'] ?? 'Lumenora'); ?></small>
+                  <strong><?php echo ecHomeEsc($sequenceProduct['name'] ?? ''); ?></strong>
+                  <em><?php echo ecHomeEsc($sequenceProduct['type'] ?? 'Daily care'); ?></em>
+                </span>
+                <b>$<?php echo ecHomeEsc(number_format((float) ($sequenceProduct['price'] ?? 0), 2)); ?></b>
+              </a>
+            </li>
           <?php endforeach; ?>
-          <!-- Duplicate for infinite scroll effect -->
-          <?php foreach ($catalogBrands as $brand): ?>
-            <?php $brandUrl = 'shop.php?' . http_build_query(['brands' => [$brand['key']]]) . '#catalog'; ?>
-            <a href="<?php echo ecHomeEsc($brandUrl); ?>" class="ec-brand-item" aria-hidden="true"><?php echo ecHomeEsc($brand['label']); ?></a>
-          <?php endforeach; ?>
-        </div>
+        </ol>
+        <a href="shop.php#catalog" class="ec-home-arrow-link">EXPLORE THE RITUAL <span aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
   <?php endif; ?>
 
-  <?php if (!empty($bestProducts)): ?>
-    <section class="ec-best ec-home-shell" aria-labelledby="ec-best-title">
-      <header class="ec-home-heading ec-home-heading--center">
-        <h2 id="ec-best-title">BEST SELLERS</h2>
-      </header>
-      <div class="ec-product-grid ec-product-grid--<?php echo count($bestProducts); ?>" aria-label="Best-selling products">
-        <?php foreach ($bestProducts as $cardIndex => $product): ?>
-          <?php
-          $productCardVariant = 'standard';
-          $productCardColClass = '';
-          include __DIR__ . '/partials/product-card.php';
-          ?>
+  <?php if ($compositionProducts !== []): ?>
+    <section class="ec-home-compositions ec-home-section ec-home-shell" aria-labelledby="ec-compositions-title">
+      <div class="ec-home-compositions__heading">
+        <p class="ec-home-kicker">COMPOSITIONS FOR THE SKIN</p>
+        <h2 id="ec-compositions-title">Compositions for the Skin</h2>
+        <p>Curated with the finest ingredients — each formula poised to work in harmony, not in conflict.</p>
+      </div>
+      <div class="ec-home-compositions__feature">
+        <img src="images/editorial-reference/compositions-feature.webp" alt="Cream and serum composition on warm stone" width="1200" height="800" loading="lazy" decoding="async">
+      </div>
+      <div class="ec-home-compositions__products">
+        <?php foreach ($compositionProducts as $cardIndex => $product): ?>
+          <?php $productCardVariant = 'standard'; $productCardColClass = ''; include __DIR__ . '/partials/product-card.php'; ?>
         <?php endforeach; ?>
       </div>
     </section>
   <?php endif; ?>
 
-  <section class="ec-home-cover-story" aria-labelledby="ec-cover-story-title">
-    <div class="ec-home-cover-story__copy">
-      <p class="ec-home-kicker">THE EDIT</p>
-      <h2 id="ec-cover-story-title">COVER STORY:<br>RITUALS OF<br>RADIANCE</h2>
-      <p>Light is not just what we see&mdash;<br>it&rsquo;s what we care for.</p>
-      <a href="blog.php" class="ec-home-button ec-home-button--light">READ THE EDIT</a>
+  <section class="ec-home-brand-story" aria-labelledby="ec-home-brand-story-title">
+    <div class="ec-home-brand-story__copy">
+      <p class="ec-home-kicker">THE LUMENORA EDIT</p>
+      <h2 id="ec-home-brand-story-title">Many houses.<br>One considered edit.</h2>
+      <p>A considered edit of favourites from independent and established houses, chosen to work beautifully together.</p>
+      <a href="shop.php#catalog" class="ec-home-button ec-home-button--light">EXPLORE THE EDIT</a>
     </div>
-    <div class="ec-home-cover-story__media">
-      <img src="images/cover_story_editorial.jpg" alt="Skincare ritual in warm natural light" width="1000" height="760" loading="lazy" decoding="async">
-    </div>
-  </section>
-
-  <section class="ec-home-categories ec-home-shell" aria-labelledby="ec-categories-title">
-    <header class="ec-home-heading ec-home-heading--split ec-home-heading--ritual">
-      <h2 id="ec-categories-title">SHOP BY CATEGORY</h2>
-      <a href="shop.php#catalog" class="ec-home-arrow-link">SHOP ALL <span aria-hidden="true">&rarr;</span></a>
-    </header>
-    <div class="ec-category-grid">
-      <a href="shop.php?category=Suncare#catalog" class="ec-category-card">
-        <img src="images/cat_suncare_new.jpg" alt="Suncare" loading="lazy">
-        <span class="ec-category-card__label">SUNCARE</span>
-      </a>
-      <a href="shop.php?category=Skincare#catalog" class="ec-category-card">
-        <img src="images/cat_skincare_new.jpg" alt="Skincare" loading="lazy">
-        <span class="ec-category-card__label">SKINCARE</span>
-      </a>
-      <a href="shop.php?category=Bodycare#catalog" class="ec-category-card">
-        <img src="images/cat_bodycare_new.jpg" alt="Bodycare" loading="lazy">
-        <span class="ec-category-card__label">BODYCARE</span>
-      </a>
-    </div>
-    
-    <div class="ec-product-grid ec-product-grid--8" style="margin-top: 4rem;">
-      <?php 
-      $categoryProducts = array_slice($renderableProducts, 0, 8);
-      foreach ($categoryProducts as $cardIndex => $product): 
-          $productCardVariant = 'standard';
-          $productCardColClass = '';
-          include __DIR__ . '/partials/product-card.php';
-      endforeach; 
-      ?>
+    <div class="ec-home-brand-story__media" aria-hidden="true">
+      <img src="images/editorial-reference/campaign-oxblood.webp" alt="" width="1200" height="780" loading="lazy" decoding="async">
     </div>
   </section>
 
-  <section class="ec-home-ritual-guide ec-home-shell" aria-labelledby="ec-ritual-guide-title">
-    <!-- YOUR RITUAL, MADE SIMPLE -->
-    <header class="ec-home-heading ec-home-heading--center">
-      <h2 id="ec-ritual-guide-title" data-original-title="YOUR RITUAL, MADE SIMPLE">THE RITUAL</h2>
-    </header>
-    <div class="ec-home-ritual-guide__grid ec-ritual-three-cols">
-      <article class="ec-ritual-step">
-        <div class="ec-ritual-step__media">
-          <svg class="ec-ritual-svg" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Tall pump bottle -->
-            <path d="M28,45 L48,45 A4,4 0 0,1 52,49 L52,102 A4,4 0 0,1 48,106 L28,106 A4,4 0 0,1 24,102 L24,49 A4,4 0 0,1 28,45 Z" />
-            <path d="M33,45 L33,39 L43,39 L43,45" />
-            <rect x="31" y="35" width="14" height="4" rx="0.5" />
-            <path d="M38,35 L38,24 L46,24 C48,24 49,25 49,27" />
-            <path d="M38,28 L30,28 A2,2 0 0,0 28,30" />
-            
-            <!-- Smaller dropper bottle in front/right -->
-            <path d="M58,68 L74,68 A3,3 0 0,1 77,71 L77,103 A3,3 0 0,1 74,106 L58,106 A3,3 0 0,1 55,103 L55,71 A3,3 0 0,1 58,68 Z" fill="var(--home-paper, #fffdf8)" />
-            <path d="M61,68 L61,63 L71,63 L71,68" />
-            <rect x="59" y="58" width="18" height="5" rx="0.5" fill="var(--home-paper, #fffdf8)" />
-            <path d="M63,58 C63,51 73,51 73,58 Z" />
-          </svg>
-        </div>
-        <div class="ec-ritual-step__content">
-          <span class="ec-ritual-step__num">01</span>
-          <h3 class="ec-ritual-step__title">CLEANSE</h3>
-          <p class="ec-ritual-step__desc">Purify and prep with intention.</p>
-        </div>
-      </article>
-      
-      <article class="ec-ritual-step">
-        <div class="ec-ritual-step__media">
-          <svg class="ec-ritual-svg" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Dropper tilted at 35 degrees -->
-            <g transform="translate(52, 45) rotate(35)">
-              <path d="M-8,-26 C-8,-38 8,-38 8,-26 C8,-22 -8,-22 -8,-26 Z" />
-              <rect x="-10" y="-22" width="20" height="7" rx="1" fill="var(--home-paper, #fffdf8)" />
-              <path d="M-6,-15 L-6,28 C-6,32 -3,35 0,37 C3,35 6,32 6,28 L6,-15" fill="var(--home-paper, #fffdf8)" />
-              <line x1="-3" y1="-5" x2="-3" y2="20" stroke-dasharray="1 3" />
-              <line x1="3" y1="-5" x2="3" y2="20" stroke-dasharray="1 3" />
-            </g>
-            <!-- Falling droplet -->
-            <path d="M22,90 C22,90 18,95 18,99 C18,103 21,106 25,106 C29,106 32,103 32,99 C32,95 28,90 28,90 Z" />
-          </svg>
-        </div>
-        <div class="ec-ritual-step__content">
-          <span class="ec-ritual-step__num">02</span>
-          <h3 class="ec-ritual-step__title">TREAT</h3>
-          <p class="ec-ritual-step__desc">Deliver botanicals where skin needs it.</p>
-        </div>
-      </article>
-      
-      <article class="ec-ritual-step">
-        <div class="ec-ritual-step__media">
-          <svg class="ec-ritual-svg" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Cream jar -->
-            <path d="M22,66 L78,66 A5,5 0 0,1 83,71 L83,96 A10,10 0 0,1 73,106 L27,106 A10,10 0 0,1 17,96 L17,71 A5,5 0 0,1 22,66 Z" />
-            <path d="M22,48 L78,48 A4,4 0 0,1 82,52 L82,62 A2,2 0 0,1 80,64 L20,64 A2,2 0 0,1 18,62 L18,52 A4,4 0 0,1 22,48 Z" fill="var(--home-paper, #fffdf8)" />
-            <rect x="27" y="76" width="46" height="20" rx="2" stroke-dasharray="2 3" />
-          </svg>
-        </div>
-        <div class="ec-ritual-step__content">
-          <span class="ec-ritual-step__num">03</span>
-          <h3 class="ec-ritual-step__title">MOISTURIZE</h3>
-          <p class="ec-ritual-step__desc">Seal in nourishment and protect.</p>
-        </div>
-      </article>
+  <section class="ec-home-quiz-panel ec-home-section ec-home-shell" aria-labelledby="ec-home-quiz-title">
+    <div class="ec-home-quiz-panel__media">
+      <img src="images/editorial-reference/beauty-quiz.webp" alt="A warm tabletop skincare ritual with candle and serum" width="1200" height="720" loading="lazy" decoding="async">
+    </div>
+    <div class="ec-home-quiz-panel__copy">
+      <p class="ec-home-kicker">BEAUTY, YOUR WAY</p>
+      <h2 id="ec-home-quiz-title">Take the Beauty Quiz</h2>
+      <p>Answer a few quick questions about your skin, lifestyle, and what matters most to your routine.</p>
+      <ul>
+        <li>Personalized product recommendations</li>
+        <li>Results from real routines</li>
+        <li>Curated for you, not everyone else</li>
+      </ul>
+      <a href="quiz.php" class="ec-home-button ec-home-button--ink">TAKE THE QUIZ</a>
     </div>
   </section>
 
-  <section class="ec-home-community ec-home-shell" aria-labelledby="ec-community-title">
-    <header class="ec-home-heading ec-home-heading--center">
-      <h2 id="ec-community-title">LOVED BY OUR COMMUNITY</h2>
+  <section class="ec-home-ritual ec-home-section ec-home-shell" aria-labelledby="ec-ritual-title">
+    <header class="ec-home-heading">
+      <p class="ec-home-kicker">THE RITUAL</p>
+      <h2 id="ec-ritual-title">Cleanse. Treat. Protect.</h2>
+      <p>A three-step approach to care that restores — and supports — your skin every day.</p>
     </header>
-    <div class="ec-home-community__grid">
-      <article>
-        <div class="ec-home-community__stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>&ldquo;The textures are beautiful, the ingredients are clean, and my skin has never looked more balanced.&rdquo;</blockquote>
-        <cite>&mdash; AVA L.</cite>
-      </article>
-      <article>
-        <div class="ec-home-community__stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>&ldquo;Lumenora makes it easy to discover products that truly work. My new go-to for conscious skincare.&rdquo;</blockquote>
-        <cite>&mdash; MIA R.</cite>
-      </article>
-      <article>
-        <div class="ec-home-community__stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote>&ldquo;Every product feels so intentional. It&rsquo;s luxury, but rooted in nature.&rdquo;</blockquote>
-        <cite>&mdash; SOPHIE T.</cite>
-      </article>
-      <div class="ec-home-community__badges-col">
-        <div class="ec-community-badge">
-          <i class="fa-solid fa-leaf"></i>
-          <span>CLEAN<br>INGREDIENTS</span>
-        </div>
-        <div class="ec-community-badge">
-          <i class="fa-solid fa-flask"></i>
-          <span>CLINICALLY<br>THOUGHTFUL</span>
-        </div>
-        <div class="ec-community-badge">
-          <i class="fa-solid fa-globe"></i>
-          <span>CONSCIOUS<br>BY CHOICE</span>
+    <div class="ec-home-ritual__grid">
+      <?php foreach ($ritualTiles as $tile): ?>
+        <article class="ec-home-ritual__tile">
+          <a href="<?php echo ecHomeEsc($tile['href']); ?>">
+            <img src="<?php echo ecHomeEsc($tile['image']); ?>" alt="" width="900" height="600" loading="lazy" decoding="async">
+          </a>
+          <p class="ec-home-kicker"><?php echo ecHomeEsc($tile['eyebrow']); ?></p>
+          <h3><?php echo ecHomeEsc($tile['title']); ?></h3>
+          <a href="<?php echo ecHomeEsc($tile['href']); ?>" class="ec-home-arrow-link"><?php echo ecHomeEsc($tile['link']); ?> <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
+  <?php if ($newEditProducts !== []): ?>
+    <section class="ec-home-new-edit ec-home-section" aria-labelledby="ec-new-edit-title">
+      <div class="ec-home-new-edit__inner ec-home-shell">
+        <header class="ec-home-heading ec-home-heading--split">
+          <h2 id="ec-new-edit-title">NEW &amp; MOST LOVED</h2>
+          <a href="shop.php#catalog" class="ec-home-arrow-link">VIEW ALL <span aria-hidden="true">&rarr;</span></a>
+        </header>
+        <div class="ec-home-new-edit__grid">
+          <?php foreach ($newEditProducts as $cardIndex => $product): ?>
+            <?php $productCardVariant = 'standard'; $productCardColClass = ''; include __DIR__ . '/partials/product-card.php'; ?>
+          <?php endforeach; ?>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  <?php endif; ?>
+
+  <?php if ($journalPosts !== []): ?>
+    <section class="ec-home-journal ec-home-section ec-home-shell" aria-labelledby="ec-home-journal-title">
+      <header class="ec-home-heading ec-home-heading--split">
+        <div>
+          <p class="ec-home-kicker">FROM THE JOURNAL</p>
+          <h2 id="ec-home-journal-title">The Lumenora Journal</h2>
+          <p>Thoughtful stories on ingredients, rituals, and the art of intentional beauty.</p>
+        </div>
+        <a href="blog.php" class="ec-home-arrow-link">VIEW ALL <span aria-hidden="true">&rarr;</span></a>
+      </header>
+      <div class="ec-home-journal__grid">
+        <?php $featuredPost = $journalPosts[0]; ?>
+        <article class="ec-home-journal__feature">
+          <a href="article.php?id=<?php echo urlencode((string) ($featuredPost['id'] ?? '')); ?>">
+            <img src="<?php echo ecHomeEsc($featuredPost['image'] ?? 'images/editorial-reference/beauty-quiz.webp'); ?>" alt="" width="1000" height="620" loading="lazy" decoding="async">
+            <p><?php echo ecHomeEsc($featuredPost['category'] ?? 'Editorial'); ?></p>
+            <h3><?php echo ecHomeEsc($featuredPost['title'] ?? ''); ?></h3>
+          </a>
+        </article>
+        <div class="ec-home-journal__list">
+          <?php foreach (array_slice($journalPosts, 1) as $journalPost): ?>
+            <article>
+              <a href="article.php?id=<?php echo urlencode((string) ($journalPost['id'] ?? '')); ?>">
+                <img src="<?php echo ecHomeEsc($journalPost['image'] ?? 'images/editorial-reference/beauty-quiz.webp'); ?>" alt="" width="360" height="240" loading="lazy" decoding="async">
+                <span><small><?php echo ecHomeEsc($journalPost['category'] ?? 'Editorial'); ?></small><strong><?php echo ecHomeEsc($journalPost['title'] ?? ''); ?></strong></span>
+              </a>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    </section>
+  <?php endif; ?>
 
   <section class="ec-home-newsletter" aria-labelledby="ec-newsletter-title">
-    <div class="ec-home-newsletter__inner">
-      <div class="ec-home-newsletter__copy">
-        <h2 id="ec-newsletter-title">BE THE FIRST TO KNOW</h2>
-        <p>Early access to new arrivals, exclusive offers, and more.</p>
+    <div class="ec-home-newsletter__inner ec-home-shell">
+      <div>
+        <p class="ec-home-kicker">THE EDIT, DELIVERED</p>
+        <h2 id="ec-newsletter-title">A quieter approach to beauty.</h2>
+        <p>Join for early access to new arrivals, editorial notes, and considered ritual ideas.</p>
       </div>
-      <div class="ec-home-newsletter__form-wrap">
-        <form action="subscribe.php" method="post" class="ec-home-newsletter__form-mockup">
+      <div>
+        <form action="subscribe.php" method="post" class="ec-home-newsletter__form">
           <label class="visually-hidden" for="ec-home-email">Email address</label>
           <input id="ec-home-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required>
           <button type="submit">SUBSCRIBE</button>
         </form>
-        <p class="ec-home-newsletter__status" role="status" aria-live="polite"><?php echo ecHomeEsc($newsletterStatus); ?></p>
+        <p class="ec-home-newsletter__status" role="status"><?php echo ecHomeEsc($newsletterStatus); ?></p>
+      </div>
+      <div class="ec-home-newsletter__media" aria-hidden="true">
+        <img src="images/blog/blog_hydration_1783691982659.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
-</main>
+</div>
 
 <?php require_once 'footer.php'; ?>

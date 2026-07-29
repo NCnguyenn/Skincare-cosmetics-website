@@ -9,7 +9,7 @@ USE lumenora;
 -- 1. Brand
 -- -----------------------------------------------------------
 INSERT INTO brands (name, slug, is_active) VALUES
-('GlowCare', 'glowcare', 1)
+('Lumenora', 'lumenora', 1)
 ON DUPLICATE KEY UPDATE name=VALUES(name), is_active=VALUES(is_active);
 
 -- -----------------------------------------------------------
@@ -36,7 +36,7 @@ ON DUPLICATE KEY UPDATE name=VALUES(name), sort_order=VALUES(sort_order), is_act
 -- -----------------------------------------------------------
 -- 4. Products (18)
 -- -----------------------------------------------------------
-SET @brand_id       = (SELECT id FROM brands WHERE slug = 'glowcare');
+SET @brand_id       = (SELECT id FROM brands WHERE slug = 'lumenora');
 SET @cat_skincare   = (SELECT id FROM product_categories WHERE slug = 'skincare');
 SET @cat_bodycare   = (SELECT id FROM product_categories WHERE slug = 'bodycare');
 SET @cat_suncare    = (SELECT id FROM product_categories WHERE slug = 'suncare');

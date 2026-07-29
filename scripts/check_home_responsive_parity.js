@@ -4,7 +4,7 @@ const path = require('path');
 
 const baseUrl = process.env.UI_BASE_URL || 'http://127.0.0.1:8088/';
 const chromePath = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const outputDir = path.join(__dirname, '..', '.tmp');
+const outputDir = process.env.UI_OUTPUT_DIR || path.join(__dirname, '..', '.tmp');
 const viewports = [
   { name: 'desktop', width: 1440, height: 1000 },
   { name: 'tablet', width: 1024, height: 900 },
@@ -12,23 +12,35 @@ const viewports = [
 ];
 const selectors = [
   '.ec-home-hero',
+  '.ec-home-collection-intro',
+  '.ec-home-skin-goals',
+  '.ec-home-trust',
   '.ec-home-brand-rail',
-  '.ec-home-concerns',
-  '.ec-best',
-  '.ec-home-cover-story',
+  '.ec-home-sequence',
+  '.ec-home-compositions',
+  '.ec-home-brand-story',
+  '.ec-home-quiz-panel',
   '.ec-home-ritual',
-  '.ec-home-ritual-guide',
-  '.ec-home-community',
+  '.ec-home-new-edit',
+  '.ec-home-journal',
   '.ec-home-newsletter',
 ];
-const optionalSelectors = new Set(['.ec-home-brand-rail']);
+const optionalSelectors = new Set();
 
 async function scrollPage(page) {
   await page.evaluate(async () => {
+    document.querySelectorAll('.ec-home img[loading="lazy"]').forEach((image) => {
+      image.loading = 'eager';
+    });
     const step = Math.max(400, Math.floor(innerHeight * 0.75));
     for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
       scrollTo(0, y);
       await new Promise(resolve => setTimeout(resolve, 30));
+    }
+    for (const viewport of document.querySelectorAll('[data-home-conveyor-viewport]')) {
+      viewport.scrollLeft = viewport.scrollWidth;
+      await new Promise(resolve => setTimeout(resolve, 120));
+      viewport.scrollLeft = 0;
     }
     scrollTo(0, 0);
   });
@@ -53,6 +65,18 @@ async function main() {
           const rect = document.querySelector(selector)?.getBoundingClientRect();
           return [selector, rect ? { width: Math.round(rect.width), height: Math.round(rect.height) } : null];
         }));
+        const hero = document.querySelector('.ec-home-hero');
+        const title = document.querySelector('.ec-home-hero h1');
+        const titleLineRects = title
+          ? [...title.childNodes]
+              .filter((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())
+              .flatMap((node) => {
+                const range = document.createRange();
+                range.selectNodeContents(node);
+                return [...range.getClientRects()];
+              })
+              .map((rect) => ({ top: Math.round(rect.top), width: Math.round(rect.width) }))
+          : [];
         return {
           missing,
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -60,13 +84,27 @@ async function main() {
             .filter(image => !image.complete || image.naturalWidth === 0)
             .map(image => image.currentSrc || image.src),
           sections,
+          hero: hero ? {
+            display: getComputedStyle(hero).display,
+            height: Math.round(hero.getBoundingClientRect().height),
+          } : null,
+          titleLineRects,
         };
       }, selectors, [...optionalSelectors]);
       if (metrics.missing.length) throw new Error(`${viewport.name}: missing ${metrics.missing.join(', ')}`);
       if (metrics.overflow > 2) throw new Error(`${viewport.name}: horizontal overflow ${metrics.overflow}px`);
       if (metrics.unloadedImages.length) throw new Error(`${viewport.name}: unloaded Home images ${metrics.unloadedImages.join(', ')}`);
+      if (viewport.name === 'desktop' && metrics.hero?.display !== 'grid') {
+        throw new Error(`desktop: Home hero must use the final grid layout, received ${metrics.hero?.display}`);
+      }
+      if (viewport.name === 'desktop' && metrics.titleLineRects.length !== 2) {
+        throw new Error(`desktop: Home hero title must render as two lines, received ${metrics.titleLineRects.length}`);
+      }
+      if (viewport.name === 'mobile' && (metrics.hero?.height ?? 0) < 440) {
+        throw new Error(`mobile: Home hero must be at least 440px tall, received ${metrics.hero?.height}px`);
+      }
       await page.screenshot({ path: path.join(outputDir, `home-parity-${viewport.name}.png`), fullPage: true });
-      console.log(`${viewport.name}: ${JSON.stringify(metrics.sections)}`);
+      console.log(`${viewport.name}: ${JSON.stringify({ sections: metrics.sections, hero: metrics.hero, titleLineRects: metrics.titleLineRects })}`);
       await page.close();
     }
   } finally {

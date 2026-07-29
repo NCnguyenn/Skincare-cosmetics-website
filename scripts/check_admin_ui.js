@@ -5,7 +5,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const root = path.resolve(__dirname, '..');
-const baseUrl = process.env.UI_BASE_URL || 'http://localhost/Lumenora/';
+const baseUrl = process.env.UI_BASE_URL || 'http://Lumenora.test/';
 const origin = new URL(baseUrl).origin;
 const chromePath = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const phpPath = process.env.PHP_PATH || 'D:\\laragon\\bin\\php\\php-8.3.30-Win32-vs16-x64\\php.exe';

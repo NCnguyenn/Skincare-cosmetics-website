@@ -1,7 +1,12 @@
 <?php
 declare(strict_types=1);
 
-session_save_path(__DIR__ . '/../.tmp/sessions');
+$sessionTestPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'lumenora-auth-session-tests';
+if (!is_dir($sessionTestPath) && !mkdir($sessionTestPath, 0777, true) && !is_dir($sessionTestPath)) {
+    fwrite(STDERR, "FAIL: Unable to create session test directory.\n");
+    exit(1);
+}
+session_save_path($sessionTestPath);
 
 function failSessionTest(string $message): never {
     fwrite(STDERR, "FAIL: {$message}\n");

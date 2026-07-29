@@ -1,7 +1,11 @@
 <?php
 declare(strict_types=1);
 
-ini_set('session.save_path', dirname(__DIR__) . '/.tmp/sessions');
+$testSessionPath = dirname(__DIR__) . '/sessions/php-tests';
+if (!is_dir($testSessionPath)) {
+    mkdir($testSessionPath, 0777, true);
+}
+ini_set('session.save_path', $testSessionPath);
 session_id('lmnordertest' . bin2hex(random_bytes(8)));
 
 require_once __DIR__ . '/../config/database.php';

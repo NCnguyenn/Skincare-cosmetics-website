@@ -10,14 +10,14 @@ $config = [
     'bank' => 'MB',
 
     // Số tài khoản nhận tiền
-    'account_number' => '123456789',
+    'account_number' => '0366564953',
 
     // Tên chủ tài khoản (không dấu)
-    'account_name' => 'NGUYEN VAN A',
+    'account_name' => 'NGUYEN CHI NGUYEN',
 
     // API Token để xác thực Webhook đến từ Sepay
     // Lấy tại: https://my.sepay.vn/developers/webhook
-    'api_token' => 'YOUR_SEPAY_API_TOKEN_HERE',
+    'api_token' => 'LumenoraSepay2026Token',
 ];
 
 if (!function_exists('getDB') && file_exists(__DIR__ . '/database.php')) {

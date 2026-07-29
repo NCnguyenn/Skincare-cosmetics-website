@@ -37,7 +37,7 @@ Migration `008_product_tags.sql` upgrades legacy New/Best Seller flags to the ca
 
 ## Run locally
 
-With Laragon Apache enabled, open `http://localhost/Lumenora/`.
+With Laragon Apache enabled, open `http://Lumenora.test/`.
 
 For the PHP development server:
 

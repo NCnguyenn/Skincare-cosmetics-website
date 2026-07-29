@@ -47,8 +47,8 @@ The current header structure and behavior remain unchanged.
   Recommended Formulas, prioritizing New products and treatment types.
 - Hero metrics use catalog facts instead of unsupported clinical percentages.
 - Hero and lifestyle imagery is downloaded into the project from a source with
-  commercial web usage rights. The selected hero is Pexels photo 17150052 by
-  Avernak Skincare.
+  commercial web usage rights. The selected hero is Pexels photo 7690307 by
+  Jep Gambardella and contains no competing skincare branding.
 
 ## Brand migration
 
@@ -78,4 +78,3 @@ The current header structure and behavior remain unchanged.
   the Lumenora brand migration, and preserved commerce hooks.
 - PHP syntax checks cover every modified PHP file.
 - Visual checks cover desktop, tablet, and mobile layouts.
-

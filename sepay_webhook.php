@@ -26,8 +26,15 @@ function getRequestHeaders(): array {
     return $headers;
 }
 
-// 1. Chỉ chấp nhận phương thức POST
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+// 1. Xử lý GET/HEAD request từ SePay để test kết nối webhook
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+if ($method === 'GET' || $method === 'HEAD') {
+    http_response_code(200);
+    echo json_encode(['success' => true, 'message' => 'SePay Webhook Endpoint Active']);
+    exit;
+}
+
+if ($method !== 'POST') {
     http_response_code(405);
     echo json_encode(['success' => false, 'message' => 'Method Not Allowed']);
     exit;
@@ -71,8 +78,8 @@ if ($transferType !== 'in' || $transferAmount <= 0) {
 }
 
 // 4. Tìm mã đơn hàng trong nội dung chuyển khoản
-// Cấu trúc mã đơn: LMN-YYYYMMDD-XXXXXXXX (VD: LMN-20260726-A1B2C3D4)
-if (!preg_match('/(LMN-\d{8}-[A-Za-z0-9]{8})/i', $content, $matches)) {
+// Cấu trúc mã đơn: LMN-YYYYMMDD-XXXXXXXX hoặc DH-YYYYMMDD-XXXXXXXX
+if (!preg_match('/((?:LMN|DH)[-\s]?\d{8}-[A-Za-z0-9]{8}|DH\d+|LMN\d+)/i', $content, $matches)) {
     echo json_encode(['success' => true, 'message' => 'No matching order number found in content']);
     exit;
 }

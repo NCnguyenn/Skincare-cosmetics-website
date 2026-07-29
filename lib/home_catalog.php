@@ -76,6 +76,25 @@ function ecHomeCatalogBrands(array $products): array {
     return array_values($brands);
 }
 
+function ecHomeBrandOptions(array $products): array {
+    $brands = [];
+
+    foreach ($products as $product) {
+        $label = trim((string) ($product['brand'] ?? ''));
+        if ($label === '') {
+            continue;
+        }
+
+        $key = strtolower($label);
+        if (!isset($brands[$key])) {
+            $brands[$key] = $label;
+        }
+    }
+
+    uksort($brands, static fn (string $a, string $b): int => strcasecmp($a, $b));
+    return $brands;
+}
+
 function ecHomeSeasonalProducts(array $products, int $limit, array $excludedIds = []): array {
     $eligible = array_values(array_filter($products, static function (array $product): bool {
         $haystack = strtolower(implode(' ', [
@@ -117,6 +136,58 @@ function ecHomeRitualProducts(array $products, int $limit, array $excludedIds = 
     }));
 
     return ecHomeUniqueProducts($eligible, $limit, $excludedIds);
+}
+
+function ecHomeRecommendedProducts(array $products, int $limit = 8, ?string $projectRoot = null): array {
+    $imageReady = array_values(array_filter(
+        $products,
+        static fn (array $product): bool => ecHomeProductHasImage($product, $projectRoot)
+    ));
+
+    $bestSellers = array_values(array_filter(
+        $imageReady,
+        static fn (array $product): bool => ($product['tag']['code'] ?? null) === 'BEST_SELLER'
+    ));
+    $skincare = array_values(array_filter(
+        $imageReady,
+        static fn (array $product): bool => strcasecmp((string) ($product['category'] ?? ''), 'Skincare') === 0
+    ));
+
+    return ecHomeUniqueProducts(array_merge($bestSellers, $skincare, $imageReady), $limit);
+}
+
+function ecHomeNewEditProducts(
+    array $products,
+    int $limit = 8,
+    array $excludedIds = [],
+    ?string $projectRoot = null
+): array {
+    $imageReady = array_values(array_filter(
+        $products,
+        static fn (array $product): bool => ecHomeProductHasImage($product, $projectRoot)
+    ));
+    $newProducts = array_values(array_filter(
+        $imageReady,
+        static fn (array $product): bool => ($product['tag']['code'] ?? null) === 'NEW'
+    ));
+    $treatments = array_values(array_filter($imageReady, static function (array $product): bool {
+        $haystack = strtolower(implode(' ', [
+            (string) ($product['category'] ?? ''),
+            (string) ($product['type'] ?? ''),
+            (string) ($product['name'] ?? ''),
+        ]));
+
+        return str_contains($haystack, 'skincare')
+            || str_contains($haystack, 'serum')
+            || str_contains($haystack, 'toner')
+            || str_contains($haystack, 'treatment');
+    }));
+
+    return ecHomeUniqueProducts(
+        array_merge($newProducts, $treatments, $imageReady),
+        $limit,
+        $excludedIds
+    );
 }
 
 function ecHomeExcerpt($value, int $limit = 250): string {

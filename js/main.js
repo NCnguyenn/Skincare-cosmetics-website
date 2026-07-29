@@ -1,5 +1,5 @@
 /**
- * GlowCare Client-Side Business Logic
+ * Lumenora Client-Side Business Logic
  * Handles Cart, Wishlist, and Local Storage management.
  */
 
@@ -44,6 +44,79 @@ function initApp() {
     initKineticRunway();
     initStickyHeader();
     initShopMagazine();
+    initHomeProductConveyor();
+}
+
+function initHomeProductConveyor() {
+    const root = document.querySelector('[data-home-conveyor]');
+    if (!root) return;
+
+    const viewport = root.querySelector('[data-home-conveyor-viewport]');
+    const track = root.querySelector('[data-home-conveyor-track]');
+    const previous = root.querySelector('[data-home-conveyor-prev]');
+    const next = root.querySelector('[data-home-conveyor-next]');
+    const status = root.querySelector('[data-home-conveyor-status]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!viewport || !track) return;
+
+    let paused = false;
+    let animationFrame = 0;
+    let lastTimestamp = 0;
+
+    const stepSize = () => {
+        const slide = track.querySelector('.ec-home-new-edit__slide');
+        if (!slide) return viewport.clientWidth;
+        const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+        return slide.getBoundingClientRect().width + gap;
+    };
+
+    const announce = () => {
+        if (!status) return;
+        const index = Math.round(viewport.scrollLeft / Math.max(stepSize(), 1)) + 1;
+        status.textContent = `Showing product ${Math.min(index, track.children.length)} of ${track.children.length}.`;
+    };
+
+    const move = (direction) => {
+        viewport.scrollBy({
+            left: stepSize() * direction,
+            behavior: reducedMotion.matches ? 'auto' : 'smooth'
+        });
+        window.setTimeout(announce, reducedMotion.matches ? 0 : 350);
+    };
+
+    previous?.addEventListener('click', () => move(-1));
+    next?.addEventListener('click', () => move(1));
+
+    root.addEventListener('mouseenter', () => { paused = true; });
+    root.addEventListener('mouseleave', () => { paused = false; });
+    root.addEventListener('focusin', () => { paused = true; });
+    root.addEventListener('focusout', (event) => {
+        if (!root.contains(event.relatedTarget)) paused = false;
+    });
+
+    const animate = (timestamp) => {
+        const delta = lastTimestamp ? timestamp - lastTimestamp : 0;
+        lastTimestamp = timestamp;
+
+        if (!paused && !reducedMotion.matches && viewport.scrollWidth > viewport.clientWidth) {
+            viewport.scrollLeft += Math.min(delta * 0.018, 1.1);
+            if (viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 1) {
+                viewport.scrollLeft = 0;
+            }
+        }
+
+        animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    if (!reducedMotion.matches) {
+        animationFrame = window.requestAnimationFrame(animate);
+    }
+
+    reducedMotion.addEventListener?.('change', (event) => {
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+        if (!event.matches) animationFrame = window.requestAnimationFrame(animate);
+    });
 }
 
 /**

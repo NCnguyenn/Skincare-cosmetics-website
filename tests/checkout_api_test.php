@@ -99,14 +99,15 @@ function apiAssertResponse(array $response, int $status, string $label): array {
 
 $root = dirname(__DIR__);
 $php = 'D:\\laragon\\bin\\php\\php-8.3.30-Win32-vs16-x64\\php.exe';
-$sessionPath = $root . '/.tmp/sessions';
+$artifactPath = $root . DIRECTORY_SEPARATOR . 'sessions' . DIRECTORY_SEPARATOR . 'checkout-api-tests';
+$sessionPath = $artifactPath . DIRECTORY_SEPARATOR . 'sessions';
 if (!is_dir($sessionPath) && !mkdir($sessionPath, 0777, true) && !is_dir($sessionPath)) apiFail('Could not create session sandbox.');
 $socket = stream_socket_server('tcp://127.0.0.1:0', $errno, $error);
 if ($socket === false) apiFail("Could not reserve local port: {$error}");
 $address = stream_socket_get_name($socket, false);
 $port = (int) substr(strrchr((string) $address, ':'), 1);
 fclose($socket);
-$log = $root . '/.tmp/checkout-api-server-' . $port . '.log';
+$log = $artifactPath . DIRECTORY_SEPARATOR . 'checkout-api-server-' . $port . '.log';
 $process = null;
 $userIds = [];
 $sessionFiles = [];

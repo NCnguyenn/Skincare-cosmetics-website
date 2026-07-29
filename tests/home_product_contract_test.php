@@ -3,9 +3,10 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../db.php';
 
-ini_set('session.save_path', __DIR__ . '/../.tmp/sessions');
-if (!is_dir(__DIR__ . '/../.tmp/sessions')) {
-    mkdir(__DIR__ . '/../.tmp/sessions', 0777, true);
+$testSessionPath = dirname(__DIR__) . '/sessions/php-tests';
+ini_set('session.save_path', $testSessionPath);
+if (!is_dir($testSessionPath)) {
+    mkdir($testSessionPath, 0777, true);
 }
 
 function homeAssert(bool $condition, string $message): void {

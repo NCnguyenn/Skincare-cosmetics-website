@@ -5,88 +5,92 @@ $files = [
     'index' => $root . '/index.php',
     'header' => $root . '/header.php',
     'card' => $root . '/partials/product-card.php',
-    'css' => $root . '/css/editorial-commerce.css',
-    'homeCss' => $root . '/css/home-editorial.css',
-    'js' => $root . '/js/main.js',
+    'css' => $root . '/css/home-editorial.css',
 ];
 
 foreach ($files as $label => $path) {
     if (!is_file($path)) {
-        fwrite(STDERR, "FAIL: Missing required file for $label: $path\n");
+        fwrite(STDERR, "FAIL: Missing required file for {$label}: {$path}\n");
         exit(1);
     }
 }
 
-function assertContains(string $haystack, string $needle, string $message): void {
-    if (strpos($haystack, $needle) === false) {
-        fwrite(STDERR, "FAIL: $message\n");
+function assertHomeContains(string $haystack, string $needle, string $message): void {
+    if (!str_contains($haystack, $needle)) {
+        fwrite(STDERR, "FAIL: {$message}\n");
         exit(1);
     }
 }
 
-function assertNotContains(string $haystack, string $needle, string $message): void {
-    if (strpos($haystack, $needle) !== false) {
-        fwrite(STDERR, "FAIL: $message\n");
-        exit(1);
+function assertHomeOrder(string $html, array $markers): void {
+    $last = -1;
+    foreach ($markers as $marker) {
+        $position = strpos($html, $marker);
+        if ($position === false || $position <= $last) {
+            fwrite(STDERR, "FAIL: Home section missing or out of order: {$marker}\n");
+            exit(1);
+        }
+        $last = $position;
     }
 }
 
-$header = file_get_contents($files['header']);
-$card = file_get_contents($files['card']);
-$css = file_get_contents($files['css']);
-$homeCss = file_get_contents($files['homeCss']);
-$index = file_get_contents($files['index']);
-$js = file_get_contents($files['js']);
+$index = (string) file_get_contents($files['index']);
+$header = (string) file_get_contents($files['header']);
+$card = (string) file_get_contents($files['card']);
+$css = (string) file_get_contents($files['css']);
 
-assertContains($header, "in_array(\$current_page, ['index.php', 'shop.php'], true)", 'Header should scope editorial commerce pages.');
-assertContains($header, 'css/editorial-commerce.css', 'Header should load the editorial commerce stylesheet.');
-assertContains($header, 'editorial-commerce-page', 'Header should add the editorial page class.');
-assertContains($header, "editorial-commerce-' . (", 'Header should expose a distinct Home/Shop editorial variant.');
-assertContains($card, 'ec-product-card', 'Product card should use the shared editorial card root.');
-assertContains($card, "\$product['brand']", 'Product card should read catalog brand data.');
-assertContains($card, 'data-action="add-cart"', 'Product card should retain add-to-cart behavior.');
-assertContains($card, 'data-action="toggle-wish"', 'Product card should retain wishlist behavior.');
-assertNotContains($card, 'qam-quick-view-trigger', 'Shared product card should not render Quick View.');
-foreach (['--ec-paper', '--ec-ink', '--ec-oxblood', '.ec-product-card', '@media (prefers-reduced-motion: reduce)'] as $needle) {
-    assertContains($css, $needle, "Editorial stylesheet should contain $needle");
-}
-
-$homeSections = [
+assertHomeContains($header, "editorial-commerce-' . (", 'Home must preserve the current editorial header variant.');
+assertHomeOrder($index, [
     'class="ec-home-hero"',
-    'class="ec-home-brand-rail"',
-    'class="ec-home-concern-grid"',
-    'class="ec-best',
-    'class="ec-home-cover-story',
-    'class="ec-home-ritual ',
-    'class="ec-home-ritual-guide',
-    'class="ec-home-community',
-    'class="ec-home-newsletter',
-];
-$lastPosition = -1;
-foreach ($homeSections as $marker) {
-    $position = strpos($index, $marker);
-    if ($position === false || $position <= $lastPosition) {
-        fwrite(STDERR, "FAIL: Home section is missing or out of order: $marker\n");
-        exit(1);
-    }
-    $lastPosition = $position;
+    'class="ec-home-collection-intro',
+    'class="ec-home-skin-goals',
+    'class="ec-home-trust',
+    'class="ec-home-brand-rail',
+    'class="ec-home-sequence',
+    'class="ec-home-compositions',
+    'class="ec-home-brand-story',
+    'class="ec-home-quiz-panel',
+    'class="ec-home-ritual',
+    'class="ec-home-new-edit',
+    'class="ec-home-journal',
+    'class="ec-home-newsletter"',
+]);
+
+foreach ([
+    'Less routine.',
+    'THE HOUSES WE CURATE',
+    'Four shelves. Many houses.',
+    'Morning Sequence',
+    'Compositions for the Skin',
+    'Many houses.<br>One considered edit.',
+    'Take the Beauty Quiz',
+    'NEW &amp; MOST LOVED',
+    'Cleanse. Treat. Protect.',
+    'The Lumenora Journal',
+    'THE EDIT, DELIVERED',
+    'ecHomeRecommendedProducts($allProducts, 8',
+    'ecHomeNewEditProducts($allProducts, 5',
+] as $needle) {
+    assertHomeContains($index, $needle, "Home must contain approved content: {$needle}");
 }
 
-foreach (['SKIN, EDITED', 'WITH LIGHT.', 'SHOP THE EDIT', 'TAKE THE QUIZ', 'DISCOVER THE BRANDS', 'SHOP BY CONCERN', 'BEST SELLERS', 'THE RITUAL EDIT', 'YOUR RITUAL, MADE SIMPLE', 'THE EDIT'] as $needle) {
-    assertContains($index, $needle, "Home should include approved content: $needle");
-}
-assertContains($index, 'class="ec-home-hero__image"', 'Home should preserve the dedicated hero image structure.');
-
-foreach (['qam-folio', 'qam-pull-quote', 'qam-best-conveyor', 'quickViewModal', 'The Quiet Ritual Issue', 'Customer Reviews', 'quiet-cover.webp'] as $needle) {
-    assertNotContains($index, $needle, "Home should remove legacy motif: $needle");
+foreach (['data-action="add-cart"', 'data-action="toggle-wish"', "\$product['brand']"] as $hook) {
+    assertHomeContains($card, $hook, "Shared product card must retain {$hook}.");
 }
 
-foreach (['initEditorialConveyor();', 'initHomeQuickView();', 'initHomeConveyorToggle();', 'initHomeHeroParallax();'] as $needle) {
-    assertNotContains($js, $needle, "JavaScript should stop initializing removed Home behavior: $needle");
+foreach ([
+    '--home-ivory: #f7f4ee',
+    '--home-oxblood: #7e2731',
+    '.ec-home-sequence',
+    '.ec-home-compositions',
+    '.ec-home-brand-story',
+    '.ec-home-quiz-panel',
+    '.ec-home-ritual',
+    '.ec-home-journal',
+    'grid-template-columns: repeat(4',
+    '@media (max-width: 767.98px)',
+] as $needle) {
+    assertHomeContains(strtolower($css), strtolower($needle), "Ivory Clinical CSS must contain {$needle}.");
 }
 
-foreach (['.ec-home-hero', '.ec-home-concern-grid', '.ec-home-cover-story', '.ec-home-ritual', '.ec-home-ritual-guide', '.ec-home-community', '.ec-product-grid'] as $needle) {
-    assertContains($homeCss, $needle, "Home editorial stylesheet should include Home rule: $needle");
-}
-
-echo "PASS editorial commerce Home contract\n";
+echo "PASS Ivory Clinical Home contract\n";

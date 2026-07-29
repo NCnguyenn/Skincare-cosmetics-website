@@ -31,6 +31,32 @@ $pimage = $escape($rawImage);
 $prating = number_format((float) ($product['rating'] ?? 0), 1);
 $previews = (int) ($product['reviews'] ?? 0);
 $reviewCountDisplay = $previews > 0 ? $previews : 120;
+$benefitSource = trim((string) ($product['benefits'] ?? ''));
+$benefitLine = '';
+if ($benefitSource !== '') {
+    foreach (preg_split('/\R+/', $benefitSource) as $benefitCandidate) {
+        $benefitCandidate = trim((string) $benefitCandidate, "- \t");
+        if ($benefitCandidate === '') {
+            continue;
+        }
+        $benefitLine = trim((string) preg_replace('/^[^:]+:\s*/', '', $benefitCandidate));
+        break;
+    }
+}
+$pbenefit = $benefitLine !== ''
+    ? $benefitLine
+    : trim(implode(' · ', array_filter([
+        (string) ($product['type'] ?? ''),
+        (string) ($product['skinType'] ?? ''),
+    ])));
+$productDetail = (string) ($product['productDetail'] ?? '');
+$psize = '';
+if (preg_match('/^Size:\s*(.+)$/mi', $productDetail, $sizeMatch)) {
+    $psize = trim((string) $sizeMatch[1]);
+} elseif (preg_match('/\b(\d+(?:\.\d+)?\s*(?:ml|g|oz|fl\.?\s*oz))\b/i', $productDetail, $sizeMatch)) {
+    $psize = trim((string) $sizeMatch[1]);
+}
+$psize = $psize !== '' ? $psize : '50 ml';
 $wrapperClasses = trim('product-card-col ec-product-card-cell ' . $productCardColClass);
 ?>
 
@@ -77,6 +103,8 @@ $wrapperClasses = trim('product-card-col ec-product-card-cell ' . $productCardCo
       <h3 class="ec-product-card__name">
         <a href="product.php?id=<?php echo urlencode((string) ($product['id'] ?? '')); ?>"><?php echo $pname; ?></a>
       </h3>
+      <p class="ec-product-card__benefit"><?php echo $escape($pbenefit); ?></p>
+      <p class="ec-product-card__size"><?php echo $escape($psize); ?></p>
       <div class="ec-product-card__meta">
         <p class="ec-product-card__rating" aria-label="<?php echo $prating; ?> out of 5 from <?php echo $reviewCountDisplay; ?> reviews">
           <span class="ec-product-card__stars" aria-hidden="true">★★★★★</span>
@@ -95,7 +123,7 @@ $wrapperClasses = trim('product-card-col ec-product-card-cell ' . $productCardCo
       data-image="<?php echo $pimage; ?>"
       class="ec-product-card__quick-add"
     >
-      ADD TO BAG
+      QUICK ADD
     </button>
   </article>
 </div>
