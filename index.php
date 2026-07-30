@@ -276,47 +276,81 @@ if (isset($_GET['subscribed'])) {
     </section>
   <?php endif; ?>
 
-  <?php if ($journalPosts !== []): ?>
-    <section class="ec-home-journal ec-home-section ec-home-shell" aria-labelledby="ec-home-journal-title">
-      <header class="ec-home-heading ec-home-heading--split">
-        <div>
-          <p class="ec-home-kicker">FROM THE JOURNAL</p>
-          <h2 id="ec-home-journal-title">The Lumenora Journal</h2>
-          <p>Thoughtful stories on ingredients, rituals, and the art of intentional beauty.</p>
-        </div>
-        <a href="blog.php" class="ec-home-arrow-link">VIEW ALL <span aria-hidden="true">&rarr;</span></a>
-      </header>
-      <div class="ec-home-journal__grid">
-        <?php $featuredPost = $journalPosts[0]; ?>
-        <article class="ec-home-journal__feature">
-          <a href="article.php?id=<?php echo urlencode((string) ($featuredPost['id'] ?? '')); ?>">
-            <img src="<?php echo ecHomeEsc($featuredPost['image'] ?? 'images/editorial-reference/beauty-quiz.webp'); ?>" alt="" width="1000" height="620" loading="lazy" decoding="async">
-            <p><?php echo ecHomeEsc($featuredPost['category'] ?? 'Editorial'); ?></p>
-            <h3><?php echo ecHomeEsc($featuredPost['title'] ?? ''); ?></h3>
+  <?php
+    $dbPosts = getBlogPosts();
+    $featuredPost = $dbPosts[0] ?? [
+        'id' => 'niacinamide-power',
+        'category' => 'BOTANICALS',
+        'title' => 'The Power of Niacinamide: Fading Dark Spots and Beyond',
+        'image' => 'images/blog/blog_niacinamide_1783691925286.png'
+    ];
+    $sidePost1 = $dbPosts[1] ?? [
+        'id' => 'why-add-serum',
+        'category' => 'GUIDE',
+        'title' => 'Why You Should Add a Serum To Your Daily Routine',
+        'image' => 'images/blog/blog_double_cleanse_1783691945223.png'
+    ];
+    $sidePost2 = $dbPosts[2] ?? [
+        'id' => 'morning-ritual-guide',
+        'category' => 'RITUALS',
+        'title' => 'The Ultimate Morning Ritual Guide',
+        'image' => 'images/blog/blog_skin_barrier_1783691974387.png'
+    ];
+  ?>
+  <section class="ec-home-journal ec-home-section ec-home-shell" aria-labelledby="ec-home-journal-title">
+    <header class="ec-home-heading ec-home-heading--split">
+      <div>
+        <p class="ec-home-kicker">EDITORIAL &amp; ADVICE</p>
+        <h2 id="ec-home-journal-title">THE LUMENORA JOURNAL</h2>
+        <p>Insightful stories on modern skincare &amp; conscious living</p>
+      </div>
+      <a href="blog.php" class="ec-home-arrow-link">VIEW ALL <span aria-hidden="true">&rarr;</span></a>
+    </header>
+    <div class="ec-home-journal__grid">
+      <article class="ec-home-journal__feature">
+        <a href="article.php?id=<?php echo urlencode((string) ($featuredPost['id'] ?? 'niacinamide-power')); ?>">
+          <div class="ec-home-journal__feature-media">
+            <img src="<?php echo ecHomeEsc($featuredPost['image'] ?? 'images/blog/blog_niacinamide_1783691925286.png'); ?>" alt="<?php echo ecHomeEsc($featuredPost['title'] ?? 'The Power of Niacinamide: Fading Dark Spots and Beyond'); ?>" width="1000" height="620" loading="lazy" decoding="async">
+          </div>
+          <span class="ec-home-journal__tag"><?php echo ecHomeEsc(strtoupper($featuredPost['category'] ?? 'BOTANICALS')); ?></span>
+          <h3><?php echo ecHomeEsc($featuredPost['title'] ?? 'The Power of Niacinamide: Fading Dark Spots and Beyond'); ?></h3>
+        </a>
+      </article>
+      <div class="ec-home-journal__list">
+        <article class="ec-home-journal__item">
+          <a href="article.php?id=<?php echo urlencode((string) ($sidePost1['id'] ?? 'why-add-serum')); ?>">
+            <div class="ec-home-journal__item-thumb">
+              <img src="<?php echo ecHomeEsc($sidePost1['image'] ?? 'images/blog/blog_double_cleanse_1783691945223.png'); ?>" alt="<?php echo ecHomeEsc($sidePost1['title'] ?? 'Why You Should Add a Serum To Your Daily Routine'); ?>" width="360" height="240" loading="lazy" decoding="async">
+            </div>
+            <div class="ec-home-journal__item-content">
+              <span class="ec-home-journal__tag"><?php echo ecHomeEsc(strtoupper($sidePost1['category'] ?? 'GUIDE')); ?></span>
+              <strong><?php echo ecHomeEsc($sidePost1['title'] ?? 'Why You Should Add a Serum To Your Daily Routine'); ?></strong>
+            </div>
           </a>
         </article>
-        <div class="ec-home-journal__list">
-          <?php foreach (array_slice($journalPosts, 1) as $journalPost): ?>
-            <article>
-              <a href="article.php?id=<?php echo urlencode((string) ($journalPost['id'] ?? '')); ?>">
-                <img src="<?php echo ecHomeEsc($journalPost['image'] ?? 'images/editorial-reference/beauty-quiz.webp'); ?>" alt="" width="360" height="240" loading="lazy" decoding="async">
-                <span><small><?php echo ecHomeEsc($journalPost['category'] ?? 'Editorial'); ?></small><strong><?php echo ecHomeEsc($journalPost['title'] ?? ''); ?></strong></span>
-              </a>
-            </article>
-          <?php endforeach; ?>
-        </div>
+        <article class="ec-home-journal__item">
+          <a href="article.php?id=<?php echo urlencode((string) ($sidePost2['id'] ?? 'morning-ritual-guide')); ?>">
+            <div class="ec-home-journal__item-thumb">
+              <img src="<?php echo ecHomeEsc($sidePost2['image'] ?? 'images/blog/blog_skin_barrier_1783691974387.png'); ?>" alt="<?php echo ecHomeEsc($sidePost2['title'] ?? 'The Ultimate Morning Ritual Guide'); ?>" width="360" height="240" loading="lazy" decoding="async">
+            </div>
+            <div class="ec-home-journal__item-content">
+              <span class="ec-home-journal__tag"><?php echo ecHomeEsc($sidePost2['category'] ?? 'RITUALS'); ?></span>
+              <strong><?php echo ecHomeEsc($sidePost2['title'] ?? 'The Ultimate Morning Ritual Guide'); ?></strong>
+            </div>
+          </a>
+        </article>
       </div>
-    </section>
-  <?php endif; ?>
+    </div>
+  </section>
 
   <section class="ec-home-newsletter" aria-labelledby="ec-newsletter-title">
     <div class="ec-home-newsletter__inner ec-home-shell">
-      <div>
+      <div class="ec-home-newsletter__content">
         <p class="ec-home-kicker">THE EDIT, DELIVERED</p>
         <h2 id="ec-newsletter-title">A quieter approach to beauty.</h2>
-        <p>Join for early access to new arrivals, editorial notes, and considered ritual ideas.</p>
+        <p class="ec-home-newsletter__subtitle">Join for early access to new arrivals, editorial notes, and considered ritual ideas.</p>
       </div>
-      <div>
+      <div class="ec-home-newsletter__action">
         <form action="subscribe.php" method="post" class="ec-home-newsletter__form">
           <label class="visually-hidden" for="ec-home-email">Email address</label>
           <input id="ec-home-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required>
@@ -325,7 +359,7 @@ if (isset($_GET['subscribed'])) {
         <p class="ec-home-newsletter__status" role="status"><?php echo ecHomeEsc($newsletterStatus); ?></p>
       </div>
       <div class="ec-home-newsletter__media" aria-hidden="true">
-        <img src="images/blog/blog_hydration_1783691982659.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+        <img src="images/editorial-reference/newsletter-model.jpg" alt="Model portrait" width="600" height="800" loading="lazy" decoding="async">
       </div>
     </div>
   </section>

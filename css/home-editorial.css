@@ -7127,3 +7127,361 @@
   border-color: #7A1F2E !important;
   color: #FFFFFF !important;
 }
+
+/* ==========================================================================
+   TASK 6: LUMENORA JOURNAL, BURGUNDY NEWSLETTER & FOOTER UI OVERRIDES
+   ========================================================================== */
+
+/* 1. Lumenora Journal Section */
+.editorial-commerce-home .ec-home-journal {
+  padding-block: clamp(4rem, 6vw, 6.5rem) !important;
+  background: var(--home-paper, #F7F5F0) !important;
+}
+
+.editorial-commerce-home .ec-home-journal .ec-home-heading h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: uppercase !important;
+  color: #1A1A1A !important;
+}
+
+.editorial-commerce-home .ec-home-journal__grid {
+  display: grid !important;
+  grid-template-columns: 2fr 1fr !important;
+  gap: clamp(2rem, 4vw, 4rem) !important;
+  align-items: start !important;
+}
+
+.editorial-commerce-home .ec-home-journal__feature a {
+  display: flex !important;
+  flex-direction: column !important;
+  text-decoration: none !important;
+  color: #1A1A1A !important;
+}
+
+.editorial-commerce-home .ec-home-journal__feature-media {
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden !important;
+  background: #E8E5DF !important;
+  margin-bottom: 1.25rem !important;
+}
+
+.editorial-commerce-home .ec-home-journal__feature-media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 0.4s ease !important;
+}
+
+.editorial-commerce-home .ec-home-journal__feature a:hover .ec-home-journal__feature-media img {
+  transform: scale(1.03) !important;
+}
+
+.editorial-commerce-home .ec-home-journal__tag {
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: 0.65rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #7A1F2E !important;
+  margin-bottom: 0.5rem !important;
+  display: block !important;
+}
+
+.editorial-commerce-home .ec-home-journal__feature h3 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  color: #1A1A1A !important;
+  margin: 0 !important;
+  transition: color 0.2s ease !important;
+}
+
+.editorial-commerce-home .ec-home-journal__feature a:hover h3 {
+  color: #7A1F2E !important;
+}
+
+.editorial-commerce-home .ec-home-journal__list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.75rem !important;
+}
+
+.editorial-commerce-home .ec-home-journal__item {
+  padding-bottom: 1.75rem !important;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.12) !important;
+}
+
+.editorial-commerce-home .ec-home-journal__item:last-child {
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.editorial-commerce-home .ec-home-journal__item a {
+  display: grid !important;
+  grid-template-columns: 140px 1fr !important;
+  gap: 1.25rem !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  color: #1A1A1A !important;
+}
+
+.editorial-commerce-home .ec-home-journal__item-thumb {
+  width: 100% !important;
+  aspect-ratio: 4 / 3 !important;
+  overflow: hidden !important;
+  background: #E8E5DF !important;
+}
+
+.editorial-commerce-home .ec-home-journal__item-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 0.4s ease !important;
+}
+
+.editorial-commerce-home .ec-home-journal__item a:hover .ec-home-journal__item-thumb img {
+  transform: scale(1.05) !important;
+}
+
+.editorial-commerce-home .ec-home-journal__item-content strong {
+  display: block !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: #1A1A1A !important;
+  transition: color 0.2s ease !important;
+}
+
+.editorial-commerce-home .ec-home-journal__item a:hover .ec-home-journal__item-content strong {
+  color: #7A1F2E !important;
+}
+
+/* Responsive Journal Grid */
+@media (max-width: 991.98px) {
+  .editorial-commerce-home .ec-home-journal__grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .editorial-commerce-home .ec-home-journal__item a {
+    grid-template-columns: 100px 1fr !important;
+    gap: 1rem !important;
+  }
+}
+
+/* 2. Burgundy Newsletter Section */
+.editorial-commerce-home .ec-home-newsletter {
+  background: #7A1F2E !important;
+  color: #FFFFFF !important;
+  padding-block: clamp(3.5rem, 6vw, 5.5rem) !important;
+  border: none !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__inner {
+  display: grid !important;
+  grid-template-columns: 1.1fr 1fr 280px !important;
+  gap: clamp(2rem, 4vw, 4rem) !important;
+  align-items: center !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter .ec-home-kicker {
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: 0.65rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  margin-bottom: 0.6rem !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(2.2rem, 3.6vw, 3.2rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.05 !important;
+  color: #FFFFFF !important;
+  margin: 0 0 0.85rem 0 !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__subtitle {
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: 0.88rem !important;
+  line-height: 1.6 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  margin: 0 !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form {
+  display: flex !important;
+  flex-direction: row !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form input {
+  flex: 1 !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  padding: 0.75rem 1.15rem !important;
+  background: transparent !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: 0.82rem !important;
+  outline: none !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form button {
+  min-height: 48px !important;
+  padding: 0.75rem 1.5rem !important;
+  background: #FFFFFF !important;
+  color: #7A1F2E !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__form button:hover {
+  background: #1A1A1A !important;
+  color: #FFFFFF !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__status {
+  margin-top: 0.6rem !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: 0.75rem !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__media {
+  width: 100% !important;
+  height: 320px !important;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+}
+
+.editorial-commerce-home .ec-home-newsletter__media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Responsive Newsletter Layout */
+@media (max-width: 991.98px) {
+  .editorial-commerce-home .ec-home-newsletter__inner {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+  .editorial-commerce-home .ec-home-newsletter__media {
+    height: 240px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .editorial-commerce-home .ec-home-newsletter__form {
+    flex-direction: column !important;
+  }
+  .editorial-commerce-home .ec-home-newsletter__form button {
+    width: 100% !important;
+  }
+}
+
+/* 3. Footer UI (Dark Charcoal #1A1A1A) */
+.footer-editorial {
+  background: #1A1A1A !important;
+  color: #FFFFFF !important;
+  padding-top: clamp(4rem, 6vw, 5.5rem) !important;
+  padding-bottom: 2.5rem !important;
+}
+
+.footer-editorial .footer-logo {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 2.2rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+}
+
+.footer-editorial .footer-tagline {
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: 0.84rem !important;
+  line-height: 1.65 !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  margin: 0 !important;
+}
+
+.footer-editorial .footer-heading {
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #FFFFFF !important;
+  margin-bottom: 1.2rem !important;
+}
+
+.footer-editorial .footer-link {
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: 0.82rem !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease !important;
+}
+
+.footer-editorial .footer-link:hover {
+  color: #FFFFFF !important;
+  text-decoration: underline !important;
+}
+
+.footer-editorial .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  margin-top: 3.5rem !important;
+  padding-top: 2rem !important;
+}
+
+.footer-editorial .footer-socials .social-link {
+  font-size: 1.25rem !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease, transform 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.footer-editorial .footer-socials .social-link:hover {
+  color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+}
+
+.footer-editorial .footer-copyright {
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+

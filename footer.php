@@ -4,15 +4,15 @@
     <footer class="footer-editorial">
       <div class="container-xxl px-4">
 
-        <!-- Top: Brand + Social -->
+        <!-- Top: Brand + Link Columns -->
         <div class="row g-5 mb-5">
           <div class="col-12 col-lg-4">
-            <a href="index.php" class="footer-logo d-inline-block mb-2">Lumenora</a>
+            <a href="index.php" class="footer-logo d-inline-block mb-3">LUMENORA</a>
             <p class="footer-tagline">Botanical skincare, thoughtfully sourced.<br>For skin. For you. For the future.</p>
           </div>
 
-          <!-- Link Columns -->
-          <div class="col-6 col-md-4 col-lg-2">
+          <!-- Link Columns: SHOP, ABOUT, HELP, LEGAL -->
+          <div class="col-6 col-md-3 col-lg-2">
             <h3 class="footer-heading">SHOP</h3>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
               <li><a href="shop.php?sort=best" class="footer-link">Best Sellers</a></li>
@@ -22,51 +22,46 @@
             </ul>
           </div>
 
-          <div class="col-6 col-md-4 col-lg-2">
-            <h3 class="footer-heading">THE EDIT</h3>
-            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-              <li><a href="blog.php" class="footer-link">Journal</a></li>
-              <li><a href="quiz.php" class="footer-link">Ingredients</a></li>
-              <li><a href="quiz.php" class="footer-link">Skin Guide</a></li>
-              <li><a href="about.php#standards" class="footer-link">Sustainability</a></li>
-            </ul>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-2">
-            <h3 class="footer-heading">CUSTOMER CARE</h3>
-            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-              <li><a href="contact.php#contactForm" class="footer-link">Help Center</a></li>
-              <li><a href="contact.php#contactForm" class="footer-link">Shipping & Returns</a></li>
-              <li><a href="profile.php" class="footer-link">Orders & Tracking</a></li>
-              <li><a href="contact.php" class="footer-link">Contact Us</a></li>
-            </ul>
-          </div>
-
-          <div class="col-6 col-md-4 col-lg-2">
+          <div class="col-6 col-md-3 col-lg-2">
             <h3 class="footer-heading">ABOUT</h3>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
               <li><a href="about.php" class="footer-link">Our Story</a></li>
               <li><a href="about.php#standards" class="footer-link">Our Standards</a></li>
+              <li><a href="about.php#sustainability" class="footer-link">Sustainability</a></li>
               <li><a href="about.php#partners" class="footer-link">Partners</a></li>
-              <li><a href="contact.php#contactForm" class="footer-link">Careers</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-3 col-lg-2">
+            <h3 class="footer-heading">HELP</h3>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+              <li><a href="contact.php#contactForm" class="footer-link">Help Center</a></li>
+              <li><a href="contact.php#contactForm" class="footer-link">Shipping &amp; Returns</a></li>
+              <li><a href="contact.php" class="footer-link">Contact Us</a></li>
+              <li><a href="profile.php" class="footer-link">Orders &amp; Tracking</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-3 col-lg-2">
+            <h3 class="footer-heading">LEGAL</h3>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+              <li><a href="contact.php?topic=terms" class="footer-link">Terms of Service</a></li>
+              <li><a href="contact.php?topic=privacy" class="footer-link">Privacy Policy</a></li>
+              <li><a href="contact.php?topic=cookies" class="footer-link">Cookie Policy</a></li>
+              <li><a href="contact.php?topic=accessibility" class="footer-link">Accessibility</a></li>
             </ul>
           </div>
         </div>
 
         <!-- Bottom Bar -->
-        <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-          <p class="mb-0">&copy; <?php echo date('Y'); ?> LUMENORA, ALL RIGHTS RESERVED.</p>
-          <div class="d-flex gap-3">
-            <span class="social-link" role="img" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></span>
-            <span class="social-link" role="img" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></span>
-            <span class="social-link" role="img" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></span>
-            <a href="mailto:support@lumenora.com" class="social-link" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+        <div class="footer-bottom d-flex flex-column align-items-center justify-content-center gap-3 pt-4 border-top">
+          <div class="footer-socials d-flex justify-content-center gap-4">
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
           </div>
-          <div class="d-flex gap-3 footer-legal">
-            <a href="contact.php?topic=terms" class="footer-link">TERMS</a>
-            <a href="contact.php?topic=privacy" class="footer-link">PRIVACY</a>
-            <a href="contact.php?topic=accessibility" class="footer-link">ACCESSIBILITY</a>
-          </div>
+          <p class="footer-copyright mb-0">&copy; 2026 LUMENORA. ALL RIGHTS RESERVED.</p>
         </div>
       </div>
 
