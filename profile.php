@@ -221,10 +221,10 @@ require __DIR__ . '/partials/breadcrumb.php';
       <div class="profile-content col-12 col-lg-9 min-w-0">
 
     <?php if (isset($_GET['saved']) && $_GET['saved'] === '1'): ?>
-      <div class="alert alert-success rounded-0" role="status">Your changes have been saved.</div>
+      <div class="alert alert-success rounded-3" role="status">Your changes have been saved.</div>
     <?php endif; ?>
     <?php if ($result !== null && !($result['ok'] ?? false)): ?>
-      <div class="alert alert-danger rounded-0" role="alert">
+      <div class="alert alert-danger rounded-3" role="alert">
         <?php echo htmlspecialchars((string) $result['error'], ENT_QUOTES, 'UTF-8'); ?>
         <?php if (!empty($result['profile_saved'])): ?>
           <span class="d-block mt-1">Your profile details were saved, but the avatar was not updated.</span>
@@ -232,7 +232,7 @@ require __DIR__ . '/partials/breadcrumb.php';
       </div>
     <?php endif; ?>
     <?php if (!$addressResult['ok'] && $activeTab === 'addresses'): ?>
-      <div class="alert alert-danger rounded-0" role="alert"><?php echo htmlspecialchars((string) $addressResult['error'], ENT_QUOTES, 'UTF-8'); ?></div>
+      <div class="alert alert-danger rounded-3" role="alert"><?php echo htmlspecialchars((string) $addressResult['error'], ENT_QUOTES, 'UTF-8'); ?></div>
     <?php endif; ?>
 
     <?php if ($activeTab === 'overview'): ?>
@@ -370,7 +370,7 @@ require __DIR__ . '/partials/breadcrumb.php';
           <div class="border border-charcoal-10 p-4 p-md-5 text-center mb-4">
             <h3 class="font-serif fs-4">No saved addresses</h3>
             <p class="text-charcoal-50">Save a delivery address to make checkout faster.</p>
-            <a href="#address-form" class="btn btn-dark rounded-0">Add your first address</a>
+            <a href="#address-form" class="btn btn-dark rounded-3">Add your first address</a>
           </div>
         <?php else: ?>
           <div class="profile-address-grid row g-3 mb-4">
@@ -380,9 +380,9 @@ require __DIR__ . '/partials/breadcrumb.php';
                   <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
                     <h3 class="font-serif fs-5 mb-0"><?php echo htmlspecialchars((string) $address['recipient_name'], ENT_QUOTES, 'UTF-8'); ?></h3>
                     <?php if ($address['is_default']): ?>
-                      <span class="badge bg-dark rounded-0">Mặc định</span>
+                      <span class="badge bg-dark rounded-3">Mặc định</span>
                     <?php else: ?>
-                      <span class="badge bg-secondary rounded-0">Địa chỉ phụ</span>
+                      <span class="badge bg-secondary rounded-3">Địa chỉ phụ</span>
                     <?php endif; ?>
                   </div>
                   <p class="mb-2"><?php echo htmlspecialchars((string) $address['phone'], ENT_QUOTES, 'UTF-8'); ?></p>
@@ -428,38 +428,38 @@ require __DIR__ . '/partials/breadcrumb.php';
             <?php endif; ?>
             <div class="col-12 col-md-6">
               <label for="recipient-name" class="form-label fw-semibold">Recipient name</label>
-              <input id="recipient-name" name="recipient_name" type="text" maxlength="120" class="form-control rounded-0" value="<?php echo htmlspecialchars($addressValues['recipient_name'], ENT_QUOTES, 'UTF-8'); ?>" required>
+              <input id="recipient-name" name="recipient_name" type="text" maxlength="120" class="form-control rounded-3" value="<?php echo htmlspecialchars($addressValues['recipient_name'], ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
             <div class="col-12 col-md-6">
               <label for="address-phone" class="form-label fw-semibold">Phone</label>
-              <input id="address-phone" name="phone" type="tel" maxlength="30" class="form-control rounded-0" value="<?php echo htmlspecialchars($addressValues['phone'], ENT_QUOTES, 'UTF-8'); ?>" required>
+              <input id="address-phone" name="phone" type="tel" maxlength="30" class="form-control rounded-3" value="<?php echo htmlspecialchars($addressValues['phone'], ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
             <div class="col-12 col-sm-6 col-lg-4">
               <label for="province-code" class="form-label fw-semibold">Province / City</label>
-              <select id="province-code" name="province_code" class="form-select rounded-0" data-location-select required><option value="">Choose Province/City</option></select>
+              <select id="province-code" name="province_code" class="form-select rounded-3" data-location-select required><option value="">Choose Province/City</option></select>
             </div>
             <div class="col-12 col-sm-6 col-lg-4">
               <label for="district-code" class="form-label fw-semibold">District</label>
-              <select id="district-code" name="district_code" class="form-select rounded-0" data-location-select required><option value="">Choose District</option></select>
+              <select id="district-code" name="district_code" class="form-select rounded-3" data-location-select required><option value="">Choose District</option></select>
             </div>
             <div class="col-12 col-sm-6 col-lg-4">
               <label for="ward-code" class="form-label fw-semibold">Ward / Commune</label>
-              <select id="ward-code" name="ward_code" class="form-select rounded-0" data-location-select required><option value="">Choose Ward/Commune</option></select>
+              <select id="ward-code" name="ward_code" class="form-select rounded-3" data-location-select required><option value="">Choose Ward/Commune</option></select>
             </div>
             <div class="col-12">
               <p data-location-error hidden class="text-danger mb-0">Không thể tải dữ liệu địa chỉ. Vui lòng tải lại trang.</p>
             </div>
             <div class="col-12 col-md-8">
               <label for="address-line" class="form-label fw-semibold">Street address</label>
-              <input id="address-line" name="address_line" type="text" maxlength="255" class="form-control rounded-0" value="<?php echo htmlspecialchars($addressValues['address_line'], ENT_QUOTES, 'UTF-8'); ?>" required>
+              <input id="address-line" name="address_line" type="text" maxlength="255" class="form-control rounded-3" value="<?php echo htmlspecialchars($addressValues['address_line'], ENT_QUOTES, 'UTF-8'); ?>" required>
             </div>
             <div class="col-12 col-md-4">
               <label for="postal-code" class="form-label fw-semibold">Postal code <span class="fw-normal text-charcoal-50">(optional)</span></label>
-              <input id="postal-code" name="postal_code" type="text" maxlength="20" class="form-control rounded-0" value="<?php echo htmlspecialchars($addressValues['postal_code'], ENT_QUOTES, 'UTF-8'); ?>">
+              <input id="postal-code" name="postal_code" type="text" maxlength="20" class="form-control rounded-3" value="<?php echo htmlspecialchars($addressValues['postal_code'], ENT_QUOTES, 'UTF-8'); ?>">
             </div>
             <div class="col-12 d-flex flex-wrap gap-2">
-              <button type="submit" class="btn btn-dark rounded-0 px-4"><?php echo $addressValues['address_id'] !== '' ? 'Save address' : 'Add address'; ?></button>
-              <?php if ($addressValues['address_id'] !== ''): ?><a href="profile.php?tab=addresses#address-form" class="btn btn-outline-dark rounded-0">Cancel</a><?php endif; ?>
+              <button type="submit" class="btn btn-dark rounded-3 px-4"><?php echo $addressValues['address_id'] !== '' ? 'Save address' : 'Add address'; ?></button>
+              <?php if ($addressValues['address_id'] !== ''): ?><a href="profile.php?tab=addresses#address-form" class="btn btn-outline-dark rounded-3">Cancel</a><?php endif; ?>
             </div>
           </form>
         </div>
@@ -468,9 +468,9 @@ require __DIR__ . '/partials/breadcrumb.php';
       <section class="profile-order-history" aria-labelledby="orders-heading">
         <div class="profile-page-heading mb-4"><p class="profile-eyebrow mb-2">MY ACCOUNT</p><h2 id="orders-heading" class="font-serif fs-2 mb-2">Order history</h2><p class="text-charcoal-50 mb-0">Review your orders and open their details in one place.</p></div>
         <?php if (!$ordersResult['ok']): ?>
-          <div class="alert alert-danger rounded-0" role="alert"><?php echo htmlspecialchars((string) $ordersResult['error'], ENT_QUOTES, 'UTF-8'); ?></div>
+          <div class="alert alert-danger rounded-3" role="alert"><?php echo htmlspecialchars((string) $ordersResult['error'], ENT_QUOTES, 'UTF-8'); ?></div>
         <?php elseif ($ordersResult['orders'] === []): ?>
-          <div class="border border-charcoal-10 p-5 text-center"><h3 class="font-serif fs-4">No orders yet</h3><p class="text-charcoal-50">Your completed purchases will appear here.</p><a class="btn btn-dark rounded-0" href="shop.php">Shop now</a></div>
+          <div class="border border-charcoal-10 p-5 text-center"><h3 class="font-serif fs-4">No orders yet</h3><p class="text-charcoal-50">Your completed purchases will appear here.</p><a class="btn btn-dark rounded-3" href="shop.php">Shop now</a></div>
         <?php else: ?>
           <div class="profile-orders-panel profile-order-list">
             <?php foreach ($ordersResult['orders'] as $order): ?>

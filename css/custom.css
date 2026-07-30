@@ -24,7 +24,7 @@
   --color-warm-gold: #C99A47;
   --color-charcoal: #1C1A17;
   --color-cream: #FAF7F2;
-  --color-background: #FDFBF7;
+  --color-background: #F3EEE5;
   --color-hero-bg: #F5F0EA;
   --color-dark-surface: #2C2A25;
   --color-dark-surface-alt: #3A3630;
@@ -659,7 +659,7 @@ body::after {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #FDFBF7;
+  color: #F3EEE5;
   background-color: var(--color-charcoal);
   padding: 0.875rem 1rem 0.875rem 1.75rem;
   border-radius: var(--radius-pill);
@@ -670,7 +670,7 @@ body::after {
 .btn-editorial:hover {
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
-  color: #FDFBF7;
+  color: #F3EEE5;
 }
 .btn-editorial:active { transform: scale(0.98); }
 .btn-editorial .btn-icon {
@@ -706,7 +706,7 @@ body::after {
 }
 .btn-editorial-outline:hover {
   background-color: var(--color-charcoal);
-  color: #FDFBF7;
+  color: #F3EEE5;
   border-color: var(--color-charcoal);
 }
 
@@ -819,7 +819,7 @@ body::after {
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #FDFBF7;
+  color: #F3EEE5;
   margin-bottom: 0.25rem;
 }
 .editorial-card .card-overlay .card-count {
@@ -1131,7 +1131,7 @@ body::after {
   padding: 0.32rem 0.68rem;
   border-radius: var(--radius-pill);
   background: var(--color-primary);
-  color: #FDFBF7;
+  color: #F3EEE5;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -1141,7 +1141,7 @@ body::after {
 .bestseller-runway {
   position: relative;
   overflow: hidden;
-  background: #fdfbf7;
+  background: #F3EEE5;
   color: var(--color-charcoal);
 }
 
@@ -1811,7 +1811,7 @@ body::after {
   border-radius: var(--radius-pill);
   padding: 0.875rem 2rem;
   background-color: var(--color-charcoal);
-  color: #FDFBF7;
+  color: #F3EEE5;
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 600;
@@ -2064,7 +2064,7 @@ body::after {
   height: 44px;
   border-radius: 50%;
   background-color: var(--color-charcoal);
-  color: #FDFBF7 !important;
+  color: #F3EEE5 !important;
   border: none;
   display: flex;
   align-items: center;
@@ -2166,7 +2166,7 @@ body::after {
   position: absolute;
   top: -40px;
   right: 0;
-  color: #FDFBF7;
+  color: #F3EEE5;
   font-size: 24px;
   cursor: pointer;
   background: none;
@@ -2179,7 +2179,7 @@ body::after {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  color: #FDFBF7;
+  color: #F3EEE5;
   font-size: 24px;
   cursor: pointer;
   background: rgba(28,26,23,0.4);
@@ -8474,7 +8474,15 @@ button,
 .profile-page .profile-address-card {
   background: var(--profile-card) !important;
   border: 1px solid var(--profile-rule) !important;
-  box-shadow: none !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: transform var(--dur-normal) var(--ease-out), box-shadow var(--dur-normal) var(--ease-out);
+}
+
+.profile-page .profile-summary-card:hover,
+.profile-page .profile-address-card:hover {
+  box-shadow: var(--shadow-md) !important;
+  transform: translateY(-2px);
 }
 
 .profile-page .profile-summary-card {
