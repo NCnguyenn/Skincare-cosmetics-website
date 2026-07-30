@@ -172,4 +172,3 @@ Cover Overview, Personal Info, Addresses, and Order History at both viewports; t
 - [ ] **Step 3: Write regression commands and evidence requirements**
 
 Require `tests/profile_ui_contract_test.php`, `tests/profile_service_test.php`, `tests/address_service_test.php`, `tests/order_service_test.php`, and `scripts/check_user_ui.js`. Require screenshots for every tab/viewport, test account data used, browser console/network errors, and a concise pass/fail matrix.
-

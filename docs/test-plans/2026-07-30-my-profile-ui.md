@@ -123,7 +123,7 @@ Record the terminal output. If `check_user_ui.js` fails because Chrome or `puppe
 Save eight screenshots: Overview, Personal Info, Addresses and Order History at desktop and mobile. Add a ninth tablet screenshot for the longest address form or an order row. Attach:
 
 - browser/version and viewport used;
-- authenticated account identifier (non-secret); 
+- authenticated account identifier (non-secret);
 - automated command output;
 - browser console/network errors, if any;
 - a pass/fail matrix with the failed checklist item, screenshot filename and reproduction steps for every failure.
