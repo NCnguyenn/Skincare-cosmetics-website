@@ -282,26 +282,6 @@ if (isset($_GET['subscribed'])) {
     </section>
   <?php endif; ?>
 
-  <section class="ec-home-newsletter" aria-labelledby="ec-newsletter-title">
-    <div class="ec-home-newsletter__inner ec-home-shell">
-      <div>
-        <p class="ec-home-kicker">THE EDIT, DELIVERED</p>
-        <h2 id="ec-newsletter-title">A quieter approach to beauty.</h2>
-        <p>Join for early access to new arrivals, editorial notes, and considered ritual ideas.</p>
-      </div>
-      <div>
-        <form action="subscribe.php" method="post" class="ec-home-newsletter__form">
-          <label class="visually-hidden" for="ec-home-email">Email address</label>
-          <input id="ec-home-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required>
-          <button type="submit">SUBSCRIBE</button>
-        </form>
-        <p class="ec-home-newsletter__status" role="status"><?php echo ecHomeEsc($newsletterStatus); ?></p>
-      </div>
-      <div class="ec-home-newsletter__media" aria-hidden="true">
-        <img src="images/blog/blog_hydration_1783691982659.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </section>
 </div>
 
 <?php require_once 'footer.php'; ?>

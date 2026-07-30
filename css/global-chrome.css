@@ -97,7 +97,7 @@ body {
 
 .global-chrome-footer {
   margin-top: auto;
-  padding: clamp(54px, 7vw, 96px) 0 28px;
+  padding: clamp(36px, 4.7vw, 64px) 0 20px;
   background: var(--chrome-oxblood);
   color: #fff7ee;
 }
@@ -155,6 +155,12 @@ body .global-chrome-footer.footer-editorial {
   color: #fff7ee;
   font: 700 10px/1 "Manrope", sans-serif;
   letter-spacing: .16em;
+}
+
+@media (min-width: 768px) {
+  .global-chrome-footer .row.g-5 { --bs-gutter-y: 2rem; }
+  .global-chrome-footer .mb-5 { margin-bottom: 2rem !important; }
+  .global-chrome-footer .footer-bottom { padding-top: 1.25rem !important; }
 }
 
 @media (max-width: 767.98px) {
