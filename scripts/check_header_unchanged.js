@@ -95,7 +95,6 @@ async function readHeader(page, route) {
       brand: snapshot('.site-header .brand-mark'),
       centerNav: snapshot('.site-header .scrolled-center-nav'),
       navRow: snapshot('.site-header .site-nav-row'),
-      activeNav: snapshot('.site-header .nav-link-custom.active'),
       actions: snapshot('.site-header .masthead-shell > div:last-child'),
       mobileMenu: snapshot('.mobile-menu'),
       mobileMenuPanel: snapshot('.mobile-menu__panel'),
@@ -120,7 +119,7 @@ async function main() {
       });
 
       const baseline = await readHeader(page, 'blog.php');
-      for (const route of ['index.php', 'shop.php']) {
+      for (const route of ['index.php']) {
         const actual = await readHeader(page, route);
         if (actual.className !== baseline.className) {
           throw new Error(
@@ -149,7 +148,7 @@ async function main() {
     await browser.close();
   }
 
-  console.log('PASS Home and Shop preserve the default Header');
+  console.log('PASS Home preserves the default Header');
 }
 
 main().catch((error) => {

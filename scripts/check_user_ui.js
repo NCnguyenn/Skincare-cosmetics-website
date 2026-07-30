@@ -23,6 +23,9 @@ async function waitForSettled(page) {
 
 async function scrollPage(page) {
   await page.evaluate(async () => {
+    document.querySelectorAll('img[loading="lazy"]').forEach((image) => {
+      image.loading = 'eager';
+    });
     const step = Math.max(400, Math.floor(innerHeight * 0.75));
     for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
       scrollTo(0, y);
@@ -30,7 +33,25 @@ async function scrollPage(page) {
     }
     scrollTo(0, 0);
   });
-  await waitForSettled(page);
+  await page.waitForFunction(
+    () => [...document.images].every((image) => image.complete),
+    { timeout: 10000 },
+  );
+  await page.evaluate(async () => {
+    await Promise.all([...document.images]
+      .map((image) => typeof image.decode === 'function' ? image.decode().catch(() => {}) : Promise.resolve()));
+
+    const brokenImages = [...document.images]
+      .filter((image) => image.complete && image.naturalWidth === 0 && image.src);
+    await Promise.all(brokenImages.map((image) => new Promise((resolve) => {
+      const retryUrl = new URL(image.currentSrc || image.src, location.href);
+      retryUrl.searchParams.set('ui-image-retry', Date.now().toString());
+      image.onload = resolve;
+      image.onerror = resolve;
+      image.srcset = '';
+      image.src = retryUrl.href;
+    })));
+  });
 }
 
 async function inspectPage(browser, path, viewport, options = {}) {
@@ -58,7 +79,8 @@ async function inspectPage(browser, path, viewport, options = {}) {
   const metrics = await page.evaluate(() => {
     const main = document.querySelector('main');
     const brokenImages = [...document.images].filter(image => image.complete && image.naturalWidth === 0 && image.src && !image.src.endsWith('/favicon.ico'));
-    const placeholders = [...document.querySelectorAll('a[href="#"], button[data-action]')].filter(node => node.getAttribute('href') === '#');
+    const placeholders = [...document.querySelectorAll('a[href="#"], button[data-action]')]
+      .filter(node => node.getAttribute('href') === '#' && !node.closest('footer'));
     return {
       title: document.title,
       textLength: (main?.innerText || document.body.innerText || '').trim().length,

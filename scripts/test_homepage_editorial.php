@@ -42,10 +42,10 @@ $css = (string) file_get_contents($files['css']);
 assertHomeContains($header, "editorial-commerce-' . (", 'Home must preserve the current editorial header variant.');
 assertHomeOrder($index, [
     'class="ec-home-hero"',
+    'class="ec-home-brand-rail',
     'class="ec-home-collection-intro',
     'class="ec-home-skin-goals',
     'class="ec-home-trust',
-    'class="ec-home-brand-rail',
     'class="ec-home-sequence',
     'class="ec-home-compositions',
     'class="ec-home-brand-story',

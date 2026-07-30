@@ -6,6 +6,7 @@ const baseUrl = process.env.UI_BASE_URL || 'http://127.0.0.1:8088/';
 const chromePath = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const outputDir = process.env.UI_OUTPUT_DIR;
 
+const viewportFilter = process.env.UI_VIEWPORT_FILTER;
 const viewports = [
   { name: 'desktop-wide', width: 1920, height: 1000, gutter: 240, contentWidth: 1440 },
   { name: 'desktop', width: 1440, height: 1000, gutter: 32, contentWidth: 1376 },
@@ -13,7 +14,7 @@ const viewports = [
   { name: 'tablet', width: 1024, height: 900, gutter: 20, contentWidth: 984 },
   { name: 'tablet-narrow', width: 768, height: 900, gutter: 20, contentWidth: 728 },
   { name: 'mobile', width: 390, height: 844, gutter: 16, contentWidth: 358 },
-];
+].filter((viewport) => !viewportFilter || viewport.name === viewportFilter);
 
 const containedSelectors = [
   '.ec-home-collection-intro',
@@ -67,14 +68,20 @@ async function collectMetrics(page) {
     const rect = (selector) => {
       const element = document.querySelector(selector);
       if (!element) return null;
-      const { left, right, width, height } = element.getBoundingClientRect();
-      return { left, right, width, height };
+      const { left, right, top, bottom, width, height } = element.getBoundingClientRect();
+      return { left, right, top, bottom, width, height };
     };
 
     const newEditCards = [...document.querySelectorAll('.ec-home-new-edit__grid > *')];
     const brandStoryText = document.querySelector('.ec-home-brand-story__copy > .ec-home-kicker')?.getBoundingClientRect();
     const journalTitle = document.querySelector('.ec-home-journal__feature h3')?.getBoundingClientRect();
     const journalList = document.querySelector('.ec-home-journal__list')?.getBoundingClientRect();
+    const home = document.querySelector('.ec-home');
+    const homeChildren = home ? [...home.children] : [];
+    const brandList = document.querySelector('.ec-home-brand-rail__list');
+    const brandTrack = document.querySelector('.ec-home-brand-rail__track');
+    const brandPrimary = document.querySelector('.ec-home-brand-rail__group:not([aria-hidden="true"])');
+    const brandClone = document.querySelector('.ec-home-brand-rail__group[aria-hidden="true"]');
     return {
       scrollWidth: document.documentElement.scrollWidth,
       clientWidth: document.documentElement.clientWidth,
@@ -99,6 +106,25 @@ async function collectMetrics(page) {
         newsletter: rect('.ec-home-newsletter'),
         newsletterImage: rect('.ec-home-newsletter__media img'),
       },
+      homeOrder: Object.fromEntries([
+        '.ec-home-hero',
+        '.ec-home-brand-rail',
+        '.ec-home-collection-intro',
+        '.ec-home-skin-goals',
+      ].map((selector) => [selector, homeChildren.indexOf(document.querySelector(selector))])),
+      brandConveyor: {
+        overflowX: brandList ? getComputedStyle(brandList).overflowX : null,
+        animationName: brandTrack ? getComputedStyle(brandTrack).animationName : null,
+        primaryCount: brandPrimary ? brandPrimary.querySelectorAll('a').length : 0,
+        cloneCount: brandClone ? brandClone.children.length : 0,
+        cloneAriaHidden: brandClone?.getAttribute('aria-hidden') ?? null,
+      },
+      compositionsFlow: {
+        section: rect('.ec-home-compositions'),
+        heading: rect('.ec-home-compositions__heading'),
+        feature: rect('.ec-home-compositions__feature'),
+        products: rect('.ec-home-compositions__products'),
+      },
       journalFlow: journalTitle && journalList
         ? { titleBottom: journalTitle.bottom, listTop: journalList.top }
         : null,
@@ -111,7 +137,16 @@ async function collectMetrics(page) {
 
 async function main() {
   if (outputDir) fs.mkdirSync(outputDir, { recursive: true });
-  const browser = await puppeteer.launch({ executablePath: chromePath, headless: true, args: ['--no-sandbox'] });
+  const userDataDir = path.join(
+    process.env.TEMP || process.env.TMP || __dirname,
+    `lumenora-home-layout-${process.pid}-${Date.now()}`
+  );
+  const browser = await puppeteer.launch({
+    executablePath: chromePath,
+    headless: true,
+    userDataDir,
+    args: ['--no-sandbox']
+  });
   try {
     for (const viewport of viewports) {
       const page = await browser.newPage();
@@ -164,6 +199,38 @@ async function main() {
 
       if (!metrics.brandStoryText) throw new Error(`${viewport.name}: missing Brand Story text`);
       assertWithin(Math.round(metrics.brandStoryText.left), viewport.gutter, '.ec-home-brand-story text', 'left', viewport);
+
+      const order = metrics.homeOrder;
+      if (order['.ec-home-brand-rail'] !== order['.ec-home-hero'] + 1
+        || order['.ec-home-collection-intro'] !== order['.ec-home-brand-rail'] + 1
+        || order['.ec-home-skin-goals'] !== order['.ec-home-collection-intro'] + 1) {
+        throw new Error(`${viewport.name}: expected Hero -> Brand -> Categories order, received ${JSON.stringify(order)}`);
+      }
+
+      const conveyor = metrics.brandConveyor;
+      if (conveyor.overflowX !== 'hidden'
+        || conveyor.animationName === 'none'
+        || conveyor.primaryCount < 1
+        || conveyor.cloneCount !== conveyor.primaryCount
+        || conveyor.cloneAriaHidden !== 'true') {
+        throw new Error(`${viewport.name}: invalid Brand conveyor ${JSON.stringify(conveyor)}`);
+      }
+
+      const composition = metrics.compositionsFlow;
+      if (!composition.section || !composition.heading || !composition.feature || !composition.products) {
+        throw new Error(`${viewport.name}: missing Compositions geometry`);
+      }
+      if (composition.feature.top + 2 < composition.heading.bottom) {
+        throw new Error(`${viewport.name}: Compositions feature overlaps heading`);
+      }
+      if (viewport.width >= 1200) {
+        assertWithin(Math.round(composition.products.top), Math.round(composition.feature.top), '.ec-home-compositions products', 'top', viewport);
+      } else if (composition.products.top + 2 < composition.feature.bottom) {
+        throw new Error(`${viewport.name}: Compositions products overlap feature`);
+      }
+      if (composition.section.bottom + 2 < Math.max(composition.feature.bottom, composition.products.bottom)) {
+        throw new Error(`${viewport.name}: Compositions content escapes section bounds`);
+      }
 
       if (viewport.name === 'desktop') {
         const blocks = metrics.editorialBlocks;

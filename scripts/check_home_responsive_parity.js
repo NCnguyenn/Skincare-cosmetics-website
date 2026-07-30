@@ -44,12 +44,40 @@ async function scrollPage(page) {
     }
     scrollTo(0, 0);
   });
-  await new Promise(resolve => setTimeout(resolve, 350));
+  await page.waitForFunction(
+    () => [...document.querySelectorAll('.ec-home img')].every((image) => image.complete),
+    { timeout: 10000 },
+  );
+  await page.evaluate(async () => {
+    await Promise.all([...document.querySelectorAll('.ec-home img')]
+      .map((image) => typeof image.decode === 'function' ? image.decode().catch(() => {}) : Promise.resolve()));
+
+    const brokenImages = [...document.querySelectorAll('.ec-home img')]
+      .filter((image) => image.complete && image.naturalWidth === 0);
+    await Promise.all(brokenImages.map((image) => new Promise((resolve) => {
+      const source = image.currentSrc || image.src;
+      const retryUrl = new URL(source, location.href);
+      retryUrl.searchParams.set('ui-image-retry', Date.now().toString());
+      image.onload = resolve;
+      image.onerror = resolve;
+      image.srcset = '';
+      image.src = retryUrl.href;
+    })));
+  });
 }
 
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
-  const browser = await puppeteer.launch({ executablePath: chromePath, headless: true, args: ['--no-sandbox'] });
+  const userDataDir = path.join(
+    process.env.TEMP || process.env.TMP || __dirname,
+    `lumenora-home-parity-${process.pid}-${Date.now()}`
+  );
+  const browser = await puppeteer.launch({
+    executablePath: chromePath,
+    headless: true,
+    userDataDir,
+    args: ['--no-sandbox']
+  });
   try {
     for (const viewport of viewports) {
       const page = await browser.newPage();

@@ -19,7 +19,7 @@ $heroPosition = strpos($index, 'ec-home-hero');
 $brandPosition = strpos($index, 'ec-home-brand-rail');
 $goalsPosition = strpos($index, 'ec-home-skin-goals');
 assertIvoryHome($heroPosition !== false && $brandPosition !== false && $goalsPosition !== false, 'Home must expose hero, brand rail, and collection anchors.');
-assertIvoryHome($heroPosition < $goalsPosition && $goalsPosition < $brandPosition, 'Collections and trust must introduce the brand rail.');
+assertIvoryHome($heroPosition < $brandPosition && $brandPosition < $goalsPosition, 'Brand rail must sit between the hero and collections.');
 assertIvoryHome(str_contains($index, 'http_build_query') && str_contains($index, 'brands'), 'Brand rail links must target the Shop All brand filter.');
 assertIvoryHome(str_contains($index, 'ec-home-sequence'), 'Home must include the reference Morning Sequence module.');
 assertIvoryHome(str_contains($index, 'ec-home-compositions'), 'Home must include the asymmetric Compositions module.');
