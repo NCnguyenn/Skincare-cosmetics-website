@@ -7,6 +7,7 @@ require_once __DIR__ . '/lib/avatar_service.php';
 startSecureSession();
 $headerUserId = currentUserId();
 $current_page = basename($_SERVER['PHP_SELF']);
+$showGlobalChrome = !in_array($current_page, ['login.php', 'register.php'], true);
 $isEditorialCommercePage = in_array($current_page, ['index.php', 'shop.php'], true);
 $bodyClasses = 'd-flex flex-column min-h-screen';
 if ($isEditorialCommercePage) {
@@ -67,6 +68,7 @@ $headerProductImage = static function ($image): string {
     <?php if ($current_page === 'index.php'): ?>
     <link rel="stylesheet" href="css/home-editorial.css?v=<?php echo filemtime(__DIR__ . '/css/home-editorial.css'); ?>">
     <?php endif; ?>
+    <link rel="stylesheet" href="css/global-chrome.css?v=<?php echo filemtime(__DIR__ . '/css/global-chrome.css'); ?>">
     
     <script>
         window.VALID_PRODUCT_IDS = <?php require_once 'db.php'; echo json_encode(array_column(getProducts(), 'id')); ?>;
@@ -75,15 +77,13 @@ $headerProductImage = static function ($image): string {
 </head>
 <body class="<?php echo htmlspecialchars($bodyClasses, ENT_QUOTES, 'UTF-8'); ?>">
 
+    <?php if ($showGlobalChrome): ?>
     <!-- Header / Navbar -->
-    <header class="site-header sticky-top w-100">
+    <header class="global-chrome-header w-100">
       <div class="container-fluid px-lg-5 px-4">
-        <div class="masthead-shell d-flex justify-content-between align-items-center">
-          
-          <!-- Column 1: Left (Language Selector / Mobile Menu) -->
-          <div class="d-flex align-items-center gap-3" style="flex: 1;">
-            <!-- Mobile menu button -->
-            <button 
+        <div class="global-chrome-header__inner">
+          <div class="d-flex align-items-center gap-3">
+            <button
               id="mobileMenuBtn"
               class="btn p-0 border-0 text-dark d-lg-none"
               type="button"
@@ -93,23 +93,17 @@ $headerProductImage = static function ($image): string {
             >
               <i class="fa-solid fa-bars fs-4"></i>
             </button>
-            
-            <!-- Desktop Language Selector -->
-            <div class="desktop-lang-selector d-none d-lg-flex align-items-center gap-2">
-              <img src="https://flagcdn.com/w20/vn.png" alt="Vietnam Flag" width="20" height="15" class="rounded-1" style="object-fit: cover;">
-              <span class="text-charcoal-70 fw-medium" style="font-size: 13px;">Vietnam | English</span>
-            </div>
+            <a href="index.php" class="brand-mark font-serif text-charcoal text-decoration-none text-uppercase">Lumenora</a>
           </div>
 
-          <!-- Column 2: Center (Logo) -->
-          <div class="d-flex justify-content-center align-items-center" style="flex: 1;">
-            <a href="index.php" class="brand-mark font-serif text-charcoal text-decoration-none text-uppercase">
-              Lumenora
-            </a>
-          </div>
+          <nav class="global-chrome-nav" aria-label="Primary Desktop Navigation">
+            <a href="index.php" class="<?php echo ($current_page === 'index.php') ? 'active' : ''; ?>">HOME</a>
+            <a href="shop.php" class="<?php echo ($current_page === 'shop.php') ? 'active' : ''; ?>">SHOP ALL</a>
+            <a href="quiz.php" class="<?php echo ($current_page === 'quiz.php') ? 'active' : ''; ?>">QUIZ</a>
+            <a href="blog.php" class="<?php echo (in_array($current_page, ['blog.php', 'article.php'], true)) ? 'active' : ''; ?>">BLOG</a>
+          </nav>
 
-          <!-- Column 3: Right (Global Actions: Search, Wishlist, Cart, Profile) -->
-          <div class="d-flex justify-content-end align-items-center gap-4" style="flex: 1;">
+          <div class="global-chrome-actions d-flex justify-content-end align-items-center gap-4">
             <!-- Search Trigger -->
             <button id="searchModalTrigger" class="btn p-0 border-0 text-charcoal d-flex align-items-center" aria-label="Open search">
               <i class="fa-solid fa-magnifying-glass fs-5"></i>
@@ -141,16 +135,6 @@ $headerProductImage = static function ($image): string {
         </div>
       </div>
 
-      <!-- Bottom Row: Navigation Links (SKIN, RITUALS, ABOUT, JOURNAL) -->
-      <div class="site-nav-row container-fluid px-lg-5 px-4 d-none d-lg-block">
-        <nav class="d-flex justify-content-center align-items-center gap-5 pb-2 pt-1" aria-label="Primary Desktop Navigation">
-          <a href="shop.php" class="nav-link-custom <?php echo ($current_page === 'shop.php') ? 'active' : ''; ?>">SKIN</a>
-          <a href="quiz.php" class="nav-link-custom <?php echo ($current_page === 'quiz.php') ? 'active' : ''; ?>">RITUALS</a>
-          <a href="about.php" class="nav-link-custom <?php echo ($current_page === 'about.php') ? 'active' : ''; ?>">ABOUT</a>
-          <a href="blog.php" class="nav-link-custom <?php echo (in_array($current_page, ['blog.php', 'article.php'], true)) ? 'active' : ''; ?>">JOURNAL</a>
-        </nav>
-      </div>
-
       <!-- Mobile Menu Content -->
       <div id="mobileMenu" class="mobile-menu w-100 bg-background border-bottom border-light-subtle py-4 shadow-sm z-3" style="top: 100%; left: 0; position: absolute; z-index: 1040;">
         <div class="d-flex flex-column gap-3 px-4 pt-4">
@@ -161,11 +145,10 @@ $headerProductImage = static function ($image): string {
               <i class="fa-solid fa-magnifying-glass text-charcoal" style="font-size: 16px;"></i>
             </button>
           </form>
-          <a href="shop.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page === 'shop.php') ? 'text-primary-custom fw-bold' : ''; ?>">SKIN</a>
-          <a href="quiz.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page === 'quiz.php') ? 'text-primary-custom fw-bold' : ''; ?>">RITUALS</a>
-          <a href="about.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page === 'about.php') ? 'text-primary-custom fw-bold' : ''; ?>">ABOUT</a>
-          <a href="blog.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo (in_array($current_page, ['blog.php', 'article.php'], true)) ? 'text-primary-custom fw-bold' : ''; ?>">JOURNAL</a>
-          <a href="contact.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page === 'contact.php') ? 'text-primary-custom fw-bold' : ''; ?>">CONTACT</a>
+          <a href="index.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page === 'index.php') ? 'text-primary-custom fw-bold' : ''; ?>">HOME</a>
+          <a href="shop.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page === 'shop.php') ? 'text-primary-custom fw-bold' : ''; ?>">SHOP ALL</a>
+          <a href="quiz.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page === 'quiz.php') ? 'text-primary-custom fw-bold' : ''; ?>">QUIZ</a>
+          <a href="blog.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo (in_array($current_page, ['blog.php', 'article.php'], true)) ? 'text-primary-custom fw-bold' : ''; ?>">BLOG</a>
           
           <hr class="border-light-subtle my-2" />
           
@@ -244,6 +227,7 @@ $headerProductImage = static function ($image): string {
         
       </div>
     </div>
+    <?php endif; ?>
 
     <style>
     .search-modal-overlay {

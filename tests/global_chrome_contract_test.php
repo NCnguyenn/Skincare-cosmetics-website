@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+
+function chromeAssert(bool $condition, string $message): void {
+    if (!$condition) {
+        fwrite(STDERR, "FAIL: {$message}\n");
+        exit(1);
+    }
+}
+
+$header = (string) file_get_contents(__DIR__ . '/../header.php');
+$chromeCss = __DIR__ . '/../css/global-chrome.css';
+
+chromeAssert(is_file($chromeCss), 'Global chrome stylesheet is missing.');
+chromeAssert(str_contains($header, "['login.php', 'register.php']"), 'Header does not exclude Login and Register.');
+chromeAssert(str_contains($header, '$showGlobalChrome'), 'Header does not expose global-chrome visibility.');
+chromeAssert(str_contains($header, 'global-chrome-header'), 'Shared one-row header markup is missing.');
+chromeAssert(str_contains($header, '>HOME<') && str_contains($header, '>SHOP ALL<') && str_contains($header, '>QUIZ<') && str_contains($header, '>BLOG<'), 'Desktop primary navigation labels are incomplete.');
+chromeAssert(!str_contains($header, 'Vietnam | English'), 'Legacy language selector remains.');
+chromeAssert(str_contains($header, 'id="searchModalTrigger"'), 'Search trigger ID changed.');
+chromeAssert(str_contains($header, 'id="wishlistCount"') && str_contains($header, 'id="cartCount"'), 'Wishlist or cart counter ID changed.');
+chromeAssert(str_contains($header, 'css/global-chrome.css'), 'Global chrome stylesheet is not loaded.');
+$css = is_file($chromeCss) ? (string) file_get_contents($chromeCss) : '';
+chromeAssert(str_contains($css, '@media (max-width: 991.98px)') && str_contains($css, '.global-chrome-nav { display: none; }'), 'Mobile navigation fallback is missing.');
+chromeAssert(str_contains($header, 'mobileMenu') && str_contains($header, '>SHOP ALL<'), 'Mobile menu does not reuse the shared navigation.');
+
+echo "PASS global chrome contract\n";
