@@ -178,16 +178,21 @@ if (isset($_GET['subscribed'])) {
   <?php if ($compositionProducts !== []): ?>
     <section class="ec-home-compositions ec-home-section ec-home-shell" aria-labelledby="ec-compositions-title">
       <div class="ec-home-compositions__heading">
-        <p class="ec-home-kicker">COMPOSITIONS FOR THE SKIN</p>
+        <p class="ec-home-kicker">CURATED BOTANICALS</p>
         <h2 id="ec-compositions-title">Compositions for the Skin</h2>
-        <p>Curated with the finest ingredients — each formula poised to work in harmony, not in conflict.</p>
+        <p>Formulated to perform in harmony. Designed for your skin's natural balance.</p>
       </div>
       <div class="ec-home-compositions__feature">
         <img src="images/editorial-reference/compositions-feature.webp" alt="Cream and serum composition on warm stone" width="1200" height="800" loading="lazy" decoding="async">
       </div>
       <div class="ec-home-compositions__products">
         <?php foreach ($compositionProducts as $cardIndex => $product): ?>
-          <?php $productCardVariant = 'standard'; $productCardColClass = ''; include __DIR__ . '/partials/product-card.php'; ?>
+          <?php
+            $product['tag'] = ['code' => 'SPECIAL_EDIT', 'label' => 'SPECIAL EDIT'];
+            $productCardVariant = 'standard';
+            $productCardColClass = '';
+            include __DIR__ . '/partials/product-card.php';
+          ?>
         <?php endforeach; ?>
       </div>
     </section>
@@ -195,13 +200,13 @@ if (isset($_GET['subscribed'])) {
 
   <section class="ec-home-brand-story" aria-labelledby="ec-home-brand-story-title">
     <div class="ec-home-brand-story__copy">
-      <p class="ec-home-kicker">THE LUMENORA EDIT</p>
+      <p class="ec-home-kicker">STATEMENT FORMULAS</p>
       <h2 id="ec-home-brand-story-title">Many houses.<br>One considered edit.</h2>
       <p>A considered edit of favourites from independent and established houses, chosen to work beautifully together.</p>
-      <a href="shop.php#catalog" class="ec-home-button ec-home-button--light">EXPLORE THE EDIT</a>
+      <a href="shop.php#catalog" class="ec-home-button ec-home-button--light">DISCOVER &rarr;</a>
     </div>
     <div class="ec-home-brand-story__media" aria-hidden="true">
-      <img src="images/editorial-reference/campaign-oxblood.webp" alt="" width="1200" height="780" loading="lazy" decoding="async">
+      <img src="images/editorial-reference/campaign-oxblood.webp" alt="Macro photo of dark botanical foliage" width="1200" height="780" loading="lazy" decoding="async">
     </div>
   </section>
 
@@ -210,7 +215,7 @@ if (isset($_GET['subscribed'])) {
       <img src="images/editorial-reference/beauty-quiz.webp" alt="A warm tabletop skincare ritual with candle and serum" width="1200" height="720" loading="lazy" decoding="async">
     </div>
     <div class="ec-home-quiz-panel__copy">
-      <p class="ec-home-kicker">BEAUTY, YOUR WAY</p>
+      <p class="ec-home-kicker">PERSONALIZED RITUAL</p>
       <h2 id="ec-home-quiz-title">Take the Beauty Quiz</h2>
       <p>Answer a few quick questions about your skin, lifestyle, and what matters most to your routine.</p>
       <ul>
@@ -218,7 +223,7 @@ if (isset($_GET['subscribed'])) {
         <li>Results from real routines</li>
         <li>Curated for you, not everyone else</li>
       </ul>
-      <a href="quiz.php" class="ec-home-button ec-home-button--ink">TAKE THE QUIZ</a>
+      <a href="quiz.php" class="ec-home-button ec-home-button--ink">START QUIZ</a>
     </div>
   </section>
 

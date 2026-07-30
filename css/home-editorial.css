@@ -4597,14 +4597,14 @@
   }
 
   .editorial-commerce-home .ec-home-compositions {
-    grid-template-rows: 110px 355px !important;
+    grid-template-rows: auto 1fr !important;
     gap: 14px 24px !important;
     padding-block: 28px !important;
   }
 
   .editorial-commerce-home .ec-home-compositions__feature {
     min-height: 0 !important;
-    height: 355px !important;
+    height: 100% !important;
   }
 
   .editorial-commerce-home .ec-home-compositions__products .product-card-col {
@@ -4612,30 +4612,36 @@
     min-width: 0 !important;
   }
 
-  .editorial-commerce-home .ec-home-brand-story,
+  .editorial-commerce-home .ec-home-brand-story {
+    min-height: 340px !important;
+    height: auto !important;
+    background: #7A1F2E !important;
+  }
+
   .editorial-commerce-home .ec-home-brand-story__media {
-    min-height: 300px !important;
-    height: 300px !important;
+    min-height: 340px !important;
+    height: 100% !important;
   }
 
   .editorial-commerce-home .ec-home-brand-story__copy {
-    padding-block: 34px !important;
+    padding-block: 36px !important;
   }
 
   .editorial-commerce-home .ec-home-quiz-panel {
-    min-height: 330px !important;
-    height: 330px !important;
-    margin-block: 30px !important;
+    min-height: 360px !important;
+    height: auto !important;
+    margin-block: 36px !important;
   }
 
-  .editorial-commerce-home .ec-home-quiz-panel__media,
-  .editorial-commerce-home .ec-home-quiz-panel__copy {
-    min-height: 0 !important;
-    height: 330px !important;
+  .editorial-commerce-home .ec-home-quiz-panel__media {
+    min-height: 360px !important;
+    height: 100% !important;
   }
 
   .editorial-commerce-home .ec-home-quiz-panel__copy {
-    padding-block: 30px !important;
+    min-height: 360px !important;
+    height: auto !important;
+    padding-block: 36px !important;
   }
 
   .editorial-commerce-home .ec-home-ritual {
@@ -5520,15 +5526,15 @@
 
 .editorial-commerce-home .ec-home-compositions__heading h2 {
   margin: 0;
-  font-size: clamp(32px, 3vw, 44px);
-  line-height: 1;
+  font: 500 clamp(32px, 3vw, 44px)/1 "Cormorant Garamond", Georgia, serif;
+  color: var(--strict-ink, #1A1A1A);
 }
 
 .editorial-commerce-home .ec-home-compositions__heading > p:last-child {
   max-width: 550px;
   margin: 11px 0 0;
   color: var(--strict-muted);
-  font: 14px/1.5 "Cormorant Garamond", Georgia, serif;
+  font: 400 14px/1.5 "Manrope", Arial, sans-serif;
 }
 
 .editorial-commerce-home .ec-home-compositions__feature {
@@ -5549,7 +5555,7 @@
   grid-column: 2;
   grid-row: 1 / span 2;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: end;
+  align-content: stretch;
   gap: 16px;
 }
 
@@ -5570,10 +5576,39 @@
 }
 
 .editorial-commerce-home .ec-home-compositions__products .ec-product-card__media {
+  position: relative;
   aspect-ratio: 4 / 5;
+  background: #F7F5F0;
+  overflow: hidden;
+  border: 1px solid rgba(26, 26, 26, 0.06);
 }
 
-.editorial-commerce-home .ec-home-compositions__products .ec-product-card__quick-add,
+.editorial-commerce-home .ec-home-compositions__products .ec-product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.editorial-commerce-home .ec-home-compositions__products .product-tag,
+.editorial-commerce-home .ec-home-compositions__products .product-tag--special-edit {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: inline-block;
+  background-color: #7A1F2E;
+  color: #ffffff;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 4px 8px;
+  text-transform: uppercase;
+  border-radius: 0;
+  line-height: 1;
+}
+
 .editorial-commerce-home .ec-home-compositions__products .ec-product-card__wishlist,
 .editorial-commerce-home .ec-home-compositions__products .ec-product-card__benefit,
 .editorial-commerce-home .ec-home-compositions__products .ec-product-card__size,
@@ -5581,13 +5616,45 @@
   display: none;
 }
 
+.editorial-commerce-home .ec-home-compositions__products .ec-product-card__quick-add {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  margin-top: 10px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #1A1A1A;
+  background: #1A1A1A;
+  color: #ffffff;
+  font-size: 0;
+  opacity: 1;
+  transform: none;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.editorial-commerce-home .ec-home-compositions__products .ec-product-card__quick-add::after {
+  content: "ADD TO CART";
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+}
+
+.editorial-commerce-home .ec-home-compositions__products .ec-product-card__quick-add:hover {
+  background: #7A1F2E;
+  border-color: #7A1F2E;
+}
+
 .editorial-commerce-home .ec-home-brand-story {
   display: grid;
-  min-height: 280px;
+  min-height: 320px;
   grid-template-columns: 1fr 1fr;
   margin: 0;
-  background: var(--strict-oxblood);
-  color: #fff9ef;
+  background: #7A1F2E;
+  color: #ffffff;
 }
 
 .editorial-commerce-home .ec-home-brand-story__copy {
@@ -5599,13 +5666,51 @@
   padding-inline-start: var(--home-content-offset);
 }
 
-.editorial-commerce-home .ec-home-brand-story .ec-home-kicker,
+.editorial-commerce-home .ec-home-brand-story .ec-home-kicker {
+  color: rgba(255, 255, 255, 0.78);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.editorial-commerce-home .ec-home-brand-story h2 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font: 500 clamp(28px, 3.5vw, 44px)/1.02 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
 .editorial-commerce-home .ec-home-brand-story__copy > p:not(.ec-home-kicker) {
-  color: rgba(255, 249, 239, .78);
+  max-width: 440px;
+  margin: 0 0 24px;
+  color: rgba(255, 255, 255, 0.85);
+  font: 400 13px/1.6 "Manrope", Arial, sans-serif;
+}
+
+.editorial-commerce-home .ec-home-brand-story .ec-home-button--light {
+  align-self: start;
+  border: 1px solid #ffffff;
+  background: transparent;
+  color: #ffffff !important;
+  font: 700 9px/1 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.editorial-commerce-home .ec-home-brand-story .ec-home-button--light:hover,
+.editorial-commerce-home .ec-home-brand-story .ec-home-button--light:focus-visible {
+  background: #ffffff;
+  color: #7A1F2E !important;
+  border-color: #ffffff;
 }
 
 .editorial-commerce-home .ec-home-brand-story__media {
-  min-height: 280px;
+  min-height: 320px;
   overflow: hidden;
   mix-blend-mode: normal;
 }
@@ -5620,13 +5725,15 @@
 .editorial-commerce-home .ec-home-quiz-panel {
   display: grid;
   grid-template-columns: 1.08fr .92fr;
-  margin-block: 30px;
+  margin-block: 40px;
   padding: 0;
-  background: transparent;
+  background: #ffffff;
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  overflow: hidden;
 }
 
 .editorial-commerce-home .ec-home-quiz-panel__media {
-  min-height: 320px;
+  min-height: 340px;
   overflow: hidden;
 }
 
@@ -5643,20 +5750,67 @@
   padding: 40px 58px;
 }
 
-.editorial-commerce-home .ec-home-quiz-panel__copy ul {
-  display: grid;
-  gap: 6px;
-  margin: 0 0 21px;
-  padding: 0;
+.editorial-commerce-home .ec-home-quiz-panel__copy .ec-home-kicker {
   color: var(--strict-muted);
-  font: 11px/1.4 "Montserrat", Arial, sans-serif;
+  font: 700 9px/1 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.editorial-commerce-home .ec-home-quiz-panel__copy h2 {
+  margin: 0 0 12px;
+  color: #1A1A1A;
+  font: 500 clamp(28px, 3.2vw, 38px)/1.05 "Cormorant Garamond", Georgia, serif;
+}
+
+.editorial-commerce-home .ec-home-quiz-panel__copy p:not(.ec-home-kicker) {
+  margin: 0 0 16px;
+  color: var(--strict-muted);
+  font: 400 13px/1.5 "Manrope", Arial, sans-serif;
+}
+
+.editorial-commerce-home .ec-home-quiz-panel__copy ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
   list-style: none;
 }
 
+.editorial-commerce-home .ec-home-quiz-panel__copy li {
+  position: relative;
+  padding-left: 18px;
+  color: #1A1A1A;
+  font: 500 12px/1.4 "Manrope", Arial, sans-serif;
+}
+
 .editorial-commerce-home .ec-home-quiz-panel__copy li::before {
-  margin-right: 8px;
-  color: var(--strict-sage);
-  content: "\2713";
+  content: "—";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #7A1F2E;
+  font-weight: 700;
+}
+
+.editorial-commerce-home .ec-home-quiz-panel__copy .ec-home-button--ink {
+  align-self: start;
+  border: 1px solid #1A1A1A;
+  background: #1A1A1A;
+  color: #ffffff;
+  font: 700 9px/1 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.editorial-commerce-home .ec-home-quiz-panel__copy .ec-home-button--ink:hover,
+.editorial-commerce-home .ec-home-quiz-panel__copy .ec-home-button--ink:focus-visible {
+  background: transparent;
+  color: #1A1A1A;
 }
 
 .editorial-commerce-home .ec-home-ritual {
@@ -6122,14 +6276,14 @@
   }
 
   .editorial-commerce-home .ec-home-compositions {
-    grid-template-rows: 105px 300px !important;
+    grid-template-rows: auto 1fr !important;
     gap: 14px 24px !important;
     padding-block: 20px !important;
   }
 
   .editorial-commerce-home .ec-home-compositions__feature {
     min-height: 0 !important;
-    height: 300px !important;
+    height: 100% !important;
   }
 
   .editorial-commerce-home .ec-home-compositions__products .product-card-col {
@@ -6137,29 +6291,36 @@
     min-width: 0 !important;
   }
 
-  .editorial-commerce-home .ec-home-brand-story,
+  .editorial-commerce-home .ec-home-brand-story {
+    min-height: 340px !important;
+    height: auto !important;
+    background: #7A1F2E !important;
+  }
+
   .editorial-commerce-home .ec-home-brand-story__media {
-    min-height: 286px !important;
-    height: 286px !important;
+    min-height: 340px !important;
+    height: 100% !important;
   }
 
   .editorial-commerce-home .ec-home-brand-story__copy {
-    padding-block: 28px !important;
-  }
-
-  .editorial-commerce-home .ec-home-quiz-panel,
-  .editorial-commerce-home .ec-home-quiz-panel__media,
-  .editorial-commerce-home .ec-home-quiz-panel__copy {
-    min-height: 250px !important;
-    height: 250px !important;
+    padding-block: 32px !important;
   }
 
   .editorial-commerce-home .ec-home-quiz-panel {
-    margin-block: 26px !important;
+    min-height: 350px !important;
+    height: auto !important;
+    margin-block: 30px !important;
+  }
+
+  .editorial-commerce-home .ec-home-quiz-panel__media {
+    min-height: 350px !important;
+    height: 100% !important;
   }
 
   .editorial-commerce-home .ec-home-quiz-panel__copy {
-    padding-block: 20px !important;
+    min-height: 350px !important;
+    height: auto !important;
+    padding-block: 32px !important;
   }
 
   .editorial-commerce-home .ec-home-ritual {
