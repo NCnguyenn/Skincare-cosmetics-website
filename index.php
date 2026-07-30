@@ -87,10 +87,25 @@ if (isset($_GET['subscribed'])) {
     <div class="ec-home-hero__content">
       <p class="ec-home-kicker">THE CURATED EDIT</p>
       <h1 id="ec-home-title">Less routine.<br>More ritual.</h1>
-      <p class="ec-home-hero__intro">Independent and established houses, chosen for how they work, not in isolation.</p>
-      <a href="shop.php#catalog" class="ec-home-button ec-home-button--light">SHOP THE EDIT</a>
+      <p class="ec-home-hero__subtitle">Thoughtfully formulated skincare for daily elevated moments.</p>
+      <a href="shop.php" class="ec-home-button ec-home-button--light">SHOP THE EDIT</a>
     </div>
   </section>
+
+  <nav class="ec-home-category-ticker" aria-label="Category Navigation">
+    <div class="ec-home-category-ticker__inner ec-home-shell">
+      <div class="ec-home-category-ticker__list">
+        <a href="shop.php?categories[]=skincare" class="ec-home-category-ticker__link">ALL SKINCARE</a>
+        <a href="shop.php?categories[]=serums" class="ec-home-category-ticker__link">SERUMS</a>
+        <a href="shop.php?categories[]=moisturizers" class="ec-home-category-ticker__link">MOISTURIZERS &amp; NIGHT CREAMS</a>
+        <a href="shop.php?categories[]=cleansers" class="ec-home-category-ticker__link">CLEANSERS</a>
+        <a href="shop.php?categories[]=eye-lip" class="ec-home-category-ticker__link">EYE &amp; LIP CARE</a>
+        <a href="shop.php?categories[]=suncare" class="ec-home-category-ticker__link">SUNCARE</a>
+        <a href="shop.php?categories[]=exfoliators" class="ec-home-category-ticker__link">EXFOLIATORS</a>
+      </div>
+      <a href="shop.php" class="ec-home-category-ticker__all">EXPLORE ALL BEAUTY &rarr;</a>
+    </div>
+  </nav>
 
   <section class="ec-home-collection-intro ec-home-shell" aria-labelledby="ec-home-collection-title">
     <p class="ec-home-kicker">THE COMPLETE SELECTION</p>
