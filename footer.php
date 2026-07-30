@@ -6,14 +6,14 @@
       <div class="container-xxl px-4">
 
         <!-- Top: Brand + Link Columns -->
-        <div class="row g-5 mb-5">
-          <div class="col-12 col-lg-3">
+        <div class="global-chrome-footer__grid">
+          <div class="global-chrome-footer__brand">
             <a href="index.php" class="footer-logo d-inline-block mb-3">LUMENORA</a>
             <p class="footer-tagline">Botanical skincare, thoughtfully sourced.<br>For skin. For you. For the future.</p>
           </div>
 
           <!-- Link Columns: SHOP, DISCOVER, SUPPORT, NEWSLETTER -->
-          <div class="col-6 col-md-3 col-lg-2">
+          <div class="global-chrome-footer__column">
             <h3 class="footer-heading">SHOP</h3>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
               <li><a href="shop.php?sort=best" class="footer-link">Best Sellers</a></li>
@@ -23,7 +23,7 @@
             </ul>
           </div>
 
-          <div class="col-6 col-md-3 col-lg-2">
+          <div class="global-chrome-footer__column">
             <h3 class="footer-heading">DISCOVER</h3>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
               <li><a href="about.php" class="footer-link">Our Story</a></li>
@@ -33,7 +33,7 @@
             </ul>
           </div>
 
-          <div class="col-6 col-md-3 col-lg-2">
+          <div class="global-chrome-footer__column">
             <h3 class="footer-heading">SUPPORT</h3>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
               <li><a href="contact.php#contactForm" class="footer-link">Help Center</a></li>
@@ -43,7 +43,7 @@
             </ul>
           </div>
 
-          <div class="col-12 col-md-6 col-lg-3">
+          <div class="global-chrome-footer__newsletter-column">
             <h3 class="footer-heading">NEWSLETTER</h3>
             <p class="footer-tagline mb-3">Thoughtful notes, new rituals, and early access.</p>
             <form action="subscribe.php" method="POST" class="global-chrome-footer__newsletter">
