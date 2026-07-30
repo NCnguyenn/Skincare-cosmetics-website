@@ -6600,3 +6600,28 @@ body.editorial-commerce-home .site-header .nav-link-custom.active::after {
     letter-spacing: .2em !important;
   }
 }
+
+/* Editorial block scale authority */
+@media (min-width: 992px) {
+  .editorial-commerce-home .ec-home .ec-home-brand-story,
+  .editorial-commerce-home .ec-home .ec-home-brand-story__media,
+  .editorial-commerce-home .ec-home .ec-home-quiz-panel,
+  .editorial-commerce-home .ec-home .ec-home-quiz-panel__media,
+  .editorial-commerce-home .ec-home .ec-home-quiz-panel__copy {
+    height: clamp(420px, 31vw, 480px) !important;
+    min-height: clamp(420px, 31vw, 480px) !important;
+  }
+
+  .editorial-commerce-home .ec-home .ec-home-ritual {
+    padding-block: clamp(36px, 4vw, 58px) !important;
+  }
+
+  .editorial-commerce-home .ec-home .ec-home-ritual__grid {
+    gap: clamp(16px, 1.5vw, 26px) !important;
+    margin-top: clamp(16px, 1.6vw, 26px) !important;
+  }
+
+  .editorial-commerce-home .ec-home .ec-home-ritual__tile img {
+    aspect-ratio: 3 / 2 !important;
+  }
+}
