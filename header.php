@@ -101,56 +101,53 @@ $headerProductImage = static function ($image): string {
             </div>
           </div>
 
-          <!-- Column 2: Center (Logo & Scrolled Links) -->
+          <!-- Column 2: Center (Logo) -->
           <div class="d-flex justify-content-center align-items-center" style="flex: 1;">
             <a href="index.php" class="brand-mark font-serif text-charcoal text-decoration-none text-uppercase">
               Lumenora
             </a>
-            <nav class="scrolled-center-nav d-none d-lg-flex align-items-center gap-4 ms-4" aria-label="Scrolled Navigation">
-              <a href="index.php" class="scrolled-nav-link text-decoration-none">Home</a>
-              <a href="shop.php" class="scrolled-nav-link text-decoration-none">Shop All</a>
-              <a href="quiz.php" class="scrolled-nav-link text-decoration-none">Quiz</a>
-              <a href="blog.php" class="scrolled-nav-link text-decoration-none">Blog</a>
-            </nav>
           </div>
 
-          <!-- Column 3: Right (Global Actions) -->
+          <!-- Column 3: Right (Global Actions: Search, Wishlist, Cart, Profile) -->
           <div class="d-flex justify-content-end align-items-center gap-4" style="flex: 1;">
             <!-- Search Trigger -->
             <button id="searchModalTrigger" class="btn p-0 border-0 text-charcoal d-flex align-items-center" aria-label="Open search">
-              <i class="fa-solid fa-magnifying-glass fs-4"></i>
+              <i class="fa-solid fa-magnifying-glass fs-5"></i>
             </button>
             
+            <!-- Wishlist Icon with Counter Badge -->
             <a href="wishlist.php" class="position-relative text-charcoal text-decoration-none d-flex align-items-center justify-content-center" aria-label="View wishlist">
-              <i class="fa-regular fa-heart fs-4"></i>
+              <i class="fa-regular fa-heart fs-5"></i>
               <span id="wishlistCount" class="position-absolute badge rounded-pill bg-secondary-custom text-white badge-custom">0</span>
             </a>
             
+            <!-- Cart Icon with Counter Badge -->
             <a href="cart.php" class="position-relative text-charcoal text-decoration-none d-flex align-items-center justify-content-center" aria-label="View shopping cart">
-              <i class="fa-solid fa-bag-shopping fs-4"></i>
+              <i class="fa-solid fa-bag-shopping fs-5"></i>
               <span id="cartCount" class="position-absolute badge rounded-pill bg-charcoal text-white badge-custom">0</span>
             </a>
             
+            <!-- Profile Icon -->
             <?php if ($headerUserId !== null): ?>
               <a href="profile.php" class="rounded-circle overflow-hidden border border-charcoal-20 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; border-width: 1.5px;" aria-label="View user profile">
                 <img src="<?php echo htmlspecialchars($navAvatarUrl); ?>" alt="Profile" class="w-100 h-100" style="object-fit: cover;">
               </a>
             <?php else: ?>
               <a href="login.php" class="text-charcoal text-decoration-none d-flex align-items-center justify-content-center" aria-label="Login or register">
-                <i class="fa-regular fa-user fs-4"></i>
+                <i class="fa-regular fa-user fs-5"></i>
               </a>
             <?php endif; ?>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Row: Navigation Links -->
+      <!-- Bottom Row: Navigation Links (SKIN, RITUALS, ABOUT, JOURNAL) -->
       <div class="site-nav-row container-fluid px-lg-5 px-4 d-none d-lg-block">
         <nav class="d-flex justify-content-center align-items-center gap-5 pb-2 pt-1" aria-label="Primary Desktop Navigation">
-          <a href="index.php" class="nav-link-custom <?php echo ($current_page == 'index.php') ? 'active' : ''; ?>">Home</a>
-          <a href="shop.php" class="nav-link-custom <?php echo ($current_page == 'shop.php') ? 'active' : ''; ?>">Shop All</a>
-          <a href="quiz.php" class="nav-link-custom <?php echo ($current_page == 'quiz.php') ? 'active' : ''; ?>">Quiz</a>
-          <a href="blog.php" class="nav-link-custom <?php echo ($current_page == 'blog.php') ? 'active' : ''; ?>">Blog</a>
+          <a href="shop.php" class="nav-link-custom <?php echo ($current_page === 'shop.php') ? 'active' : ''; ?>">SKIN</a>
+          <a href="quiz.php" class="nav-link-custom <?php echo ($current_page === 'quiz.php') ? 'active' : ''; ?>">RITUALS</a>
+          <a href="about.php" class="nav-link-custom <?php echo ($current_page === 'about.php') ? 'active' : ''; ?>">ABOUT</a>
+          <a href="blog.php" class="nav-link-custom <?php echo (in_array($current_page, ['blog.php', 'article.php'], true)) ? 'active' : ''; ?>">JOURNAL</a>
         </nav>
       </div>
 
@@ -164,13 +161,11 @@ $headerProductImage = static function ($image): string {
               <i class="fa-solid fa-magnifying-glass text-charcoal" style="font-size: 16px;"></i>
             </button>
           </form>
-          <a href="index.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'index.php') ? 'text-primary-custom fw-bold' : ''; ?>">Home</a>
-          <a href="shop.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'shop.php') ? 'text-primary-custom fw-bold' : ''; ?>">Shop All</a>
-
-          <a href="quiz.php" class="fs-5 fw-medium text-secondary-custom text-decoration-none <?php echo ($current_page == 'quiz.php') ? 'fw-bold' : ''; ?>">Skin Quiz</a>
-          <a href="blog.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'blog.php') ? 'text-primary-custom fw-bold' : ''; ?>">Blog</a>
-          <a href="about.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'about.php') ? 'text-primary-custom fw-bold' : ''; ?>">About Us</a>
-          <a href="contact.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page == 'contact.php') ? 'text-primary-custom fw-bold' : ''; ?>">Contact Us</a>
+          <a href="shop.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page === 'shop.php') ? 'text-primary-custom fw-bold' : ''; ?>">SKIN</a>
+          <a href="quiz.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page === 'quiz.php') ? 'text-primary-custom fw-bold' : ''; ?>">RITUALS</a>
+          <a href="about.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page === 'about.php') ? 'text-primary-custom fw-bold' : ''; ?>">ABOUT</a>
+          <a href="blog.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo (in_array($current_page, ['blog.php', 'article.php'], true)) ? 'text-primary-custom fw-bold' : ''; ?>">JOURNAL</a>
+          <a href="contact.php" class="fs-5 fw-medium text-dark text-decoration-none <?php echo ($current_page === 'contact.php') ? 'text-primary-custom fw-bold' : ''; ?>">CONTACT</a>
           
           <hr class="border-light-subtle my-2" />
           

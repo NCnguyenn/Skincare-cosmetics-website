@@ -1897,3 +1897,116 @@
     gap-inline: 9px;
   }
 }
+
+/* ==========================================================================
+   Editorial Header & Masthead UI Refinement (Task 1)
+   ========================================================================== */
+.site-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1050 !important;
+  background-color: #FAF8F5 !important;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.1) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-header .masthead-shell {
+  padding-top: 0.85rem;
+  padding-bottom: 0.75rem;
+}
+
+.site-header .brand-mark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(2rem, 3.5vw, 2.5rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.22em !important;
+  color: #1A1A1A !important;
+  text-transform: uppercase !important;
+  text-align: center;
+  text-decoration: none;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.site-header .brand-mark:hover {
+  opacity: 0.85;
+  color: #7A1F2E !important;
+}
+
+.site-header .site-nav-row {
+  display: block !important;
+  max-height: 50px !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  overflow: visible !important;
+  border-top: 1px solid rgba(26, 26, 26, 0.06) !important;
+  background-color: #FAF8F5 !important;
+}
+
+.site-header .site-nav-row nav {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0.5rem 0 0.75rem 0 !important;
+  margin: 0 auto !important;
+}
+
+.site-header .nav-link-custom {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: #1A1A1A !important;
+  text-decoration: none !important;
+  padding: 0.25rem 0.5rem !important;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.site-header .nav-link-custom:hover,
+.site-header .nav-link-custom.active {
+  color: #7A1F2E !important;
+}
+
+.site-header .nav-link-custom.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 1.5px;
+  background-color: #7A1F2E;
+}
+
+.site-header #searchModalTrigger,
+.site-header a[aria-label="View wishlist"],
+.site-header a[aria-label="View shopping cart"],
+.site-header a[aria-label="View user profile"],
+.site-header a[aria-label="Login or register"] {
+  color: #1A1A1A !important;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.site-header #searchModalTrigger:hover,
+.site-header a[aria-label="View wishlist"]:hover,
+.site-header a[aria-label="View shopping cart"]:hover,
+.site-header a[aria-label="View user profile"]:hover,
+.site-header a[aria-label="Login or register"]:hover {
+  color: #7A1F2E !important;
+}
+
+.site-header .badge-custom {
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  background-color: #7A1F2E !important;
+  color: #ffffff !important;
+  top: -4px !important;
+  right: -8px !important;
+  padding: 2px 6px !important;
+  line-height: 1 !important;
+}
+
