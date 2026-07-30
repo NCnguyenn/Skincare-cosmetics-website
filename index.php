@@ -62,12 +62,6 @@ $ritualTiles = [
     ],
 ];
 
-$newsletterStatus = '';
-if (isset($_GET['subscribed'])) {
-    $newsletterStatus = $_GET['subscribed'] === '1'
-        ? 'Thank you for subscribing.'
-        : 'Please enter a valid email address.';
-}
 ?>
 
 <div class="ec-home editorial-commerce-home">
