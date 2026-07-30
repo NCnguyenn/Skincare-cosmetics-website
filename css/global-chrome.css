@@ -63,14 +63,6 @@ body {
   transform: translateY(-2px);
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    --chrome-ink: #fff7ee;
-    --chrome-paper: #1d1b19;
-    --chrome-rule: rgba(255, 247, 238, .18);
-  }
-}
-
 [data-theme="dark"] .global-chrome-header {
   --chrome-ink: #fff7ee;
   --chrome-paper: #1d1b19;
