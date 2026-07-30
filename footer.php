@@ -12,7 +12,7 @@
             <p class="footer-tagline">Botanical skincare, thoughtfully sourced.<br>For skin. For you. For the future.</p>
           </div>
 
-          <!-- Link Columns: SHOP, ABOUT, HELP, LEGAL -->
+          <!-- Link Columns: SHOP, DISCOVER, SUPPORT, NEWSLETTER -->
           <div class="col-6 col-md-3 col-lg-2">
             <h3 class="footer-heading">SHOP</h3>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
@@ -28,7 +28,7 @@
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
               <li><a href="about.php" class="footer-link">Our Story</a></li>
               <li><a href="about.php#standards" class="footer-link">Our Standards</a></li>
-              <li><a href="about.php#sustainability" class="footer-link">Sustainability</a></li>
+              <li><a href="about.php#standards" class="footer-link">Sustainability</a></li>
               <li><a href="about.php#partners" class="footer-link">Partners</a></li>
             </ul>
           </div>
@@ -57,10 +57,10 @@
         <!-- Bottom Bar -->
         <div class="footer-bottom d-flex flex-column align-items-center justify-content-center gap-3 pt-4 border-top">
           <div class="footer-socials d-flex justify-content-center gap-4">
-            <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" class="social-link" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
-            <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.instagram.com/" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/" class="social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.pinterest.com/" class="social-link" aria-label="Pinterest" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-pinterest-p"></i></a>
+            <a href="https://www.youtube.com/" class="social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
           </div>
           <p class="footer-copyright mb-0">&copy; 2026 LUMENORA. ALL RIGHTS RESERVED.</p>
         </div>

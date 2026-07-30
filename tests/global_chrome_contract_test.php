@@ -33,5 +33,8 @@ chromeAssert(str_contains($footer, 'action="subscribe.php"') && str_contains($fo
 chromeAssert(str_contains($footer, 'id="backToTop"'), 'Back-to-top control changed.');
 $css = (string) file_get_contents($chromeCss);
 chromeAssert(str_contains($css, '.global-chrome-footer__newsletter'), 'Responsive newsletter styling is missing.');
+chromeAssert(str_contains($css, '.global-chrome-footer__newsletter input:focus-visible') && (str_contains($css, 'outline:') || str_contains($css, 'box-shadow:')), 'Newsletter input lacks a visible keyboard focus indicator.');
+chromeAssert(!str_contains($footer, 'href="#"'), 'Footer contains placeholder links.');
+chromeAssert(!str_contains($footer, 'about.php#sustainability'), 'Footer links to a missing Sustainability anchor.');
 
 echo "PASS global chrome contract\n";

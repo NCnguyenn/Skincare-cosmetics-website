@@ -125,6 +125,11 @@ body {
   color: #fff7ee;
 }
 
+.global-chrome-footer__newsletter input:focus-visible {
+  outline: 2px solid #fff7ee;
+  outline-offset: 3px;
+}
+
 .global-chrome-footer__newsletter button {
   border: 0;
   background: transparent;
