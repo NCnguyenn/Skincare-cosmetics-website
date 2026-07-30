@@ -180,7 +180,7 @@ body .global-chrome-footer.footer-editorial {
 
 @media (min-width: 768px) {
   .global-chrome-footer__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(220px, 1.3fr) repeat(2, minmax(150px, 1fr));
     margin-bottom: 2rem;
   }
 
@@ -199,4 +199,8 @@ body .global-chrome-footer.footer-editorial {
   .global-chrome-footer__brand,
   .global-chrome-footer__newsletter-column { grid-column: 1 / -1; }
   .global-chrome-footer__newsletter { max-width: 360px; }
+}
+
+@media (max-width: 479.98px) {
+  .global-chrome-footer__grid { grid-template-columns: 1fr; }
 }

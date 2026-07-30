@@ -17,5 +17,7 @@ footerReadabilityAssert(str_contains($css, 'grid-template-columns: minmax(220px,
 footerReadabilityAssert(str_contains($css, 'font-size: clamp(15px, 1.05vw, 17px) !important;'), 'Footer tagline is still too small.');
 footerReadabilityAssert(str_contains($css, 'font-style: normal !important;'), 'Footer tagline remains italic.');
 footerReadabilityAssert(str_contains($css, 'white-space: nowrap;'), 'Footer links can still wrap word-by-word.');
+footerReadabilityAssert(str_contains($css, 'grid-template-columns: minmax(220px, 1.3fr) repeat(2, minmax(150px, 1fr));'), 'Footer lacks a compact three-column tablet layout.');
+footerReadabilityAssert(str_contains($css, '@media (max-width: 479.98px)') && str_contains($css, 'grid-template-columns: 1fr;'), 'Footer does not switch to one readable column on narrow phones.');
 
 echo "PASS Footer readability contract\n";
