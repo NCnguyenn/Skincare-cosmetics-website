@@ -41,24 +41,27 @@ $skinGoals = [
 $ritualTiles = [
     [
         'eyebrow' => '01. CLEANSE',
-        'title' => 'Polish gently. Remove what you don’t need.',
+        'title' => 'Cleanse',
+        'subtitle' => 'Polish gently. Remove what you don’t need.',
         'image' => 'images/editorial-reference/ritual-cleanse.webp',
-        'href' => 'shop.php?categories[]=skincare#catalog',
-        'link' => 'SHOP CLEANSERS',
+        'href' => 'shop.php?categories[]=cleansers#catalog',
+        'link' => 'SHOP CLEANSERS →',
     ],
     [
         'eyebrow' => '02. TREAT',
-        'title' => 'Nourish and support. Target what your skin needs most.',
+        'title' => 'Treat',
+        'subtitle' => 'Nourish and support. Target what your skin needs most.',
         'image' => 'images/editorial-reference/ritual-treat.webp',
-        'href' => 'shop.php?categories[]=skincare#catalog',
-        'link' => 'SHOP TREATMENTS',
+        'href' => 'shop.php?categories[]=serums#catalog',
+        'link' => 'SHOP TREATMENTS →',
     ],
     [
         'eyebrow' => '03. PROTECT',
-        'title' => 'Shield and defend. Support your skin better all day.',
+        'title' => 'Protect',
+        'subtitle' => 'Shield and defend. Support your skin better all day.',
         'image' => 'images/editorial-reference/ritual-protect.webp',
         'href' => 'shop.php?categories[]=suncare#catalog',
-        'link' => 'SHOP SUNCARE',
+        'link' => 'SHOP SUNCARE →',
     ],
 ];
 
@@ -228,33 +231,43 @@ if (isset($_GET['subscribed'])) {
   </section>
 
   <section class="ec-home-ritual ec-home-section ec-home-shell" aria-labelledby="ec-ritual-title">
-    <header class="ec-home-heading">
-      <p class="ec-home-kicker">THE RITUAL</p>
-      <h2 id="ec-ritual-title">Cleanse. Treat. Protect.</h2>
-      <p>A three-step approach to care that restores — and supports — your skin every day.</p>
+    <header class="ec-home-heading ec-home-heading--split">
+      <div>
+        <p class="ec-home-kicker">THE THREE STEPS</p>
+        <h2 id="ec-ritual-title">CLEANSE. TREAT. PROTECT.</h2>
+      </div>
+      <p class="ec-home-heading__subtitle">Every product is formulated to work together in seamless harmony.</p>
     </header>
     <div class="ec-home-ritual__grid">
       <?php foreach ($ritualTiles as $tile): ?>
         <article class="ec-home-ritual__tile">
-          <a href="<?php echo ecHomeEsc($tile['href']); ?>">
-            <img src="<?php echo ecHomeEsc($tile['image']); ?>" alt="" width="900" height="600" loading="lazy" decoding="async">
+          <a href="<?php echo ecHomeEsc($tile['href']); ?>" class="ec-home-ritual__media">
+            <img src="<?php echo ecHomeEsc($tile['image']); ?>" alt="<?php echo ecHomeEsc($tile['title']); ?>" width="900" height="600" loading="lazy" decoding="async">
           </a>
-          <p class="ec-home-kicker"><?php echo ecHomeEsc($tile['eyebrow']); ?></p>
-          <h3><?php echo ecHomeEsc($tile['title']); ?></h3>
-          <a href="<?php echo ecHomeEsc($tile['href']); ?>" class="ec-home-arrow-link"><?php echo ecHomeEsc($tile['link']); ?> <span aria-hidden="true">&rarr;</span></a>
+          <div class="ec-home-ritual__content">
+            <p class="ec-home-kicker"><?php echo ecHomeEsc($tile['eyebrow']); ?></p>
+            <h3><?php echo ecHomeEsc($tile['title']); ?></h3>
+            <?php if (!empty($tile['subtitle'])): ?>
+              <p class="ec-home-ritual__desc"><?php echo ecHomeEsc($tile['subtitle']); ?></p>
+            <?php endif; ?>
+            <a href="<?php echo ecHomeEsc($tile['href']); ?>" class="ec-home-arrow-link"><?php echo ecHomeEsc($tile['link']); ?></a>
+          </div>
         </article>
       <?php endforeach; ?>
     </div>
   </section>
 
   <?php if ($newEditProducts !== []): ?>
-    <section class="ec-home-new-edit ec-home-section" aria-labelledby="ec-new-edit-title">
-      <div class="ec-home-new-edit__inner ec-home-shell">
+    <section class="ec-home-bestsellers ec-home-new-edit ec-home-section" aria-labelledby="ec-bestsellers-title">
+      <div class="ec-home-bestsellers__inner ec-home-new-edit__inner ec-home-shell">
         <header class="ec-home-heading ec-home-heading--split">
-          <h2 id="ec-new-edit-title">NEW &amp; MOST LOVED</h2>
+          <div>
+            <p class="ec-home-kicker">MOST LOVED</p>
+            <h2 id="ec-bestsellers-title">BESTSELLERS</h2>
+          </div>
           <a href="shop.php#catalog" class="ec-home-arrow-link">VIEW ALL <span aria-hidden="true">&rarr;</span></a>
         </header>
-        <div class="ec-home-new-edit__grid">
+        <div class="ec-home-bestsellers__grid ec-home-new-edit__grid">
           <?php foreach ($newEditProducts as $cardIndex => $product): ?>
             <?php $productCardVariant = 'standard'; $productCardColClass = ''; include __DIR__ . '/partials/product-card.php'; ?>
           <?php endforeach; ?>
