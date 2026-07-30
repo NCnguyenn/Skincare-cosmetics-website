@@ -17,22 +17,22 @@ $journalPosts = array_slice(getBlogPosts(), 0, 3);
 
 $skinGoals = [
     [
-        'title' => 'SKINCARE',
+        'title' => 'AWAKEN',
         'image' => 'images/editorial-reference/collection-skincare.webp',
         'href' => 'shop.php?categories[]=skincare#catalog',
     ],
     [
-        'title' => 'BODYCARE',
+        'title' => 'NURTURE',
         'image' => 'images/editorial-reference/collection-bodycare.webp',
         'href' => 'shop.php?categories[]=bodycare#catalog',
     ],
     [
-        'title' => 'SUNCARE',
+        'title' => 'RESTORE',
         'image' => 'images/editorial-reference/collection-suncare.webp',
         'href' => 'shop.php?categories[]=suncare#catalog',
     ],
     [
-        'title' => 'FRAGRANCE',
+        'title' => 'PROLONG',
         'image' => 'images/editorial-reference/collection-fragrance.webp',
         'href' => 'shop.php#catalog',
     ],
@@ -107,17 +107,17 @@ if (isset($_GET['subscribed'])) {
     </div>
   </nav>
 
-  <section class="ec-home-collection-intro ec-home-shell" aria-labelledby="ec-home-collection-title">
-    <p class="ec-home-kicker">THE COMPLETE SELECTION</p>
-    <h2 id="ec-home-collection-title">Four shelves. Many houses.</h2>
-    <p>Skin, body, sun, and fragrance — curated across independent and established brands for how they work in ritual, not in isolation.</p>
-  </section>
-
   <section class="ec-home-skin-goals ec-home-section ec-home-shell" aria-labelledby="ec-skin-goals-title">
+    <header class="ec-home-collection-intro">
+      <p class="ec-home-kicker">PHILOSOPHY &amp; FORMULA</p>
+      <h2 id="ec-skin-goals-title">Four shelves. Many hours.</h2>
+      <p>Skin, body, sun, and fragrance — curated across independent and established brands for how they work in ritual, not in isolation.</p>
+    </header>
     <div class="ec-home-skin-goals__grid">
       <?php foreach ($skinGoals as $goal): ?>
         <a class="ec-home-goal-card" href="<?php echo ecHomeEsc($goal['href']); ?>">
-          <img src="<?php echo ecHomeEsc($goal['image']); ?>" alt="" width="640" height="480" loading="lazy" decoding="async">
+          <img src="<?php echo ecHomeEsc($goal['image']); ?>" alt="<?php echo ecHomeEsc($goal['title']); ?>" width="640" height="480" loading="lazy" decoding="async">
+          <div class="ec-home-goal-card__overlay"></div>
           <span><?php echo ecHomeEsc($goal['title']); ?></span>
         </a>
       <?php endforeach; ?>
@@ -147,28 +147,30 @@ if (isset($_GET['subscribed'])) {
 
   <?php if ($sequenceProducts !== []): ?>
     <section class="ec-home-sequence ec-home-section ec-home-shell" aria-labelledby="ec-home-sequence-title">
-      <div class="ec-home-sequence__media">
-        <img src="images/editorial-reference/morning-sequence.webp" alt="Morning skincare products arranged in soft botanical light" width="1200" height="800" loading="lazy" decoding="async">
-      </div>
-      <div class="ec-home-sequence__copy">
-        <p class="ec-home-kicker">THE DAILY RITUAL</p>
-        <h2 id="ec-home-sequence-title">Morning Sequence</h2>
-        <p>Three intentional steps designed to awaken and protect — your skin can meet the day with calm and clarity.</p>
-        <ol class="ec-home-sequence__products">
-          <?php foreach ($sequenceProducts as $sequenceProduct): ?>
-            <li>
-              <a href="product.php?id=<?php echo urlencode((string) ($sequenceProduct['id'] ?? '')); ?>">
-                <span>
-                  <small><?php echo ecHomeEsc($sequenceProduct['brand'] ?? 'Lumenora'); ?></small>
-                  <strong><?php echo ecHomeEsc($sequenceProduct['name'] ?? ''); ?></strong>
-                  <em><?php echo ecHomeEsc($sequenceProduct['type'] ?? 'Daily care'); ?></em>
-                </span>
-                <b>$<?php echo ecHomeEsc(number_format((float) ($sequenceProduct['price'] ?? 0), 2)); ?></b>
-              </a>
-            </li>
-          <?php endforeach; ?>
-        </ol>
-        <a href="shop.php#catalog" class="ec-home-arrow-link">EXPLORE THE RITUAL <span aria-hidden="true">&rarr;</span></a>
+      <div class="ec-home-sequence__grid">
+        <div class="ec-home-sequence__media">
+          <img src="images/editorial-reference/morning-sequence.webp" alt="Morning skincare products arranged in soft botanical light" width="1200" height="800" loading="lazy" decoding="async">
+        </div>
+        <div class="ec-home-sequence__copy">
+          <p class="ec-home-kicker">A DAILY RITUAL</p>
+          <h2 id="ec-home-sequence-title">Morning Sequence</h2>
+          <p class="ec-home-sequence__subtitle">Three intentional steps designed to awaken and protect — your skin can meet the day with calm and clarity.</p>
+          <ol class="ec-home-sequence__products">
+            <?php foreach ($sequenceProducts as $sequenceProduct): ?>
+              <li>
+                <a href="product.php?id=<?php echo urlencode((string) ($sequenceProduct['id'] ?? '')); ?>">
+                  <div class="ec-home-sequence__info">
+                    <small><?php echo ecHomeEsc($sequenceProduct['brand'] ?? 'Lumenora'); ?></small>
+                    <strong><?php echo ecHomeEsc($sequenceProduct['name'] ?? ''); ?></strong>
+                    <em><?php echo ecHomeEsc($sequenceProduct['type'] ?? 'Daily care'); ?></em>
+                  </div>
+                  <b class="ec-home-sequence__price">$<?php echo ecHomeEsc(number_format((float) ($sequenceProduct['price'] ?? 0), 2)); ?></b>
+                </a>
+              </li>
+            <?php endforeach; ?>
+          </ol>
+          <a href="shop.php#catalog" class="ec-home-arrow-link">SHOP THE ROUTINE <span aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
     </section>
   <?php endif; ?>

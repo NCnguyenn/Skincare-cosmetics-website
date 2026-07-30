@@ -4579,7 +4579,7 @@
 @media (min-width: 992px) {
   .editorial-commerce-home .ec-home-sequence {
     min-height: 0 !important;
-    height: clamp(430px, 35vw, 500px) !important;
+    height: auto !important;
   }
 
   .editorial-commerce-home .ec-home-skin-goals__grid,
@@ -4590,11 +4590,10 @@
   .editorial-commerce-home .ec-home-sequence__media,
   .editorial-commerce-home .ec-home-sequence__copy {
     min-height: 0 !important;
-    height: 100% !important;
   }
 
   .editorial-commerce-home .ec-home-sequence__copy {
-    padding: 38px 48px !important;
+    padding: clamp(2.5rem, 4vw, 3.5rem) !important;
   }
 
   .editorial-commerce-home .ec-home-compositions {
@@ -5241,35 +5240,36 @@
 }
 
 .editorial-commerce-home .ec-home-collection-intro {
-  padding-top: 43px;
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.5rem);
+  padding-top: 0;
+  text-align: left;
 }
 
 .editorial-commerce-home .ec-home-collection-intro h2,
 .editorial-commerce-home .ec-home-heading h2 {
   margin: 0;
-  color: var(--strict-ink);
-  font-size: clamp(30px, 3vw, 44px);
-  line-height: 1;
-  letter-spacing: -.025em;
+  color: #1A1A1A;
+  font: 500 clamp(2.6rem, 4.5vw, 4.8rem)/0.88 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.045em;
   text-transform: none;
 }
 
 .editorial-commerce-home .ec-home-collection-intro > p:last-child,
 .editorial-commerce-home .ec-home-heading > p:last-child {
-  max-width: 560px;
-  margin: 11px 0 0;
-  color: var(--strict-muted);
-  font: 14px/1.55 "Cormorant Garamond", Georgia, serif;
+  max-width: 580px;
+  margin: 0.85rem 0 0;
+  color: rgba(26, 26, 26, 0.65);
+  font: 400 0.92rem/1.6 "Manrope", Arial, sans-serif;
 }
 
 .editorial-commerce-home .ec-home-skin-goals {
-  padding-block: 16px 14px;
+  padding-block: clamp(3.5rem, 6vw, 6.5rem);
 }
 
 .editorial-commerce-home .ec-home-skin-goals__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
 }
 
 .editorial-commerce-home .ec-home-goal-card {
@@ -5280,38 +5280,45 @@
   aspect-ratio: 4 / 3;
   border: 0;
   background: #898a7e;
-  color: #fff;
-}
-
-.editorial-commerce-home .ec-home-goal-card::after {
-  position: absolute;
-  inset: 42% 0 0;
-  background: linear-gradient(transparent, rgba(21, 23, 19, .58));
-  content: "";
+  color: #ffffff !important;
+  text-decoration: none;
 }
 
 .editorial-commerce-home .ec-home-goal-card img {
-  position: static !important;
+  position: absolute !important;
+  inset: 0;
   width: 100%;
   height: 100%;
   border-radius: 0 !important;
   object-fit: cover;
-  transition: transform .6s ease;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.editorial-commerce-home .ec-home-goal-card__overlay,
+.editorial-commerce-home .ec-home-goal-card::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(26, 26, 26, 0.75) 100%);
+  content: "";
+  z-index: 1;
+  pointer-events: none;
 }
 
 .editorial-commerce-home .ec-home-goal-card:hover img {
-  transform: scale(1.025);
+  transform: scale(1.04);
 }
 
 .editorial-commerce-home .ec-home-goal-card span {
   position: absolute;
-  z-index: 1;
-  right: 18px;
-  bottom: 18px;
-  left: 18px;
-  color: #fff;
-  font: 600 15px/1 "Montserrat", Arial, sans-serif;
-  letter-spacing: .16em;
+  z-index: 2;
+  inset: auto 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font: 700 0.72rem/1 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   text-align: center;
 }
 
@@ -5389,98 +5396,115 @@
 }
 
 .editorial-commerce-home .ec-home-sequence {
+  padding-block: clamp(3.5rem, 6vw, 6.5rem);
+  background: transparent;
+}
+
+.editorial-commerce-home .ec-home-sequence__grid {
   display: grid;
-  width: 100%;
-  grid-template-columns: 52.5% 47.5%;
-  padding: 0;
-  background: var(--strict-paper-deep);
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 3.5vw, 3rem);
+  align-items: stretch;
 }
 
 .editorial-commerce-home .ec-home-sequence__media {
-  min-height: clamp(430px, 38vw, 540px);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: clamp(380px, 35vw, 540px);
+  overflow: hidden;
 }
 
 .editorial-commerce-home .ec-home-sequence__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .editorial-commerce-home .ec-home-sequence__copy {
   display: flex;
-  justify-content: center;
   flex-direction: column;
-  padding: clamp(48px, 6vw, 88px);
+  justify-content: center;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  background: #FAF7F2;
+  border: 1px solid rgba(26, 26, 26, 0.08);
 }
 
-.editorial-commerce-home .ec-home-sequence__copy h2,
-.editorial-commerce-home .ec-home-brand-story h2,
-.editorial-commerce-home .ec-home-quiz-panel h2 {
+.editorial-commerce-home .ec-home-sequence__copy h2 {
   margin: 0;
-  font-size: clamp(34px, 3.6vw, 52px);
-  line-height: .96;
-  letter-spacing: -.03em;
+  color: #1A1A1A;
+  font: 500 clamp(2.6rem, 4vw, 4.4rem)/0.92 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -0.04em;
   text-transform: none;
 }
 
-.editorial-commerce-home .ec-home-sequence__copy > p:not(.ec-home-kicker),
-.editorial-commerce-home .ec-home-brand-story__copy > p:not(.ec-home-kicker),
-.editorial-commerce-home .ec-home-quiz-panel__copy > p:not(.ec-home-kicker) {
-  max-width: 430px;
-  margin: 14px 0 19px;
-  color: var(--strict-muted);
-  font: 14px/1.5 "Cormorant Garamond", Georgia, serif;
+.editorial-commerce-home .ec-home-sequence__subtitle {
+  max-width: 440px;
+  margin: 0.85rem 0 1.75rem;
+  color: rgba(26, 26, 26, 0.65);
+  font: 400 0.9rem/1.6 "Manrope", Arial, sans-serif;
 }
 
 .editorial-commerce-home .ec-home-sequence__products {
-  margin: 0 0 15px;
+  margin: 0 0 1.75rem;
   padding: 0;
-  border-top: 1px solid var(--strict-rule);
+  border-top: 1px solid rgba(26, 26, 26, 0.12);
   list-style: none;
 }
 
 .editorial-commerce-home .ec-home-sequence__products li {
-  border-bottom: 1px solid var(--strict-rule);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.12);
 }
 
 .editorial-commerce-home .ec-home-sequence__products a {
-  display: grid;
-  min-height: 82px;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 12px 0;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.95rem 0;
+  color: #1A1A1A;
+  text-decoration: none;
+  transition: opacity 180ms ease;
 }
 
-.editorial-commerce-home .ec-home-sequence__products small,
-.editorial-commerce-home .ec-home-sequence__products strong,
-.editorial-commerce-home .ec-home-sequence__products em {
-  display: block;
+.editorial-commerce-home .ec-home-sequence__products a:hover {
+  opacity: 0.75;
 }
 
-.editorial-commerce-home .ec-home-sequence__products small {
-  margin-bottom: 4px;
-  color: var(--strict-muted);
-  font: 700 7px/1 "Montserrat", Arial, sans-serif;
-  letter-spacing: .16em;
+.editorial-commerce-home .ec-home-sequence__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.editorial-commerce-home .ec-home-sequence__info small {
+  margin-bottom: 0.25rem;
+  color: rgba(26, 26, 26, 0.65);
+  font: 700 0.58rem/1 "Manrope", Arial, sans-serif;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.editorial-commerce-home .ec-home-sequence__products strong {
+.editorial-commerce-home .ec-home-sequence__info strong {
+  color: #1A1A1A;
+  font: 500 1.15rem/1.2 "Cormorant Garamond", Georgia, serif;
   overflow: hidden;
-  font: 500 14px/1.15 "Cormorant Garamond", Georgia, serif;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.editorial-commerce-home .ec-home-sequence__products em {
-  margin-top: 4px;
-  color: var(--strict-muted);
-  font: normal 9px/1.2 "Montserrat", Arial, sans-serif;
+.editorial-commerce-home .ec-home-sequence__info em {
+  margin-top: 0.25rem;
+  color: rgba(26, 26, 26, 0.65);
+  font: 400 0.78rem/1.2 "Manrope", Arial, sans-serif;
+  font-style: normal;
 }
 
-.editorial-commerce-home .ec-home-sequence__products b {
-  font: 700 10px/1 "Montserrat", Arial, sans-serif;
+.editorial-commerce-home .ec-home-sequence__price {
+  flex: 0 0 auto;
+  color: #1A1A1A;
+  font: 700 0.85rem/1 "Manrope", Arial, sans-serif;
 }
 
 .editorial-commerce-home .ec-home-compositions {
