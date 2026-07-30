@@ -22,6 +22,7 @@ chromeAssert(str_contains($header, 'id="wishlistCount"') && str_contains($header
 chromeAssert(str_contains($header, 'css/global-chrome.css'), 'Global chrome stylesheet is not loaded.');
 $css = is_file($chromeCss) ? (string) file_get_contents($chromeCss) : '';
 chromeAssert(str_contains($css, '@media (max-width: 991.98px)') && str_contains($css, '.global-chrome-nav { display: none; }'), 'Mobile navigation fallback is missing.');
+chromeAssert(str_contains($css, '[data-theme="dark"] .global-chrome-header') && str_contains($css, '[data-theme="dark"] .global-chrome-header .brand-mark') && str_contains($css, '[data-theme="dark"] .global-chrome-actions'), 'Dark-mode header controls do not explicitly override legacy colors.');
 chromeAssert(str_contains($header, 'mobileMenu') && str_contains($header, '>SHOP ALL<'), 'Mobile menu does not reuse the shared navigation.');
 
 echo "PASS global chrome contract\n";

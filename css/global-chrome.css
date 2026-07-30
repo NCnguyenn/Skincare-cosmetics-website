@@ -71,6 +71,18 @@ body {
   }
 }
 
+[data-theme="dark"] .global-chrome-header {
+  --chrome-ink: #fff7ee;
+  --chrome-paper: #1d1b19;
+  --chrome-oxblood: #e3a0aa;
+  --chrome-rule: rgba(255, 247, 238, .18);
+}
+
+[data-theme="dark"] .global-chrome-header .brand-mark,
+[data-theme="dark"] .global-chrome-actions > * {
+  color: var(--chrome-ink) !important;
+}
+
 @media (max-width: 991.98px) {
   .global-chrome-header__inner { min-height: 64px; grid-template-columns: 1fr auto 1fr; }
   .global-chrome-nav { display: none; }
