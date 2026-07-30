@@ -62,6 +62,10 @@
             <a href="https://www.pinterest.com/" class="social-link" aria-label="Pinterest" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-pinterest-p"></i></a>
             <a href="https://www.youtube.com/" class="social-link" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
           </div>
+          <div class="footer-legal d-flex justify-content-center gap-3">
+            <a href="contact.php?topic=terms" class="footer-link">Terms of Service</a>
+            <a href="contact.php?topic=privacy" class="footer-link">Privacy Policy</a>
+          </div>
           <p class="footer-copyright mb-0">&copy; 2026 LUMENORA. ALL RIGHTS RESERVED.</p>
         </div>
       </div>

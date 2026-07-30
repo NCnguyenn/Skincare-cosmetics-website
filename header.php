@@ -79,7 +79,7 @@ $headerProductImage = static function ($image): string {
 
     <?php if ($showGlobalChrome): ?>
     <!-- Header / Navbar -->
-    <header class="global-chrome-header w-100">
+    <header class="site-header global-chrome-header w-100">
       <div class="container-fluid px-lg-5 px-4">
         <div class="global-chrome-header__inner">
           <div class="d-flex align-items-center gap-3">

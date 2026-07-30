@@ -36,5 +36,11 @@ chromeAssert(str_contains($css, '.global-chrome-footer__newsletter'), 'Responsiv
 chromeAssert(str_contains($css, '.global-chrome-footer__newsletter input:focus-visible') && (str_contains($css, 'outline:') || str_contains($css, 'box-shadow:')), 'Newsletter input lacks a visible keyboard focus indicator.');
 chromeAssert(!str_contains($footer, 'href="#"'), 'Footer contains placeholder links.');
 chromeAssert(!str_contains($footer, 'about.php#sustainability'), 'Footer links to a missing Sustainability anchor.');
+chromeAssert(str_contains($header, 'site-header') && str_contains($header, 'global-chrome-header'), 'Shared header no longer retains the scroll initializer hook.');
+chromeAssert(str_contains($css, '.global-chrome-header.header-scrolled'), 'Scrolled global-header treatment is missing.');
+chromeAssert(str_contains($css, '.global-chrome-actions { grid-column: 3; justify-content: flex-end; gap: 12px !important; }') && str_contains($css, '.global-chrome-actions > * > i { font-size: 1rem !important; }'), 'Mobile action placement and compact sizing are missing.');
+chromeAssert(str_contains($css, '[data-theme="dark"] .global-chrome-header #mobileMenuBtn') && str_contains($css, '[data-theme="dark"] .global-chrome-header .mobile-menu') && str_contains($css, '[data-theme="dark"] .global-chrome-header .mobile-menu a'), 'Dark-mode mobile menu contrast overrides are missing.');
+chromeAssert(str_contains($css, 'body .global-chrome-footer.footer-editorial') && str_contains($css, 'background: var(--chrome-oxblood) !important;'), 'Footer background cannot override legacy page styles.');
+chromeAssert(str_contains($footer, 'Terms of Service') && str_contains($footer, 'Privacy Policy'), 'Footer legal links are missing.');
 
 echo "PASS global chrome contract\n";
