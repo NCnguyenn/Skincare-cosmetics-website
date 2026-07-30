@@ -1,12 +1,13 @@
 </main>
 
     <!-- Footer — Editorial Luxury -->
-    <footer class="footer-editorial">
+    <?php if ($showGlobalChrome): ?>
+    <footer class="footer-editorial global-chrome-footer">
       <div class="container-xxl px-4">
 
         <!-- Top: Brand + Link Columns -->
         <div class="row g-5 mb-5">
-          <div class="col-12 col-lg-4">
+          <div class="col-12 col-lg-3">
             <a href="index.php" class="footer-logo d-inline-block mb-3">LUMENORA</a>
             <p class="footer-tagline">Botanical skincare, thoughtfully sourced.<br>For skin. For you. For the future.</p>
           </div>
@@ -23,7 +24,7 @@
           </div>
 
           <div class="col-6 col-md-3 col-lg-2">
-            <h3 class="footer-heading">ABOUT</h3>
+            <h3 class="footer-heading">DISCOVER</h3>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
               <li><a href="about.php" class="footer-link">Our Story</a></li>
               <li><a href="about.php#standards" class="footer-link">Our Standards</a></li>
@@ -33,7 +34,7 @@
           </div>
 
           <div class="col-6 col-md-3 col-lg-2">
-            <h3 class="footer-heading">HELP</h3>
+            <h3 class="footer-heading">SUPPORT</h3>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
               <li><a href="contact.php#contactForm" class="footer-link">Help Center</a></li>
               <li><a href="contact.php#contactForm" class="footer-link">Shipping &amp; Returns</a></li>
@@ -42,14 +43,14 @@
             </ul>
           </div>
 
-          <div class="col-6 col-md-3 col-lg-2">
-            <h3 class="footer-heading">LEGAL</h3>
-            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-              <li><a href="contact.php?topic=terms" class="footer-link">Terms of Service</a></li>
-              <li><a href="contact.php?topic=privacy" class="footer-link">Privacy Policy</a></li>
-              <li><a href="contact.php?topic=cookies" class="footer-link">Cookie Policy</a></li>
-              <li><a href="contact.php?topic=accessibility" class="footer-link">Accessibility</a></li>
-            </ul>
+          <div class="col-12 col-md-6 col-lg-3">
+            <h3 class="footer-heading">NEWSLETTER</h3>
+            <p class="footer-tagline mb-3">Thoughtful notes, new rituals, and early access.</p>
+            <form action="subscribe.php" method="POST" class="global-chrome-footer__newsletter">
+              <label class="visually-hidden" for="footerNewsletterEmail">Email address</label>
+              <input id="footerNewsletterEmail" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+              <button type="submit">JOIN</button>
+            </form>
           </div>
         </div>
 
@@ -70,6 +71,7 @@
         <i class="fa-solid fa-arrow-up"></i>
       </button>
     </footer>
+    <?php endif; ?>
 
     <!-- Bootstrap 5 JS Bundle (includes Popper.js) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

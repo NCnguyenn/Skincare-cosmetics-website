@@ -9,6 +9,7 @@ function chromeAssert(bool $condition, string $message): void {
 }
 
 $header = (string) file_get_contents(__DIR__ . '/../header.php');
+$footer = (string) file_get_contents(__DIR__ . '/../footer.php');
 $chromeCss = __DIR__ . '/../css/global-chrome.css';
 
 chromeAssert(is_file($chromeCss), 'Global chrome stylesheet is missing.');
@@ -25,5 +26,12 @@ chromeAssert(str_contains($css, '@media (max-width: 991.98px)') && str_contains(
 chromeAssert(!str_contains($css, '@media (prefers-color-scheme: dark)'), 'Global chrome must use the app data-theme source instead of OS color preference.');
 chromeAssert(str_contains($css, '[data-theme="dark"] .global-chrome-header') && str_contains($css, '[data-theme="dark"] .global-chrome-header .brand-mark') && str_contains($css, '[data-theme="dark"] .global-chrome-actions'), 'Dark-mode header controls do not explicitly override legacy colors.');
 chromeAssert(str_contains($header, 'mobileMenu') && str_contains($header, '>SHOP ALL<'), 'Mobile menu does not reuse the shared navigation.');
+chromeAssert(str_contains($footer, 'global-chrome-footer'), 'Shared editorial footer markup is missing.');
+chromeAssert(str_contains($footer, '$showGlobalChrome'), 'Footer does not honor global-chrome visibility.');
+chromeAssert(str_contains($footer, '>SHOP<') && str_contains($footer, '>DISCOVER<') && str_contains($footer, '>SUPPORT<') && str_contains($footer, '>NEWSLETTER<'), 'Footer column headings are incomplete.');
+chromeAssert(str_contains($footer, 'action="subscribe.php"') && str_contains($footer, 'type="email"'), 'Footer newsletter form is missing.');
+chromeAssert(str_contains($footer, 'id="backToTop"'), 'Back-to-top control changed.');
+$css = (string) file_get_contents($chromeCss);
+chromeAssert(str_contains($css, '.global-chrome-footer__newsletter'), 'Responsive newsletter styling is missing.');
 
 echo "PASS global chrome contract\n";
