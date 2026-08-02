@@ -151,11 +151,13 @@ The Admin architecture uses a persistent Operations sidebar, contextual top bar 
 
 ## User wireframes
 
+> **Privacy handling:** Some source wireframes contain visible fixture-like personal, financial, or configuration data. Those originals are preserved but are not embedded in this rendered document. Their exact paths remain as non-rendering evidence references so the design can still be audited. A redacted derivative must replace each withheld original before it can be included in any distributable report.
+
 ### Discovery and product selection
 
 ![Figure P5-02 — User Home](../../images/wireframe/Usser/Home.png)
 
-*Figure P5-02 — User Home. Component analysis: the design layers a value proposition and Shop call to action with brand rail, category cards, service benefits, ritual merchandising, Quiz promotion, product rows and Journal content. Rubric support: it translates the Lumenora brand and client requirement for a multipage beauty-commerce entry point into a prioritised landing page.*
+*Figure P5-02 — User Home. Component analysis: the design layers a value proposition and Shop call to action with brand rail, category cards, service benefits, ritual merchandising, Quiz promotion, product rows and Journal content. Rubric support: it translates the Lumenora brand and client requirement for a multipage beauty-commerce entry point into a structured landing page.*
 
 ![Figure P5-03 — Shop All catalog](../../images/wireframe/Usser/ShopAll.png)
 
@@ -197,11 +199,11 @@ The Admin architecture uses a persistent Operations sidebar, contextual top bar 
 
 *Figure P5-11 — Cart empty state. Component analysis: the page communicates that no items are present and offers Return to Shop, while the header count reinforces state. Rubric support: it covers error-resistant empty-state design and the View/Manage Cart boundary.*
 
-![Figure P5-12 — Checkout](../../images/wireframe/Usser/checkout.png)
+**Evidence reference (not rendered):** `../../images/wireframe/Usser/checkout.png`
 
 *Figure P5-12 — Checkout. Component analysis: delivery address, shipping and payment are grouped in the main column; promotion, quote breakdown and Place Order sit in a persistent summary. Rubric support: it maps the included Checkout use cases and makes the authoritative total visible before commitment. The shown empty-Cart response also documents a blocked precondition rather than a successful order path.*
 
-![Figure P5-13 — Order confirmation and pending transfer](../../images/wireframe/Usser/order-success.png)
+**Evidence reference (not rendered):** `../../images/wireframe/Usser/order-success.png`
 
 *Figure P5-13 — Order confirmation and pending transfer. Component analysis: order identity, total, fulfilment/payment states, delivery snapshot and bank-transfer guidance are grouped before View Order Details and Continue Shopping actions. Rubric support: it defines confirmation and pending-payment feedback. Any populated values in the evidence are test/fixture presentation and are not repeated in this document.*
 
@@ -219,11 +221,11 @@ The Admin architecture uses a persistent Operations sidebar, contextual top bar 
 
 *Figure P5-16 — Profile setup. Component analysis: the explicit second-step card collects the attributes required to personalise the experience and satisfy the Checkout profile precondition. Rubric support: it shows the included Complete Profile flow and its place after registration.*
 
-![Figure P5-17 — Customer profile overview](../../images/wireframe/Usser/Myprofile.png)
+**Evidence reference (not rendered):** `../../images/wireframe/Usser/Myprofile.png`
 
 *Figure P5-17 — Customer profile overview. Component analysis: side navigation separates overview, personal information, addresses and order history; cards summarise identity, default address and recent orders. Rubric support: it consolidates the protected account requirements while keeping each detailed task reachable.*
 
-![Figure P5-18 — Customer order detail](../../images/wireframe/Usser/order-detail.png)
+**Evidence reference (not rendered):** `../../images/wireframe/Usser/order-detail.png`
 
 *Figure P5-18 — Customer order detail. Component analysis: item snapshot, financial summary, delivery snapshot, payment panel and status timeline preserve the state of a placed order. Rubric support: it specifies View Own Order Details, Status and Payment Status and visibly separates historical facts from future updates.*
 
@@ -259,19 +261,19 @@ The Admin architecture uses a persistent Operations sidebar, contextual top bar 
 
 ### Fulfilment and customer operations
 
-![Figure P5-25 — Admin orders](../../images/wireframe/Admin/orders.png)
+**Evidence reference (not rendered):** `../../images/wireframe/Admin/orders.png`
 
 *Figure P5-25 — Admin orders. Component analysis: search and status filters lead to concise order, customer, total, payment and fulfilment columns with a View route. Rubric support: it supports operational triage without placing status mutation in the list itself.*
 
-![Figure P5-26 — Admin order detail](../../images/wireframe/Admin/order-detail.png)
+**Evidence reference (not rendered):** `../../images/wireframe/Admin/order-detail.png`
 
 *Figure P5-26 — Admin order detail. Component analysis: customer/shipping and item/total snapshots are read-only, while next status and an internal note are isolated in the fulfilment panel. Rubric support: it demonstrates historical integrity and controlled Update Fulfilment Status behaviour.*
 
-![Figure P5-27 — Admin customers](../../images/wireframe/Admin/customer.png)
+**Evidence reference (not rendered):** `../../images/wireframe/Admin/customer.png`
 
 *Figure P5-27 — Admin customers. Component analysis: search/status filters and operational summary columns help staff locate an account without exposing passwords. Rubric support: it defines Manage Customers as an oversight workflow. Populated rows are treated as fixtures and their values are not transcribed here.*
 
-![Figure P5-28 — Admin customer detail](../../images/wireframe/Admin/customer-detail.png)
+**Evidence reference (not rendered):** `../../images/wireframe/Admin/customer-detail.png`
 
 *Figure P5-28 — Admin customer detail. Component analysis: contact, address and recent-order context support customer service; account state is changed by an explicit suspend/reactivate action. Rubric support: it distinguishes View Customer Details from the constrained status transition.*
 
@@ -285,9 +287,9 @@ The Admin architecture uses a persistent Operations sidebar, contextual top bar 
 
 *Figure P5-30 — Admin blog editor. Component analysis: metadata, publication state, related products, trusted body content and references are separated so editorial and commerce links can be maintained deliberately. Rubric support: it specifies Create / Edit / Publish Blog Posts and the article-to-product relationship.*
 
-![Figure P5-31 — Admin store settings](../../images/wireframe/Admin/setting.png)
+**Evidence reference (not rendered):** `../../images/wireframe/Admin/setting.png`
 
-*Figure P5-31 — Admin store settings. Component analysis: payment integration, shipping methods and promotion rules are grouped as distinct operational controls, with masked secret presentation and explicit save actions. Rubric support: it covers Configure Store Operations. No configuration value, account detail or token from the figure is reproduced as documentation data.*
+*Figure P5-31 — Admin store settings. Component analysis: payment integration, shipping methods and promotion rules are grouped as distinct operational controls with explicit save actions. Rubric support: it covers Configure Store Operations. Because the original visibly presents sensitive financial or configuration data, it is referenced without rendering and must be redacted before distributable use.*
 
 ## Shared components and navigation model
 
@@ -308,7 +310,7 @@ The principal User navigation model is `Home → Shop All → Product → Cart �
 | P5 design expectation | Evidence in this document | Traceability |
 |---|---|---|
 | Defined branded multipage scenario | Project scenario, scope and 30 wireframes across User/Admin experiences | CR-01; NFR-01; Figures P5-02–P5-31 |
-| Client and User requirements | Stable, prioritised requirement tables with rationale and success conditions | CR-01–CR-09; UR-01–UR-10 |
+| Client and User requirements | Stable requirement tables with rationale and success conditions | CR-01–CR-09; UR-01–UR-10 |
 | Functional requirements | Actor-aware requirements covering discovery, identity, commerce, account, Admin and SePay | FR-01–FR-25 |
 | Non-functional requirements | Brand, responsive, accessible, secure, correct, maintainable and resilient design intent | NFR-01–NFR-10 |
 | Actors and use cases | Four actors; six grouped inventories totalling 74; relation semantics and constraints | Figure P5-01 and Actors and use cases section |
@@ -333,7 +335,7 @@ P6 should read the functional/non-functional tables and relevant figures; M4 sho
 - Wireframes are static design evidence. They show planned hierarchy, content, controls and representative states, but not working validation, responsive behaviour, accessibility conformance, security or database persistence.
 - The presentation PNG is intentionally condensed. The JavaScript model and grouped inventory are authoritative for the 74 atomic use cases and relationship counts.
 - Crossed media boxes are placeholders, not broken images. Final image choice, crop, optimisation, attribution and alternative text require implementation evidence.
-- Populated screenshots may contain synthetic or local fixture records. They are included only to explain component structure; this document does not treat them as real User feedback, production data or proof of successful transactions and does not reproduce their contact, banking or configuration values.
+- Populated wireframes may contain synthetic or local fixture records. Any source showing visible personal, financial, or configuration data is retained only as a non-rendering path reference so its component structure can still be analysed. It must be redacted before inclusion in a distributable report. This document does not treat fixture content as real User feedback, production data or proof of successful transactions and does not reproduce the values in prose.
 - No repository artifact in the specified P5 evidence set records real User feedback, so no usability conclusion is attributed to users.
 - Counts, labels and claims in this document come from the current README, use-case specification/model and current image inventory. Later files must not relabel planned, blocked, failed or unexecuted tests as passed.
 - Legacy source filenames such as `Usser`, `artide`, `whishlist` and `dashborad` remain unchanged only to preserve valid relative evidence paths; the report prose uses correct English terms.
