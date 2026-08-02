@@ -29,7 +29,7 @@ Dữ liệu mẫu từ các file JSON cũ đã được chuyển đổi thành c
 - **`subscribe.php` / `contact.php`**: Viết lại để lưu trực tiếp vào CSDL MySQL thay vì thao tác trên file flat (`data/subscribers.json` hay bỏ qua tin nhắn) qua hàm `saveSubscriber` và `saveContactMessage`.
 
 ## Kiểm Thử Tính Tương Thích
-- Chạy thử nghiệm file `test_db.php` xác nhận trả về đúng 18 sản phẩm, 8 bài blog.
+- Bản kiểm tra cơ sở dữ liệu ban đầu xác nhận 18 sản phẩm và 8 bài blog; các kiểm thử duy trì hiện nằm trong `tests/` và `scripts/test_*.php`.
 - Giao diện shop cũ vẫn hoạt động trơn tru dựa trên mảng JSON tương thích do PDO build.
 - LocalStorage cho giỏ hàng, Wishlist không bị lỗi nhờ `legacy_id` được giữ nguyên làm khóa tìm kiếm trong code backend.
 - Quá trình deploy lại seed an toàn mà không bị duplicate nhờ các constraints UNIQUE.

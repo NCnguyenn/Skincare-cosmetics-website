@@ -1,5 +1,5 @@
 <?php
-$rootDir = __DIR__;
+$rootDir = dirname(__DIR__);
 $blogsPath = $rootDir . DIRECTORY_SEPARATOR . 'blogs.json';
 $seedPath = $rootDir . DIRECTORY_SEPARATOR . 'database' . DIRECTORY_SEPARATOR . 'seeds' . DIRECTORY_SEPARATOR . '002_blog.sql';
 
