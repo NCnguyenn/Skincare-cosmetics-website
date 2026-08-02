@@ -54,6 +54,7 @@ The client-side rules intentionally mirror the existing PHP rules in `lib/auth_s
 - Validate the full form on `submit` and prevent submission when any rule fails.
 - Validate text/password fields after `blur`, then revalidate an invalid field while the user types.
 - Validate the terms checkbox on `change`.
+- Listen for each control's native `invalid` event so custom English feedback is still rendered when HTML5 blocks the `submit` event before JavaScript receives it.
 - Focus the first invalid field after a blocked submission.
 - Add one inline feedback element per field with a stable generated ID.
 - Link each field to its feedback with `aria-describedby` and set `aria-invalid="true"` only while invalid.

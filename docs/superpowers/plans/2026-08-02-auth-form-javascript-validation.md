@@ -227,6 +227,8 @@ if (typeof document !== 'undefined') {
 }
 ```
 
+The browser adapter must also register `field.addEventListener('invalid', refresh)` for every discovered control. Native HTML5 validation can prevent a `submit` event from reaching the form handler; the `invalid` listener keeps the accessible custom message visible while preserving native fallback behavior.
+
 - [ ] **Step 2: Run the focused test and verify GREEN**
 
 Run: `node tests/auth_validation_js_test.js`

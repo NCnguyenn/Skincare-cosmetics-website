@@ -55,7 +55,7 @@ require __DIR__ . '/partials/breadcrumb.php';
       </div>
     <?php endif; ?>
 
-    <form action="register.php" method="POST" class="d-flex flex-column gap-3 gap-md-4">
+    <form action="register.php" method="POST" data-auth-form="register" class="d-flex flex-column gap-3 gap-md-4">
       <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrfToken()); ?>">
       <div>
         <label for="email" class="form-label text-charcoal-50 fw-bold text-uppercase mb-2" style="font-size: 10px; letter-spacing: 0.15em;">Email</label>
@@ -82,4 +82,5 @@ require __DIR__ . '/partials/breadcrumb.php';
   </div>
 </div>
 
+<script src="js/auth-validation.js"></script>
 <?php require_once __DIR__ . '/footer.php'; ?>

@@ -77,7 +77,7 @@ require __DIR__ . '/partials/breadcrumb.php';
           </div>
         <?php endif; ?>
 
-        <form action="login.php" method="POST" class="auth-form-card d-flex flex-column gap-3 gap-md-4 shadow-sm p-4 p-md-5 border border-charcoal-10 rounded-4 bg-white">
+        <form action="login.php" method="POST" data-auth-form="login" class="auth-form-card d-flex flex-column gap-3 gap-md-4 shadow-sm p-4 p-md-5 border border-charcoal-10 rounded-4 bg-white">
           <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrfToken()); ?>">
 
           <div class="form-group">
@@ -101,4 +101,5 @@ require __DIR__ . '/partials/breadcrumb.php';
   </div>
 </div>
 
+<script src="js/auth-validation.js"></script>
 <?php require_once __DIR__ . '/footer.php'; ?>
