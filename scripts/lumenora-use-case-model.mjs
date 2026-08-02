@@ -383,7 +383,6 @@ export function makeModel() {
       description: 'Repository-grounded UML Use Case diagram for Lumenora.',
       quality_profile: 'showcase',
       diagram_type: 'uml-use-case',
-      generated_at: new Date().toISOString(),
     },
     canvas,
     boundary,

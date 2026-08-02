@@ -135,6 +135,9 @@ try {
     if (fs.existsSync(reportPath)) {
       try { result.runtime = readJson(reportPath).runtime ?? null; } catch { warnings.push('Runtime receipt could not be read.'); }
     }
+    if (result.runtime && result.runtime.visualReview !== 'pass') {
+      errors.push('Visual-review contract failed: inspect the PNG and rerun the renderer with LUMENORA_VISUAL_REVIEW=pass.');
+    }
   }
   result.status = errors.length === 0 ? 'pass' : 'fail';
 } catch (error) {
@@ -143,4 +146,3 @@ try {
 fs.writeFileSync(reportPath, `${JSON.stringify(result, null, 2)}\n`, 'utf8');
 console.log(JSON.stringify(result, null, 2));
 process.exitCode = errors.length === 0 ? 0 : 1;
-

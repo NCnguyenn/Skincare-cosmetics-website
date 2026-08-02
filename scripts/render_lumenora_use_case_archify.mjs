@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer-core';
@@ -10,21 +11,43 @@ const reportPath = path.join(root, 'docs', 'lumenora-use-case-overview-validatio
 const model = JSON.parse(fs.readFileSync(path.join(root, 'docs', 'lumenora-use-case-overview-archify.json'), 'utf8'));
 const pageErrors = [];
 const consoleErrors = [];
-const browserPath = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const userDataDir = `C:/tmp/lumenora-use-case-chrome-${Date.now()}-${process.pid}`;
+
+function resolveChromePath() {
+  const candidates = [
+    process.env.LUMENORA_CHROME_PATH,
+    path.join(process.env.ProgramFiles ?? 'C:\\Program Files', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+    path.join(process.env['ProgramFiles(x86)'] ?? 'C:\\Program Files (x86)', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  ].filter(Boolean);
+  const executablePath = candidates.find(candidate => fs.existsSync(candidate));
+  if (!executablePath) {
+    throw new Error(`Chrome executable not found. Set LUMENORA_CHROME_PATH or install Chrome/Chromium in a supported location: ${candidates.join(', ')}`);
+  }
+  return executablePath;
+}
 
 function pngDimensions(file) {
   const data = fs.readFileSync(file);
   return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
 }
 
-const browser = await puppeteer.launch({ headless: true, executablePath: browserPath, userDataDir, args: ['--no-first-run', '--no-default-browser-check', '--disable-dev-shm-usage'] });
+const browserPath = resolveChromePath();
+const userDataDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'lumenora-use-case-chrome-'));
+let browser;
 try {
+  browser = await puppeteer.launch({ headless: true, executablePath: browserPath, userDataDir, protocolTimeout: 120000, args: ['--no-first-run', '--no-default-browser-check', '--disable-dev-shm-usage', '--no-sandbox', '--disable-gpu'] });
   const page = await browser.newPage();
+  page.setDefaultTimeout(120000);
+  page.setDefaultNavigationTimeout(120000);
   await page.setViewport({ width: model.canvas.width, height: model.canvas.height + 70, deviceScaleFactor: 1 });
   page.on('pageerror', error => pageErrors.push(String(error?.stack || error)));
   page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
-  await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'load' });
+  await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await page.evaluate(() => {
     document.documentElement.dataset.theme = 'light';
     const svg = document.getElementById('lumenora-use-case-diagram');
@@ -69,14 +92,15 @@ try {
     consoleErrors,
     ...dom,
     png,
-    visualReview: 'pending view_image inspection',
+    visualReview: process.env.LUMENORA_VISUAL_REVIEW === 'pass' ? 'pass' : 'pending',
   };
   const report = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath, 'utf8')) : {};
   report.runtime = runtime;
-  report.status = report.status === 'pass' && pageErrors.length === 0 && consoleErrors.length === 0 && dom.actorIntersections === 0 && dom.clippedUseCases === 0 && dom.textOutOfView === 0 && dom.boundaryCount === 1 && dom.actorCount === 4 && dom.useCaseCount === 74 ? 'pass' : 'fail';
+  report.status = report.status === 'pass' && runtime.visualReview === 'pass' && pageErrors.length === 0 && consoleErrors.length === 0 && dom.actorIntersections === 0 && dom.clippedUseCases === 0 && dom.textOutOfView === 0 && dom.boundaryCount === 1 && dom.actorCount === 4 && dom.useCaseCount === 74 ? 'pass' : 'fail';
   fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
   console.log(JSON.stringify(runtime, null, 2));
   if (report.status !== 'pass') process.exitCode = 1;
 } finally {
-  await browser.close();
+  if (browser) await browser.close();
+  await fs.promises.rm(userDataDir, { recursive: true, force: true });
 }

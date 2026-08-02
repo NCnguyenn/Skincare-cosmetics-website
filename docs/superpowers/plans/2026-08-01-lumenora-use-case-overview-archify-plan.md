@@ -4,7 +4,7 @@
 
 **Goal:** Create a validated standalone UML Use Case diagram for the current Lumenora e-commerce system.
 
-**Architecture:** Maintain one JSON model containing actors, groups, use cases, notes, palette, and routed relationships. A Node generator produces inline SVG and the interactive HTML wrapper; a separate validator checks semantic contracts and geometry; Puppeteer produces the PNG and runtime receipt.
+**Architecture:** `scripts/lumenora-use-case-model.mjs` is the authoritative model containing actors, groups, use cases, notes, palette, and routed relationships. Its `writeModelJson()` function is the only JSON writer; the JSON, SVG, and HTML in `docs/` are generated outputs. A Node generator produces inline SVG and the interactive HTML wrapper; a separate validator checks semantic contracts and geometry; Puppeteer Core produces the PNG and runtime receipt.
 
 **Tech Stack:** Node.js, inline SVG, standalone HTML/CSS/JavaScript, Puppeteer Core, Google Chrome, PowerShell.
 
@@ -24,7 +24,8 @@
 ### Task 1: Build the authoritative model and contract validator
 
 **Files:**
-- Create: `docs/lumenora-use-case-overview-archify.json`
+- Source of truth: `scripts/lumenora-use-case-model.mjs`
+- Generate: `docs/lumenora-use-case-overview-archify.json`
 - Create: `scripts/validate_lumenora_use_case_archify.mjs`
 
 **Interfaces:**
@@ -84,8 +85,8 @@ Run `node scripts/build_lumenora_use_case_archify.mjs`, then run both the Archif
 - Modify only if a diagnosed issue is found: `docs/lumenora-use-case-overview-archify.json`
 
 **Interfaces:**
-- Renderer uses `puppeteer-core` and Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`.
-- Renderer writes a JSON runtime section into `docs/lumenora-use-case-overview-validation.json` with page errors, console errors, element counts, clipping, PNG dimensions, and the final visual-review status.
+- Renderer imports direct `puppeteer-core`, resolves Chrome from `LUMENORA_CHROME_PATH` before supported Windows/Linux/macOS defaults, and always removes its temporary OS-profile directory.
+- Renderer writes a JSON runtime section into `docs/lumenora-use-case-overview-validation.json` with page errors, console errors, element counts, clipping, PNG dimensions, and the final visual-review status. The receipt can pass only when a reviewer has inspected the PNG and explicitly supplies `LUMENORA_VISUAL_REVIEW=pass`; otherwise it records `visualReview: "pending"` and fails.
 
 - [ ] **Step 1: Capture runtime checks**
 

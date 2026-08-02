@@ -18,12 +18,12 @@ Create a standalone UML Use Case overview for the current Lumenora PHP/MySQL e-c
 - Exactly 4 actors: `Visitor / Guest`, `Authenticated Customer`, `Admin`, `SePay`.
 - Exactly 1 boundary: `Lumenora E-commerce System`.
 - Exactly 74 use cases, matching the six groups in the user specification.
-- 29 actor associations, 42 `<<include>>` relationships, 7 `<<extend>>` relationships, and 1 Customer-to-Visitor generalization.
+- 30 actor associations, 42 `<<include>>` relationships, 7 `<<extend>>` relationships, and 1 Customer-to-Visitor generalization.
 - No `Delete Product` use case; product removal is represented by `Deactivate Product`.
 
 ## Rendering architecture
 
-Use a custom Archify fallback because Archify has no native UML Use Case schema. `docs/lumenora-use-case-overview-archify.json` is the authoritative model. A deterministic Node generator reads that model and writes both the standalone HTML and the separate SVG. The HTML embeds the same SVG and exposes light/dark theme, pan, zoom, reset, and case-insensitive focus search without external runtime dependencies.
+Use a custom Archify fallback because Archify has no native UML Use Case schema. `scripts/lumenora-use-case-model.mjs` is the authoritative model, and its `writeModelJson()` function is the only JSON writer. `docs/lumenora-use-case-overview-archify.json`, `.svg`, and `.html` are generated outputs; do not edit them as sources. A deterministic Node generator writes the standalone HTML and separate SVG from that model. The HTML embeds the same SVG and exposes light/dark theme, pan, zoom, reset, and case-insensitive focus search without external runtime dependencies.
 
 All actor, group, use-case, note, and relationship coordinates live in the JSON model. The SVG generator contains drawing primitives and derived endpoint math only; it does not contain scattered node coordinates.
 
@@ -47,7 +47,6 @@ All actor, group, use-case, note, and relationship coordinates live in the JSON 
 
 1. Run Archify doctor before authoring.
 2. Run the custom validator after the first candidate and after every focused geometry edit.
-3. Render the standalone HTML with Puppeteer, capture page/console errors, and export a high-resolution PNG.
+3. Render the standalone HTML with Puppeteer Core, capture page/console errors, and export a high-resolution PNG. The receipt remains failed with `visualReview: "pending"` until a reviewer has inspected the PNG and deliberately reruns the renderer with `LUMENORA_VISUAL_REVIEW=pass`.
 4. Inspect the PNG with `view_image` for clipping, label collisions, crossing lines, actor placement, and correct arrow directions.
 5. Freeze the final model and report the four requested artifact paths plus `docs/lumenora-use-case-overview-validation.json`.
-

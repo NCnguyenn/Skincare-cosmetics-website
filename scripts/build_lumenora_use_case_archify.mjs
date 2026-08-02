@@ -14,6 +14,10 @@ function escapeXml(value) {
   return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[character]));
 }
 
+function normalizeGeneratedText(text) {
+  return `${String(text).replace(/\r\n?/g, '\n').replace(/[\t ]+\n/g, '\n').trimEnd()}\n`;
+}
+
 function wrapText(value, maxChars = 30) {
   return String(value).split('\n').flatMap(paragraph => {
     const words = paragraph.split(/\s+/).filter(Boolean);
@@ -274,7 +278,6 @@ function renderHtml(svg, model) {
 
 const model = writeModelJson(modelPath);
 const svg = renderSvg(model);
-fs.writeFileSync(svgPath, `${svg}\n`, 'utf8');
-fs.writeFileSync(htmlPath, renderHtml(svg, model), 'utf8');
+fs.writeFileSync(svgPath, normalizeGeneratedText(svg), 'utf8');
+fs.writeFileSync(htmlPath, normalizeGeneratedText(renderHtml(svg, model)), 'utf8');
 console.log(JSON.stringify({ svg: svgPath, html: htmlPath, json: modelPath, actors: model.actors.length, useCases: model.useCases.length, relationships: model.relationships.length }, null, 2));
-
