@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "modelOnly": false,
+  "errors": [],
+  "warnings": [],
+  "counts": {
+    "actorCount": 4,
+    "systemBoundaryCount": 1,
+    "groupCount": 6,
+    "useCaseCount": 74,
+    "associationCount": 30,
+    "includeCount": 42,
+    "extendCount": 7,
+    "generalizationCount": 1
+  },
+  "geometry": {
+    "actorOutsideBoundary": true,
+    "edgeCrossings": 0,
+    "endpointErrors": 0,
+    "outOfViewRoutes": 0,
+    "labelCollisions": 0
+  },
+  "svgCounts": {
+    "actorCount": 4,
+    "useCaseCount": 74,
+    "relationCount": 80,
+    "boundaryCount": 1
+  },
+  "runtime": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "boundaryCount": 1,
+    "actorCount": 4,
+    "useCaseCount": 74,
+    "relationCount": 80,
+    "actorIntersections": 0,
+    "clippedUseCases": 0,
+    "textOutOfView": 0,
+    "pageTitle": "Lumenora E-commerce System — UML Use Case Overview",
+    "png": {
+      "width": 7200,
+      "height": 4800
+    },
+    "visualReview": "pending view_image inspection"
+  }
+}

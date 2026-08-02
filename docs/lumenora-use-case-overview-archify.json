@@ -1,0 +1,7122 @@
+{
+  "meta": {
+    "title": "Lumenora E-commerce System — UML Use Case Overview",
+    "description": "Repository-grounded UML Use Case diagram for Lumenora.",
+    "quality_profile": "showcase",
+    "diagram_type": "uml-use-case",
+    "generated_at": "2026-08-02T05:09:52.989Z"
+  },
+  "canvas": {
+    "width": 7200,
+    "height": 4800
+  },
+  "boundary": {
+    "id": "systemBoundary",
+    "title": "Lumenora E-commerce System",
+    "x": 700,
+    "y": 150,
+    "width": 5800,
+    "height": 4500
+  },
+  "groups": [
+    {
+      "id": "discovery",
+      "label": "Discovery & Content",
+      "x": 850,
+      "y": 420,
+      "width": 2750,
+      "height": 1250,
+      "fill": "#E7F5F2",
+      "stroke": "#147D73"
+    },
+    {
+      "id": "shopping",
+      "label": "Shopping & Checkout",
+      "x": 3750,
+      "y": 420,
+      "width": 2550,
+      "height": 1550,
+      "fill": "#EAF1FB",
+      "stroke": "#356CB5"
+    },
+    {
+      "id": "customer",
+      "label": "Customer Account & Orders",
+      "x": 850,
+      "y": 1880,
+      "width": 2750,
+      "height": 900,
+      "fill": "#EAF1FB",
+      "stroke": "#356CB5"
+    },
+    {
+      "id": "adminCatalog",
+      "label": "Admin Catalog",
+      "x": 3750,
+      "y": 2170,
+      "width": 2550,
+      "height": 1150,
+      "fill": "#FFF1DA",
+      "stroke": "#B56C13"
+    },
+    {
+      "id": "adminOps",
+      "label": "Admin Operations",
+      "x": 850,
+      "y": 2960,
+      "width": 2750,
+      "height": 1300,
+      "fill": "#FFF1DA",
+      "stroke": "#B56C13"
+    },
+    {
+      "id": "payment",
+      "label": "Payment Integration",
+      "x": 3750,
+      "y": 3450,
+      "width": 2550,
+      "height": 900,
+      "fill": "#F1EAFE",
+      "stroke": "#7653B6"
+    }
+  ],
+  "actors": [
+    {
+      "id": "visitor",
+      "label": "Visitor / Guest",
+      "x": 300,
+      "y": 720,
+      "side": "left",
+      "role": "public"
+    },
+    {
+      "id": "customer",
+      "label": "Authenticated Customer",
+      "x": 300,
+      "y": 3000,
+      "side": "left",
+      "role": "customer"
+    },
+    {
+      "id": "admin",
+      "label": "Admin",
+      "x": 6900,
+      "y": 720,
+      "side": "right",
+      "role": "admin"
+    },
+    {
+      "id": "sepay",
+      "label": "SePay",
+      "x": 6900,
+      "y": 3000,
+      "side": "right",
+      "role": "sepay"
+    }
+  ],
+  "useCases": [
+    {
+      "id": "uc_viewHomePage",
+      "label": "View Home Page",
+      "group": "discovery",
+      "x": 1235,
+      "y": 570,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "uc_browseProductCatalog",
+      "label": "Browse Product Catalog",
+      "group": "discovery",
+      "x": 1895,
+      "y": 570,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 1
+    },
+    {
+      "id": "uc_viewProductDetails",
+      "label": "View Product Details",
+      "group": "discovery",
+      "x": 2555,
+      "y": 570,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 2
+    },
+    {
+      "id": "uc_takeSkinQuiz",
+      "label": "Take Skin Quiz",
+      "group": "discovery",
+      "x": 3215,
+      "y": 570,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 3
+    },
+    {
+      "id": "uc_addProductToCart",
+      "label": "Add Product to Cart",
+      "group": "discovery",
+      "x": 1235,
+      "y": 780,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 0
+    },
+    {
+      "id": "uc_searchFilterSortProducts",
+      "label": "Search / Filter / Sort Products",
+      "group": "discovery",
+      "x": 1895,
+      "y": 780,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "uc_addProductToWishlist",
+      "label": "Add Product to Wishlist",
+      "group": "discovery",
+      "x": 2555,
+      "y": 780,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "id": "uc_generateProductRecommendations",
+      "label": "Generate Product Recommendations",
+      "group": "discovery",
+      "x": 3215,
+      "y": 780,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "id": "uc_viewProductRecommendations",
+      "label": "View Product Recommendations",
+      "group": "discovery",
+      "x": 1235,
+      "y": 990,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 2,
+      "column": 0
+    },
+    {
+      "id": "uc_manageCart",
+      "label": "Manage Cart",
+      "group": "discovery",
+      "x": 1895,
+      "y": 990,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "id": "uc_manageWishlist",
+      "label": "Manage Wishlist",
+      "group": "discovery",
+      "x": 2555,
+      "y": 990,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "id": "uc_readBlogAndArticles",
+      "label": "Read Blog & Articles",
+      "group": "discovery",
+      "x": 3215,
+      "y": 990,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "id": "uc_contactStore",
+      "label": "Contact Store",
+      "group": "discovery",
+      "x": 1235,
+      "y": 1200,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 3,
+      "column": 0
+    },
+    {
+      "id": "uc_subscribeToNewsletter",
+      "label": "Subscribe to Newsletter",
+      "group": "discovery",
+      "x": 1895,
+      "y": 1200,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "id": "uc_registerAccount",
+      "label": "Register Account",
+      "group": "discovery",
+      "x": 2555,
+      "y": 1200,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "id": "uc_completeProfile",
+      "label": "Complete Profile",
+      "group": "discovery",
+      "x": 3215,
+      "y": 1200,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "id": "uc_signIn",
+      "label": "Sign In",
+      "group": "discovery",
+      "x": 1235,
+      "y": 1410,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 4,
+      "column": 0
+    },
+    {
+      "id": "uc_signOut",
+      "label": "Sign Out",
+      "group": "discovery",
+      "x": 1895,
+      "y": 1410,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 4,
+      "column": 1
+    },
+    {
+      "id": "uc_checkout",
+      "label": "Checkout",
+      "group": "shopping",
+      "x": 4100,
+      "y": 570,
+      "width": 557,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "uc_viewCart",
+      "label": "View Cart",
+      "group": "shopping",
+      "x": 4717,
+      "y": 570,
+      "width": 557,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 1
+    },
+    {
+      "id": "uc_addCartItem",
+      "label": "Add Cart Item",
+      "group": "shopping",
+      "x": 5334,
+      "y": 570,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 0,
+      "column": 2
+    },
+    {
+      "id": "uc_updateCartQuantity",
+      "label": "Update Cart Quantity",
+      "group": "shopping",
+      "x": 5951,
+      "y": 570,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 0,
+      "column": 3
+    },
+    {
+      "id": "uc_removeCartItem",
+      "label": "Remove Cart Item",
+      "group": "shopping",
+      "x": 4100,
+      "y": 780,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 0
+    },
+    {
+      "id": "uc_applyPromotionCode",
+      "label": "Apply Promotion Code",
+      "group": "shopping",
+      "x": 4717,
+      "y": 780,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "uc_requestCanonicalCartQuote",
+      "label": "Request Canonical Cart Quote",
+      "group": "shopping",
+      "x": 5334,
+      "y": 780,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "id": "uc_chooseDeliveryAddress",
+      "label": "Choose Delivery Address",
+      "group": "shopping",
+      "x": 5951,
+      "y": 780,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "id": "uc_addDeliveryAddress",
+      "label": "Add Delivery Address",
+      "group": "shopping",
+      "x": 4100,
+      "y": 990,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 2,
+      "column": 0
+    },
+    {
+      "id": "uc_selectShippingMethod",
+      "label": "Select Shipping Method",
+      "group": "shopping",
+      "x": 4717,
+      "y": 990,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "id": "uc_selectPaymentMethod",
+      "label": "Select Payment Method",
+      "group": "shopping",
+      "x": 5334,
+      "y": 990,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "id": "uc_placeOrder",
+      "label": "Place Order",
+      "group": "shopping",
+      "x": 5951,
+      "y": 990,
+      "width": 557,
+      "height": 104,
+      "kind": "primary",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "id": "uc_persistOrderSnapshot",
+      "label": "Persist Order Snapshot",
+      "group": "shopping",
+      "x": 4100,
+      "y": 1200,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 3,
+      "column": 0
+    },
+    {
+      "id": "uc_createPaymentRecord",
+      "label": "Create Payment Record",
+      "group": "shopping",
+      "x": 4717,
+      "y": 1200,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "id": "uc_viewOrderConfirmation",
+      "label": "View Order Confirmation",
+      "group": "shopping",
+      "x": 5334,
+      "y": 1200,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "id": "uc_managePersonalInformation",
+      "label": "Manage Personal Information",
+      "group": "customer",
+      "x": 1545,
+      "y": 2030,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "uc_manageAddressBook",
+      "label": "Manage Address Book",
+      "group": "customer",
+      "x": 2225,
+      "y": 2030,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 0,
+      "column": 1
+    },
+    {
+      "id": "uc_viewOwnOrderHistory",
+      "label": "View Own Order History",
+      "group": "customer",
+      "x": 2905,
+      "y": 2030,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 2
+    },
+    {
+      "id": "uc_viewOwnOrderDetails",
+      "label": "View Own Order Details",
+      "group": "customer",
+      "x": 1545,
+      "y": 2250,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 1,
+      "column": 0
+    },
+    {
+      "id": "uc_viewOwnOrderStatus",
+      "label": "View Own Order Status",
+      "group": "customer",
+      "x": 2225,
+      "y": 2250,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "uc_viewOwnPaymentStatus",
+      "label": "View Own Payment Status",
+      "group": "customer",
+      "x": 2905,
+      "y": 2250,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "id": "uc_viewAdminDashboard",
+      "label": "View Admin Dashboard",
+      "group": "adminCatalog",
+      "x": 4100,
+      "y": 2320,
+      "width": 557,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "uc_manageProducts",
+      "label": "Manage Products",
+      "group": "adminCatalog",
+      "x": 4717,
+      "y": 2320,
+      "width": 557,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 1
+    },
+    {
+      "id": "uc_createProduct",
+      "label": "Create Product",
+      "group": "adminCatalog",
+      "x": 5334,
+      "y": 2320,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 0,
+      "column": 2
+    },
+    {
+      "id": "uc_editProduct",
+      "label": "Edit Product",
+      "group": "adminCatalog",
+      "x": 5951,
+      "y": 2320,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 0,
+      "column": 3
+    },
+    {
+      "id": "uc_managePriceAndStock",
+      "label": "Manage Price & Stock",
+      "group": "adminCatalog",
+      "x": 4100,
+      "y": 2530,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 0
+    },
+    {
+      "id": "uc_assignBrandCategoryTypeAndDisplayTag",
+      "label": "Assign Brand, Category, Type & Display Tag",
+      "group": "adminCatalog",
+      "x": 4717,
+      "y": 2530,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "uc_uploadProductImages",
+      "label": "Upload Product Images",
+      "group": "adminCatalog",
+      "x": 5334,
+      "y": 2530,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "id": "uc_activateProduct",
+      "label": "Activate Product",
+      "group": "adminCatalog",
+      "x": 5951,
+      "y": 2530,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "id": "uc_deactivateProduct",
+      "label": "Deactivate Product",
+      "group": "adminCatalog",
+      "x": 4100,
+      "y": 2740,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 2,
+      "column": 0
+    },
+    {
+      "id": "uc_manageProductTaxonomy",
+      "label": "Manage Product Taxonomy",
+      "group": "adminCatalog",
+      "x": 4717,
+      "y": 2740,
+      "width": 557,
+      "height": 104,
+      "kind": "primary",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "id": "uc_manageBrands",
+      "label": "Manage Brands",
+      "group": "adminCatalog",
+      "x": 5334,
+      "y": 2740,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "id": "uc_manageCategories",
+      "label": "Manage Categories",
+      "group": "adminCatalog",
+      "x": 5951,
+      "y": 2740,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "id": "uc_manageProductTypes",
+      "label": "Manage Product Types",
+      "group": "adminCatalog",
+      "x": 4100,
+      "y": 2950,
+      "width": 557,
+      "height": 84,
+      "kind": "secondary",
+      "row": 3,
+      "column": 0
+    },
+    {
+      "id": "uc_manageOrders",
+      "label": "Manage Orders",
+      "group": "adminOps",
+      "x": 1235,
+      "y": 3110,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "uc_viewAdminOrderDetails",
+      "label": "View Admin Order Details",
+      "group": "adminOps",
+      "x": 1895,
+      "y": 3110,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 0,
+      "column": 1
+    },
+    {
+      "id": "uc_updateFulfilmentStatus",
+      "label": "Update Fulfilment Status",
+      "group": "adminOps",
+      "x": 2555,
+      "y": 3110,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 0,
+      "column": 2
+    },
+    {
+      "id": "uc_manageCustomers",
+      "label": "Manage Customers",
+      "group": "adminOps",
+      "x": 3215,
+      "y": 3110,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 3
+    },
+    {
+      "id": "uc_viewCustomerDetails",
+      "label": "View Customer Details",
+      "group": "adminOps",
+      "x": 1235,
+      "y": 3320,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 0
+    },
+    {
+      "id": "uc_suspendCustomer",
+      "label": "Suspend Customer",
+      "group": "adminOps",
+      "x": 1895,
+      "y": 3320,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "uc_reactivateCustomer",
+      "label": "Reactivate Customer",
+      "group": "adminOps",
+      "x": 2555,
+      "y": 3320,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "id": "uc_manageContent",
+      "label": "Manage Content",
+      "group": "adminOps",
+      "x": 3215,
+      "y": 3320,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "id": "uc_createEditPublishBlogPosts",
+      "label": "Create / Edit / Publish Blog Posts",
+      "group": "adminOps",
+      "x": 1235,
+      "y": 3530,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 2,
+      "column": 0
+    },
+    {
+      "id": "uc_reviewContactMessages",
+      "label": "Review Contact Messages",
+      "group": "adminOps",
+      "x": 1895,
+      "y": 3530,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "id": "uc_updateContactMessageStatus",
+      "label": "Update Contact Message Status",
+      "group": "adminOps",
+      "x": 2555,
+      "y": 3530,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "id": "uc_manageNewsletterSubscriberStatus",
+      "label": "Manage Newsletter Subscriber Status",
+      "group": "adminOps",
+      "x": 3215,
+      "y": 3530,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "id": "uc_configureStoreOperations",
+      "label": "Configure Store Operations",
+      "group": "adminOps",
+      "x": 1235,
+      "y": 3740,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 3,
+      "column": 0
+    },
+    {
+      "id": "uc_configureShippingMethods",
+      "label": "Configure Shipping Methods",
+      "group": "adminOps",
+      "x": 1895,
+      "y": 3740,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "id": "uc_managePromotions",
+      "label": "Manage Promotions",
+      "group": "adminOps",
+      "x": 2555,
+      "y": 3740,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "id": "uc_configureSepaySettings",
+      "label": "Configure SePay Settings",
+      "group": "adminOps",
+      "x": 3215,
+      "y": 3740,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "id": "uc_receiveBankTransferWebhook",
+      "label": "Receive Bank Transfer Webhook",
+      "group": "payment",
+      "x": 4345,
+      "y": 3600,
+      "width": 600,
+      "height": 104,
+      "kind": "primary",
+      "row": 0,
+      "column": 0
+    },
+    {
+      "id": "uc_authenticateWebhookToken",
+      "label": "Authenticate Webhook Token",
+      "group": "payment",
+      "x": 5025,
+      "y": 3600,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 0,
+      "column": 1
+    },
+    {
+      "id": "uc_extractOrderNumber",
+      "label": "Extract Order Number",
+      "group": "payment",
+      "x": 5705,
+      "y": 3600,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 0,
+      "column": 2
+    },
+    {
+      "id": "uc_matchOrderAndVerifyAmount",
+      "label": "Match Order & Verify Amount",
+      "group": "payment",
+      "x": 4345,
+      "y": 3820,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 0
+    },
+    {
+      "id": "uc_updatePaymentStatus",
+      "label": "Update Payment Status",
+      "group": "payment",
+      "x": 5025,
+      "y": 3820,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "uc_updateOrderStatus",
+      "label": "Update Order Status",
+      "group": "payment",
+      "x": 5705,
+      "y": 3820,
+      "width": 600,
+      "height": 84,
+      "kind": "secondary",
+      "row": 1,
+      "column": 2
+    }
+  ],
+  "notes": [
+    {
+      "id": "noteCheckout",
+      "target": "uc_checkout",
+      "x": 3710,
+      "y": 1850,
+      "width": 500,
+      "height": 92,
+      "text": "{authenticated customer}\n{profile completed}\n{cart not empty}"
+    },
+    {
+      "id": "noteLocalStorage",
+      "target": "uc_manageCart",
+      "x": 1430,
+      "y": 1695,
+      "width": 570,
+      "height": 48,
+      "text": "Browser-local storage only"
+    },
+    {
+      "id": "noteImage",
+      "target": "uc_activateProduct",
+      "x": 4930,
+      "y": 3300,
+      "width": 480,
+      "height": 48,
+      "text": "Requires valid primary image"
+    },
+    {
+      "id": "noteRetention",
+      "target": "uc_deactivateProduct",
+      "x": 710,
+      "y": 4305,
+      "width": 1100,
+      "height": 60,
+      "text": "Historical products and orders are retained; product removal is represented by Deactivate Product."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_001",
+      "type": "generalization",
+      "from": "customer",
+      "to": "visitor",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 3085
+        },
+        {
+          "x": 405,
+          "y": 805
+        }
+      ]
+    },
+    {
+      "id": "rel_002",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_viewHomePage",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 480,
+          "y": 810
+        },
+        {
+          "x": 480,
+          "y": 780
+        },
+        {
+          "x": 540,
+          "y": 780
+        },
+        {
+          "x": 540,
+          "y": 690
+        },
+        {
+          "x": 570,
+          "y": 690
+        },
+        {
+          "x": 570,
+          "y": 660
+        },
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 1015,
+          "y": 605
+        }
+      ]
+    },
+    {
+      "id": "rel_003",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_browseProductCatalog",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 450,
+          "y": 810
+        },
+        {
+          "x": 450,
+          "y": 750
+        },
+        {
+          "x": 570,
+          "y": 750
+        },
+        {
+          "x": 570,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 690
+        },
+        {
+          "x": 1590,
+          "y": 690
+        },
+        {
+          "x": 1590,
+          "y": 600
+        },
+        {
+          "x": 1631,
+          "y": 595
+        }
+      ]
+    },
+    {
+      "id": "rel_004",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_viewProductDetails",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 420,
+          "y": 840
+        },
+        {
+          "x": 900,
+          "y": 840
+        },
+        {
+          "x": 900,
+          "y": 870
+        },
+        {
+          "x": 2220,
+          "y": 870
+        },
+        {
+          "x": 2220,
+          "y": 600
+        },
+        {
+          "x": 2275,
+          "y": 589
+        }
+      ]
+    },
+    {
+      "id": "rel_005",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_takeSkinQuiz",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 390,
+          "y": 810
+        },
+        {
+          "x": 390,
+          "y": 870
+        },
+        {
+          "x": 870,
+          "y": 870
+        },
+        {
+          "x": 870,
+          "y": 900
+        },
+        {
+          "x": 2400,
+          "y": 900
+        },
+        {
+          "x": 2400,
+          "y": 870
+        },
+        {
+          "x": 2880,
+          "y": 870
+        },
+        {
+          "x": 2880,
+          "y": 600
+        },
+        {
+          "x": 2927,
+          "y": 585
+        }
+      ]
+    },
+    {
+      "id": "rel_006",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_readBlogAndArticles",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 420,
+          "y": 780
+        },
+        {
+          "x": 360,
+          "y": 780
+        },
+        {
+          "x": 360,
+          "y": 900
+        },
+        {
+          "x": 840,
+          "y": 900
+        },
+        {
+          "x": 840,
+          "y": 930
+        },
+        {
+          "x": 900,
+          "y": 930
+        },
+        {
+          "x": 900,
+          "y": 1080
+        },
+        {
+          "x": 2910,
+          "y": 1080
+        },
+        {
+          "x": 2910,
+          "y": 960
+        },
+        {
+          "x": 2950,
+          "y": 965
+        }
+      ]
+    },
+    {
+      "id": "rel_007",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_contactStore",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 450,
+          "y": 810
+        },
+        {
+          "x": 450,
+          "y": 870
+        },
+        {
+          "x": 510,
+          "y": 870
+        },
+        {
+          "x": 510,
+          "y": 900
+        },
+        {
+          "x": 570,
+          "y": 900
+        },
+        {
+          "x": 570,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 1020
+        },
+        {
+          "x": 660,
+          "y": 1020
+        },
+        {
+          "x": 660,
+          "y": 1140
+        },
+        {
+          "x": 1110,
+          "y": 1140
+        },
+        {
+          "x": 1139,
+          "y": 1151
+        }
+      ]
+    },
+    {
+      "id": "rel_008",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_subscribeToNewsletter",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 420,
+          "y": 900
+        },
+        {
+          "x": 450,
+          "y": 900
+        },
+        {
+          "x": 450,
+          "y": 960
+        },
+        {
+          "x": 480,
+          "y": 960
+        },
+        {
+          "x": 480,
+          "y": 1020
+        },
+        {
+          "x": 510,
+          "y": 1020
+        },
+        {
+          "x": 510,
+          "y": 1110
+        },
+        {
+          "x": 1710,
+          "y": 1110
+        },
+        {
+          "x": 1710,
+          "y": 1140
+        },
+        {
+          "x": 1745,
+          "y": 1155
+        }
+      ]
+    },
+    {
+      "id": "rel_009",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_registerAccount",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 450,
+          "y": 810
+        },
+        {
+          "x": 450,
+          "y": 840
+        },
+        {
+          "x": 630,
+          "y": 840
+        },
+        {
+          "x": 630,
+          "y": 930
+        },
+        {
+          "x": 810,
+          "y": 930
+        },
+        {
+          "x": 810,
+          "y": 960
+        },
+        {
+          "x": 840,
+          "y": 960
+        },
+        {
+          "x": 840,
+          "y": 1020
+        },
+        {
+          "x": 870,
+          "y": 1020
+        },
+        {
+          "x": 870,
+          "y": 1110
+        },
+        {
+          "x": 1680,
+          "y": 1110
+        },
+        {
+          "x": 1680,
+          "y": 1080
+        },
+        {
+          "x": 2310,
+          "y": 1080
+        },
+        {
+          "x": 2310,
+          "y": 1140
+        },
+        {
+          "x": 2366,
+          "y": 1160
+        }
+      ]
+    },
+    {
+      "id": "rel_010",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_signIn",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 420,
+          "y": 840
+        },
+        {
+          "x": 360,
+          "y": 840
+        },
+        {
+          "x": 360,
+          "y": 870
+        },
+        {
+          "x": 330,
+          "y": 870
+        },
+        {
+          "x": 330,
+          "y": 930
+        },
+        {
+          "x": 360,
+          "y": 930
+        },
+        {
+          "x": 360,
+          "y": 990
+        },
+        {
+          "x": 390,
+          "y": 990
+        },
+        {
+          "x": 390,
+          "y": 1170
+        },
+        {
+          "x": 420,
+          "y": 1170
+        },
+        {
+          "x": 420,
+          "y": 1200
+        },
+        {
+          "x": 870,
+          "y": 1200
+        },
+        {
+          "x": 870,
+          "y": 1260
+        },
+        {
+          "x": 900,
+          "y": 1260
+        },
+        {
+          "x": 900,
+          "y": 1290
+        },
+        {
+          "x": 1140,
+          "y": 1290
+        },
+        {
+          "x": 1140,
+          "y": 1320
+        },
+        {
+          "x": 1166,
+          "y": 1359
+        }
+      ]
+    },
+    {
+      "id": "rel_011",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_viewCart",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 420,
+          "y": 720
+        },
+        {
+          "x": 450,
+          "y": 720
+        },
+        {
+          "x": 450,
+          "y": 660
+        },
+        {
+          "x": 480,
+          "y": 660
+        },
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 570
+        },
+        {
+          "x": 900,
+          "y": 570
+        },
+        {
+          "x": 900,
+          "y": 480
+        },
+        {
+          "x": 4410,
+          "y": 480
+        },
+        {
+          "x": 4410,
+          "y": 570
+        },
+        {
+          "x": 4443,
+          "y": 579
+        }
+      ]
+    },
+    {
+      "id": "rel_012",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_manageCart",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 600,
+          "y": 810
+        },
+        {
+          "x": 600,
+          "y": 870
+        },
+        {
+          "x": 780,
+          "y": 870
+        },
+        {
+          "x": 780,
+          "y": 990
+        },
+        {
+          "x": 810,
+          "y": 990
+        },
+        {
+          "x": 810,
+          "y": 1050
+        },
+        {
+          "x": 840,
+          "y": 1050
+        },
+        {
+          "x": 840,
+          "y": 1140
+        },
+        {
+          "x": 900,
+          "y": 1140
+        },
+        {
+          "x": 900,
+          "y": 1110
+        },
+        {
+          "x": 1650,
+          "y": 1110
+        },
+        {
+          "x": 1650,
+          "y": 960
+        },
+        {
+          "x": 1680,
+          "y": 954
+        }
+      ]
+    },
+    {
+      "id": "rel_013",
+      "type": "association",
+      "from": "visitor",
+      "to": "uc_manageWishlist",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 805
+        },
+        {
+          "x": 420,
+          "y": 810
+        },
+        {
+          "x": 420,
+          "y": 780
+        },
+        {
+          "x": 390,
+          "y": 780
+        },
+        {
+          "x": 390,
+          "y": 690
+        },
+        {
+          "x": 510,
+          "y": 690
+        },
+        {
+          "x": 510,
+          "y": 660
+        },
+        {
+          "x": 540,
+          "y": 660
+        },
+        {
+          "x": 540,
+          "y": 630
+        },
+        {
+          "x": 870,
+          "y": 630
+        },
+        {
+          "x": 870,
+          "y": 690
+        },
+        {
+          "x": 1560,
+          "y": 690
+        },
+        {
+          "x": 1560,
+          "y": 870
+        },
+        {
+          "x": 2190,
+          "y": 870
+        },
+        {
+          "x": 2190,
+          "y": 900
+        },
+        {
+          "x": 2250,
+          "y": 900
+        },
+        {
+          "x": 2250,
+          "y": 960
+        },
+        {
+          "x": 2308,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "rel_014",
+      "type": "association",
+      "from": "customer",
+      "to": "uc_checkout",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 3085
+        },
+        {
+          "x": 420,
+          "y": 3090
+        },
+        {
+          "x": 480,
+          "y": 3090
+        },
+        {
+          "x": 480,
+          "y": 3060
+        },
+        {
+          "x": 510,
+          "y": 3060
+        },
+        {
+          "x": 510,
+          "y": 2970
+        },
+        {
+          "x": 570,
+          "y": 2970
+        },
+        {
+          "x": 570,
+          "y": 2910
+        },
+        {
+          "x": 630,
+          "y": 2910
+        },
+        {
+          "x": 630,
+          "y": 2880
+        },
+        {
+          "x": 690,
+          "y": 2880
+        },
+        {
+          "x": 690,
+          "y": 2730
+        },
+        {
+          "x": 780,
+          "y": 2730
+        },
+        {
+          "x": 780,
+          "y": 2700
+        },
+        {
+          "x": 840,
+          "y": 2700
+        },
+        {
+          "x": 840,
+          "y": 2490
+        },
+        {
+          "x": 900,
+          "y": 2490
+        },
+        {
+          "x": 900,
+          "y": 2460
+        },
+        {
+          "x": 1890,
+          "y": 2460
+        },
+        {
+          "x": 1890,
+          "y": 2160
+        },
+        {
+          "x": 2340,
+          "y": 2160
+        },
+        {
+          "x": 2340,
+          "y": 2130
+        },
+        {
+          "x": 2490,
+          "y": 2130
+        },
+        {
+          "x": 2490,
+          "y": 2100
+        },
+        {
+          "x": 2580,
+          "y": 2100
+        },
+        {
+          "x": 2580,
+          "y": 1950
+        },
+        {
+          "x": 2880,
+          "y": 1950
+        },
+        {
+          "x": 2880,
+          "y": 1920
+        },
+        {
+          "x": 2910,
+          "y": 1920
+        },
+        {
+          "x": 2910,
+          "y": 1830
+        },
+        {
+          "x": 3000,
+          "y": 1830
+        },
+        {
+          "x": 3000,
+          "y": 1800
+        },
+        {
+          "x": 3030,
+          "y": 1800
+        },
+        {
+          "x": 3030,
+          "y": 1770
+        },
+        {
+          "x": 3060,
+          "y": 1770
+        },
+        {
+          "x": 3060,
+          "y": 1710
+        },
+        {
+          "x": 3090,
+          "y": 1710
+        },
+        {
+          "x": 3090,
+          "y": 1680
+        },
+        {
+          "x": 3150,
+          "y": 1680
+        },
+        {
+          "x": 3150,
+          "y": 1590
+        },
+        {
+          "x": 3270,
+          "y": 1590
+        },
+        {
+          "x": 3270,
+          "y": 1560
+        },
+        {
+          "x": 3300,
+          "y": 1560
+        },
+        {
+          "x": 3300,
+          "y": 1500
+        },
+        {
+          "x": 3330,
+          "y": 1500
+        },
+        {
+          "x": 3330,
+          "y": 1470
+        },
+        {
+          "x": 3420,
+          "y": 1470
+        },
+        {
+          "x": 3420,
+          "y": 1440
+        },
+        {
+          "x": 3480,
+          "y": 1440
+        },
+        {
+          "x": 3480,
+          "y": 1350
+        },
+        {
+          "x": 3510,
+          "y": 1350
+        },
+        {
+          "x": 3510,
+          "y": 1320
+        },
+        {
+          "x": 3540,
+          "y": 1320
+        },
+        {
+          "x": 3540,
+          "y": 1110
+        },
+        {
+          "x": 3630,
+          "y": 1110
+        },
+        {
+          "x": 3630,
+          "y": 1020
+        },
+        {
+          "x": 3660,
+          "y": 1020
+        },
+        {
+          "x": 3660,
+          "y": 930
+        },
+        {
+          "x": 3690,
+          "y": 930
+        },
+        {
+          "x": 3690,
+          "y": 870
+        },
+        {
+          "x": 3750,
+          "y": 870
+        },
+        {
+          "x": 3750,
+          "y": 810
+        },
+        {
+          "x": 3780,
+          "y": 810
+        },
+        {
+          "x": 3780,
+          "y": 690
+        },
+        {
+          "x": 3990,
+          "y": 690
+        },
+        {
+          "x": 3990,
+          "y": 630
+        },
+        {
+          "x": 4022,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "rel_015",
+      "type": "association",
+      "from": "customer",
+      "to": "uc_managePersonalInformation",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 3085
+        },
+        {
+          "x": 420,
+          "y": 3090
+        },
+        {
+          "x": 450,
+          "y": 3090
+        },
+        {
+          "x": 450,
+          "y": 3030
+        },
+        {
+          "x": 480,
+          "y": 3030
+        },
+        {
+          "x": 480,
+          "y": 2940
+        },
+        {
+          "x": 540,
+          "y": 2940
+        },
+        {
+          "x": 540,
+          "y": 2820
+        },
+        {
+          "x": 690,
+          "y": 2820
+        },
+        {
+          "x": 690,
+          "y": 2760
+        },
+        {
+          "x": 720,
+          "y": 2760
+        },
+        {
+          "x": 720,
+          "y": 2640
+        },
+        {
+          "x": 780,
+          "y": 2640
+        },
+        {
+          "x": 780,
+          "y": 2190
+        },
+        {
+          "x": 1200,
+          "y": 2190
+        },
+        {
+          "x": 1200,
+          "y": 2160
+        },
+        {
+          "x": 1380,
+          "y": 2160
+        },
+        {
+          "x": 1380,
+          "y": 2100
+        },
+        {
+          "x": 1440,
+          "y": 2100
+        },
+        {
+          "x": 1480,
+          "y": 2081
+        }
+      ]
+    },
+    {
+      "id": "rel_016",
+      "type": "association",
+      "from": "customer",
+      "to": "uc_manageAddressBook",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 3085
+        },
+        {
+          "x": 420,
+          "y": 3090
+        },
+        {
+          "x": 420,
+          "y": 3000
+        },
+        {
+          "x": 450,
+          "y": 3000
+        },
+        {
+          "x": 450,
+          "y": 2910
+        },
+        {
+          "x": 540,
+          "y": 2910
+        },
+        {
+          "x": 540,
+          "y": 2880
+        },
+        {
+          "x": 570,
+          "y": 2880
+        },
+        {
+          "x": 570,
+          "y": 2820
+        },
+        {
+          "x": 660,
+          "y": 2820
+        },
+        {
+          "x": 660,
+          "y": 2790
+        },
+        {
+          "x": 810,
+          "y": 2790
+        },
+        {
+          "x": 810,
+          "y": 2670
+        },
+        {
+          "x": 840,
+          "y": 2670
+        },
+        {
+          "x": 840,
+          "y": 2550
+        },
+        {
+          "x": 900,
+          "y": 2550
+        },
+        {
+          "x": 900,
+          "y": 2520
+        },
+        {
+          "x": 1050,
+          "y": 2520
+        },
+        {
+          "x": 1050,
+          "y": 2460
+        },
+        {
+          "x": 1080,
+          "y": 2460
+        },
+        {
+          "x": 1080,
+          "y": 2400
+        },
+        {
+          "x": 1110,
+          "y": 2400
+        },
+        {
+          "x": 1110,
+          "y": 2370
+        },
+        {
+          "x": 1170,
+          "y": 2370
+        },
+        {
+          "x": 1170,
+          "y": 2130
+        },
+        {
+          "x": 1950,
+          "y": 2130
+        },
+        {
+          "x": 1950,
+          "y": 2100
+        },
+        {
+          "x": 2100,
+          "y": 2100
+        },
+        {
+          "x": 2145,
+          "y": 2070
+        }
+      ]
+    },
+    {
+      "id": "rel_017",
+      "type": "association",
+      "from": "customer",
+      "to": "uc_viewOwnOrderHistory",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 3085
+        },
+        {
+          "x": 420,
+          "y": 3090
+        },
+        {
+          "x": 420,
+          "y": 3120
+        },
+        {
+          "x": 540,
+          "y": 3120
+        },
+        {
+          "x": 540,
+          "y": 3060
+        },
+        {
+          "x": 900,
+          "y": 3060
+        },
+        {
+          "x": 900,
+          "y": 3030
+        },
+        {
+          "x": 1410,
+          "y": 3030
+        },
+        {
+          "x": 1410,
+          "y": 3000
+        },
+        {
+          "x": 1500,
+          "y": 3000
+        },
+        {
+          "x": 1500,
+          "y": 2970
+        },
+        {
+          "x": 1590,
+          "y": 2970
+        },
+        {
+          "x": 1590,
+          "y": 2910
+        },
+        {
+          "x": 1710,
+          "y": 2910
+        },
+        {
+          "x": 1710,
+          "y": 2880
+        },
+        {
+          "x": 1770,
+          "y": 2880
+        },
+        {
+          "x": 1770,
+          "y": 2820
+        },
+        {
+          "x": 1800,
+          "y": 2820
+        },
+        {
+          "x": 1800,
+          "y": 2730
+        },
+        {
+          "x": 1830,
+          "y": 2730
+        },
+        {
+          "x": 1830,
+          "y": 2640
+        },
+        {
+          "x": 1860,
+          "y": 2640
+        },
+        {
+          "x": 1860,
+          "y": 2580
+        },
+        {
+          "x": 1920,
+          "y": 2580
+        },
+        {
+          "x": 1920,
+          "y": 2550
+        },
+        {
+          "x": 2520,
+          "y": 2550
+        },
+        {
+          "x": 2520,
+          "y": 2370
+        },
+        {
+          "x": 2580,
+          "y": 2370
+        },
+        {
+          "x": 2580,
+          "y": 2160
+        },
+        {
+          "x": 2730,
+          "y": 2160
+        },
+        {
+          "x": 2730,
+          "y": 2100
+        },
+        {
+          "x": 2778,
+          "y": 2077
+        }
+      ]
+    },
+    {
+      "id": "rel_018",
+      "type": "association",
+      "from": "customer",
+      "to": "uc_viewOwnOrderDetails",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 3085
+        },
+        {
+          "x": 420,
+          "y": 3090
+        },
+        {
+          "x": 420,
+          "y": 3030
+        },
+        {
+          "x": 390,
+          "y": 3030
+        },
+        {
+          "x": 390,
+          "y": 2970
+        },
+        {
+          "x": 420,
+          "y": 2970
+        },
+        {
+          "x": 420,
+          "y": 2880
+        },
+        {
+          "x": 480,
+          "y": 2880
+        },
+        {
+          "x": 480,
+          "y": 2790
+        },
+        {
+          "x": 570,
+          "y": 2790
+        },
+        {
+          "x": 570,
+          "y": 2700
+        },
+        {
+          "x": 600,
+          "y": 2700
+        },
+        {
+          "x": 600,
+          "y": 2670
+        },
+        {
+          "x": 630,
+          "y": 2670
+        },
+        {
+          "x": 630,
+          "y": 2580
+        },
+        {
+          "x": 660,
+          "y": 2580
+        },
+        {
+          "x": 660,
+          "y": 2520
+        },
+        {
+          "x": 720,
+          "y": 2520
+        },
+        {
+          "x": 720,
+          "y": 2490
+        },
+        {
+          "x": 780,
+          "y": 2490
+        },
+        {
+          "x": 780,
+          "y": 2460
+        },
+        {
+          "x": 810,
+          "y": 2460
+        },
+        {
+          "x": 810,
+          "y": 2430
+        },
+        {
+          "x": 1410,
+          "y": 2430
+        },
+        {
+          "x": 1410,
+          "y": 2310
+        },
+        {
+          "x": 1462,
+          "y": 2300
+        }
+      ]
+    },
+    {
+      "id": "rel_019",
+      "type": "association",
+      "from": "customer",
+      "to": "uc_viewOwnOrderStatus",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 3085
+        },
+        {
+          "x": 420,
+          "y": 3090
+        },
+        {
+          "x": 420,
+          "y": 3060
+        },
+        {
+          "x": 360,
+          "y": 3060
+        },
+        {
+          "x": 360,
+          "y": 2940
+        },
+        {
+          "x": 390,
+          "y": 2940
+        },
+        {
+          "x": 390,
+          "y": 2850
+        },
+        {
+          "x": 450,
+          "y": 2850
+        },
+        {
+          "x": 450,
+          "y": 2820
+        },
+        {
+          "x": 510,
+          "y": 2820
+        },
+        {
+          "x": 510,
+          "y": 2790
+        },
+        {
+          "x": 540,
+          "y": 2790
+        },
+        {
+          "x": 540,
+          "y": 2670
+        },
+        {
+          "x": 570,
+          "y": 2670
+        },
+        {
+          "x": 570,
+          "y": 2640
+        },
+        {
+          "x": 690,
+          "y": 2640
+        },
+        {
+          "x": 690,
+          "y": 2610
+        },
+        {
+          "x": 1170,
+          "y": 2610
+        },
+        {
+          "x": 1170,
+          "y": 2580
+        },
+        {
+          "x": 1290,
+          "y": 2580
+        },
+        {
+          "x": 1290,
+          "y": 2520
+        },
+        {
+          "x": 1320,
+          "y": 2520
+        },
+        {
+          "x": 1320,
+          "y": 2490
+        },
+        {
+          "x": 1350,
+          "y": 2490
+        },
+        {
+          "x": 1350,
+          "y": 2460
+        },
+        {
+          "x": 1380,
+          "y": 2460
+        },
+        {
+          "x": 1380,
+          "y": 2400
+        },
+        {
+          "x": 1470,
+          "y": 2400
+        },
+        {
+          "x": 1470,
+          "y": 2370
+        },
+        {
+          "x": 2070,
+          "y": 2370
+        },
+        {
+          "x": 2070,
+          "y": 2310
+        },
+        {
+          "x": 2124,
+          "y": 2290
+        }
+      ]
+    },
+    {
+      "id": "rel_020",
+      "type": "association",
+      "from": "customer",
+      "to": "uc_viewOwnPaymentStatus",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 3085
+        },
+        {
+          "x": 420,
+          "y": 3090
+        },
+        {
+          "x": 390,
+          "y": 3090
+        },
+        {
+          "x": 390,
+          "y": 3150
+        },
+        {
+          "x": 780,
+          "y": 3150
+        },
+        {
+          "x": 780,
+          "y": 3090
+        },
+        {
+          "x": 810,
+          "y": 3090
+        },
+        {
+          "x": 810,
+          "y": 2940
+        },
+        {
+          "x": 870,
+          "y": 2940
+        },
+        {
+          "x": 870,
+          "y": 2910
+        },
+        {
+          "x": 1230,
+          "y": 2910
+        },
+        {
+          "x": 1230,
+          "y": 2880
+        },
+        {
+          "x": 1410,
+          "y": 2880
+        },
+        {
+          "x": 1410,
+          "y": 2790
+        },
+        {
+          "x": 1440,
+          "y": 2790
+        },
+        {
+          "x": 1440,
+          "y": 2760
+        },
+        {
+          "x": 1530,
+          "y": 2760
+        },
+        {
+          "x": 1530,
+          "y": 2730
+        },
+        {
+          "x": 1710,
+          "y": 2730
+        },
+        {
+          "x": 1710,
+          "y": 2700
+        },
+        {
+          "x": 1860,
+          "y": 2700
+        },
+        {
+          "x": 1860,
+          "y": 2670
+        },
+        {
+          "x": 1890,
+          "y": 2670
+        },
+        {
+          "x": 1890,
+          "y": 2640
+        },
+        {
+          "x": 2130,
+          "y": 2640
+        },
+        {
+          "x": 2130,
+          "y": 2610
+        },
+        {
+          "x": 2190,
+          "y": 2610
+        },
+        {
+          "x": 2190,
+          "y": 2430
+        },
+        {
+          "x": 2280,
+          "y": 2430
+        },
+        {
+          "x": 2280,
+          "y": 2400
+        },
+        {
+          "x": 2730,
+          "y": 2400
+        },
+        {
+          "x": 2730,
+          "y": 2310
+        },
+        {
+          "x": 2774,
+          "y": 2288
+        }
+      ]
+    },
+    {
+      "id": "rel_021",
+      "type": "association",
+      "from": "customer",
+      "to": "uc_signOut",
+      "label": null,
+      "route": [
+        {
+          "x": 405,
+          "y": 3085
+        },
+        {
+          "x": 420,
+          "y": 3090
+        },
+        {
+          "x": 450,
+          "y": 3090
+        },
+        {
+          "x": 450,
+          "y": 3120
+        },
+        {
+          "x": 510,
+          "y": 3120
+        },
+        {
+          "x": 510,
+          "y": 3090
+        },
+        {
+          "x": 720,
+          "y": 3090
+        },
+        {
+          "x": 720,
+          "y": 2820
+        },
+        {
+          "x": 900,
+          "y": 2820
+        },
+        {
+          "x": 900,
+          "y": 2760
+        },
+        {
+          "x": 930,
+          "y": 2760
+        },
+        {
+          "x": 930,
+          "y": 2730
+        },
+        {
+          "x": 960,
+          "y": 2730
+        },
+        {
+          "x": 960,
+          "y": 2700
+        },
+        {
+          "x": 990,
+          "y": 2700
+        },
+        {
+          "x": 990,
+          "y": 2220
+        },
+        {
+          "x": 1020,
+          "y": 2220
+        },
+        {
+          "x": 1020,
+          "y": 1980
+        },
+        {
+          "x": 1110,
+          "y": 1980
+        },
+        {
+          "x": 1110,
+          "y": 1830
+        },
+        {
+          "x": 1140,
+          "y": 1830
+        },
+        {
+          "x": 1140,
+          "y": 1680
+        },
+        {
+          "x": 1230,
+          "y": 1680
+        },
+        {
+          "x": 1230,
+          "y": 1650
+        },
+        {
+          "x": 1350,
+          "y": 1650
+        },
+        {
+          "x": 1350,
+          "y": 1620
+        },
+        {
+          "x": 1380,
+          "y": 1620
+        },
+        {
+          "x": 1380,
+          "y": 1590
+        },
+        {
+          "x": 1560,
+          "y": 1590
+        },
+        {
+          "x": 1560,
+          "y": 1560
+        },
+        {
+          "x": 1620,
+          "y": 1560
+        },
+        {
+          "x": 1620,
+          "y": 1530
+        },
+        {
+          "x": 1680,
+          "y": 1530
+        },
+        {
+          "x": 1680,
+          "y": 1500
+        },
+        {
+          "x": 1800,
+          "y": 1500
+        },
+        {
+          "x": 1844,
+          "y": 1461
+        }
+      ]
+    },
+    {
+      "id": "rel_022",
+      "type": "association",
+      "from": "admin",
+      "to": "uc_signIn",
+      "label": null,
+      "route": [
+        {
+          "x": 6795,
+          "y": 805
+        },
+        {
+          "x": 6810,
+          "y": 810
+        },
+        {
+          "x": 6300,
+          "y": 810
+        },
+        {
+          "x": 6300,
+          "y": 870
+        },
+        {
+          "x": 3780,
+          "y": 870
+        },
+        {
+          "x": 3780,
+          "y": 900
+        },
+        {
+          "x": 3720,
+          "y": 900
+        },
+        {
+          "x": 3720,
+          "y": 960
+        },
+        {
+          "x": 3690,
+          "y": 960
+        },
+        {
+          "x": 3690,
+          "y": 1050
+        },
+        {
+          "x": 3660,
+          "y": 1050
+        },
+        {
+          "x": 3660,
+          "y": 1080
+        },
+        {
+          "x": 3600,
+          "y": 1080
+        },
+        {
+          "x": 3600,
+          "y": 1140
+        },
+        {
+          "x": 3540,
+          "y": 1140
+        },
+        {
+          "x": 3540,
+          "y": 1290
+        },
+        {
+          "x": 1530,
+          "y": 1290
+        },
+        {
+          "x": 1530,
+          "y": 1380
+        },
+        {
+          "x": 1480,
+          "y": 1380
+        }
+      ]
+    },
+    {
+      "id": "rel_023",
+      "type": "association",
+      "from": "admin",
+      "to": "uc_signOut",
+      "label": null,
+      "route": [
+        {
+          "x": 6795,
+          "y": 805
+        },
+        {
+          "x": 6810,
+          "y": 810
+        },
+        {
+          "x": 6750,
+          "y": 810
+        },
+        {
+          "x": 6750,
+          "y": 840
+        },
+        {
+          "x": 6630,
+          "y": 840
+        },
+        {
+          "x": 6630,
+          "y": 900
+        },
+        {
+          "x": 6570,
+          "y": 900
+        },
+        {
+          "x": 6570,
+          "y": 990
+        },
+        {
+          "x": 6390,
+          "y": 990
+        },
+        {
+          "x": 6390,
+          "y": 1020
+        },
+        {
+          "x": 6330,
+          "y": 1020
+        },
+        {
+          "x": 6330,
+          "y": 1080
+        },
+        {
+          "x": 6300,
+          "y": 1080
+        },
+        {
+          "x": 6300,
+          "y": 1110
+        },
+        {
+          "x": 6090,
+          "y": 1110
+        },
+        {
+          "x": 6090,
+          "y": 1140
+        },
+        {
+          "x": 6030,
+          "y": 1140
+        },
+        {
+          "x": 6030,
+          "y": 1170
+        },
+        {
+          "x": 6000,
+          "y": 1170
+        },
+        {
+          "x": 6000,
+          "y": 1230
+        },
+        {
+          "x": 5940,
+          "y": 1230
+        },
+        {
+          "x": 5940,
+          "y": 1260
+        },
+        {
+          "x": 5850,
+          "y": 1260
+        },
+        {
+          "x": 5850,
+          "y": 1290
+        },
+        {
+          "x": 5610,
+          "y": 1290
+        },
+        {
+          "x": 5610,
+          "y": 1320
+        },
+        {
+          "x": 5550,
+          "y": 1320
+        },
+        {
+          "x": 5550,
+          "y": 1350
+        },
+        {
+          "x": 3540,
+          "y": 1350
+        },
+        {
+          "x": 3540,
+          "y": 1380
+        },
+        {
+          "x": 2160,
+          "y": 1380
+        },
+        {
+          "x": 2130,
+          "y": 1378
+        }
+      ]
+    },
+    {
+      "id": "rel_024",
+      "type": "association",
+      "from": "admin",
+      "to": "uc_viewAdminDashboard",
+      "label": null,
+      "route": [
+        {
+          "x": 6795,
+          "y": 805
+        },
+        {
+          "x": 6810,
+          "y": 810
+        },
+        {
+          "x": 6810,
+          "y": 1170
+        },
+        {
+          "x": 6780,
+          "y": 1170
+        },
+        {
+          "x": 6780,
+          "y": 1380
+        },
+        {
+          "x": 6690,
+          "y": 1380
+        },
+        {
+          "x": 6690,
+          "y": 1920
+        },
+        {
+          "x": 6630,
+          "y": 1920
+        },
+        {
+          "x": 6630,
+          "y": 2040
+        },
+        {
+          "x": 6600,
+          "y": 2040
+        },
+        {
+          "x": 6600,
+          "y": 2070
+        },
+        {
+          "x": 6510,
+          "y": 2070
+        },
+        {
+          "x": 6510,
+          "y": 2100
+        },
+        {
+          "x": 4440,
+          "y": 2100
+        },
+        {
+          "x": 4440,
+          "y": 2160
+        },
+        {
+          "x": 4320,
+          "y": 2160
+        },
+        {
+          "x": 4320,
+          "y": 2220
+        },
+        {
+          "x": 4290,
+          "y": 2220
+        },
+        {
+          "x": 4290,
+          "y": 2250
+        },
+        {
+          "x": 4230,
+          "y": 2250
+        },
+        {
+          "x": 4186,
+          "y": 2271
+        }
+      ]
+    },
+    {
+      "id": "rel_025",
+      "type": "association",
+      "from": "admin",
+      "to": "uc_manageProducts",
+      "label": null,
+      "route": [
+        {
+          "x": 6795,
+          "y": 805
+        },
+        {
+          "x": 6810,
+          "y": 810
+        },
+        {
+          "x": 6780,
+          "y": 810
+        },
+        {
+          "x": 6780,
+          "y": 870
+        },
+        {
+          "x": 6750,
+          "y": 870
+        },
+        {
+          "x": 6750,
+          "y": 930
+        },
+        {
+          "x": 6540,
+          "y": 930
+        },
+        {
+          "x": 6540,
+          "y": 990
+        },
+        {
+          "x": 6450,
+          "y": 990
+        },
+        {
+          "x": 6450,
+          "y": 1050
+        },
+        {
+          "x": 6270,
+          "y": 1050
+        },
+        {
+          "x": 6270,
+          "y": 1080
+        },
+        {
+          "x": 5790,
+          "y": 1080
+        },
+        {
+          "x": 5790,
+          "y": 1290
+        },
+        {
+          "x": 5760,
+          "y": 1290
+        },
+        {
+          "x": 5760,
+          "y": 1320
+        },
+        {
+          "x": 5730,
+          "y": 1320
+        },
+        {
+          "x": 5730,
+          "y": 1410
+        },
+        {
+          "x": 5700,
+          "y": 1410
+        },
+        {
+          "x": 5700,
+          "y": 1470
+        },
+        {
+          "x": 5640,
+          "y": 1470
+        },
+        {
+          "x": 5640,
+          "y": 1500
+        },
+        {
+          "x": 5520,
+          "y": 1500
+        },
+        {
+          "x": 5520,
+          "y": 1530
+        },
+        {
+          "x": 5490,
+          "y": 1530
+        },
+        {
+          "x": 5490,
+          "y": 1590
+        },
+        {
+          "x": 5430,
+          "y": 1590
+        },
+        {
+          "x": 5430,
+          "y": 1680
+        },
+        {
+          "x": 5340,
+          "y": 1680
+        },
+        {
+          "x": 5340,
+          "y": 1770
+        },
+        {
+          "x": 5310,
+          "y": 1770
+        },
+        {
+          "x": 5310,
+          "y": 1890
+        },
+        {
+          "x": 5280,
+          "y": 1890
+        },
+        {
+          "x": 5280,
+          "y": 1920
+        },
+        {
+          "x": 5250,
+          "y": 1920
+        },
+        {
+          "x": 5250,
+          "y": 1950
+        },
+        {
+          "x": 5190,
+          "y": 1950
+        },
+        {
+          "x": 5190,
+          "y": 1980
+        },
+        {
+          "x": 5100,
+          "y": 1980
+        },
+        {
+          "x": 5100,
+          "y": 2010
+        },
+        {
+          "x": 5070,
+          "y": 2010
+        },
+        {
+          "x": 5070,
+          "y": 2070
+        },
+        {
+          "x": 5010,
+          "y": 2070
+        },
+        {
+          "x": 5010,
+          "y": 2160
+        },
+        {
+          "x": 4950,
+          "y": 2160
+        },
+        {
+          "x": 4950,
+          "y": 2190
+        },
+        {
+          "x": 4830,
+          "y": 2190
+        },
+        {
+          "x": 4830,
+          "y": 2250
+        },
+        {
+          "x": 4786,
+          "y": 2270
+        }
+      ]
+    },
+    {
+      "id": "rel_026",
+      "type": "association",
+      "from": "admin",
+      "to": "uc_manageProductTaxonomy",
+      "label": null,
+      "route": [
+        {
+          "x": 6795,
+          "y": 805
+        },
+        {
+          "x": 6810,
+          "y": 810
+        },
+        {
+          "x": 6810,
+          "y": 900
+        },
+        {
+          "x": 6780,
+          "y": 900
+        },
+        {
+          "x": 6780,
+          "y": 1140
+        },
+        {
+          "x": 6750,
+          "y": 1140
+        },
+        {
+          "x": 6750,
+          "y": 1170
+        },
+        {
+          "x": 6720,
+          "y": 1170
+        },
+        {
+          "x": 6720,
+          "y": 1230
+        },
+        {
+          "x": 6690,
+          "y": 1230
+        },
+        {
+          "x": 6690,
+          "y": 1260
+        },
+        {
+          "x": 6630,
+          "y": 1260
+        },
+        {
+          "x": 6630,
+          "y": 1410
+        },
+        {
+          "x": 6510,
+          "y": 1410
+        },
+        {
+          "x": 6510,
+          "y": 1440
+        },
+        {
+          "x": 6480,
+          "y": 1440
+        },
+        {
+          "x": 6480,
+          "y": 2310
+        },
+        {
+          "x": 6360,
+          "y": 2310
+        },
+        {
+          "x": 6360,
+          "y": 2340
+        },
+        {
+          "x": 6300,
+          "y": 2340
+        },
+        {
+          "x": 6300,
+          "y": 2370
+        },
+        {
+          "x": 6270,
+          "y": 2370
+        },
+        {
+          "x": 6270,
+          "y": 2400
+        },
+        {
+          "x": 5640,
+          "y": 2400
+        },
+        {
+          "x": 5640,
+          "y": 2610
+        },
+        {
+          "x": 4800,
+          "y": 2610
+        },
+        {
+          "x": 4800,
+          "y": 2670
+        },
+        {
+          "x": 4772,
+          "y": 2689
+        }
+      ]
+    },
+    {
+      "id": "rel_027",
+      "type": "association",
+      "from": "admin",
+      "to": "uc_manageOrders",
+      "label": null,
+      "route": [
+        {
+          "x": 6795,
+          "y": 805
+        },
+        {
+          "x": 6810,
+          "y": 810
+        },
+        {
+          "x": 6810,
+          "y": 870
+        },
+        {
+          "x": 6840,
+          "y": 870
+        },
+        {
+          "x": 6840,
+          "y": 930
+        },
+        {
+          "x": 6780,
+          "y": 930
+        },
+        {
+          "x": 6780,
+          "y": 960
+        },
+        {
+          "x": 6750,
+          "y": 960
+        },
+        {
+          "x": 6750,
+          "y": 1020
+        },
+        {
+          "x": 6600,
+          "y": 1020
+        },
+        {
+          "x": 6600,
+          "y": 1080
+        },
+        {
+          "x": 6510,
+          "y": 1080
+        },
+        {
+          "x": 6510,
+          "y": 1200
+        },
+        {
+          "x": 6450,
+          "y": 1200
+        },
+        {
+          "x": 6450,
+          "y": 1230
+        },
+        {
+          "x": 6120,
+          "y": 1230
+        },
+        {
+          "x": 6120,
+          "y": 1260
+        },
+        {
+          "x": 6060,
+          "y": 1260
+        },
+        {
+          "x": 6060,
+          "y": 1290
+        },
+        {
+          "x": 5880,
+          "y": 1290
+        },
+        {
+          "x": 5880,
+          "y": 1320
+        },
+        {
+          "x": 5790,
+          "y": 1320
+        },
+        {
+          "x": 5790,
+          "y": 1350
+        },
+        {
+          "x": 5580,
+          "y": 1350
+        },
+        {
+          "x": 5580,
+          "y": 1380
+        },
+        {
+          "x": 5280,
+          "y": 1380
+        },
+        {
+          "x": 5280,
+          "y": 1410
+        },
+        {
+          "x": 3930,
+          "y": 1410
+        },
+        {
+          "x": 3930,
+          "y": 1470
+        },
+        {
+          "x": 3840,
+          "y": 1470
+        },
+        {
+          "x": 3840,
+          "y": 1560
+        },
+        {
+          "x": 3810,
+          "y": 1560
+        },
+        {
+          "x": 3810,
+          "y": 1590
+        },
+        {
+          "x": 3750,
+          "y": 1590
+        },
+        {
+          "x": 3750,
+          "y": 1680
+        },
+        {
+          "x": 3690,
+          "y": 1680
+        },
+        {
+          "x": 3690,
+          "y": 1890
+        },
+        {
+          "x": 3660,
+          "y": 1890
+        },
+        {
+          "x": 3660,
+          "y": 1950
+        },
+        {
+          "x": 3630,
+          "y": 1950
+        },
+        {
+          "x": 3630,
+          "y": 1980
+        },
+        {
+          "x": 3570,
+          "y": 1980
+        },
+        {
+          "x": 3570,
+          "y": 2010
+        },
+        {
+          "x": 3420,
+          "y": 2010
+        },
+        {
+          "x": 3420,
+          "y": 2040
+        },
+        {
+          "x": 3360,
+          "y": 2040
+        },
+        {
+          "x": 3360,
+          "y": 2070
+        },
+        {
+          "x": 3300,
+          "y": 2070
+        },
+        {
+          "x": 3300,
+          "y": 2340
+        },
+        {
+          "x": 3150,
+          "y": 2340
+        },
+        {
+          "x": 3150,
+          "y": 2400
+        },
+        {
+          "x": 3120,
+          "y": 2400
+        },
+        {
+          "x": 3120,
+          "y": 2550
+        },
+        {
+          "x": 3060,
+          "y": 2550
+        },
+        {
+          "x": 3060,
+          "y": 2610
+        },
+        {
+          "x": 3000,
+          "y": 2610
+        },
+        {
+          "x": 3000,
+          "y": 2640
+        },
+        {
+          "x": 2940,
+          "y": 2640
+        },
+        {
+          "x": 2940,
+          "y": 2820
+        },
+        {
+          "x": 2910,
+          "y": 2820
+        },
+        {
+          "x": 2910,
+          "y": 2880
+        },
+        {
+          "x": 1800,
+          "y": 2880
+        },
+        {
+          "x": 1800,
+          "y": 2910
+        },
+        {
+          "x": 1740,
+          "y": 2910
+        },
+        {
+          "x": 1740,
+          "y": 2940
+        },
+        {
+          "x": 1380,
+          "y": 2940
+        },
+        {
+          "x": 1380,
+          "y": 3030
+        },
+        {
+          "x": 1349,
+          "y": 3062
+        }
+      ]
+    },
+    {
+      "id": "rel_028",
+      "type": "association",
+      "from": "admin",
+      "to": "uc_manageCustomers",
+      "label": null,
+      "route": [
+        {
+          "x": 6795,
+          "y": 805
+        },
+        {
+          "x": 6810,
+          "y": 810
+        },
+        {
+          "x": 6810,
+          "y": 780
+        },
+        {
+          "x": 6690,
+          "y": 780
+        },
+        {
+          "x": 6690,
+          "y": 810
+        },
+        {
+          "x": 6600,
+          "y": 810
+        },
+        {
+          "x": 6600,
+          "y": 870
+        },
+        {
+          "x": 6390,
+          "y": 870
+        },
+        {
+          "x": 6390,
+          "y": 960
+        },
+        {
+          "x": 6360,
+          "y": 960
+        },
+        {
+          "x": 6360,
+          "y": 1110
+        },
+        {
+          "x": 6330,
+          "y": 1110
+        },
+        {
+          "x": 6330,
+          "y": 1140
+        },
+        {
+          "x": 6300,
+          "y": 1140
+        },
+        {
+          "x": 6300,
+          "y": 1200
+        },
+        {
+          "x": 6270,
+          "y": 1200
+        },
+        {
+          "x": 6270,
+          "y": 1470
+        },
+        {
+          "x": 6060,
+          "y": 1470
+        },
+        {
+          "x": 6060,
+          "y": 1500
+        },
+        {
+          "x": 5850,
+          "y": 1500
+        },
+        {
+          "x": 5850,
+          "y": 1530
+        },
+        {
+          "x": 5790,
+          "y": 1530
+        },
+        {
+          "x": 5790,
+          "y": 1590
+        },
+        {
+          "x": 5640,
+          "y": 1590
+        },
+        {
+          "x": 5640,
+          "y": 1680
+        },
+        {
+          "x": 5460,
+          "y": 1680
+        },
+        {
+          "x": 5460,
+          "y": 1710
+        },
+        {
+          "x": 5220,
+          "y": 1710
+        },
+        {
+          "x": 5220,
+          "y": 1770
+        },
+        {
+          "x": 5190,
+          "y": 1770
+        },
+        {
+          "x": 5190,
+          "y": 1800
+        },
+        {
+          "x": 5100,
+          "y": 1800
+        },
+        {
+          "x": 5100,
+          "y": 1920
+        },
+        {
+          "x": 5010,
+          "y": 1920
+        },
+        {
+          "x": 5010,
+          "y": 1950
+        },
+        {
+          "x": 4980,
+          "y": 1950
+        },
+        {
+          "x": 4980,
+          "y": 2100
+        },
+        {
+          "x": 4470,
+          "y": 2100
+        },
+        {
+          "x": 4470,
+          "y": 2130
+        },
+        {
+          "x": 3930,
+          "y": 2130
+        },
+        {
+          "x": 3930,
+          "y": 2220
+        },
+        {
+          "x": 3780,
+          "y": 2220
+        },
+        {
+          "x": 3780,
+          "y": 2310
+        },
+        {
+          "x": 3750,
+          "y": 2310
+        },
+        {
+          "x": 3750,
+          "y": 2430
+        },
+        {
+          "x": 3690,
+          "y": 2430
+        },
+        {
+          "x": 3690,
+          "y": 2520
+        },
+        {
+          "x": 3630,
+          "y": 2520
+        },
+        {
+          "x": 3630,
+          "y": 2550
+        },
+        {
+          "x": 3600,
+          "y": 2550
+        },
+        {
+          "x": 3600,
+          "y": 2580
+        },
+        {
+          "x": 3540,
+          "y": 2580
+        },
+        {
+          "x": 3540,
+          "y": 2610
+        },
+        {
+          "x": 3510,
+          "y": 2610
+        },
+        {
+          "x": 3510,
+          "y": 2640
+        },
+        {
+          "x": 3420,
+          "y": 2640
+        },
+        {
+          "x": 3420,
+          "y": 2700
+        },
+        {
+          "x": 3390,
+          "y": 2700
+        },
+        {
+          "x": 3390,
+          "y": 2850
+        },
+        {
+          "x": 3360,
+          "y": 2850
+        },
+        {
+          "x": 3360,
+          "y": 2970
+        },
+        {
+          "x": 3330,
+          "y": 2970
+        },
+        {
+          "x": 3330,
+          "y": 3030
+        },
+        {
+          "x": 3292,
+          "y": 3060
+        }
+      ]
+    },
+    {
+      "id": "rel_029",
+      "type": "association",
+      "from": "admin",
+      "to": "uc_manageContent",
+      "label": null,
+      "route": [
+        {
+          "x": 6795,
+          "y": 805
+        },
+        {
+          "x": 6810,
+          "y": 810
+        },
+        {
+          "x": 6810,
+          "y": 840
+        },
+        {
+          "x": 6870,
+          "y": 840
+        },
+        {
+          "x": 6870,
+          "y": 960
+        },
+        {
+          "x": 6810,
+          "y": 960
+        },
+        {
+          "x": 6810,
+          "y": 1080
+        },
+        {
+          "x": 6780,
+          "y": 1080
+        },
+        {
+          "x": 6780,
+          "y": 1110
+        },
+        {
+          "x": 6600,
+          "y": 1110
+        },
+        {
+          "x": 6600,
+          "y": 1140
+        },
+        {
+          "x": 6570,
+          "y": 1140
+        },
+        {
+          "x": 6570,
+          "y": 1170
+        },
+        {
+          "x": 6540,
+          "y": 1170
+        },
+        {
+          "x": 6540,
+          "y": 1470
+        },
+        {
+          "x": 6510,
+          "y": 1470
+        },
+        {
+          "x": 6510,
+          "y": 1620
+        },
+        {
+          "x": 6450,
+          "y": 1620
+        },
+        {
+          "x": 6450,
+          "y": 1650
+        },
+        {
+          "x": 6270,
+          "y": 1650
+        },
+        {
+          "x": 6270,
+          "y": 1680
+        },
+        {
+          "x": 6150,
+          "y": 1680
+        },
+        {
+          "x": 6150,
+          "y": 1710
+        },
+        {
+          "x": 6060,
+          "y": 1710
+        },
+        {
+          "x": 6060,
+          "y": 1770
+        },
+        {
+          "x": 6030,
+          "y": 1770
+        },
+        {
+          "x": 6030,
+          "y": 1830
+        },
+        {
+          "x": 6000,
+          "y": 1830
+        },
+        {
+          "x": 6000,
+          "y": 1950
+        },
+        {
+          "x": 5940,
+          "y": 1950
+        },
+        {
+          "x": 5940,
+          "y": 2040
+        },
+        {
+          "x": 5910,
+          "y": 2040
+        },
+        {
+          "x": 5910,
+          "y": 2130
+        },
+        {
+          "x": 5700,
+          "y": 2130
+        },
+        {
+          "x": 5700,
+          "y": 2190
+        },
+        {
+          "x": 5640,
+          "y": 2190
+        },
+        {
+          "x": 5640,
+          "y": 2220
+        },
+        {
+          "x": 4410,
+          "y": 2220
+        },
+        {
+          "x": 4410,
+          "y": 2400
+        },
+        {
+          "x": 4110,
+          "y": 2400
+        },
+        {
+          "x": 4110,
+          "y": 2430
+        },
+        {
+          "x": 3900,
+          "y": 2430
+        },
+        {
+          "x": 3900,
+          "y": 2460
+        },
+        {
+          "x": 3750,
+          "y": 2460
+        },
+        {
+          "x": 3750,
+          "y": 2520
+        },
+        {
+          "x": 3720,
+          "y": 2520
+        },
+        {
+          "x": 3720,
+          "y": 2550
+        },
+        {
+          "x": 3690,
+          "y": 2550
+        },
+        {
+          "x": 3690,
+          "y": 2730
+        },
+        {
+          "x": 3660,
+          "y": 2730
+        },
+        {
+          "x": 3660,
+          "y": 3030
+        },
+        {
+          "x": 3540,
+          "y": 3030
+        },
+        {
+          "x": 3540,
+          "y": 3210
+        },
+        {
+          "x": 3330,
+          "y": 3210
+        },
+        {
+          "x": 3330,
+          "y": 3240
+        },
+        {
+          "x": 3287,
+          "y": 3270
+        }
+      ]
+    },
+    {
+      "id": "rel_030",
+      "type": "association",
+      "from": "admin",
+      "to": "uc_configureStoreOperations",
+      "label": null,
+      "route": [
+        {
+          "x": 6795,
+          "y": 805
+        },
+        {
+          "x": 6810,
+          "y": 810
+        },
+        {
+          "x": 6900,
+          "y": 810
+        },
+        {
+          "x": 6900,
+          "y": 1230
+        },
+        {
+          "x": 6870,
+          "y": 1230
+        },
+        {
+          "x": 6870,
+          "y": 1320
+        },
+        {
+          "x": 6840,
+          "y": 1320
+        },
+        {
+          "x": 6840,
+          "y": 1440
+        },
+        {
+          "x": 6810,
+          "y": 1440
+        },
+        {
+          "x": 6810,
+          "y": 1710
+        },
+        {
+          "x": 6780,
+          "y": 1710
+        },
+        {
+          "x": 6780,
+          "y": 2280
+        },
+        {
+          "x": 6720,
+          "y": 2280
+        },
+        {
+          "x": 6720,
+          "y": 2340
+        },
+        {
+          "x": 6690,
+          "y": 2340
+        },
+        {
+          "x": 6690,
+          "y": 2460
+        },
+        {
+          "x": 6660,
+          "y": 2460
+        },
+        {
+          "x": 6660,
+          "y": 2520
+        },
+        {
+          "x": 6630,
+          "y": 2520
+        },
+        {
+          "x": 6630,
+          "y": 2550
+        },
+        {
+          "x": 6570,
+          "y": 2550
+        },
+        {
+          "x": 6570,
+          "y": 2580
+        },
+        {
+          "x": 6510,
+          "y": 2580
+        },
+        {
+          "x": 6510,
+          "y": 2640
+        },
+        {
+          "x": 6480,
+          "y": 2640
+        },
+        {
+          "x": 6480,
+          "y": 2670
+        },
+        {
+          "x": 6450,
+          "y": 2670
+        },
+        {
+          "x": 6450,
+          "y": 2760
+        },
+        {
+          "x": 6420,
+          "y": 2760
+        },
+        {
+          "x": 6420,
+          "y": 2970
+        },
+        {
+          "x": 6390,
+          "y": 2970
+        },
+        {
+          "x": 6390,
+          "y": 3000
+        },
+        {
+          "x": 6150,
+          "y": 3000
+        },
+        {
+          "x": 6150,
+          "y": 3030
+        },
+        {
+          "x": 6060,
+          "y": 3030
+        },
+        {
+          "x": 6060,
+          "y": 3060
+        },
+        {
+          "x": 5970,
+          "y": 3060
+        },
+        {
+          "x": 5970,
+          "y": 3090
+        },
+        {
+          "x": 4740,
+          "y": 3090
+        },
+        {
+          "x": 4740,
+          "y": 3120
+        },
+        {
+          "x": 4680,
+          "y": 3120
+        },
+        {
+          "x": 4680,
+          "y": 3180
+        },
+        {
+          "x": 4620,
+          "y": 3180
+        },
+        {
+          "x": 4620,
+          "y": 3240
+        },
+        {
+          "x": 4290,
+          "y": 3240
+        },
+        {
+          "x": 4290,
+          "y": 3300
+        },
+        {
+          "x": 4170,
+          "y": 3300
+        },
+        {
+          "x": 4170,
+          "y": 3330
+        },
+        {
+          "x": 4050,
+          "y": 3330
+        },
+        {
+          "x": 4050,
+          "y": 3360
+        },
+        {
+          "x": 3840,
+          "y": 3360
+        },
+        {
+          "x": 3840,
+          "y": 3390
+        },
+        {
+          "x": 3750,
+          "y": 3390
+        },
+        {
+          "x": 3750,
+          "y": 3420
+        },
+        {
+          "x": 3600,
+          "y": 3420
+        },
+        {
+          "x": 3600,
+          "y": 3450
+        },
+        {
+          "x": 2880,
+          "y": 3450
+        },
+        {
+          "x": 2880,
+          "y": 3630
+        },
+        {
+          "x": 2850,
+          "y": 3630
+        },
+        {
+          "x": 2850,
+          "y": 3660
+        },
+        {
+          "x": 1380,
+          "y": 3660
+        },
+        {
+          "x": 1328,
+          "y": 3691
+        }
+      ]
+    },
+    {
+      "id": "rel_031",
+      "type": "association",
+      "from": "sepay",
+      "to": "uc_receiveBankTransferWebhook",
+      "label": null,
+      "route": [
+        {
+          "x": 6795,
+          "y": 3085
+        },
+        {
+          "x": 6810,
+          "y": 3090
+        },
+        {
+          "x": 6750,
+          "y": 3090
+        },
+        {
+          "x": 6750,
+          "y": 3120
+        },
+        {
+          "x": 6540,
+          "y": 3120
+        },
+        {
+          "x": 6540,
+          "y": 3150
+        },
+        {
+          "x": 6510,
+          "y": 3150
+        },
+        {
+          "x": 6510,
+          "y": 3240
+        },
+        {
+          "x": 6450,
+          "y": 3240
+        },
+        {
+          "x": 6450,
+          "y": 3300
+        },
+        {
+          "x": 6420,
+          "y": 3300
+        },
+        {
+          "x": 6420,
+          "y": 3330
+        },
+        {
+          "x": 5910,
+          "y": 3330
+        },
+        {
+          "x": 5910,
+          "y": 3360
+        },
+        {
+          "x": 5640,
+          "y": 3360
+        },
+        {
+          "x": 5640,
+          "y": 3390
+        },
+        {
+          "x": 5580,
+          "y": 3390
+        },
+        {
+          "x": 5580,
+          "y": 3420
+        },
+        {
+          "x": 5370,
+          "y": 3420
+        },
+        {
+          "x": 5370,
+          "y": 3450
+        },
+        {
+          "x": 4650,
+          "y": 3450
+        },
+        {
+          "x": 4650,
+          "y": 3540
+        },
+        {
+          "x": 4560,
+          "y": 3540
+        },
+        {
+          "x": 4523,
+          "y": 3558
+        }
+      ]
+    },
+    {
+      "id": "rel_032",
+      "type": "include",
+      "from": "uc_takeSkinQuiz",
+      "to": "uc_generateProductRecommendations",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 3215,
+          "y": 622
+        },
+        {
+          "x": 3210,
+          "y": 660
+        },
+        {
+          "x": 3210,
+          "y": 690
+        },
+        {
+          "x": 3215,
+          "y": 738
+        }
+      ],
+      "labelBox": {
+        "x": 3215,
+        "y": 622,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_033",
+      "type": "include",
+      "from": "uc_viewProductDetails",
+      "to": "uc_viewProductRecommendations",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 2411,
+          "y": 616
+        },
+        {
+          "x": 2370,
+          "y": 630
+        },
+        {
+          "x": 2310,
+          "y": 630
+        },
+        {
+          "x": 2310,
+          "y": 660
+        },
+        {
+          "x": 1560,
+          "y": 660
+        },
+        {
+          "x": 1560,
+          "y": 870
+        },
+        {
+          "x": 1500,
+          "y": 870
+        },
+        {
+          "x": 1500,
+          "y": 900
+        },
+        {
+          "x": 1440,
+          "y": 900
+        },
+        {
+          "x": 1440,
+          "y": 930
+        },
+        {
+          "x": 1410,
+          "y": 930
+        },
+        {
+          "x": 1356,
+          "y": 952
+        }
+      ],
+      "labelBox": {
+        "x": 1848,
+        "y": 670,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_034",
+      "type": "include",
+      "from": "uc_manageCart",
+      "to": "uc_updateCartQuantity",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 2153,
+          "y": 963
+        },
+        {
+          "x": 2190,
+          "y": 960
+        },
+        {
+          "x": 2220,
+          "y": 960
+        },
+        {
+          "x": 2220,
+          "y": 1080
+        },
+        {
+          "x": 2280,
+          "y": 1080
+        },
+        {
+          "x": 2280,
+          "y": 1110
+        },
+        {
+          "x": 3510,
+          "y": 1110
+        },
+        {
+          "x": 3510,
+          "y": 1080
+        },
+        {
+          "x": 3570,
+          "y": 1080
+        },
+        {
+          "x": 3570,
+          "y": 1050
+        },
+        {
+          "x": 3600,
+          "y": 1050
+        },
+        {
+          "x": 3600,
+          "y": 990
+        },
+        {
+          "x": 3630,
+          "y": 990
+        },
+        {
+          "x": 3630,
+          "y": 840
+        },
+        {
+          "x": 3660,
+          "y": 840
+        },
+        {
+          "x": 3660,
+          "y": 690
+        },
+        {
+          "x": 3750,
+          "y": 690
+        },
+        {
+          "x": 3750,
+          "y": 660
+        },
+        {
+          "x": 5670,
+          "y": 660
+        },
+        {
+          "x": 5670,
+          "y": 600
+        },
+        {
+          "x": 5721,
+          "y": 594
+        }
+      ],
+      "labelBox": {
+        "x": 2808,
+        "y": 1066,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_035",
+      "type": "include",
+      "from": "uc_manageCart",
+      "to": "uc_removeCartItem",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 2158,
+          "y": 965
+        },
+        {
+          "x": 2190,
+          "y": 960
+        },
+        {
+          "x": 2190,
+          "y": 930
+        },
+        {
+          "x": 2220,
+          "y": 930
+        },
+        {
+          "x": 2220,
+          "y": 900
+        },
+        {
+          "x": 3600,
+          "y": 900
+        },
+        {
+          "x": 3600,
+          "y": 810
+        },
+        {
+          "x": 3720,
+          "y": 810
+        },
+        {
+          "x": 3720,
+          "y": 780
+        },
+        {
+          "x": 3810,
+          "y": 780
+        },
+        {
+          "x": 3810,
+          "y": 810
+        },
+        {
+          "x": 3865,
+          "y": 802
+        }
+      ],
+      "labelBox": {
+        "x": 2823,
+        "y": 856,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_036",
+      "type": "include",
+      "from": "uc_manageCart",
+      "to": "uc_requestCanonicalCartQuote",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 2178,
+          "y": 973
+        },
+        {
+          "x": 2220,
+          "y": 960
+        },
+        {
+          "x": 2220,
+          "y": 990
+        },
+        {
+          "x": 2190,
+          "y": 990
+        },
+        {
+          "x": 2190,
+          "y": 1110
+        },
+        {
+          "x": 2370,
+          "y": 1110
+        },
+        {
+          "x": 2370,
+          "y": 1080
+        },
+        {
+          "x": 2880,
+          "y": 1080
+        },
+        {
+          "x": 2880,
+          "y": 900
+        },
+        {
+          "x": 3570,
+          "y": 900
+        },
+        {
+          "x": 3570,
+          "y": 930
+        },
+        {
+          "x": 3630,
+          "y": 930
+        },
+        {
+          "x": 3630,
+          "y": 960
+        },
+        {
+          "x": 3660,
+          "y": 960
+        },
+        {
+          "x": 3660,
+          "y": 990
+        },
+        {
+          "x": 3780,
+          "y": 990
+        },
+        {
+          "x": 3780,
+          "y": 1080
+        },
+        {
+          "x": 4410,
+          "y": 1080
+        },
+        {
+          "x": 4410,
+          "y": 900
+        },
+        {
+          "x": 5040,
+          "y": 900
+        },
+        {
+          "x": 5040,
+          "y": 810
+        },
+        {
+          "x": 5076,
+          "y": 796
+        }
+      ],
+      "labelBox": {
+        "x": 2193,
+        "y": 1066,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_037",
+      "type": "include",
+      "from": "uc_registerAccount",
+      "to": "uc_completeProfile",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 2855,
+          "y": 1200
+        },
+        {
+          "x": 2915,
+          "y": 1200
+        }
+      ],
+      "labelBox": {
+        "x": 2855,
+        "y": 1200,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_038",
+      "type": "include",
+      "from": "uc_checkout",
+      "to": "uc_chooseDeliveryAddress",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4338,
+          "y": 597
+        },
+        {
+          "x": 4380,
+          "y": 600
+        },
+        {
+          "x": 4410,
+          "y": 600
+        },
+        {
+          "x": 4410,
+          "y": 690
+        },
+        {
+          "x": 5670,
+          "y": 690
+        },
+        {
+          "x": 5670,
+          "y": 750
+        },
+        {
+          "x": 5728,
+          "y": 755
+        }
+      ],
+      "labelBox": {
+        "x": 4953,
+        "y": 646,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_039",
+      "type": "include",
+      "from": "uc_checkout",
+      "to": "uc_selectShippingMethod",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4174,
+          "y": 620
+        },
+        {
+          "x": 4200,
+          "y": 660
+        },
+        {
+          "x": 4290,
+          "y": 660
+        },
+        {
+          "x": 4290,
+          "y": 690
+        },
+        {
+          "x": 4410,
+          "y": 690
+        },
+        {
+          "x": 4410,
+          "y": 870
+        },
+        {
+          "x": 4620,
+          "y": 870
+        },
+        {
+          "x": 4620,
+          "y": 930
+        },
+        {
+          "x": 4657,
+          "y": 949
+        }
+      ],
+      "labelBox": {
+        "x": 4158,
+        "y": 670,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_040",
+      "type": "include",
+      "from": "uc_checkout",
+      "to": "uc_selectPaymentMethod",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4234,
+          "y": 616
+        },
+        {
+          "x": 4290,
+          "y": 630
+        },
+        {
+          "x": 4410,
+          "y": 630
+        },
+        {
+          "x": 4410,
+          "y": 870
+        },
+        {
+          "x": 4590,
+          "y": 870
+        },
+        {
+          "x": 4590,
+          "y": 900
+        },
+        {
+          "x": 5010,
+          "y": 900
+        },
+        {
+          "x": 5010,
+          "y": 870
+        },
+        {
+          "x": 5190,
+          "y": 870
+        },
+        {
+          "x": 5190,
+          "y": 930
+        },
+        {
+          "x": 5221,
+          "y": 952
+        }
+      ],
+      "labelBox": {
+        "x": 4263,
+        "y": 450,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_041",
+      "type": "include",
+      "from": "uc_checkout",
+      "to": "uc_requestCanonicalCartQuote",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4306,
+          "y": 605
+        },
+        {
+          "x": 4350,
+          "y": 600
+        },
+        {
+          "x": 4350,
+          "y": 630
+        },
+        {
+          "x": 4380,
+          "y": 630
+        },
+        {
+          "x": 4380,
+          "y": 660
+        },
+        {
+          "x": 5100,
+          "y": 660
+        },
+        {
+          "x": 5100,
+          "y": 750
+        },
+        {
+          "x": 5149,
+          "y": 749
+        }
+      ],
+      "labelBox": {
+        "x": 4653,
+        "y": 670,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_042",
+      "type": "include",
+      "from": "uc_checkout",
+      "to": "uc_placeOrder",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4277,
+          "y": 610
+        },
+        {
+          "x": 4320,
+          "y": 630
+        },
+        {
+          "x": 4320,
+          "y": 660
+        },
+        {
+          "x": 4350,
+          "y": 660
+        },
+        {
+          "x": 4350,
+          "y": 690
+        },
+        {
+          "x": 5640,
+          "y": 690
+        },
+        {
+          "x": 5640,
+          "y": 870
+        },
+        {
+          "x": 5730,
+          "y": 870
+        },
+        {
+          "x": 5730,
+          "y": 930
+        },
+        {
+          "x": 5774,
+          "y": 950
+        }
+      ],
+      "labelBox": {
+        "x": 4908,
+        "y": 870,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_043",
+      "type": "include",
+      "from": "uc_placeOrder",
+      "to": "uc_persistOrderSnapshot",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 5713,
+          "y": 1017
+        },
+        {
+          "x": 5670,
+          "y": 1020
+        },
+        {
+          "x": 5640,
+          "y": 1020
+        },
+        {
+          "x": 5640,
+          "y": 1110
+        },
+        {
+          "x": 4380,
+          "y": 1110
+        },
+        {
+          "x": 4380,
+          "y": 1170
+        },
+        {
+          "x": 4323,
+          "y": 1175
+        }
+      ],
+      "labelBox": {
+        "x": 4923,
+        "y": 1066,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_044",
+      "type": "include",
+      "from": "uc_placeOrder",
+      "to": "uc_createPaymentRecord",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 5745,
+          "y": 1025
+        },
+        {
+          "x": 5700,
+          "y": 1020
+        },
+        {
+          "x": 5700,
+          "y": 1050
+        },
+        {
+          "x": 5670,
+          "y": 1050
+        },
+        {
+          "x": 5670,
+          "y": 1080
+        },
+        {
+          "x": 4950,
+          "y": 1080
+        },
+        {
+          "x": 4950,
+          "y": 1170
+        },
+        {
+          "x": 4902,
+          "y": 1169
+        }
+      ],
+      "labelBox": {
+        "x": 5223,
+        "y": 1090,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_045",
+      "type": "include",
+      "from": "uc_placeOrder",
+      "to": "uc_viewOrderConfirmation",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 5817,
+          "y": 1036
+        },
+        {
+          "x": 5760,
+          "y": 1050
+        },
+        {
+          "x": 5730,
+          "y": 1050
+        },
+        {
+          "x": 5730,
+          "y": 1110
+        },
+        {
+          "x": 5670,
+          "y": 1110
+        },
+        {
+          "x": 5670,
+          "y": 1140
+        },
+        {
+          "x": 5490,
+          "y": 1140
+        },
+        {
+          "x": 5447,
+          "y": 1162
+        }
+      ],
+      "labelBox": {
+        "x": 5493,
+        "y": 1096,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_046",
+      "type": "include",
+      "from": "uc_managePersonalInformation",
+      "to": "uc_manageAddressBook",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 1845,
+          "y": 2030
+        },
+        {
+          "x": 1890,
+          "y": 2040
+        },
+        {
+          "x": 1925,
+          "y": 2030
+        }
+      ],
+      "labelBox": {
+        "x": 1845,
+        "y": 2030,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_047",
+      "type": "include",
+      "from": "uc_manageProducts",
+      "to": "uc_createProduct",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4996,
+          "y": 2320
+        },
+        {
+          "x": 5040,
+          "y": 2310
+        },
+        {
+          "x": 5010,
+          "y": 2310
+        },
+        {
+          "x": 5056,
+          "y": 2320
+        }
+      ],
+      "labelBox": {
+        "x": 4996,
+        "y": 2320,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_048",
+      "type": "include",
+      "from": "uc_manageProducts",
+      "to": "uc_editProduct",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4996,
+          "y": 2320
+        },
+        {
+          "x": 5010,
+          "y": 2280
+        },
+        {
+          "x": 5010,
+          "y": 2250
+        },
+        {
+          "x": 5640,
+          "y": 2250
+        },
+        {
+          "x": 5640,
+          "y": 2310
+        },
+        {
+          "x": 5673,
+          "y": 2320
+        }
+      ],
+      "labelBox": {
+        "x": 5238,
+        "y": 2396,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_049",
+      "type": "include",
+      "from": "uc_manageProducts",
+      "to": "uc_managePriceAndStock",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4583,
+          "y": 2366
+        },
+        {
+          "x": 4530,
+          "y": 2370
+        },
+        {
+          "x": 4470,
+          "y": 2370
+        },
+        {
+          "x": 4470,
+          "y": 2400
+        },
+        {
+          "x": 4440,
+          "y": 2400
+        },
+        {
+          "x": 4440,
+          "y": 2430
+        },
+        {
+          "x": 4260,
+          "y": 2430
+        },
+        {
+          "x": 4260,
+          "y": 2490
+        },
+        {
+          "x": 4213,
+          "y": 2492
+        }
+      ],
+      "labelBox": {
+        "x": 4263,
+        "y": 2610,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_050",
+      "type": "include",
+      "from": "uc_manageProducts",
+      "to": "uc_assignBrandCategoryTypeAndDisplayTag",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4717,
+          "y": 2372
+        },
+        {
+          "x": 4710,
+          "y": 2430
+        },
+        {
+          "x": 4717,
+          "y": 2488
+        }
+      ],
+      "labelBox": {
+        "x": 4717,
+        "y": 2372,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_051",
+      "type": "include",
+      "from": "uc_manageProducts",
+      "to": "uc_uploadProductImages",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4851,
+          "y": 2366
+        },
+        {
+          "x": 4890,
+          "y": 2370
+        },
+        {
+          "x": 4950,
+          "y": 2370
+        },
+        {
+          "x": 4950,
+          "y": 2400
+        },
+        {
+          "x": 5070,
+          "y": 2400
+        },
+        {
+          "x": 5070,
+          "y": 2430
+        },
+        {
+          "x": 5190,
+          "y": 2430
+        },
+        {
+          "x": 5190,
+          "y": 2490
+        },
+        {
+          "x": 5221,
+          "y": 2492
+        }
+      ],
+      "labelBox": {
+        "x": 4923,
+        "y": 2410,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_052",
+      "type": "include",
+      "from": "uc_manageProducts",
+      "to": "uc_activateProduct",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4923,
+          "y": 2355
+        },
+        {
+          "x": 4980,
+          "y": 2370
+        },
+        {
+          "x": 5010,
+          "y": 2370
+        },
+        {
+          "x": 5010,
+          "y": 2430
+        },
+        {
+          "x": 5040,
+          "y": 2430
+        },
+        {
+          "x": 5040,
+          "y": 2460
+        },
+        {
+          "x": 5700,
+          "y": 2460
+        },
+        {
+          "x": 5700,
+          "y": 2490
+        },
+        {
+          "x": 5730,
+          "y": 2490
+        },
+        {
+          "x": 5766,
+          "y": 2499
+        }
+      ],
+      "labelBox": {
+        "x": 5283,
+        "y": 2606,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_053",
+      "type": "include",
+      "from": "uc_manageProducts",
+      "to": "uc_deactivateProduct",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4643,
+          "y": 2370
+        },
+        {
+          "x": 4620,
+          "y": 2400
+        },
+        {
+          "x": 4560,
+          "y": 2400
+        },
+        {
+          "x": 4560,
+          "y": 2430
+        },
+        {
+          "x": 4470,
+          "y": 2430
+        },
+        {
+          "x": 4470,
+          "y": 2460
+        },
+        {
+          "x": 4410,
+          "y": 2460
+        },
+        {
+          "x": 4410,
+          "y": 2610
+        },
+        {
+          "x": 4200,
+          "y": 2610
+        },
+        {
+          "x": 4200,
+          "y": 2670
+        },
+        {
+          "x": 4160,
+          "y": 2699
+        }
+      ],
+      "labelBox": {
+        "x": 4218,
+        "y": 2396,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_054",
+      "type": "include",
+      "from": "uc_manageProductTaxonomy",
+      "to": "uc_manageBrands",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4996,
+          "y": 2740
+        },
+        {
+          "x": 5040,
+          "y": 2730
+        },
+        {
+          "x": 5010,
+          "y": 2730
+        },
+        {
+          "x": 5056,
+          "y": 2740
+        }
+      ],
+      "labelBox": {
+        "x": 4996,
+        "y": 2740,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_055",
+      "type": "include",
+      "from": "uc_manageProductTaxonomy",
+      "to": "uc_manageCategories",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4996,
+          "y": 2740
+        },
+        {
+          "x": 5010,
+          "y": 2700
+        },
+        {
+          "x": 5010,
+          "y": 2670
+        },
+        {
+          "x": 5640,
+          "y": 2670
+        },
+        {
+          "x": 5640,
+          "y": 2730
+        },
+        {
+          "x": 5673,
+          "y": 2740
+        }
+      ],
+      "labelBox": {
+        "x": 5238,
+        "y": 2816,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_056",
+      "type": "include",
+      "from": "uc_manageProductTaxonomy",
+      "to": "uc_manageProductTypes",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4583,
+          "y": 2786
+        },
+        {
+          "x": 4530,
+          "y": 2790
+        },
+        {
+          "x": 4470,
+          "y": 2790
+        },
+        {
+          "x": 4470,
+          "y": 2820
+        },
+        {
+          "x": 4440,
+          "y": 2820
+        },
+        {
+          "x": 4440,
+          "y": 2850
+        },
+        {
+          "x": 4290,
+          "y": 2850
+        },
+        {
+          "x": 4290,
+          "y": 2880
+        },
+        {
+          "x": 4260,
+          "y": 2880
+        },
+        {
+          "x": 4260,
+          "y": 2910
+        },
+        {
+          "x": 4213,
+          "y": 2912
+        }
+      ],
+      "labelBox": {
+        "x": 4278,
+        "y": 3030,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_057",
+      "type": "include",
+      "from": "uc_manageOrders",
+      "to": "uc_viewAdminOrderDetails",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 1535,
+          "y": 3110
+        },
+        {
+          "x": 1590,
+          "y": 3120
+        },
+        {
+          "x": 1560,
+          "y": 3120
+        },
+        {
+          "x": 1595,
+          "y": 3110
+        }
+      ],
+      "labelBox": {
+        "x": 1535,
+        "y": 3110,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_058",
+      "type": "include",
+      "from": "uc_manageOrders",
+      "to": "uc_updateFulfilmentStatus",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 1535,
+          "y": 3110
+        },
+        {
+          "x": 1560,
+          "y": 3090
+        },
+        {
+          "x": 1560,
+          "y": 3030
+        },
+        {
+          "x": 2220,
+          "y": 3030
+        },
+        {
+          "x": 2220,
+          "y": 3120
+        },
+        {
+          "x": 2255,
+          "y": 3110
+        }
+      ],
+      "labelBox": {
+        "x": 1803,
+        "y": 3176,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_059",
+      "type": "include",
+      "from": "uc_manageCustomers",
+      "to": "uc_viewCustomerDetails",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 2959,
+          "y": 3137
+        },
+        {
+          "x": 2910,
+          "y": 3150
+        },
+        {
+          "x": 2880,
+          "y": 3150
+        },
+        {
+          "x": 2880,
+          "y": 3180
+        },
+        {
+          "x": 2520,
+          "y": 3180
+        },
+        {
+          "x": 2520,
+          "y": 3210
+        },
+        {
+          "x": 1530,
+          "y": 3210
+        },
+        {
+          "x": 1530,
+          "y": 3300
+        },
+        {
+          "x": 1474,
+          "y": 3295
+        }
+      ],
+      "labelBox": {
+        "x": 2613,
+        "y": 3190,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_060",
+      "type": "include",
+      "from": "uc_manageCustomers",
+      "to": "uc_suspendCustomer",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 2994,
+          "y": 3145
+        },
+        {
+          "x": 2940,
+          "y": 3150
+        },
+        {
+          "x": 2940,
+          "y": 3180
+        },
+        {
+          "x": 2910,
+          "y": 3180
+        },
+        {
+          "x": 2910,
+          "y": 3210
+        },
+        {
+          "x": 2700,
+          "y": 3210
+        },
+        {
+          "x": 2700,
+          "y": 3240
+        },
+        {
+          "x": 2130,
+          "y": 3240
+        },
+        {
+          "x": 2130,
+          "y": 3270
+        },
+        {
+          "x": 2093,
+          "y": 3288
+        }
+      ],
+      "labelBox": {
+        "x": 2718,
+        "y": 2996,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_061",
+      "type": "include",
+      "from": "uc_manageCustomers",
+      "to": "uc_reactivateCustomer",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 3071,
+          "y": 3156
+        },
+        {
+          "x": 3030,
+          "y": 3180
+        },
+        {
+          "x": 2970,
+          "y": 3180
+        },
+        {
+          "x": 2970,
+          "y": 3210
+        },
+        {
+          "x": 2940,
+          "y": 3210
+        },
+        {
+          "x": 2940,
+          "y": 3240
+        },
+        {
+          "x": 2790,
+          "y": 3240
+        },
+        {
+          "x": 2790,
+          "y": 3270
+        },
+        {
+          "x": 2730,
+          "y": 3270
+        },
+        {
+          "x": 2676,
+          "y": 3282
+        }
+      ],
+      "labelBox": {
+        "x": 2778,
+        "y": 3420,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_062",
+      "type": "include",
+      "from": "uc_manageContent",
+      "to": "uc_createEditPublishBlogPosts",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 2959,
+          "y": 3347
+        },
+        {
+          "x": 2910,
+          "y": 3360
+        },
+        {
+          "x": 2880,
+          "y": 3360
+        },
+        {
+          "x": 2880,
+          "y": 3420
+        },
+        {
+          "x": 2820,
+          "y": 3420
+        },
+        {
+          "x": 2820,
+          "y": 3450
+        },
+        {
+          "x": 1560,
+          "y": 3450
+        },
+        {
+          "x": 1560,
+          "y": 3480
+        },
+        {
+          "x": 1530,
+          "y": 3480
+        },
+        {
+          "x": 1530,
+          "y": 3510
+        },
+        {
+          "x": 1474,
+          "y": 3505
+        }
+      ],
+      "labelBox": {
+        "x": 2103,
+        "y": 3406,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_063",
+      "type": "include",
+      "from": "uc_manageContent",
+      "to": "uc_reviewContactMessages",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 2994,
+          "y": 3355
+        },
+        {
+          "x": 2940,
+          "y": 3360
+        },
+        {
+          "x": 2940,
+          "y": 3390
+        },
+        {
+          "x": 2460,
+          "y": 3390
+        },
+        {
+          "x": 2460,
+          "y": 3420
+        },
+        {
+          "x": 2130,
+          "y": 3420
+        },
+        {
+          "x": 2130,
+          "y": 3480
+        },
+        {
+          "x": 2093,
+          "y": 3498
+        }
+      ],
+      "labelBox": {
+        "x": 2208,
+        "y": 3206,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_064",
+      "type": "include",
+      "from": "uc_manageContent",
+      "to": "uc_updateContactMessageStatus",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 3071,
+          "y": 3366
+        },
+        {
+          "x": 3030,
+          "y": 3390
+        },
+        {
+          "x": 2970,
+          "y": 3390
+        },
+        {
+          "x": 2970,
+          "y": 3420
+        },
+        {
+          "x": 2910,
+          "y": 3420
+        },
+        {
+          "x": 2910,
+          "y": 3390
+        },
+        {
+          "x": 2790,
+          "y": 3390
+        },
+        {
+          "x": 2790,
+          "y": 3420
+        },
+        {
+          "x": 2730,
+          "y": 3420
+        },
+        {
+          "x": 2730,
+          "y": 3480
+        },
+        {
+          "x": 2676,
+          "y": 3492
+        }
+      ],
+      "labelBox": {
+        "x": 2980,
+        "y": 3400,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_065",
+      "type": "include",
+      "from": "uc_manageContent",
+      "to": "uc_manageNewsletterSubscriberStatus",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 3215,
+          "y": 3372
+        },
+        {
+          "x": 3210,
+          "y": 3420
+        },
+        {
+          "x": 3210,
+          "y": 3450
+        },
+        {
+          "x": 3215,
+          "y": 3488
+        }
+      ],
+      "labelBox": {
+        "x": 3215,
+        "y": 3372,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_066",
+      "type": "include",
+      "from": "uc_configureStoreOperations",
+      "to": "uc_configureShippingMethods",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 1535,
+          "y": 3740
+        },
+        {
+          "x": 1590,
+          "y": 3750
+        },
+        {
+          "x": 1560,
+          "y": 3750
+        },
+        {
+          "x": 1595,
+          "y": 3740
+        }
+      ],
+      "labelBox": {
+        "x": 1535,
+        "y": 3740,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_067",
+      "type": "include",
+      "from": "uc_configureStoreOperations",
+      "to": "uc_managePromotions",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 1535,
+          "y": 3740
+        },
+        {
+          "x": 1560,
+          "y": 3720
+        },
+        {
+          "x": 1560,
+          "y": 3660
+        },
+        {
+          "x": 2220,
+          "y": 3660
+        },
+        {
+          "x": 2220,
+          "y": 3750
+        },
+        {
+          "x": 2255,
+          "y": 3740
+        }
+      ],
+      "labelBox": {
+        "x": 1803,
+        "y": 3806,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_068",
+      "type": "include",
+      "from": "uc_configureStoreOperations",
+      "to": "uc_configureSepaySettings",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 1535,
+          "y": 3740
+        },
+        {
+          "x": 1560,
+          "y": 3720
+        },
+        {
+          "x": 1500,
+          "y": 3720
+        },
+        {
+          "x": 1500,
+          "y": 3780
+        },
+        {
+          "x": 1560,
+          "y": 3780
+        },
+        {
+          "x": 1560,
+          "y": 3810
+        },
+        {
+          "x": 2880,
+          "y": 3810
+        },
+        {
+          "x": 2880,
+          "y": 3750
+        },
+        {
+          "x": 2915,
+          "y": 3740
+        }
+      ],
+      "labelBox": {
+        "x": 2133,
+        "y": 3820,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_069",
+      "type": "include",
+      "from": "uc_receiveBankTransferWebhook",
+      "to": "uc_authenticateWebhookToken",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4645,
+          "y": 3600
+        },
+        {
+          "x": 4725,
+          "y": 3600
+        }
+      ],
+      "labelBox": {
+        "x": 4645,
+        "y": 3600,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_070",
+      "type": "include",
+      "from": "uc_receiveBankTransferWebhook",
+      "to": "uc_extractOrderNumber",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4645,
+          "y": 3600
+        },
+        {
+          "x": 4680,
+          "y": 3600
+        },
+        {
+          "x": 4680,
+          "y": 3690
+        },
+        {
+          "x": 5370,
+          "y": 3690
+        },
+        {
+          "x": 5370,
+          "y": 3600
+        },
+        {
+          "x": 5405,
+          "y": 3600
+        }
+      ],
+      "labelBox": {
+        "x": 4938,
+        "y": 3700,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_071",
+      "type": "include",
+      "from": "uc_receiveBankTransferWebhook",
+      "to": "uc_matchOrderAndVerifyAmount",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4345,
+          "y": 3652
+        },
+        {
+          "x": 4350,
+          "y": 3690
+        },
+        {
+          "x": 4350,
+          "y": 3720
+        },
+        {
+          "x": 4345,
+          "y": 3778
+        }
+      ],
+      "labelBox": {
+        "x": 4345,
+        "y": 3652,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_072",
+      "type": "include",
+      "from": "uc_receiveBankTransferWebhook",
+      "to": "uc_updatePaymentStatus",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4487,
+          "y": 3646
+        },
+        {
+          "x": 4530,
+          "y": 3660
+        },
+        {
+          "x": 4590,
+          "y": 3660
+        },
+        {
+          "x": 4590,
+          "y": 3690
+        },
+        {
+          "x": 4620,
+          "y": 3690
+        },
+        {
+          "x": 4620,
+          "y": 3720
+        },
+        {
+          "x": 4860,
+          "y": 3720
+        },
+        {
+          "x": 4860,
+          "y": 3780
+        },
+        {
+          "x": 4906,
+          "y": 3781
+        }
+      ],
+      "labelBox": {
+        "x": 4653,
+        "y": 3676,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_073",
+      "type": "include",
+      "from": "uc_receiveBankTransferWebhook",
+      "to": "uc_updateOrderStatus",
+      "label": "<<include>>",
+      "route": [
+        {
+          "x": 4564,
+          "y": 3635
+        },
+        {
+          "x": 4620,
+          "y": 3630
+        },
+        {
+          "x": 4650,
+          "y": 3630
+        },
+        {
+          "x": 4650,
+          "y": 3720
+        },
+        {
+          "x": 4800,
+          "y": 3720
+        },
+        {
+          "x": 4800,
+          "y": 3750
+        },
+        {
+          "x": 5460,
+          "y": 3750
+        },
+        {
+          "x": 5460,
+          "y": 3780
+        },
+        {
+          "x": 5509,
+          "y": 3788
+        }
+      ],
+      "labelBox": {
+        "x": 4638,
+        "y": 3900,
+        "width": 174,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_074",
+      "type": "extend",
+      "from": "uc_searchFilterSortProducts",
+      "to": "uc_browseProductCatalog",
+      "label": "<<extend>>",
+      "route": [
+        {
+          "x": 1895,
+          "y": 738
+        },
+        {
+          "x": 1890,
+          "y": 690
+        },
+        {
+          "x": 1890,
+          "y": 660
+        },
+        {
+          "x": 1895,
+          "y": 622
+        }
+      ],
+      "labelBox": {
+        "x": 1895,
+        "y": 738,
+        "width": 164,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_075",
+      "type": "extend",
+      "from": "uc_addProductToCart",
+      "to": "uc_viewProductDetails",
+      "label": "<<extend>>",
+      "route": [
+        {
+          "x": 1433,
+          "y": 748
+        },
+        {
+          "x": 1470,
+          "y": 750
+        },
+        {
+          "x": 1470,
+          "y": 690
+        },
+        {
+          "x": 1500,
+          "y": 690
+        },
+        {
+          "x": 1500,
+          "y": 660
+        },
+        {
+          "x": 2250,
+          "y": 660
+        },
+        {
+          "x": 2250,
+          "y": 630
+        },
+        {
+          "x": 2280,
+          "y": 630
+        },
+        {
+          "x": 2280,
+          "y": 600
+        },
+        {
+          "x": 2334,
+          "y": 605
+        }
+      ],
+      "labelBox": {
+        "x": 1793,
+        "y": 446,
+        "width": 164,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_076",
+      "type": "extend",
+      "from": "uc_addProductToWishlist",
+      "to": "uc_viewProductDetails",
+      "label": "<<extend>>",
+      "route": [
+        {
+          "x": 2555,
+          "y": 738
+        },
+        {
+          "x": 2550,
+          "y": 690
+        },
+        {
+          "x": 2550,
+          "y": 660
+        },
+        {
+          "x": 2555,
+          "y": 622
+        }
+      ],
+      "labelBox": {
+        "x": 2555,
+        "y": 738,
+        "width": 164,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_077",
+      "type": "extend",
+      "from": "uc_applyPromotionCode",
+      "to": "uc_manageCart",
+      "label": "<<extend>>",
+      "route": [
+        {
+          "x": 4467,
+          "y": 799
+        },
+        {
+          "x": 4410,
+          "y": 810
+        },
+        {
+          "x": 4410,
+          "y": 870
+        },
+        {
+          "x": 3780,
+          "y": 870
+        },
+        {
+          "x": 3780,
+          "y": 840
+        },
+        {
+          "x": 3690,
+          "y": 840
+        },
+        {
+          "x": 3690,
+          "y": 810
+        },
+        {
+          "x": 3630,
+          "y": 810
+        },
+        {
+          "x": 3630,
+          "y": 780
+        },
+        {
+          "x": 3540,
+          "y": 780
+        },
+        {
+          "x": 3540,
+          "y": 870
+        },
+        {
+          "x": 2220,
+          "y": 870
+        },
+        {
+          "x": 2220,
+          "y": 960
+        },
+        {
+          "x": 2171,
+          "y": 969
+        }
+      ],
+      "labelBox": {
+        "x": 4013,
+        "y": 880,
+        "width": 164,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_078",
+      "type": "extend",
+      "from": "uc_applyPromotionCode",
+      "to": "uc_checkout",
+      "label": "<<extend>>",
+      "route": [
+        {
+          "x": 4604,
+          "y": 742
+        },
+        {
+          "x": 4560,
+          "y": 720
+        },
+        {
+          "x": 4500,
+          "y": 720
+        },
+        {
+          "x": 4500,
+          "y": 690
+        },
+        {
+          "x": 4260,
+          "y": 690
+        },
+        {
+          "x": 4260,
+          "y": 630
+        },
+        {
+          "x": 4290,
+          "y": 630
+        },
+        {
+          "x": 4234,
+          "y": 616
+        }
+      ],
+      "labelBox": {
+        "x": 4298,
+        "y": 870,
+        "width": 164,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_079",
+      "type": "extend",
+      "from": "uc_addDeliveryAddress",
+      "to": "uc_chooseDeliveryAddress",
+      "label": "<<extend>>",
+      "route": [
+        {
+          "x": 4323,
+          "y": 965
+        },
+        {
+          "x": 4380,
+          "y": 960
+        },
+        {
+          "x": 4410,
+          "y": 960
+        },
+        {
+          "x": 4410,
+          "y": 900
+        },
+        {
+          "x": 4980,
+          "y": 900
+        },
+        {
+          "x": 4980,
+          "y": 870
+        },
+        {
+          "x": 5160,
+          "y": 870
+        },
+        {
+          "x": 5160,
+          "y": 900
+        },
+        {
+          "x": 5670,
+          "y": 900
+        },
+        {
+          "x": 5670,
+          "y": 810
+        },
+        {
+          "x": 5728,
+          "y": 805
+        }
+      ],
+      "labelBox": {
+        "x": 4613,
+        "y": 856,
+        "width": 164,
+        "height": 34
+      }
+    },
+    {
+      "id": "rel_080",
+      "type": "extend",
+      "from": "uc_viewOwnPaymentStatus",
+      "to": "uc_viewOwnOrderDetails",
+      "label": "<<extend>>",
+      "route": [
+        {
+          "x": 2605,
+          "y": 2250
+        },
+        {
+          "x": 2550,
+          "y": 2250
+        },
+        {
+          "x": 2550,
+          "y": 2340
+        },
+        {
+          "x": 1890,
+          "y": 2340
+        },
+        {
+          "x": 1890,
+          "y": 2250
+        },
+        {
+          "x": 1845,
+          "y": 2250
+        }
+      ],
+      "labelBox": {
+        "x": 2138,
+        "y": 2350,
+        "width": 164,
+        "height": 34
+      }
+    }
+  ],
+  "palette": {
+    "canvas": "#F7F5F0",
+    "boundary": "#15253F",
+    "ink": "#15253F",
+    "muted": "#607086",
+    "publicFill": "#E7F5F2",
+    "publicStroke": "#147D73",
+    "customerFill": "#EAF1FB",
+    "customerStroke": "#356CB5",
+    "adminFill": "#FFF1DA",
+    "adminStroke": "#B56C13",
+    "sepayFill": "#F1EAFE",
+    "sepayStroke": "#7653B6",
+    "white": "#FFFFFF"
+  },
+  "legend": {
+    "x": 3650,
+    "y": 4380,
+    "width": 2700,
+    "height": 150
+  }
+}

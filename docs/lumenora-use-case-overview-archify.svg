@@ -1,0 +1,703 @@
+<svg id="lumenora-use-case-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7200 4800" width="7200" height="4800" role="img" aria-labelledby="diagram-title diagram-description" style="--canvas:#F7F5F0;--ink:#15253F;--muted:#607086;--boundary:#15253F;">
+    <title id="diagram-title">Lumenora E-commerce System — UML Use Case Overview</title>
+    <desc id="diagram-description">Repository-grounded UML Use Case diagram for Lumenora.</desc>
+    <style>
+      #lumenora-use-case-diagram { background: var(--canvas); font-family: Inter, Manrope, Arial, sans-serif; }
+      .boundary-box { fill: none; stroke: var(--boundary); stroke-width: 6; }
+      .group-title, .legend-title { fill: var(--ink); letter-spacing: .02em; }
+      .relationship path { vector-effect: non-scaling-stroke; }
+      .actor text, .use-case text, .note text, .legend text { fill: var(--ink); }
+      .use-case { transition: opacity .15s ease, filter .15s ease; }
+      .use-case.is-dim { opacity: .18; }
+      .use-case.is-match { filter: drop-shadow(0 0 18px rgba(20,125,115,.75)); }
+      .note { pointer-events: none; }
+    </style>
+    <defs>
+    <marker id="arrow-association" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 1 L 11 6 L 0 11 z" fill="var(--ink)"/></marker>
+    <marker id="arrow-include" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 1 L 11 6 L 0 11 z" fill="var(--ink)"/></marker>
+    <marker id="arrow-extend" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 1 L 11 6 L 0 11 z" fill="var(--ink)"/></marker>
+    <marker id="arrow-generalization" viewBox="0 0 16 16" refX="14" refY="8" markerWidth="16" markerHeight="16" orient="auto"><path d="M 1 1 L 15 8 L 1 15 z" fill="var(--canvas)" stroke="var(--ink)" stroke-width="1.5"/></marker>
+  </defs>
+    <rect class="canvas-bg" x="0" y="0" width="7200" height="4800" fill="var(--canvas)"/>
+    <text x="736" y="206" font-size="46" font-weight="800" fill="var(--boundary)">Lumenora E-commerce System</text>
+    <text x="738" y="250" font-size="20" font-weight="600" fill="var(--muted)">Repository-grounded functional scope • UML Use Case Overview</text>
+    <rect data-system-boundary="true" class="boundary-box" x="700" y="150" width="5800" height="4500" rx="28"/>
+    <g data-group-id="discovery">
+    <rect class="group-box" x="850" y="420" width="2750" height="1250" rx="20" fill="#E7F5F2" fill-opacity="0.66" stroke="#147D73" stroke-width="3" stroke-dasharray="14 12"/>
+    <rect x="868" y="438" width="620" height="58" rx="14" fill="var(--canvas)" fill-opacity="0.82"/>
+    <text x="892" y="477" text-anchor="start" class="group-title" font-size="30" font-weight="700"><tspan x="892" dy="0">Discovery &amp; Content</tspan></text>
+  </g><g data-group-id="shopping">
+    <rect class="group-box" x="3750" y="420" width="2550" height="1550" rx="20" fill="#EAF1FB" fill-opacity="0.66" stroke="#356CB5" stroke-width="3" stroke-dasharray="14 12"/>
+    <rect x="3768" y="438" width="620" height="58" rx="14" fill="var(--canvas)" fill-opacity="0.82"/>
+    <text x="3792" y="477" text-anchor="start" class="group-title" font-size="30" font-weight="700"><tspan x="3792" dy="0">Shopping &amp; Checkout</tspan></text>
+  </g><g data-group-id="customer">
+    <rect class="group-box" x="850" y="1880" width="2750" height="900" rx="20" fill="#EAF1FB" fill-opacity="0.66" stroke="#356CB5" stroke-width="3" stroke-dasharray="14 12"/>
+    <rect x="868" y="1898" width="620" height="58" rx="14" fill="var(--canvas)" fill-opacity="0.82"/>
+    <text x="892" y="1937" text-anchor="start" class="group-title" font-size="30" font-weight="700"><tspan x="892" dy="0">Customer Account &amp; Orders</tspan></text>
+  </g><g data-group-id="adminCatalog">
+    <rect class="group-box" x="3750" y="2170" width="2550" height="1150" rx="20" fill="#FFF1DA" fill-opacity="0.66" stroke="#B56C13" stroke-width="3" stroke-dasharray="14 12"/>
+    <rect x="3768" y="2188" width="620" height="58" rx="14" fill="var(--canvas)" fill-opacity="0.82"/>
+    <text x="3792" y="2227" text-anchor="start" class="group-title" font-size="30" font-weight="700"><tspan x="3792" dy="0">Admin Catalog</tspan></text>
+  </g><g data-group-id="adminOps">
+    <rect class="group-box" x="850" y="2960" width="2750" height="1300" rx="20" fill="#FFF1DA" fill-opacity="0.66" stroke="#B56C13" stroke-width="3" stroke-dasharray="14 12"/>
+    <rect x="868" y="2978" width="620" height="58" rx="14" fill="var(--canvas)" fill-opacity="0.82"/>
+    <text x="892" y="3017" text-anchor="start" class="group-title" font-size="30" font-weight="700"><tspan x="892" dy="0">Admin Operations</tspan></text>
+  </g><g data-group-id="payment">
+    <rect class="group-box" x="3750" y="3450" width="2550" height="900" rx="20" fill="#F1EAFE" fill-opacity="0.66" stroke="#7653B6" stroke-width="3" stroke-dasharray="14 12"/>
+    <rect x="3768" y="3468" width="620" height="58" rx="14" fill="var(--canvas)" fill-opacity="0.82"/>
+    <text x="3792" y="3507" text-anchor="start" class="group-title" font-size="30" font-weight="700"><tspan x="3792" dy="0">Payment Integration</tspan></text>
+  </g>
+    <g data-relationship-id="rel_001" data-type="generalization" class="relationship relationship-generalization">
+      <path d="M 405 3085 L 405 805" fill="none" stroke="#15253F" stroke-width="4" stroke-dasharray="12 10" marker-end="url(#arrow-generalization)"/>
+      
+    </g><g data-relationship-id="rel_002" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 480 810 L 480 780 L 540 780 L 540 690 L 570 690 L 570 660 L 900 660 L 900 600 L 960 600 L 1015 605" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_003" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 450 810 L 450 750 L 570 750 L 570 720 L 900 720 L 900 690 L 1590 690 L 1590 600 L 1631 595" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_004" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 420 840 L 900 840 L 900 870 L 2220 870 L 2220 600 L 2275 589" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_005" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 390 810 L 390 870 L 870 870 L 870 900 L 2400 900 L 2400 870 L 2880 870 L 2880 600 L 2927 585" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_006" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 420 780 L 360 780 L 360 900 L 840 900 L 840 930 L 900 930 L 900 1080 L 2910 1080 L 2910 960 L 2950 965" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_007" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 450 810 L 450 870 L 510 870 L 510 900 L 570 900 L 570 960 L 600 960 L 600 1020 L 660 1020 L 660 1140 L 1110 1140 L 1139 1151" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_008" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 420 900 L 450 900 L 450 960 L 480 960 L 480 1020 L 510 1020 L 510 1110 L 1710 1110 L 1710 1140 L 1745 1155" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_009" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 450 810 L 450 840 L 630 840 L 630 930 L 810 930 L 810 960 L 840 960 L 840 1020 L 870 1020 L 870 1110 L 1680 1110 L 1680 1080 L 2310 1080 L 2310 1140 L 2366 1160" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_010" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 420 840 L 360 840 L 360 870 L 330 870 L 330 930 L 360 930 L 360 990 L 390 990 L 390 1170 L 420 1170 L 420 1200 L 870 1200 L 870 1260 L 900 1260 L 900 1290 L 1140 1290 L 1140 1320 L 1166 1359" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_011" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 420 720 L 450 720 L 450 660 L 480 660 L 480 600 L 600 600 L 600 570 L 900 570 L 900 480 L 4410 480 L 4410 570 L 4443 579" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_012" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 600 810 L 600 870 L 780 870 L 780 990 L 810 990 L 810 1050 L 840 1050 L 840 1140 L 900 1140 L 900 1110 L 1650 1110 L 1650 960 L 1680 954" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_013" data-type="association" class="relationship relationship-association">
+      <path d="M 405 805 L 420 810 L 420 780 L 390 780 L 390 690 L 510 690 L 510 660 L 540 660 L 540 630 L 870 630 L 870 690 L 1560 690 L 1560 870 L 2190 870 L 2190 900 L 2250 900 L 2250 960 L 2308 960" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_014" data-type="association" class="relationship relationship-association">
+      <path d="M 405 3085 L 420 3090 L 480 3090 L 480 3060 L 510 3060 L 510 2970 L 570 2970 L 570 2910 L 630 2910 L 630 2880 L 690 2880 L 690 2730 L 780 2730 L 780 2700 L 840 2700 L 840 2490 L 900 2490 L 900 2460 L 1890 2460 L 1890 2160 L 2340 2160 L 2340 2130 L 2490 2130 L 2490 2100 L 2580 2100 L 2580 1950 L 2880 1950 L 2880 1920 L 2910 1920 L 2910 1830 L 3000 1830 L 3000 1800 L 3030 1800 L 3030 1770 L 3060 1770 L 3060 1710 L 3090 1710 L 3090 1680 L 3150 1680 L 3150 1590 L 3270 1590 L 3270 1560 L 3300 1560 L 3300 1500 L 3330 1500 L 3330 1470 L 3420 1470 L 3420 1440 L 3480 1440 L 3480 1350 L 3510 1350 L 3510 1320 L 3540 1320 L 3540 1110 L 3630 1110 L 3630 1020 L 3660 1020 L 3660 930 L 3690 930 L 3690 870 L 3750 870 L 3750 810 L 3780 810 L 3780 690 L 3990 690 L 3990 630 L 4022 620" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_015" data-type="association" class="relationship relationship-association">
+      <path d="M 405 3085 L 420 3090 L 450 3090 L 450 3030 L 480 3030 L 480 2940 L 540 2940 L 540 2820 L 690 2820 L 690 2760 L 720 2760 L 720 2640 L 780 2640 L 780 2190 L 1200 2190 L 1200 2160 L 1380 2160 L 1380 2100 L 1440 2100 L 1480 2081" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_016" data-type="association" class="relationship relationship-association">
+      <path d="M 405 3085 L 420 3090 L 420 3000 L 450 3000 L 450 2910 L 540 2910 L 540 2880 L 570 2880 L 570 2820 L 660 2820 L 660 2790 L 810 2790 L 810 2670 L 840 2670 L 840 2550 L 900 2550 L 900 2520 L 1050 2520 L 1050 2460 L 1080 2460 L 1080 2400 L 1110 2400 L 1110 2370 L 1170 2370 L 1170 2130 L 1950 2130 L 1950 2100 L 2100 2100 L 2145 2070" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_017" data-type="association" class="relationship relationship-association">
+      <path d="M 405 3085 L 420 3090 L 420 3120 L 540 3120 L 540 3060 L 900 3060 L 900 3030 L 1410 3030 L 1410 3000 L 1500 3000 L 1500 2970 L 1590 2970 L 1590 2910 L 1710 2910 L 1710 2880 L 1770 2880 L 1770 2820 L 1800 2820 L 1800 2730 L 1830 2730 L 1830 2640 L 1860 2640 L 1860 2580 L 1920 2580 L 1920 2550 L 2520 2550 L 2520 2370 L 2580 2370 L 2580 2160 L 2730 2160 L 2730 2100 L 2778 2077" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_018" data-type="association" class="relationship relationship-association">
+      <path d="M 405 3085 L 420 3090 L 420 3030 L 390 3030 L 390 2970 L 420 2970 L 420 2880 L 480 2880 L 480 2790 L 570 2790 L 570 2700 L 600 2700 L 600 2670 L 630 2670 L 630 2580 L 660 2580 L 660 2520 L 720 2520 L 720 2490 L 780 2490 L 780 2460 L 810 2460 L 810 2430 L 1410 2430 L 1410 2310 L 1462 2300" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_019" data-type="association" class="relationship relationship-association">
+      <path d="M 405 3085 L 420 3090 L 420 3060 L 360 3060 L 360 2940 L 390 2940 L 390 2850 L 450 2850 L 450 2820 L 510 2820 L 510 2790 L 540 2790 L 540 2670 L 570 2670 L 570 2640 L 690 2640 L 690 2610 L 1170 2610 L 1170 2580 L 1290 2580 L 1290 2520 L 1320 2520 L 1320 2490 L 1350 2490 L 1350 2460 L 1380 2460 L 1380 2400 L 1470 2400 L 1470 2370 L 2070 2370 L 2070 2310 L 2124 2290" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_020" data-type="association" class="relationship relationship-association">
+      <path d="M 405 3085 L 420 3090 L 390 3090 L 390 3150 L 780 3150 L 780 3090 L 810 3090 L 810 2940 L 870 2940 L 870 2910 L 1230 2910 L 1230 2880 L 1410 2880 L 1410 2790 L 1440 2790 L 1440 2760 L 1530 2760 L 1530 2730 L 1710 2730 L 1710 2700 L 1860 2700 L 1860 2670 L 1890 2670 L 1890 2640 L 2130 2640 L 2130 2610 L 2190 2610 L 2190 2430 L 2280 2430 L 2280 2400 L 2730 2400 L 2730 2310 L 2774 2288" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_021" data-type="association" class="relationship relationship-association">
+      <path d="M 405 3085 L 420 3090 L 450 3090 L 450 3120 L 510 3120 L 510 3090 L 720 3090 L 720 2820 L 900 2820 L 900 2760 L 930 2760 L 930 2730 L 960 2730 L 960 2700 L 990 2700 L 990 2220 L 1020 2220 L 1020 1980 L 1110 1980 L 1110 1830 L 1140 1830 L 1140 1680 L 1230 1680 L 1230 1650 L 1350 1650 L 1350 1620 L 1380 1620 L 1380 1590 L 1560 1590 L 1560 1560 L 1620 1560 L 1620 1530 L 1680 1530 L 1680 1500 L 1800 1500 L 1844 1461" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_022" data-type="association" class="relationship relationship-association">
+      <path d="M 6795 805 L 6810 810 L 6300 810 L 6300 870 L 3780 870 L 3780 900 L 3720 900 L 3720 960 L 3690 960 L 3690 1050 L 3660 1050 L 3660 1080 L 3600 1080 L 3600 1140 L 3540 1140 L 3540 1290 L 1530 1290 L 1530 1380 L 1480 1380" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_023" data-type="association" class="relationship relationship-association">
+      <path d="M 6795 805 L 6810 810 L 6750 810 L 6750 840 L 6630 840 L 6630 900 L 6570 900 L 6570 990 L 6390 990 L 6390 1020 L 6330 1020 L 6330 1080 L 6300 1080 L 6300 1110 L 6090 1110 L 6090 1140 L 6030 1140 L 6030 1170 L 6000 1170 L 6000 1230 L 5940 1230 L 5940 1260 L 5850 1260 L 5850 1290 L 5610 1290 L 5610 1320 L 5550 1320 L 5550 1350 L 3540 1350 L 3540 1380 L 2160 1380 L 2130 1378" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_024" data-type="association" class="relationship relationship-association">
+      <path d="M 6795 805 L 6810 810 L 6810 1170 L 6780 1170 L 6780 1380 L 6690 1380 L 6690 1920 L 6630 1920 L 6630 2040 L 6600 2040 L 6600 2070 L 6510 2070 L 6510 2100 L 4440 2100 L 4440 2160 L 4320 2160 L 4320 2220 L 4290 2220 L 4290 2250 L 4230 2250 L 4186 2271" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_025" data-type="association" class="relationship relationship-association">
+      <path d="M 6795 805 L 6810 810 L 6780 810 L 6780 870 L 6750 870 L 6750 930 L 6540 930 L 6540 990 L 6450 990 L 6450 1050 L 6270 1050 L 6270 1080 L 5790 1080 L 5790 1290 L 5760 1290 L 5760 1320 L 5730 1320 L 5730 1410 L 5700 1410 L 5700 1470 L 5640 1470 L 5640 1500 L 5520 1500 L 5520 1530 L 5490 1530 L 5490 1590 L 5430 1590 L 5430 1680 L 5340 1680 L 5340 1770 L 5310 1770 L 5310 1890 L 5280 1890 L 5280 1920 L 5250 1920 L 5250 1950 L 5190 1950 L 5190 1980 L 5100 1980 L 5100 2010 L 5070 2010 L 5070 2070 L 5010 2070 L 5010 2160 L 4950 2160 L 4950 2190 L 4830 2190 L 4830 2250 L 4786 2270" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_026" data-type="association" class="relationship relationship-association">
+      <path d="M 6795 805 L 6810 810 L 6810 900 L 6780 900 L 6780 1140 L 6750 1140 L 6750 1170 L 6720 1170 L 6720 1230 L 6690 1230 L 6690 1260 L 6630 1260 L 6630 1410 L 6510 1410 L 6510 1440 L 6480 1440 L 6480 2310 L 6360 2310 L 6360 2340 L 6300 2340 L 6300 2370 L 6270 2370 L 6270 2400 L 5640 2400 L 5640 2610 L 4800 2610 L 4800 2670 L 4772 2689" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_027" data-type="association" class="relationship relationship-association">
+      <path d="M 6795 805 L 6810 810 L 6810 870 L 6840 870 L 6840 930 L 6780 930 L 6780 960 L 6750 960 L 6750 1020 L 6600 1020 L 6600 1080 L 6510 1080 L 6510 1200 L 6450 1200 L 6450 1230 L 6120 1230 L 6120 1260 L 6060 1260 L 6060 1290 L 5880 1290 L 5880 1320 L 5790 1320 L 5790 1350 L 5580 1350 L 5580 1380 L 5280 1380 L 5280 1410 L 3930 1410 L 3930 1470 L 3840 1470 L 3840 1560 L 3810 1560 L 3810 1590 L 3750 1590 L 3750 1680 L 3690 1680 L 3690 1890 L 3660 1890 L 3660 1950 L 3630 1950 L 3630 1980 L 3570 1980 L 3570 2010 L 3420 2010 L 3420 2040 L 3360 2040 L 3360 2070 L 3300 2070 L 3300 2340 L 3150 2340 L 3150 2400 L 3120 2400 L 3120 2550 L 3060 2550 L 3060 2610 L 3000 2610 L 3000 2640 L 2940 2640 L 2940 2820 L 2910 2820 L 2910 2880 L 1800 2880 L 1800 2910 L 1740 2910 L 1740 2940 L 1380 2940 L 1380 3030 L 1349 3062" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_028" data-type="association" class="relationship relationship-association">
+      <path d="M 6795 805 L 6810 810 L 6810 780 L 6690 780 L 6690 810 L 6600 810 L 6600 870 L 6390 870 L 6390 960 L 6360 960 L 6360 1110 L 6330 1110 L 6330 1140 L 6300 1140 L 6300 1200 L 6270 1200 L 6270 1470 L 6060 1470 L 6060 1500 L 5850 1500 L 5850 1530 L 5790 1530 L 5790 1590 L 5640 1590 L 5640 1680 L 5460 1680 L 5460 1710 L 5220 1710 L 5220 1770 L 5190 1770 L 5190 1800 L 5100 1800 L 5100 1920 L 5010 1920 L 5010 1950 L 4980 1950 L 4980 2100 L 4470 2100 L 4470 2130 L 3930 2130 L 3930 2220 L 3780 2220 L 3780 2310 L 3750 2310 L 3750 2430 L 3690 2430 L 3690 2520 L 3630 2520 L 3630 2550 L 3600 2550 L 3600 2580 L 3540 2580 L 3540 2610 L 3510 2610 L 3510 2640 L 3420 2640 L 3420 2700 L 3390 2700 L 3390 2850 L 3360 2850 L 3360 2970 L 3330 2970 L 3330 3030 L 3292 3060" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_029" data-type="association" class="relationship relationship-association">
+      <path d="M 6795 805 L 6810 810 L 6810 840 L 6870 840 L 6870 960 L 6810 960 L 6810 1080 L 6780 1080 L 6780 1110 L 6600 1110 L 6600 1140 L 6570 1140 L 6570 1170 L 6540 1170 L 6540 1470 L 6510 1470 L 6510 1620 L 6450 1620 L 6450 1650 L 6270 1650 L 6270 1680 L 6150 1680 L 6150 1710 L 6060 1710 L 6060 1770 L 6030 1770 L 6030 1830 L 6000 1830 L 6000 1950 L 5940 1950 L 5940 2040 L 5910 2040 L 5910 2130 L 5700 2130 L 5700 2190 L 5640 2190 L 5640 2220 L 4410 2220 L 4410 2400 L 4110 2400 L 4110 2430 L 3900 2430 L 3900 2460 L 3750 2460 L 3750 2520 L 3720 2520 L 3720 2550 L 3690 2550 L 3690 2730 L 3660 2730 L 3660 3030 L 3540 3030 L 3540 3210 L 3330 3210 L 3330 3240 L 3287 3270" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_030" data-type="association" class="relationship relationship-association">
+      <path d="M 6795 805 L 6810 810 L 6900 810 L 6900 1230 L 6870 1230 L 6870 1320 L 6840 1320 L 6840 1440 L 6810 1440 L 6810 1710 L 6780 1710 L 6780 2280 L 6720 2280 L 6720 2340 L 6690 2340 L 6690 2460 L 6660 2460 L 6660 2520 L 6630 2520 L 6630 2550 L 6570 2550 L 6570 2580 L 6510 2580 L 6510 2640 L 6480 2640 L 6480 2670 L 6450 2670 L 6450 2760 L 6420 2760 L 6420 2970 L 6390 2970 L 6390 3000 L 6150 3000 L 6150 3030 L 6060 3030 L 6060 3060 L 5970 3060 L 5970 3090 L 4740 3090 L 4740 3120 L 4680 3120 L 4680 3180 L 4620 3180 L 4620 3240 L 4290 3240 L 4290 3300 L 4170 3300 L 4170 3330 L 4050 3330 L 4050 3360 L 3840 3360 L 3840 3390 L 3750 3390 L 3750 3420 L 3600 3420 L 3600 3450 L 2880 3450 L 2880 3630 L 2850 3630 L 2850 3660 L 1380 3660 L 1328 3691" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_031" data-type="association" class="relationship relationship-association">
+      <path d="M 6795 3085 L 6810 3090 L 6750 3090 L 6750 3120 L 6540 3120 L 6540 3150 L 6510 3150 L 6510 3240 L 6450 3240 L 6450 3300 L 6420 3300 L 6420 3330 L 5910 3330 L 5910 3360 L 5640 3360 L 5640 3390 L 5580 3390 L 5580 3420 L 5370 3420 L 5370 3450 L 4650 3450 L 4650 3540 L 4560 3540 L 4523 3558" fill="none" stroke="#15253F" stroke-width="4" marker-end="url(#arrow-association)"/>
+      
+    </g><g data-relationship-id="rel_032" data-type="include" class="relationship relationship-include">
+      <path d="M 3215 622 L 3210 660 L 3210 690 L 3215 738" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_032">
+      <rect x="3215" y="622" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="3302" y="646" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="3302" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_033" data-type="include" class="relationship relationship-include">
+      <path d="M 2411 616 L 2370 630 L 2310 630 L 2310 660 L 1560 660 L 1560 870 L 1500 870 L 1500 900 L 1440 900 L 1440 930 L 1410 930 L 1356 952" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_033">
+      <rect x="1848" y="670" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="1935" y="694" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="1935" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_034" data-type="include" class="relationship relationship-include">
+      <path d="M 2153 963 L 2190 960 L 2220 960 L 2220 1080 L 2280 1080 L 2280 1110 L 3510 1110 L 3510 1080 L 3570 1080 L 3570 1050 L 3600 1050 L 3600 990 L 3630 990 L 3630 840 L 3660 840 L 3660 690 L 3750 690 L 3750 660 L 5670 660 L 5670 600 L 5721 594" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_034">
+      <rect x="2808" y="1066" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2895" y="1090" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2895" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_035" data-type="include" class="relationship relationship-include">
+      <path d="M 2158 965 L 2190 960 L 2190 930 L 2220 930 L 2220 900 L 3600 900 L 3600 810 L 3720 810 L 3720 780 L 3810 780 L 3810 810 L 3865 802" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_035">
+      <rect x="2823" y="856" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2910" y="880" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2910" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_036" data-type="include" class="relationship relationship-include">
+      <path d="M 2178 973 L 2220 960 L 2220 990 L 2190 990 L 2190 1110 L 2370 1110 L 2370 1080 L 2880 1080 L 2880 900 L 3570 900 L 3570 930 L 3630 930 L 3630 960 L 3660 960 L 3660 990 L 3780 990 L 3780 1080 L 4410 1080 L 4410 900 L 5040 900 L 5040 810 L 5076 796" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_036">
+      <rect x="2193" y="1066" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2280" y="1090" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2280" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_037" data-type="include" class="relationship relationship-include">
+      <path d="M 2855 1200 L 2915 1200" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_037">
+      <rect x="2855" y="1200" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2942" y="1224" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2942" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_038" data-type="include" class="relationship relationship-include">
+      <path d="M 4338 597 L 4380 600 L 4410 600 L 4410 690 L 5670 690 L 5670 750 L 5728 755" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_038">
+      <rect x="4953" y="646" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="5040" y="670" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="5040" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_039" data-type="include" class="relationship relationship-include">
+      <path d="M 4174 620 L 4200 660 L 4290 660 L 4290 690 L 4410 690 L 4410 870 L 4620 870 L 4620 930 L 4657 949" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_039">
+      <rect x="4158" y="670" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4245" y="694" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4245" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_040" data-type="include" class="relationship relationship-include">
+      <path d="M 4234 616 L 4290 630 L 4410 630 L 4410 870 L 4590 870 L 4590 900 L 5010 900 L 5010 870 L 5190 870 L 5190 930 L 5221 952" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_040">
+      <rect x="4263" y="450" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4350" y="474" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4350" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_041" data-type="include" class="relationship relationship-include">
+      <path d="M 4306 605 L 4350 600 L 4350 630 L 4380 630 L 4380 660 L 5100 660 L 5100 750 L 5149 749" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_041">
+      <rect x="4653" y="670" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4740" y="694" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4740" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_042" data-type="include" class="relationship relationship-include">
+      <path d="M 4277 610 L 4320 630 L 4320 660 L 4350 660 L 4350 690 L 5640 690 L 5640 870 L 5730 870 L 5730 930 L 5774 950" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_042">
+      <rect x="4908" y="870" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4995" y="894" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4995" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_043" data-type="include" class="relationship relationship-include">
+      <path d="M 5713 1017 L 5670 1020 L 5640 1020 L 5640 1110 L 4380 1110 L 4380 1170 L 4323 1175" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_043">
+      <rect x="4923" y="1066" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="5010" y="1090" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="5010" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_044" data-type="include" class="relationship relationship-include">
+      <path d="M 5745 1025 L 5700 1020 L 5700 1050 L 5670 1050 L 5670 1080 L 4950 1080 L 4950 1170 L 4902 1169" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_044">
+      <rect x="5223" y="1090" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="5310" y="1114" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="5310" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_045" data-type="include" class="relationship relationship-include">
+      <path d="M 5817 1036 L 5760 1050 L 5730 1050 L 5730 1110 L 5670 1110 L 5670 1140 L 5490 1140 L 5447 1162" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_045">
+      <rect x="5493" y="1096" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="5580" y="1120" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="5580" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_046" data-type="include" class="relationship relationship-include">
+      <path d="M 1845 2030 L 1890 2040 L 1925 2030" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_046">
+      <rect x="1845" y="2030" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="1932" y="2054" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="1932" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_047" data-type="include" class="relationship relationship-include">
+      <path d="M 4996 2320 L 5040 2310 L 5010 2310 L 5056 2320" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_047">
+      <rect x="4996" y="2320" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="5083" y="2344" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="5083" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_048" data-type="include" class="relationship relationship-include">
+      <path d="M 4996 2320 L 5010 2280 L 5010 2250 L 5640 2250 L 5640 2310 L 5673 2320" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_048">
+      <rect x="5238" y="2396" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="5325" y="2420" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="5325" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_049" data-type="include" class="relationship relationship-include">
+      <path d="M 4583 2366 L 4530 2370 L 4470 2370 L 4470 2400 L 4440 2400 L 4440 2430 L 4260 2430 L 4260 2490 L 4213 2492" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_049">
+      <rect x="4263" y="2610" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4350" y="2634" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4350" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_050" data-type="include" class="relationship relationship-include">
+      <path d="M 4717 2372 L 4710 2430 L 4717 2488" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_050">
+      <rect x="4717" y="2372" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4804" y="2396" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4804" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_051" data-type="include" class="relationship relationship-include">
+      <path d="M 4851 2366 L 4890 2370 L 4950 2370 L 4950 2400 L 5070 2400 L 5070 2430 L 5190 2430 L 5190 2490 L 5221 2492" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_051">
+      <rect x="4923" y="2410" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="5010" y="2434" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="5010" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_052" data-type="include" class="relationship relationship-include">
+      <path d="M 4923 2355 L 4980 2370 L 5010 2370 L 5010 2430 L 5040 2430 L 5040 2460 L 5700 2460 L 5700 2490 L 5730 2490 L 5766 2499" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_052">
+      <rect x="5283" y="2606" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="5370" y="2630" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="5370" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_053" data-type="include" class="relationship relationship-include">
+      <path d="M 4643 2370 L 4620 2400 L 4560 2400 L 4560 2430 L 4470 2430 L 4470 2460 L 4410 2460 L 4410 2610 L 4200 2610 L 4200 2670 L 4160 2699" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_053">
+      <rect x="4218" y="2396" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4305" y="2420" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4305" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_054" data-type="include" class="relationship relationship-include">
+      <path d="M 4996 2740 L 5040 2730 L 5010 2730 L 5056 2740" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_054">
+      <rect x="4996" y="2740" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="5083" y="2764" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="5083" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_055" data-type="include" class="relationship relationship-include">
+      <path d="M 4996 2740 L 5010 2700 L 5010 2670 L 5640 2670 L 5640 2730 L 5673 2740" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_055">
+      <rect x="5238" y="2816" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="5325" y="2840" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="5325" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_056" data-type="include" class="relationship relationship-include">
+      <path d="M 4583 2786 L 4530 2790 L 4470 2790 L 4470 2820 L 4440 2820 L 4440 2850 L 4290 2850 L 4290 2880 L 4260 2880 L 4260 2910 L 4213 2912" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_056">
+      <rect x="4278" y="3030" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4365" y="3054" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4365" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_057" data-type="include" class="relationship relationship-include">
+      <path d="M 1535 3110 L 1590 3120 L 1560 3120 L 1595 3110" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_057">
+      <rect x="1535" y="3110" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="1622" y="3134" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="1622" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_058" data-type="include" class="relationship relationship-include">
+      <path d="M 1535 3110 L 1560 3090 L 1560 3030 L 2220 3030 L 2220 3120 L 2255 3110" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_058">
+      <rect x="1803" y="3176" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="1890" y="3200" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="1890" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_059" data-type="include" class="relationship relationship-include">
+      <path d="M 2959 3137 L 2910 3150 L 2880 3150 L 2880 3180 L 2520 3180 L 2520 3210 L 1530 3210 L 1530 3300 L 1474 3295" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_059">
+      <rect x="2613" y="3190" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2700" y="3214" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2700" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_060" data-type="include" class="relationship relationship-include">
+      <path d="M 2994 3145 L 2940 3150 L 2940 3180 L 2910 3180 L 2910 3210 L 2700 3210 L 2700 3240 L 2130 3240 L 2130 3270 L 2093 3288" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_060">
+      <rect x="2718" y="2996" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2805" y="3020" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2805" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_061" data-type="include" class="relationship relationship-include">
+      <path d="M 3071 3156 L 3030 3180 L 2970 3180 L 2970 3210 L 2940 3210 L 2940 3240 L 2790 3240 L 2790 3270 L 2730 3270 L 2676 3282" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_061">
+      <rect x="2778" y="3420" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2865" y="3444" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2865" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_062" data-type="include" class="relationship relationship-include">
+      <path d="M 2959 3347 L 2910 3360 L 2880 3360 L 2880 3420 L 2820 3420 L 2820 3450 L 1560 3450 L 1560 3480 L 1530 3480 L 1530 3510 L 1474 3505" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_062">
+      <rect x="2103" y="3406" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2190" y="3430" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2190" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_063" data-type="include" class="relationship relationship-include">
+      <path d="M 2994 3355 L 2940 3360 L 2940 3390 L 2460 3390 L 2460 3420 L 2130 3420 L 2130 3480 L 2093 3498" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_063">
+      <rect x="2208" y="3206" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2295" y="3230" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2295" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_064" data-type="include" class="relationship relationship-include">
+      <path d="M 3071 3366 L 3030 3390 L 2970 3390 L 2970 3420 L 2910 3420 L 2910 3390 L 2790 3390 L 2790 3420 L 2730 3420 L 2730 3480 L 2676 3492" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_064">
+      <rect x="2980" y="3400" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="3067" y="3424" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="3067" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_065" data-type="include" class="relationship relationship-include">
+      <path d="M 3215 3372 L 3210 3420 L 3210 3450 L 3215 3488" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_065">
+      <rect x="3215" y="3372" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="3302" y="3396" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="3302" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_066" data-type="include" class="relationship relationship-include">
+      <path d="M 1535 3740 L 1590 3750 L 1560 3750 L 1595 3740" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_066">
+      <rect x="1535" y="3740" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="1622" y="3764" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="1622" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_067" data-type="include" class="relationship relationship-include">
+      <path d="M 1535 3740 L 1560 3720 L 1560 3660 L 2220 3660 L 2220 3750 L 2255 3740" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_067">
+      <rect x="1803" y="3806" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="1890" y="3830" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="1890" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_068" data-type="include" class="relationship relationship-include">
+      <path d="M 1535 3740 L 1560 3720 L 1500 3720 L 1500 3780 L 1560 3780 L 1560 3810 L 2880 3810 L 2880 3750 L 2915 3740" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_068">
+      <rect x="2133" y="3820" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2220" y="3844" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2220" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_069" data-type="include" class="relationship relationship-include">
+      <path d="M 4645 3600 L 4725 3600" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_069">
+      <rect x="4645" y="3600" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4732" y="3624" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4732" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_070" data-type="include" class="relationship relationship-include">
+      <path d="M 4645 3600 L 4680 3600 L 4680 3690 L 5370 3690 L 5370 3600 L 5405 3600" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_070">
+      <rect x="4938" y="3700" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="5025" y="3724" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="5025" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_071" data-type="include" class="relationship relationship-include">
+      <path d="M 4345 3652 L 4350 3690 L 4350 3720 L 4345 3778" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_071">
+      <rect x="4345" y="3652" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4432" y="3676" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4432" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_072" data-type="include" class="relationship relationship-include">
+      <path d="M 4487 3646 L 4530 3660 L 4590 3660 L 4590 3690 L 4620 3690 L 4620 3720 L 4860 3720 L 4860 3780 L 4906 3781" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_072">
+      <rect x="4653" y="3676" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4740" y="3700" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4740" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_073" data-type="include" class="relationship relationship-include">
+      <path d="M 4564 3635 L 4620 3630 L 4650 3630 L 4650 3720 L 4800 3720 L 4800 3750 L 5460 3750 L 5460 3780 L 5509 3788" fill="none" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-include)"/>
+      <g class="relation-label" data-label-for="rel_073">
+      <rect x="4638" y="3900" width="174" height="34" rx="8" fill="var(--canvas)" stroke="#147D73" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4725" y="3924" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4725" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_074" data-type="extend" class="relationship relationship-extend">
+      <path d="M 1895 738 L 1890 690 L 1890 660 L 1895 622" fill="none" stroke="#7653B6" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-extend)"/>
+      <g class="relation-label" data-label-for="rel_074">
+      <rect x="1895" y="738" width="164" height="34" rx="8" fill="var(--canvas)" stroke="#7653B6" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="1977" y="762" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="1977" dy="0">&lt;&lt;extend&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_075" data-type="extend" class="relationship relationship-extend">
+      <path d="M 1433 748 L 1470 750 L 1470 690 L 1500 690 L 1500 660 L 2250 660 L 2250 630 L 2280 630 L 2280 600 L 2334 605" fill="none" stroke="#7653B6" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-extend)"/>
+      <g class="relation-label" data-label-for="rel_075">
+      <rect x="1793" y="446" width="164" height="34" rx="8" fill="var(--canvas)" stroke="#7653B6" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="1875" y="470" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="1875" dy="0">&lt;&lt;extend&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_076" data-type="extend" class="relationship relationship-extend">
+      <path d="M 2555 738 L 2550 690 L 2550 660 L 2555 622" fill="none" stroke="#7653B6" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-extend)"/>
+      <g class="relation-label" data-label-for="rel_076">
+      <rect x="2555" y="738" width="164" height="34" rx="8" fill="var(--canvas)" stroke="#7653B6" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2637" y="762" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2637" dy="0">&lt;&lt;extend&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_077" data-type="extend" class="relationship relationship-extend">
+      <path d="M 4467 799 L 4410 810 L 4410 870 L 3780 870 L 3780 840 L 3690 840 L 3690 810 L 3630 810 L 3630 780 L 3540 780 L 3540 870 L 2220 870 L 2220 960 L 2171 969" fill="none" stroke="#7653B6" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-extend)"/>
+      <g class="relation-label" data-label-for="rel_077">
+      <rect x="4013" y="880" width="164" height="34" rx="8" fill="var(--canvas)" stroke="#7653B6" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4095" y="904" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4095" dy="0">&lt;&lt;extend&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_078" data-type="extend" class="relationship relationship-extend">
+      <path d="M 4604 742 L 4560 720 L 4500 720 L 4500 690 L 4260 690 L 4260 630 L 4290 630 L 4234 616" fill="none" stroke="#7653B6" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-extend)"/>
+      <g class="relation-label" data-label-for="rel_078">
+      <rect x="4298" y="870" width="164" height="34" rx="8" fill="var(--canvas)" stroke="#7653B6" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4380" y="894" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4380" dy="0">&lt;&lt;extend&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_079" data-type="extend" class="relationship relationship-extend">
+      <path d="M 4323 965 L 4380 960 L 4410 960 L 4410 900 L 4980 900 L 4980 870 L 5160 870 L 5160 900 L 5670 900 L 5670 810 L 5728 805" fill="none" stroke="#7653B6" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-extend)"/>
+      <g class="relation-label" data-label-for="rel_079">
+      <rect x="4613" y="856" width="164" height="34" rx="8" fill="var(--canvas)" stroke="#7653B6" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="4695" y="880" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="4695" dy="0">&lt;&lt;extend&gt;&gt;</tspan></text>
+    </g>
+    </g><g data-relationship-id="rel_080" data-type="extend" class="relationship relationship-extend">
+      <path d="M 2605 2250 L 2550 2250 L 2550 2340 L 1890 2340 L 1890 2250 L 1845 2250" fill="none" stroke="#7653B6" stroke-width="3" stroke-dasharray="12 10" marker-end="url(#arrow-extend)"/>
+      <g class="relation-label" data-label-for="rel_080">
+      <rect x="2138" y="2350" width="164" height="34" rx="8" fill="var(--canvas)" stroke="#7653B6" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="2220" y="2374" text-anchor="middle" class="relation-label-text" font-size="17" font-weight="700"><tspan x="2220" dy="0">&lt;&lt;extend&gt;&gt;</tspan></text>
+    </g>
+    </g>
+    <g data-use-case-id="uc_viewHomePage" data-group="discovery" data-label="View Home Page" class="use-case use-case-primary">
+      <ellipse cx="1235" cy="570" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="1235" y="578" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="1235" dy="0">View Home Page</tspan></text>
+    </g><g data-use-case-id="uc_browseProductCatalog" data-group="discovery" data-label="Browse Product Catalog" class="use-case use-case-primary">
+      <ellipse cx="1895" cy="570" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="1895" y="578" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="1895" dy="0">Browse Product Catalog</tspan></text>
+    </g><g data-use-case-id="uc_viewProductDetails" data-group="discovery" data-label="View Product Details" class="use-case use-case-primary">
+      <ellipse cx="2555" cy="570" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="2555" y="578" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="2555" dy="0">View Product Details</tspan></text>
+    </g><g data-use-case-id="uc_takeSkinQuiz" data-group="discovery" data-label="Take Skin Quiz" class="use-case use-case-primary">
+      <ellipse cx="3215" cy="570" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="3215" y="578" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="3215" dy="0">Take Skin Quiz</tspan></text>
+    </g><g data-use-case-id="uc_addProductToCart" data-group="discovery" data-label="Add Product to Cart" class="use-case use-case-secondary">
+      <ellipse cx="1235" cy="780" rx="300" ry="42" fill="#E7F5F2" stroke="#147D73" stroke-width="3"/>
+      <text x="1235" y="788" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="1235" dy="0">Add Product to Cart</tspan></text>
+    </g><g data-use-case-id="uc_searchFilterSortProducts" data-group="discovery" data-label="Search / Filter / Sort Products" class="use-case use-case-secondary">
+      <ellipse cx="1895" cy="780" rx="300" ry="42" fill="#E7F5F2" stroke="#147D73" stroke-width="3"/>
+      <text x="1895" y="788" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="1895" dy="0">Search / Filter / Sort Products</tspan></text>
+    </g><g data-use-case-id="uc_addProductToWishlist" data-group="discovery" data-label="Add Product to Wishlist" class="use-case use-case-secondary">
+      <ellipse cx="2555" cy="780" rx="300" ry="42" fill="#E7F5F2" stroke="#147D73" stroke-width="3"/>
+      <text x="2555" y="788" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="2555" dy="0">Add Product to Wishlist</tspan></text>
+    </g><g data-use-case-id="uc_generateProductRecommendations" data-group="discovery" data-label="Generate Product Recommendations" class="use-case use-case-secondary">
+      <ellipse cx="3215" cy="780" rx="300" ry="42" fill="#E7F5F2" stroke="#147D73" stroke-width="3"/>
+      <text x="3215" y="788" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="3215" dy="0">Generate Product Recommendations</tspan></text>
+    </g><g data-use-case-id="uc_viewProductRecommendations" data-group="discovery" data-label="View Product Recommendations" class="use-case use-case-secondary">
+      <ellipse cx="1235" cy="990" rx="300" ry="42" fill="#E7F5F2" stroke="#147D73" stroke-width="3"/>
+      <text x="1235" y="998" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="1235" dy="0">View Product Recommendations</tspan></text>
+    </g><g data-use-case-id="uc_manageCart" data-group="discovery" data-label="Manage Cart" class="use-case use-case-primary">
+      <ellipse cx="1895" cy="990" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="1895" y="998" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="1895" dy="0">Manage Cart</tspan></text>
+    </g><g data-use-case-id="uc_manageWishlist" data-group="discovery" data-label="Manage Wishlist" class="use-case use-case-primary">
+      <ellipse cx="2555" cy="990" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="2555" y="998" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="2555" dy="0">Manage Wishlist</tspan></text>
+    </g><g data-use-case-id="uc_readBlogAndArticles" data-group="discovery" data-label="Read Blog &amp; Articles" class="use-case use-case-primary">
+      <ellipse cx="3215" cy="990" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="3215" y="998" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="3215" dy="0">Read Blog &amp; Articles</tspan></text>
+    </g><g data-use-case-id="uc_contactStore" data-group="discovery" data-label="Contact Store" class="use-case use-case-primary">
+      <ellipse cx="1235" cy="1200" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="1235" y="1208" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="1235" dy="0">Contact Store</tspan></text>
+    </g><g data-use-case-id="uc_subscribeToNewsletter" data-group="discovery" data-label="Subscribe to Newsletter" class="use-case use-case-primary">
+      <ellipse cx="1895" cy="1200" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="1895" y="1208" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="1895" dy="0">Subscribe to Newsletter</tspan></text>
+    </g><g data-use-case-id="uc_registerAccount" data-group="discovery" data-label="Register Account" class="use-case use-case-primary">
+      <ellipse cx="2555" cy="1200" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="2555" y="1208" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="2555" dy="0">Register Account</tspan></text>
+    </g><g data-use-case-id="uc_completeProfile" data-group="discovery" data-label="Complete Profile" class="use-case use-case-secondary">
+      <ellipse cx="3215" cy="1200" rx="300" ry="42" fill="#E7F5F2" stroke="#147D73" stroke-width="3"/>
+      <text x="3215" y="1208" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="3215" dy="0">Complete Profile</tspan></text>
+    </g><g data-use-case-id="uc_signIn" data-group="discovery" data-label="Sign In" class="use-case use-case-primary">
+      <ellipse cx="1235" cy="1410" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="1235" y="1418" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="1235" dy="0">Sign In</tspan></text>
+    </g><g data-use-case-id="uc_signOut" data-group="discovery" data-label="Sign Out" class="use-case use-case-primary">
+      <ellipse cx="1895" cy="1410" rx="300" ry="52" fill="#E7F5F2" stroke="#147D73" stroke-width="4"/>
+      <text x="1895" y="1418" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="1895" dy="0">Sign Out</tspan></text>
+    </g><g data-use-case-id="uc_checkout" data-group="shopping" data-label="Checkout" class="use-case use-case-primary">
+      <ellipse cx="4100" cy="570" rx="278.5" ry="52" fill="#EAF1FB" stroke="#356CB5" stroke-width="4"/>
+      <text x="4100" y="578" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="4100" dy="0">Checkout</tspan></text>
+    </g><g data-use-case-id="uc_viewCart" data-group="shopping" data-label="View Cart" class="use-case use-case-primary">
+      <ellipse cx="4717" cy="570" rx="278.5" ry="52" fill="#EAF1FB" stroke="#356CB5" stroke-width="4"/>
+      <text x="4717" y="578" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="4717" dy="0">View Cart</tspan></text>
+    </g><g data-use-case-id="uc_addCartItem" data-group="shopping" data-label="Add Cart Item" class="use-case use-case-secondary">
+      <ellipse cx="5334" cy="570" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="5334" y="578" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5334" dy="0">Add Cart Item</tspan></text>
+    </g><g data-use-case-id="uc_updateCartQuantity" data-group="shopping" data-label="Update Cart Quantity" class="use-case use-case-secondary">
+      <ellipse cx="5951" cy="570" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="5951" y="578" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5951" dy="0">Update Cart Quantity</tspan></text>
+    </g><g data-use-case-id="uc_removeCartItem" data-group="shopping" data-label="Remove Cart Item" class="use-case use-case-secondary">
+      <ellipse cx="4100" cy="780" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="4100" y="788" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="4100" dy="0">Remove Cart Item</tspan></text>
+    </g><g data-use-case-id="uc_applyPromotionCode" data-group="shopping" data-label="Apply Promotion Code" class="use-case use-case-secondary">
+      <ellipse cx="4717" cy="780" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="4717" y="788" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="4717" dy="0">Apply Promotion Code</tspan></text>
+    </g><g data-use-case-id="uc_requestCanonicalCartQuote" data-group="shopping" data-label="Request Canonical Cart Quote" class="use-case use-case-secondary">
+      <ellipse cx="5334" cy="780" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="5334" y="788" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5334" dy="0">Request Canonical Cart Quote</tspan></text>
+    </g><g data-use-case-id="uc_chooseDeliveryAddress" data-group="shopping" data-label="Choose Delivery Address" class="use-case use-case-secondary">
+      <ellipse cx="5951" cy="780" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="5951" y="788" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5951" dy="0">Choose Delivery Address</tspan></text>
+    </g><g data-use-case-id="uc_addDeliveryAddress" data-group="shopping" data-label="Add Delivery Address" class="use-case use-case-secondary">
+      <ellipse cx="4100" cy="990" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="4100" y="998" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="4100" dy="0">Add Delivery Address</tspan></text>
+    </g><g data-use-case-id="uc_selectShippingMethod" data-group="shopping" data-label="Select Shipping Method" class="use-case use-case-secondary">
+      <ellipse cx="4717" cy="990" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="4717" y="998" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="4717" dy="0">Select Shipping Method</tspan></text>
+    </g><g data-use-case-id="uc_selectPaymentMethod" data-group="shopping" data-label="Select Payment Method" class="use-case use-case-secondary">
+      <ellipse cx="5334" cy="990" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="5334" y="998" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5334" dy="0">Select Payment Method</tspan></text>
+    </g><g data-use-case-id="uc_placeOrder" data-group="shopping" data-label="Place Order" class="use-case use-case-primary">
+      <ellipse cx="5951" cy="990" rx="278.5" ry="52" fill="#EAF1FB" stroke="#356CB5" stroke-width="4"/>
+      <text x="5951" y="998" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="5951" dy="0">Place Order</tspan></text>
+    </g><g data-use-case-id="uc_persistOrderSnapshot" data-group="shopping" data-label="Persist Order Snapshot" class="use-case use-case-secondary">
+      <ellipse cx="4100" cy="1200" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="4100" y="1208" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="4100" dy="0">Persist Order Snapshot</tspan></text>
+    </g><g data-use-case-id="uc_createPaymentRecord" data-group="shopping" data-label="Create Payment Record" class="use-case use-case-secondary">
+      <ellipse cx="4717" cy="1200" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="4717" y="1208" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="4717" dy="0">Create Payment Record</tspan></text>
+    </g><g data-use-case-id="uc_viewOrderConfirmation" data-group="shopping" data-label="View Order Confirmation" class="use-case use-case-secondary">
+      <ellipse cx="5334" cy="1200" rx="278.5" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="5334" y="1208" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5334" dy="0">View Order Confirmation</tspan></text>
+    </g><g data-use-case-id="uc_managePersonalInformation" data-group="customer" data-label="Manage Personal Information" class="use-case use-case-primary">
+      <ellipse cx="1545" cy="2030" rx="300" ry="52" fill="#EAF1FB" stroke="#356CB5" stroke-width="4"/>
+      <text x="1545" y="2038" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="1545" dy="0">Manage Personal Information</tspan></text>
+    </g><g data-use-case-id="uc_manageAddressBook" data-group="customer" data-label="Manage Address Book" class="use-case use-case-secondary">
+      <ellipse cx="2225" cy="2030" rx="300" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="2225" y="2038" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="2225" dy="0">Manage Address Book</tspan></text>
+    </g><g data-use-case-id="uc_viewOwnOrderHistory" data-group="customer" data-label="View Own Order History" class="use-case use-case-primary">
+      <ellipse cx="2905" cy="2030" rx="300" ry="52" fill="#EAF1FB" stroke="#356CB5" stroke-width="4"/>
+      <text x="2905" y="2038" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="2905" dy="0">View Own Order History</tspan></text>
+    </g><g data-use-case-id="uc_viewOwnOrderDetails" data-group="customer" data-label="View Own Order Details" class="use-case use-case-primary">
+      <ellipse cx="1545" cy="2250" rx="300" ry="52" fill="#EAF1FB" stroke="#356CB5" stroke-width="4"/>
+      <text x="1545" y="2258" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="1545" dy="0">View Own Order Details</tspan></text>
+    </g><g data-use-case-id="uc_viewOwnOrderStatus" data-group="customer" data-label="View Own Order Status" class="use-case use-case-secondary">
+      <ellipse cx="2225" cy="2250" rx="300" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="2225" y="2258" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="2225" dy="0">View Own Order Status</tspan></text>
+    </g><g data-use-case-id="uc_viewOwnPaymentStatus" data-group="customer" data-label="View Own Payment Status" class="use-case use-case-secondary">
+      <ellipse cx="2905" cy="2250" rx="300" ry="42" fill="#EAF1FB" stroke="#356CB5" stroke-width="3"/>
+      <text x="2905" y="2258" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="2905" dy="0">View Own Payment Status</tspan></text>
+    </g><g data-use-case-id="uc_viewAdminDashboard" data-group="adminCatalog" data-label="View Admin Dashboard" class="use-case use-case-primary">
+      <ellipse cx="4100" cy="2320" rx="278.5" ry="52" fill="#FFF1DA" stroke="#B56C13" stroke-width="4"/>
+      <text x="4100" y="2328" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="4100" dy="0">View Admin Dashboard</tspan></text>
+    </g><g data-use-case-id="uc_manageProducts" data-group="adminCatalog" data-label="Manage Products" class="use-case use-case-primary">
+      <ellipse cx="4717" cy="2320" rx="278.5" ry="52" fill="#FFF1DA" stroke="#B56C13" stroke-width="4"/>
+      <text x="4717" y="2328" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="4717" dy="0">Manage Products</tspan></text>
+    </g><g data-use-case-id="uc_createProduct" data-group="adminCatalog" data-label="Create Product" class="use-case use-case-secondary">
+      <ellipse cx="5334" cy="2320" rx="278.5" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="5334" y="2328" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5334" dy="0">Create Product</tspan></text>
+    </g><g data-use-case-id="uc_editProduct" data-group="adminCatalog" data-label="Edit Product" class="use-case use-case-secondary">
+      <ellipse cx="5951" cy="2320" rx="278.5" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="5951" y="2328" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5951" dy="0">Edit Product</tspan></text>
+    </g><g data-use-case-id="uc_managePriceAndStock" data-group="adminCatalog" data-label="Manage Price &amp; Stock" class="use-case use-case-secondary">
+      <ellipse cx="4100" cy="2530" rx="278.5" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="4100" y="2538" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="4100" dy="0">Manage Price &amp; Stock</tspan></text>
+    </g><g data-use-case-id="uc_assignBrandCategoryTypeAndDisplayTag" data-group="adminCatalog" data-label="Assign Brand, Category, Type &amp; Display Tag" class="use-case use-case-secondary">
+      <ellipse cx="4717" cy="2530" rx="278.5" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="4717" y="2526" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="4717" dy="0">Assign Brand, Category, Type &amp;</tspan><tspan x="4717" dy="24">Display Tag</tspan></text>
+    </g><g data-use-case-id="uc_uploadProductImages" data-group="adminCatalog" data-label="Upload Product Images" class="use-case use-case-secondary">
+      <ellipse cx="5334" cy="2530" rx="278.5" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="5334" y="2538" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5334" dy="0">Upload Product Images</tspan></text>
+    </g><g data-use-case-id="uc_activateProduct" data-group="adminCatalog" data-label="Activate Product" class="use-case use-case-secondary">
+      <ellipse cx="5951" cy="2530" rx="278.5" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="5951" y="2538" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5951" dy="0">Activate Product</tspan></text>
+    </g><g data-use-case-id="uc_deactivateProduct" data-group="adminCatalog" data-label="Deactivate Product" class="use-case use-case-secondary">
+      <ellipse cx="4100" cy="2740" rx="278.5" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="4100" y="2748" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="4100" dy="0">Deactivate Product</tspan></text>
+    </g><g data-use-case-id="uc_manageProductTaxonomy" data-group="adminCatalog" data-label="Manage Product Taxonomy" class="use-case use-case-primary">
+      <ellipse cx="4717" cy="2740" rx="278.5" ry="52" fill="#FFF1DA" stroke="#B56C13" stroke-width="4"/>
+      <text x="4717" y="2748" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="4717" dy="0">Manage Product Taxonomy</tspan></text>
+    </g><g data-use-case-id="uc_manageBrands" data-group="adminCatalog" data-label="Manage Brands" class="use-case use-case-secondary">
+      <ellipse cx="5334" cy="2740" rx="278.5" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="5334" y="2748" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5334" dy="0">Manage Brands</tspan></text>
+    </g><g data-use-case-id="uc_manageCategories" data-group="adminCatalog" data-label="Manage Categories" class="use-case use-case-secondary">
+      <ellipse cx="5951" cy="2740" rx="278.5" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="5951" y="2748" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5951" dy="0">Manage Categories</tspan></text>
+    </g><g data-use-case-id="uc_manageProductTypes" data-group="adminCatalog" data-label="Manage Product Types" class="use-case use-case-secondary">
+      <ellipse cx="4100" cy="2950" rx="278.5" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="4100" y="2958" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="4100" dy="0">Manage Product Types</tspan></text>
+    </g><g data-use-case-id="uc_manageOrders" data-group="adminOps" data-label="Manage Orders" class="use-case use-case-primary">
+      <ellipse cx="1235" cy="3110" rx="300" ry="52" fill="#FFF1DA" stroke="#B56C13" stroke-width="4"/>
+      <text x="1235" y="3118" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="1235" dy="0">Manage Orders</tspan></text>
+    </g><g data-use-case-id="uc_viewAdminOrderDetails" data-group="adminOps" data-label="View Admin Order Details" class="use-case use-case-secondary">
+      <ellipse cx="1895" cy="3110" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="1895" y="3118" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="1895" dy="0">View Admin Order Details</tspan></text>
+    </g><g data-use-case-id="uc_updateFulfilmentStatus" data-group="adminOps" data-label="Update Fulfilment Status" class="use-case use-case-secondary">
+      <ellipse cx="2555" cy="3110" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="2555" y="3118" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="2555" dy="0">Update Fulfilment Status</tspan></text>
+    </g><g data-use-case-id="uc_manageCustomers" data-group="adminOps" data-label="Manage Customers" class="use-case use-case-primary">
+      <ellipse cx="3215" cy="3110" rx="300" ry="52" fill="#FFF1DA" stroke="#B56C13" stroke-width="4"/>
+      <text x="3215" y="3118" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="3215" dy="0">Manage Customers</tspan></text>
+    </g><g data-use-case-id="uc_viewCustomerDetails" data-group="adminOps" data-label="View Customer Details" class="use-case use-case-secondary">
+      <ellipse cx="1235" cy="3320" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="1235" y="3328" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="1235" dy="0">View Customer Details</tspan></text>
+    </g><g data-use-case-id="uc_suspendCustomer" data-group="adminOps" data-label="Suspend Customer" class="use-case use-case-secondary">
+      <ellipse cx="1895" cy="3320" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="1895" y="3328" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="1895" dy="0">Suspend Customer</tspan></text>
+    </g><g data-use-case-id="uc_reactivateCustomer" data-group="adminOps" data-label="Reactivate Customer" class="use-case use-case-secondary">
+      <ellipse cx="2555" cy="3320" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="2555" y="3328" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="2555" dy="0">Reactivate Customer</tspan></text>
+    </g><g data-use-case-id="uc_manageContent" data-group="adminOps" data-label="Manage Content" class="use-case use-case-primary">
+      <ellipse cx="3215" cy="3320" rx="300" ry="52" fill="#FFF1DA" stroke="#B56C13" stroke-width="4"/>
+      <text x="3215" y="3328" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="3215" dy="0">Manage Content</tspan></text>
+    </g><g data-use-case-id="uc_createEditPublishBlogPosts" data-group="adminOps" data-label="Create / Edit / Publish Blog Posts" class="use-case use-case-secondary">
+      <ellipse cx="1235" cy="3530" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="1235" y="3538" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="1235" dy="0">Create / Edit / Publish Blog Posts</tspan></text>
+    </g><g data-use-case-id="uc_reviewContactMessages" data-group="adminOps" data-label="Review Contact Messages" class="use-case use-case-secondary">
+      <ellipse cx="1895" cy="3530" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="1895" y="3538" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="1895" dy="0">Review Contact Messages</tspan></text>
+    </g><g data-use-case-id="uc_updateContactMessageStatus" data-group="adminOps" data-label="Update Contact Message Status" class="use-case use-case-secondary">
+      <ellipse cx="2555" cy="3530" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="2555" y="3538" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="2555" dy="0">Update Contact Message Status</tspan></text>
+    </g><g data-use-case-id="uc_manageNewsletterSubscriberStatus" data-group="adminOps" data-label="Manage Newsletter Subscriber Status" class="use-case use-case-secondary">
+      <ellipse cx="3215" cy="3530" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="3215" y="3526" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="3215" dy="0">Manage Newsletter Subscriber</tspan><tspan x="3215" dy="24">Status</tspan></text>
+    </g><g data-use-case-id="uc_configureStoreOperations" data-group="adminOps" data-label="Configure Store Operations" class="use-case use-case-primary">
+      <ellipse cx="1235" cy="3740" rx="300" ry="52" fill="#FFF1DA" stroke="#B56C13" stroke-width="4"/>
+      <text x="1235" y="3748" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="1235" dy="0">Configure Store Operations</tspan></text>
+    </g><g data-use-case-id="uc_configureShippingMethods" data-group="adminOps" data-label="Configure Shipping Methods" class="use-case use-case-secondary">
+      <ellipse cx="1895" cy="3740" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="1895" y="3748" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="1895" dy="0">Configure Shipping Methods</tspan></text>
+    </g><g data-use-case-id="uc_managePromotions" data-group="adminOps" data-label="Manage Promotions" class="use-case use-case-secondary">
+      <ellipse cx="2555" cy="3740" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="2555" y="3748" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="2555" dy="0">Manage Promotions</tspan></text>
+    </g><g data-use-case-id="uc_configureSepaySettings" data-group="adminOps" data-label="Configure SePay Settings" class="use-case use-case-secondary">
+      <ellipse cx="3215" cy="3740" rx="300" ry="42" fill="#FFF1DA" stroke="#B56C13" stroke-width="3"/>
+      <text x="3215" y="3748" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="3215" dy="0">Configure SePay Settings</tspan></text>
+    </g><g data-use-case-id="uc_receiveBankTransferWebhook" data-group="payment" data-label="Receive Bank Transfer Webhook" class="use-case use-case-primary">
+      <ellipse cx="4345" cy="3600" rx="300" ry="52" fill="#F1EAFE" stroke="#7653B6" stroke-width="4"/>
+      <text x="4345" y="3608" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)"><tspan x="4345" dy="0">Receive Bank Transfer Webhook</tspan></text>
+    </g><g data-use-case-id="uc_authenticateWebhookToken" data-group="payment" data-label="Authenticate Webhook Token" class="use-case use-case-secondary">
+      <ellipse cx="5025" cy="3600" rx="300" ry="42" fill="#F1EAFE" stroke="#7653B6" stroke-width="3"/>
+      <text x="5025" y="3608" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5025" dy="0">Authenticate Webhook Token</tspan></text>
+    </g><g data-use-case-id="uc_extractOrderNumber" data-group="payment" data-label="Extract Order Number" class="use-case use-case-secondary">
+      <ellipse cx="5705" cy="3600" rx="300" ry="42" fill="#F1EAFE" stroke="#7653B6" stroke-width="3"/>
+      <text x="5705" y="3608" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5705" dy="0">Extract Order Number</tspan></text>
+    </g><g data-use-case-id="uc_matchOrderAndVerifyAmount" data-group="payment" data-label="Match Order &amp; Verify Amount" class="use-case use-case-secondary">
+      <ellipse cx="4345" cy="3820" rx="300" ry="42" fill="#F1EAFE" stroke="#7653B6" stroke-width="3"/>
+      <text x="4345" y="3828" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="4345" dy="0">Match Order &amp; Verify Amount</tspan></text>
+    </g><g data-use-case-id="uc_updatePaymentStatus" data-group="payment" data-label="Update Payment Status" class="use-case use-case-secondary">
+      <ellipse cx="5025" cy="3820" rx="300" ry="42" fill="#F1EAFE" stroke="#7653B6" stroke-width="3"/>
+      <text x="5025" y="3828" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5025" dy="0">Update Payment Status</tspan></text>
+    </g><g data-use-case-id="uc_updateOrderStatus" data-group="payment" data-label="Update Order Status" class="use-case use-case-secondary">
+      <ellipse cx="5705" cy="3820" rx="300" ry="42" fill="#F1EAFE" stroke="#7653B6" stroke-width="3"/>
+      <text x="5705" y="3828" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)"><tspan x="5705" dy="0">Update Order Status</tspan></text>
+    </g>
+    <g class="note" data-note-id="noteCheckout" data-target="uc_checkout">
+      <rect x="3710" y="1850" width="500" height="92" rx="12" fill="var(--canvas)" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="3728" y="1872" text-anchor="start" font-size="18" font-weight="600" fill="var(--muted)"><tspan x="3728" dy="0">{authenticated customer}</tspan><tspan x="3728" dy="22">{profile completed}</tspan><tspan x="3728" dy="22">{cart not empty}</tspan></text>
+    </g><g class="note" data-note-id="noteLocalStorage" data-target="uc_manageCart">
+      <rect x="1430" y="1695" width="570" height="48" rx="12" fill="var(--canvas)" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="1448" y="1717" text-anchor="start" font-size="18" font-weight="600" fill="var(--muted)"><tspan x="1448" dy="0">Browser-local storage only</tspan></text>
+    </g><g class="note" data-note-id="noteImage" data-target="uc_activateProduct">
+      <rect x="4930" y="3300" width="480" height="48" rx="12" fill="var(--canvas)" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="4948" y="3322" text-anchor="start" font-size="18" font-weight="600" fill="var(--muted)"><tspan x="4948" dy="0">Requires valid primary image</tspan></text>
+    </g><g class="note" data-note-id="noteRetention" data-target="uc_deactivateProduct">
+      <rect x="710" y="4305" width="1100" height="60" rx="12" fill="var(--canvas)" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="728" y="4327" text-anchor="start" font-size="18" font-weight="600" fill="var(--muted)"><tspan x="728" dy="0">Historical products and orders are retained; product removal is</tspan><tspan x="728" dy="22">represented by Deactivate Product.</tspan></text>
+    </g>
+    <g class="legend" data-legend="true">
+    <rect x="3650" y="4380" width="2700" height="150" rx="18" fill="var(--canvas)" stroke="var(--boundary)" stroke-width="2"/>
+    <text x="3674" y="4414" text-anchor="start" class="legend-title" font-size="22" font-weight="800"><tspan x="3674" dy="0">Legend</tspan></text>
+    <path d="M 3680 4452 L 3870 4452" stroke="var(--ink)" stroke-width="4"/>
+    <text x="3895" y="4459" text-anchor="start" class="" font-size="17" font-weight="600"><tspan x="3895" dy="0">Association</tspan></text>
+    <path d="M 4270 4452 L 4460 4452" stroke="#147D73" stroke-width="3" stroke-dasharray="12 10"/>
+    <text x="4485" y="4459" text-anchor="start" class="" font-size="17" font-weight="600"><tspan x="4485" dy="0">&lt;&lt;include&gt;&gt;</tspan></text>
+    <path d="M 4900 4452 L 5090 4452" stroke="#7653B6" stroke-width="3" stroke-dasharray="12 10"/>
+    <text x="5115" y="4459" text-anchor="start" class="" font-size="17" font-weight="600"><tspan x="5115" dy="0">&lt;&lt;extend&gt;&gt;</tspan></text>
+    <path d="M 5480 4452 L 5670 4452" stroke="var(--ink)" stroke-width="4" stroke-dasharray="12 10" marker-end="url(#arrow-generalization)"/>
+    <text x="5695" y="4459" text-anchor="start" class="" font-size="17" font-weight="600"><tspan x="5695" dy="0">Generalization</tspan></text>
+  </g>
+    <g data-actor-id="visitor" data-label="Visitor / Guest" class="actor actor-public">
+      <circle cx="300" cy="720" r="30" fill="var(--canvas)" stroke="var(--ink)" stroke-width="4"/>
+      <path d="M 300 750 L 300 838 M 232 792 L 368 792 M 300 838 L 248 910 M 300 838 L 352 910" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+      <text x="300" y="955" text-anchor="middle" class="" font-size="25" font-weight="700"><tspan x="300" dy="0">Visitor / Guest</tspan></text>
+    </g><g data-actor-id="customer" data-label="Authenticated Customer" class="actor actor-customer">
+      <circle cx="300" cy="3000" r="30" fill="var(--canvas)" stroke="var(--ink)" stroke-width="4"/>
+      <path d="M 300 3030 L 300 3118 M 232 3072 L 368 3072 M 300 3118 L 248 3190 M 300 3118 L 352 3190" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+      <text x="300" y="3222" text-anchor="middle" class="" font-size="22" font-weight="700"><tspan x="300" dy="0">Authenticated</tspan><tspan x="300" dy="26">Customer</tspan></text>
+    </g><g data-actor-id="admin" data-label="Admin" class="actor actor-admin">
+      <circle cx="6900" cy="720" r="30" fill="var(--canvas)" stroke="var(--ink)" stroke-width="4"/>
+      <path d="M 6900 750 L 6900 838 M 6832 792 L 6968 792 M 6900 838 L 6848 910 M 6900 838 L 6952 910" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+      <text x="6900" y="955" text-anchor="middle" class="" font-size="25" font-weight="700"><tspan x="6900" dy="0">Admin</tspan></text>
+    </g><g data-actor-id="sepay" data-label="SePay" class="actor actor-sepay">
+      <circle cx="6900" cy="3000" r="30" fill="var(--canvas)" stroke="var(--ink)" stroke-width="4"/>
+      <path d="M 6900 3030 L 6900 3118 M 6832 3072 L 6968 3072 M 6900 3118 L 6848 3190 M 6900 3118 L 6952 3190" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+      <text x="6900" y="3235" text-anchor="middle" class="" font-size="25" font-weight="700"><tspan x="6900" dy="0">SePay</tspan></text>
+    </g>
+  </svg>
