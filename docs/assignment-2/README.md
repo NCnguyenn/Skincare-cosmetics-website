@@ -1,68 +1,84 @@
-# Lumenora Assignment 2 Criterion Knowledge Pack
+# Lumenora Assignment 2 — ChatGPT Work Context Pack
 
 ## Purpose
 
-This English knowledge pack organises evidence for Assignment 2 around the assessed criteria: P5, P6, M4, D2, P7, M5, and D3. It adapts the generic sales scenario in the rubric to Lumenora, a beauty and skincare commerce website; it must not describe Lumenora as a fashion store. Each criterion file is a self-contained, report-writing context package grounded in current repository evidence.
+This directory is a compact evidence map for writing Assignment 2. It is **not** the finished report. Open the guide for the criterion being written, then inspect only the source files and images listed in its **Minimal reading instructions**.
 
-## How to use this pack
+The assignment guidance mentions a generic fashion-sales website. The implemented project is **Lumenora**, a branded beauty and skincare commerce website built with PHP, MySQL, HTML5, CSS3 and JavaScript.
 
-Start with the one file that matches the criterion being written. Read its `Rubric coverage`, `Minimal reading context`, and `Evidence limits` sections before opening the small set of linked source files and visual evidence. A criterion file may link to another file for orientation, but it must remain understandable without that other file.
+## Criterion guides
 
-Use current source code and executable test output as the primary evidence when they conflict with historical reports. Preserve dates on historical test and release evidence, and do not turn planned, blocked, failed, or unexecuted checks into passing results.
+| Criterion | Open first | Purpose |
+|---|---|---|
+| P5 | [P5-design-document.md](P5-design-document.md) | Requirements, actors, use cases and medium-fidelity wireframes |
+| P6 | [P6-website-implementation.md](P6-website-implementation.md) | Implementation evidence, standards, technologies and mandatory pages |
+| M4 | [M4-implementation-justification.md](M4-implementation-justification.md) | Wireframe-to-website comparisons and evidence-backed implementation decisions |
+| D2 | [D2-design-development-evaluation.md](D2-design-development-evaluation.md) | Design/development evaluation inputs and technical challenge evidence |
+| P7 | [P7-test-plan.md](P7-test-plan.md) | Testing theory topics, test cases, commands and result evidence |
+| M5 | [M5-qa-process-analysis.md](M5-qa-process-analysis.md) | QA lifecycle mapped to actual project artifacts |
+| D3 | [D3-test-results-evaluation.md](D3-test-results-evaluation.md) | Test-result evaluation inputs, limitations and recommendations |
 
-## Rubric map
+## How ChatGPT Work should use a guide
 
-| Criterion | Canonical file | Belongs in this file | Does not belong in this file |
-| --- | --- | --- | --- |
-| P5 | [P5-design-document.md](P5-design-document.md) | The design baseline: Lumenora scenario, requirements, actors, use cases, and wireframes. | Implementation or test results. |
-| P6 | [P6-website-implementation.md](P6-website-implementation.md) | The implementation record: standards, technologies, mandatory pages, source evidence, and implemented screenshots. | Full design requirements catalogue or test-result evaluation. |
-| M4 | [M4-implementation-justification.md](M4-implementation-justification.md) | Comparison of the P5 design baseline with the P6 implementation, including justified deviations. | Repeated full requirements or general technology description. |
-| D2 | [D2-design-development-evaluation.md](D2-design-development-evaluation.md) | Evaluation of design and development decisions, challenges, outcomes, and improvements. | A substitute for the detailed test plan or overall test-result evaluation. |
-| P7 | [P7-test-plan.md](P7-test-plan.md) | The test plan and test log: testing theory, testers, cases, expected results, and dated actual results. | Unsupported pass claims or broad QA-process analysis. |
-| M5 | [M5-qa-process-analysis.md](M5-qa-process-analysis.md) | QA-process analysis: lifecycle, evidence, and the distinction between assurance and testing. | A duplicate of P7 test-case tables or D3’s final success judgement. |
-| D3 | [D3-test-results-evaluation.md](D3-test-results-evaluation.md) | Test-result and overall-success evaluation, limitations, and prioritized recommendations. | Invented results, feedback, or unverified conclusions. |
+1. Read the exact criterion and completion checklist.
+2. Use **Verified project facts** as factual constraints, not as submission prose.
+3. Follow **Minimal reading instructions** before opening other repository files.
+4. Use the evidence notes to build a structured, original report section.
+5. Inspect a listed source file when an exact implementation detail or quotation is needed.
+6. Use the suggested outline, then check **Claims and mistakes to avoid**.
+7. Add Harvard-style external sources for general definitions, standards and testing theory; repository paths are implementation evidence, not academic references.
 
-P5 is the design baseline; P6 is the implementation record; M4 compares them. P7 is the test plan/log; M5 is the QA analysis. D2 evaluates design and development, while D3 evaluates test results and overall website success.
+## Common guide contract
 
-## Criterion dependencies
+Every criterion guide provides:
 
-```text
-P5 design baseline ──┐
-                    ├── M4 implementation justification
-P6 implementation ──┘
+- the exact rubric meaning and criterion boundary;
+- verified Lumenora facts;
+- relevant source files and what each file proves;
+- visual, documentary or test evidence;
+- detailed evidence notes;
+- instructions for what ChatGPT should explain;
+- a suggested report structure;
+- unsupported claims to avoid;
+- a minimal-reading sequence;
+- a completion checklist.
 
-P5 + P6 ──> D2 design/development evaluation
-P7 test plan/log ──> M5 QA-process analysis ──> D3 test-result and overall-success evaluation
-```
+## Evidence hierarchy
 
-These dependencies guide evidence flow only. Each criterion document must include sufficient context to be used independently.
+Use evidence in this order:
 
-## Evidence conventions
+1. Current application source and database migrations.
+2. Current executable tests and their actual output.
+3. Current screenshots/wireframes/mockups.
+4. Dated project reports and historical plans/specifications.
 
-- Use repository-relative Markdown paths from `docs/assignment-2`; for example, `../../images/wireframe/Usser/Home.png`.
-- Preserve real path spelling, including `Usser`, `artide`, and `whishlist`, while using correct English in prose.
-- Every embedded figure needs a caption and an explanation of the rubric point it supports.
-- Cite repository evidence by file path. Use Harvard-style citations only for external definitions or standards.
-- Prefer current source and current executable tests over historical prose. Clearly label older reports as snapshots when they differ from current evidence.
-- Keep `.env` values, credentials, webhook tokens, passwords, personal data, and other secrets out of the documents.
-- Do not claim real user feedback without a repository artifact recording it.
+If an older report conflicts with current code, describe the current implementation and label the older document as a historical snapshot.
 
-## Repository facts used across criteria
+## Privacy and accuracy rules
 
-- Lumenora is a branded beauty and skincare commerce website.
-- MySQL is the authoritative record for catalog, pricing, stock, promotions, shipping, tax, orders, and payment records where current code supports those claims.
-- Browser-local Cart and Wishlist storage are intentional limitations, not server-synchronised features.
-- Existing reports can support claims, but current source code and executable tests take precedence over stale counts or statements.
-- Missing visual, browser, server, database, or credential-dependent evidence must be identified precisely rather than inferred.
+- Never copy `.env` values, passwords, webhook tokens, bank details or personal information into the report.
+- Some supplied wireframes contain populated profile/order/payment examples. Those paths are recorded as non-rendering evidence references and require redaction before use in a distributable report.
+- Do not claim user feedback unless a repository artifact records it.
+- Do not mark a test as passed unless current output or a clearly dated report supports the result.
+- Label inferred implementation reasons as inferences.
+- Preserve real path spellings such as `Usser`, `artide` and `whishlist`; use correct English in the report text.
 
-## Minimal-context workflow
+## Shared project facts
 
-1. Open the relevant file from the [Rubric map](#rubric-map).
-2. Read its scope, `Rubric coverage`, `Minimal reading context`, and `Evidence limits` sections.
-3. Inspect only the listed source files, images, and current test evidence.
-4. Use linked criterion files only when a comparison or evaluation needs their context; do not perform a full-repository scan by default.
-5. Record missing, blocked, or conflicting evidence explicitly and keep conclusions within what the repository proves.
+- Public discovery includes Home, Shop, Product, Quiz, Blog, Article, About, Contact, Cart, Wishlist, Login, Register and 404 pages.
+- Protected flows include Checkout, Profile, Profile Setup, Order Detail and Order Success.
+- Admin covers dashboard, catalog/taxonomy/media, orders, customers, content, shipping, promotions and settings.
+- MySQL is authoritative for catalog, price, stock, shipping, promotion, tax, orders and payments.
+- Cart and Wishlist store product IDs/quantities in browser storage; the server recalculates authoritative Cart/Checkout quotes.
+- Checkout requires an authenticated, active customer with a completed profile and a non-empty valid Cart.
+- The use-case model contains four actors and 74 use cases.
 
-## Known evidence limitations
+## Minimal-context examples
 
-The pack cannot manufacture absent screenshots, current browser results, database-backed runtime results, credentials, or user research. Evidence that depends on an unavailable server, database, browser, or authorised integration must be marked as blocked or not run with its exact reason. Historical reports are dated supporting evidence, not proof that the current implementation still has the same behaviour.
+- Writing P5: open only P5, the use-case diagram and selected wireframes named by P5.
+- Writing M4: open M4 first; then open only the six P5/P6 image pairs.
+- Writing D3: open D3, P7 and M5; inspect raw tests only when a result needs confirmation.
+
+## Pack limitation
+
+This pack does not create the final introduction, conclusion, evaluation, Harvard references, Word formatting, figure list or table list. ChatGPT Work must produce those elements from the structured evidence and the assignment guidance.

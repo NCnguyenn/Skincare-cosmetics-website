@@ -47,7 +47,20 @@ function cleanupAdminUiFixture(PDO $db, string $adminEmail, string $customerEmai
         $db->commit();
     } catch (Throwable $exception) { if ($db->inTransaction()) $db->rollBack(); throw $exception; }
     $root = realpath(dirname(__DIR__)) ?: dirname(__DIR__); $allowedPrefix = str_replace('\\', '/', $root . '/images/products/admin/') ;
-    foreach ($storedImages as $relative) { $candidate = str_replace('\\', '/', $root . '/' . ltrim((string) $relative, '/')); if (str_starts_with($candidate, $allowedPrefix) && is_file($candidate)) unlink($candidate); }
+    foreach ($storedImages as $relative) {
+        $candidate = str_replace('\\', '/', $root . '/' . ltrim((string) $relative, '/'));
+        if (!str_starts_with($candidate, $allowedPrefix)) {
+            continue;
+        }
+
+        $deadline = microtime(true) + 3.0;
+        while (is_file($candidate) && microtime(true) < $deadline) {
+            if (@unlink($candidate)) {
+                break;
+            }
+            usleep(100000);
+        }
+    }
     $directory = $root . '/images/products/admin/' . preg_replace('/[^A-Za-z0-9_-]/', '-', $legacyId); if (is_dir($directory) && count(scandir($directory) ?: []) === 2) rmdir($directory);
 }
 

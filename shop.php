@@ -296,15 +296,16 @@ $hydrationProductImage = static function (array $product): string {
 
   <section class="ec-shop-toolbar" aria-label="Catalog controls">
     <nav class="ec-shop-tabs" aria-label="Product categories">
-      <a href="<?php echo shopEsc(buildShopUrl(['categories' => []])); ?>" class="ec-shop-tab <?php echo $isAllActive ? 'is-active' : ''; ?>">ALL</a>
-      <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['skincare']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('skincare') ? 'is-active' : ''; ?>">SKIN</a>
-      <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['bodycare']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('bodycare') ? 'is-active' : ''; ?>">BODY</a>
-      <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['suncare']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('suncare') ? 'is-active' : ''; ?>">SUN</a>
-      <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['fragrance']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('fragrance') ? 'is-active' : ''; ?>">FRAGRANCE</a>
+      <a href="<?php echo shopEsc(buildShopUrl(['categories' => []])); ?>" class="ec-shop-tab <?php echo $isAllActive ? 'is-active' : ''; ?>" <?php echo $isAllActive ? 'aria-current="page"' : ''; ?>>ALL</a>
+      <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['skincare']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('skincare') ? 'is-active' : ''; ?>" <?php echo $categoryTabState('skincare') ? 'aria-current="page"' : ''; ?>>SKIN</a>
+      <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['bodycare']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('bodycare') ? 'is-active' : ''; ?>" <?php echo $categoryTabState('bodycare') ? 'aria-current="page"' : ''; ?>>BODY</a>
+      <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['suncare']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('suncare') ? 'is-active' : ''; ?>" <?php echo $categoryTabState('suncare') ? 'aria-current="page"' : ''; ?>>SUN</a>
+      <a href="<?php echo shopEsc(buildShopUrl(['categories' => ['fragrance']])); ?>" class="ec-shop-tab <?php echo $categoryTabState('fragrance') ? 'is-active' : ''; ?>" <?php echo $categoryTabState('fragrance') ? 'aria-current="page"' : ''; ?>>FRAGRANCE</a>
     </nav>
     <div class="ec-shop-actions">
       <button type="button" class="ec-shop-filter-trigger" id="filterDrawerTrigger" aria-expanded="false" aria-controls="filterDrawer">
-        <span aria-hidden="true">&#9776;</span> ALL FILTERS
+        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+        <span>FILTERS</span>
         <?php if ($activeFilterTags !== []): ?><b><?php echo count($activeFilterTags); ?></b><?php endif; ?>
       </button>
       <span class="ec-shop-product-count"><?php echo count($filtered_products); ?> products</span>
@@ -321,12 +322,17 @@ $hydrationProductImage = static function (array $product): string {
 
   <?php if ($activeFilterTags !== []): ?>
     <div class="ec-active-filters" aria-label="Active filters">
-      <?php foreach ($activeFilterTags as $tag): ?>
-        <a href="<?php echo shopEsc($tag['href']); ?>" class="ec-filter-tag">
-          <?php echo shopEsc($tag['label']); ?> <span aria-hidden="true">×</span>
-        </a>
-      <?php endforeach; ?>
-      <a href="shop.php" class="ec-filter-clear">CLEAR ALL</a>
+      <span class="ec-active-filters__label">Active filters</span>
+      <div class="ec-active-filters__chips">
+        <?php foreach ($activeFilterTags as $tag): ?>
+          <a href="<?php echo shopEsc($tag['href']); ?>" class="ec-filter-tag">
+            <span><?php echo shopEsc($tag['label']); ?></span>
+            <span class="ec-filter-tag__remove" aria-hidden="true">&times;</span>
+            <span class="visually-hidden">Remove <?php echo shopEsc($tag['label']); ?></span>
+          </a>
+        <?php endforeach; ?>
+      </div>
+      <a href="shop.php" class="ec-filter-clear">Clear all</a>
     </div>
   <?php endif; ?>
 

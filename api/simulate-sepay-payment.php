@@ -124,10 +124,10 @@ try {
     if (isset($db) && $db->inTransaction()) {
         $db->rollBack();
     }
+    error_log('Lumenora simulated SePay payment failed: ' . $e->getMessage());
     http_response_code(500);
     echo json_encode([
         'ok' => false,
-        'message' => 'Có lỗi xảy ra trong quá trình xử lý thanh toán giả lập.',
-        'error' => $e->getMessage()
+        'message' => 'Có lỗi xảy ra trong quá trình xử lý thanh toán giả lập.'
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }

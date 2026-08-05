@@ -6492,115 +6492,6 @@
   }
 }
 
-/* Home must retain the default Header geometry. editorial-commerce.css is
-   loaded for commerce pages and otherwise changes the global masthead rules. */
-body.editorial-commerce-home .site-header {
-  z-index: 1030 !important;
-  padding: .95rem 0;
-  background: transparent !important;
-  border-bottom: 0 !important;
-  transition: background var(--dur-normal) var(--ease-spring), box-shadow var(--dur-normal) var(--ease-spring), padding var(--dur-normal) var(--ease-spring);
-}
-
-body.editorial-commerce-home .site-header .masthead-shell {
-  min-height: 68px;
-  padding: .85rem 1.35rem;
-  border: 1px solid rgba(28, 26, 23, .08);
-  border-radius: var(--radius-pill);
-  background: rgba(253, 251, 247, .82);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 18px 50px -36px rgba(28, 26, 23, .55);
-  transition: border-color var(--dur-normal) var(--ease-spring), box-shadow var(--dur-normal) var(--ease-spring), background var(--dur-normal) var(--ease-spring);
-}
-
-body.editorial-commerce-home .site-header .brand-mark {
-  font-family: var(--font-display) !important;
-  font-size: 2.6rem !important;
-  font-weight: 500 !important;
-  line-height: 1;
-  letter-spacing: .3em !important;
-  color: var(--color-charcoal) !important;
-  text-transform: uppercase !important;
-  text-align: start;
-  text-decoration: initial;
-  transition: font-size .4s var(--ease-spring), letter-spacing .4s var(--ease-spring);
-}
-
-body.editorial-commerce-home .site-header .site-nav-row {
-  display: block !important;
-  max-height: 40px !important;
-  opacity: 1 !important;
-  overflow: visible !important;
-  pointer-events: auto !important;
-  border-top: 0 !important;
-  background: transparent !important;
-}
-
-body.editorial-commerce-home .site-header .site-nav-row nav {
-  width: max-content;
-  margin: .6rem auto 0 !important;
-  padding: .55rem 1.5rem !important;
-  border: 1px solid rgba(28, 26, 23, .07) !important;
-  border-radius: var(--radius-pill) !important;
-  background: rgba(253, 251, 247, .68) !important;
-}
-
-body.editorial-commerce-home .site-header .nav-link-custom {
-  font-family: var(--font-body);
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  letter-spacing: .18em !important;
-  color: var(--color-charcoal) !important;
-  padding: 0 0 6px !important;
-  text-decoration: none !important;
-  transition: color var(--dur-normal) var(--ease-spring);
-}
-
-body.editorial-commerce-home .site-header .nav-link-custom.active::after {
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 1.5px;
-  background-color: var(--color-charcoal);
-  transform: scaleX(1);
-  transform-origin: left;
-  transition: transform var(--dur-slow) var(--ease-spring);
-}
-
-@media (max-width: 991.98px) {
-  body.editorial-commerce-home .site-header {
-    padding-top: .6rem;
-  }
-
-  body.editorial-commerce-home .site-header .masthead-shell {
-    min-height: 60px;
-    padding: .75rem 1rem;
-  }
-
-  body.editorial-commerce-home .site-header .brand-mark {
-    font-size: 2rem !important;
-    letter-spacing: .25em !important;
-  }
-
-  body.editorial-commerce-home .site-header .site-nav-row {
-    display: none !important;
-  }
-}
-
-@media (max-width: 575.98px) {
-  body.editorial-commerce-home .site-header .masthead-shell {
-    min-height: 56px;
-    gap: .5rem;
-    border-radius: 1.4rem;
-  }
-
-  body.editorial-commerce-home .site-header .brand-mark {
-    font-size: 1.6rem !important;
-    letter-spacing: .2em !important;
-  }
-}
-
 /* Editorial block scale authority */
 @media (min-width: 992px) {
   .editorial-commerce-home .ec-home .ec-home-brand-story,
@@ -6623,5 +6514,56 @@ body.editorial-commerce-home .site-header .nav-link-custom.active::after {
 
   .editorial-commerce-home .ec-home .ec-home-ritual__tile img {
     aspect-ratio: 3 / 2 !important;
+  }
+}
+
+/* Beauty Quiz copy readability authority */
+.editorial-commerce-home .ec-home-quiz-panel h2 {
+  font-size: clamp(2.5rem, 4.2vw, 4rem);
+  line-height: .95;
+}
+
+.editorial-commerce-home .ec-home-quiz-panel__copy > p:not(.ec-home-kicker) {
+  max-width: 34rem;
+  margin: 1rem 0 1.75rem;
+  color: var(--home-ink);
+  font: 500 1rem/1.65 "Manrope", Arial, sans-serif;
+}
+
+.editorial-commerce-home .ec-home-quiz-panel__copy ul {
+  gap: .75rem;
+  margin-bottom: 1.75rem;
+  color: var(--home-ink);
+  font: 500 0.9rem/1.55 "Manrope", Arial, sans-serif;
+}
+
+.editorial-commerce-home .ec-home-quiz-panel__copy li::before {
+  margin-right: .65rem;
+  color: var(--home-oxblood);
+}
+
+.editorial-commerce-home .ec-home-quiz-panel__copy .ec-home-button--ink,
+.editorial-commerce-home .ec-home-quiz-panel__copy .ec-home-button--ink:hover,
+.editorial-commerce-home .ec-home-quiz-panel__copy .ec-home-button--ink:focus-visible {
+  border-color: var(--home-ink);
+  background: var(--home-ink);
+  color: var(--home-paper) !important;
+}
+
+@media (max-width: 767.98px) {
+  .editorial-commerce-home .ec-home .ec-home-quiz-panel {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .editorial-commerce-home .ec-home .ec-home-quiz-panel__media {
+    height: 250px !important;
+    min-height: 250px !important;
+  }
+
+  .editorial-commerce-home .ec-home .ec-home-quiz-panel__copy {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 32px 22px 40px !important;
   }
 }

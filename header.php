@@ -69,6 +69,9 @@ $headerProductImage = static function ($image): string {
     <link rel="stylesheet" href="css/home-editorial.css?v=<?php echo filemtime(__DIR__ . '/css/home-editorial.css'); ?>">
     <?php endif; ?>
     <link rel="stylesheet" href="css/global-chrome.css?v=<?php echo filemtime(__DIR__ . '/css/global-chrome.css'); ?>">
+    <?php if ($isEditorialCommercePage): ?>
+    <link rel="stylesheet" href="css/product-card.css?v=<?php echo filemtime(__DIR__ . '/css/product-card.css'); ?>">
+    <?php endif; ?>
     
     <script>
         window.VALID_PRODUCT_IDS = <?php require_once 'db.php'; echo json_encode(array_column(getProducts(), 'id')); ?>;

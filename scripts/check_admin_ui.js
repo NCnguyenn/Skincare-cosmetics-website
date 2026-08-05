@@ -148,6 +148,7 @@ async function main() {
     await adminContext.close();
   } finally {
     await browser.close();
+    await wait(3000);
     fixture('cleanup');
   }
   console.log('Admin UI smoke checks passed (auth, modules, responsive shell, CRUD journeys, User visibility and security boundaries).');

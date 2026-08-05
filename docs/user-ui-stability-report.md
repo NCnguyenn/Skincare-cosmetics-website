@@ -3,6 +3,16 @@
 Date: 2026-07-19  
 Branch: `feature/editorial-luxury-ui`
 
+## Runtime synchronization update — 2026-07-31
+
+The earlier snapshot above is historical. The current runtime database is now reconciled by migration `011_catalog_backend_sync.sql`:
+
+- 29 products exist in MySQL: 19 active and 10 intentionally inactive.
+- The ten products listed by migration 006 remain hidden until Admin explicitly activates them.
+- All 102 stored product-image paths resolve to local files; the stale product-17 gallery row was removed.
+- The catalog visibility, media-integrity, User browser, and Admin browser gates were rerun after synchronization.
+- SePay tracked defaults were removed; environment/database settings are authoritative and webhook errors are generic.
+
 ## Release decision
 
 The User storefront passes the current release gate with no known blocking defect. Admin UI and Admin database work may begin without changing the established User-side data contracts.

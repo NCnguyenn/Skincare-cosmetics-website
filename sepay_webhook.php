@@ -46,13 +46,21 @@ $authHeader = $headers['authorization'] ?? $headers['apikey'] ?? $headers['x-sep
 
 // Sepay gửi Token dạng: Apikey [token] hoặc Bearer [token] hoặc raw token
 $expectedToken = $sepayConfig['api_token'] ?? '';
-if ($expectedToken !== '' && $expectedToken !== 'YOUR_SEPAY_API_TOKEN_HERE') {
-    $providedToken = trim(str_ireplace(['Apikey ', 'Bearer '], '', $authHeader));
-    if (!hash_equals($expectedToken, $providedToken)) {
-        http_response_code(401);
-        echo json_encode(['success' => false, 'message' => 'Invalid or Unauthorized Token']);
-        exit;
-    }
+if ($expectedToken === '' || $expectedToken === 'YOUR_SEPAY_API_TOKEN_HERE') {
+    http_response_code(503);
+    echo json_encode([
+        'success' => false,
+        'code' => 'webhook_not_configured',
+        'message' => 'Webhook authentication is not configured.',
+    ]);
+    exit;
+}
+
+$providedToken = trim(str_ireplace(['Apikey ', 'Bearer '], '', $authHeader));
+if (!hash_equals($expectedToken, $providedToken)) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Invalid or Unauthorized Token']);
+    exit;
 }
 
 // 3. Đọc dữ liệu JSON
@@ -159,5 +167,6 @@ try {
         }
     }
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Server error', 'error' => $e->getMessage()]);
+    error_log('Lumenora SePay webhook failed: ' . $e->getMessage());
+    echo json_encode(['success' => false, 'message' => 'Server error']);
 }

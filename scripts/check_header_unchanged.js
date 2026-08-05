@@ -96,7 +96,7 @@ async function readHeader(page, route) {
       centerNav: snapshot('.site-header .scrolled-center-nav'),
       navRow: snapshot('.site-header .site-nav-row'),
       actions: snapshot('.site-header .masthead-shell > div:last-child'),
-      mobileMenu: snapshot('.mobile-menu'),
+      mobileMenu: snapshot('.mobile-menu', true),
       mobileMenuPanel: snapshot('.mobile-menu__panel'),
     };
   });
@@ -119,8 +119,18 @@ async function main() {
       });
 
       const baseline = await readHeader(page, 'blog.php');
+      if ((baseline.mobileMenu?.rect?.height || 0) > 0.5) {
+        throw new Error(
+          `${viewport.name} blog.php: Closed mobile menu occupies ${baseline.mobileMenu.rect.height}px below the Header`,
+        );
+      }
       for (const route of ['index.php']) {
         const actual = await readHeader(page, route);
+        if ((actual.mobileMenu?.rect?.height || 0) > 0.5) {
+          throw new Error(
+            `${viewport.name} ${route}: Closed mobile menu occupies ${actual.mobileMenu.rect.height}px below the Header`,
+          );
+        }
         if (actual.className !== baseline.className) {
           throw new Error(
             `${viewport.name} ${route}: Header classes changed from "${baseline.className}" to "${actual.className}"`,
@@ -139,6 +149,30 @@ async function main() {
             ? ` (${component}${property ? `.${property}: "${baseline[component][property]}" -> "${actual[component][property]}"` : ''})`
             : '';
           throw new Error(`${viewport.name} ${route}: Header computed layout differs from the default Header${detail}`);
+        }
+      }
+
+      if (viewport.name === 'mobile') {
+        await page.click('#mobileMenuBtn');
+        await new Promise((resolve) => setTimeout(resolve, 700));
+        const openMenu = await page.evaluate(() => {
+          const menu = document.querySelector('#mobileMenu');
+          const button = document.querySelector('#mobileMenuBtn');
+          return {
+            height: menu?.getBoundingClientRect().height || 0,
+            expanded: button?.getAttribute('aria-expanded'),
+            visible: menu ? getComputedStyle(menu).visibility : 'hidden',
+          };
+        });
+        if (openMenu.height < 100 || openMenu.expanded !== 'true' || openMenu.visible !== 'visible') {
+          throw new Error(`mobile index.php: Mobile menu no longer opens correctly (${JSON.stringify(openMenu)})`);
+        }
+
+        await page.click('#mobileMenuBtn');
+        await new Promise((resolve) => setTimeout(resolve, 700));
+        const closedHeight = await page.$eval('#mobileMenu', (menu) => menu.getBoundingClientRect().height);
+        if (closedHeight > 0.5) {
+          throw new Error(`mobile index.php: Closed mobile menu still occupies ${closedHeight}px`);
         }
       }
 

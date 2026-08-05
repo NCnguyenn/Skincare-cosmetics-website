@@ -1,28 +1,30 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Cấu hình Sepay.vn cho thanh toán qua mã VietQR
- */
-$config = [
-    // Tên viết tắt của Ngân hàng (VD: MB, VCB, TCB, ACB, v.v...)
-    // Tham khảo danh sách tại: https://my.sepay.vn/banks
-    'bank' => 'MB',
-
-    // Số tài khoản nhận tiền
-    'account_number' => '0366564953',
-
-    // Tên chủ tài khoản (không dấu)
-    'account_name' => 'NGUYEN CHI NGUYEN',
-
-    // API Token để xác thực Webhook đến từ Sepay
-    // Lấy tại: https://my.sepay.vn/developers/webhook
-    'api_token' => 'LumenoraSepay2026Token',
-];
-
 if (!function_exists('getDB') && file_exists(__DIR__ . '/database.php')) {
     require_once __DIR__ . '/database.php';
 }
+
+if (function_exists('loadEnv')) {
+    loadEnv(dirname(__DIR__) . '/.env');
+}
+
+$sepayEnv = static function (string $key): string {
+    $value = $_ENV[$key] ?? getenv($key);
+    return is_string($value) ? trim($value) : '';
+};
+
+/**
+ * SePay configuration is loaded from environment/database settings only.
+ * Database settings override environment values so Admin can manage the
+ * integration without putting credentials in tracked source files.
+ */
+$config = [
+    'bank' => $sepayEnv('SEPAY_BANK'),
+    'account_number' => $sepayEnv('SEPAY_ACCOUNT_NUMBER'),
+    'account_name' => $sepayEnv('SEPAY_ACCOUNT_NAME'),
+    'api_token' => $sepayEnv('SEPAY_API_TOKEN'),
+];
 
 if (function_exists('getDB')) {
     try {

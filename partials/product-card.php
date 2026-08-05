@@ -80,11 +80,13 @@ $isNew = !empty($product['is_new'])
         >
       </a>
 
-      <?php if ($isNew): ?>
-        <span class="product-tag product-tag--new ec-product-card__badge ec-product-card__badge--new">NEW</span>
-      <?php else: ?>
-        <?php include __DIR__ . '/product-tag.php'; ?>
-      <?php endif; ?>
+      <div class="ec-product-card__badges" aria-label="Product highlights">
+        <?php if ($isNew): ?>
+          <span class="product-tag product-tag--new ec-product-card__badge ec-product-card__badge--new">NEW</span>
+        <?php else: ?>
+          <?php include __DIR__ . '/product-tag.php'; ?>
+        <?php endif; ?>
+      </div>
 
       <?php if ($productCardVariant === 'ranked'): ?>
         <span class="ec-product-card__rank" aria-hidden="true"><?php echo str_pad((string) ($cardIndex + 1), 2, '0', STR_PAD_LEFT); ?></span>
@@ -126,13 +128,15 @@ $isNew = !empty($product['is_new'])
       </h3>
       <p class="ec-product-card__type"><?php echo $ptype; ?></p>
       <p class="ec-product-card__benefit"><?php echo $escape($pbenefit); ?></p>
-      <p class="ec-product-card__size"><?php echo $escape($psize); ?></p>
-      <div class="ec-product-card__meta">
-        <p class="ec-product-card__rating" aria-label="<?php echo $prating; ?> out of 5 from <?php echo $reviewCountDisplay; ?> reviews">
-          <span class="ec-product-card__stars" aria-hidden="true">★★★★★</span>
-          <span class="ec-product-card__count">(<?php echo $reviewCountDisplay; ?>)</span>
-        </p>
-        <p class="ec-product-card__price">$<?php echo $pprice; ?></p>
+      <div class="ec-product-card__details">
+        <p class="ec-product-card__size"><?php echo $escape($psize); ?></p>
+        <div class="ec-product-card__meta">
+          <p class="ec-product-card__rating" aria-label="<?php echo $prating; ?> out of 5 from <?php echo $reviewCountDisplay; ?> reviews">
+            <span class="ec-product-card__stars" aria-hidden="true">★★★★★</span>
+            <span class="ec-product-card__count">(<?php echo $reviewCountDisplay; ?>)</span>
+          </p>
+          <p class="ec-product-card__price">$<?php echo $pprice; ?></p>
+        </div>
       </div>
     </div>
 

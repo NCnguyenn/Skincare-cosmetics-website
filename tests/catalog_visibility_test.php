@@ -42,11 +42,11 @@ foreach (getProducts() as $product) {
 }
 
 $name = getProductById('Ceramides-Restore-Hand-Cream')['name'] ?? '';
-catalogAssert(str_contains($name, '™'), 'Product trademark encoding is not corrected.');
+catalogAssert(str_contains($name, "\u{2122}"), 'Product trademark encoding is not corrected.');
 
 $anua = getProductById('Anua-Heartleaf-Quercetinol-Pore-Deep-Cleansing-Foam');
 catalogAssert(
-    $anua === null || str_contains((string) ($anua['description'] ?? ''), '—'),
+    $anua === null || str_contains((string) ($anua['description'] ?? ''), "\u{2014}"),
     'Product em-dash encoding is not corrected.'
 );
 

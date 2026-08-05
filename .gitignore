@@ -19,4 +19,6 @@ metadata.json
 # User-uploaded avatars (keep directory via .gitkeep)
 images/avatars/*
 !images/avatars/.gitkeep
+images/products/admin/*
+!images/products/admin/.gitkeep
 .worktrees/

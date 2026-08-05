@@ -46,3 +46,9 @@ Nếu bạn muốn chạy lại các SQL file trong tương lai:
 - Multi-address management is live, including create, list, edit, soft delete, default-address promotion, and automatic reassignment of the default when the current default is deleted.
 - Province, district, and ward combinations are validated server-side against the bundled `assets/data/vn-locations.json` dataset before an address is persisted.
 - Checkout integration and order history remain explicitly pending for Phase 3.
+
+## Synchronization update — 2026-07-31
+
+The older product counts in this historical report are no longer the runtime source of truth. The current MySQL database contains 29 products, with 19 active and 10 intentionally inactive under migration `011_catalog_backend_sync.sql`. User catalog hydration remains PDO-backed through `db.php`; no runtime page reads `products.json` as its product source.
+
+The synchronization migration also removes the stale product-17 gallery path, restores the canonical UTF-8 trademark product name, and keeps the ten approved products hidden until Admin activation. SePay credentials now come from environment/database configuration rather than tracked source defaults, and webhook/simulation responses no longer expose exception details.

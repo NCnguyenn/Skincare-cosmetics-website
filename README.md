@@ -27,6 +27,9 @@ mysql -u root lumenora < database/seeds/003_store_configuration.sql
 mysql -u root lumenora < database/migrations/006_user_catalog_quality.sql
 mysql -u root lumenora < database/migrations/007_admin_foundation.sql
 mysql -u root lumenora < database/migrations/008_product_tags.sql
+mysql -u root lumenora < database/migrations/009_site_settings.sql
+mysql -u root lumenora < database/migrations/010_lumenora_brand.sql
+mysql -u root lumenora < database/migrations/011_catalog_backend_sync.sql
 ```
 
 Migration `006_user_catalog_quality.sql` is intentionally applied after the catalog seed: it repairs legacy UTF-8 data and keeps products without complete media inactive until Admin supplies their assets.
@@ -34,6 +37,8 @@ Migration `006_user_catalog_quality.sql` is intentionally applied after the cata
 Migration `007_admin_foundation.sql` adds the Admin audit contract, the `users(role,status,created_at)` lookup index, and the shared `product_sales` schema. Apply it after migration 006 before using the Admin workspace.
 
 Migration `008_product_tags.sql` upgrades legacy New/Best Seller flags to the canonical optional product tag and removes the deprecated flag columns.
+
+Migration `011_catalog_backend_sync.sql` reconciles the ten approved legacy products to `inactive`, repairs the canonical UTF-8 product name, and removes the stale product-17 gallery path. Those products remain hidden from User pages until Admin explicitly activates them after confirming their media.
 
 ## Run locally
 
@@ -60,6 +65,8 @@ $env:LUMENORA_ADMIN_NAME = 'Lumenora Admin'
 ```
 
 The Admin workspace covers dashboard, catalog/media and taxonomy, orders, customers, editorial content, contact/newsletter status, shipping and promotions. Product activation requires a real primary image; historical products, orders, snapshots and customer records are never hard-deleted.
+
+SePay credentials are loaded from `.env` or Admin-managed `site_settings`; tracked source files contain no bank account or webhook token defaults. The local simulation endpoint is for demo/testing only.
 
 ## Commerce data boundaries
 
