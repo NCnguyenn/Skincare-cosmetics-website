@@ -43,6 +43,7 @@ $headerProductImage = static function ($image): string {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lumenora offers premium botanical skincare, thoughtfully curated for your rituals. Discover cleansers, serums, and body care.">
     <title>Lumenora — Premium Botanical Skincare</title>
     
     <!-- Preconnect CDNs -->
@@ -52,13 +53,16 @@ $headerProductImage = static function ($image): string {
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
     <!-- Google Fonts — Editorial Luxury Typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     
     <!-- Bootstrap 5 CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     
     <!-- FontAwesome v6 CDN -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
     
     <!-- Custom stylesheet -->
     <link rel="stylesheet" href="css/custom.css?v=<?php echo filemtime(__DIR__ . '/css/custom.css'); ?>">
@@ -66,6 +70,7 @@ $headerProductImage = static function ($image): string {
     <link rel="stylesheet" href="css/editorial-commerce.css?v=<?php echo filemtime(__DIR__ . '/css/editorial-commerce.css'); ?>">
     <?php endif; ?>
     <?php if ($current_page === 'index.php'): ?>
+    <link rel="preload" as="image" href="images/editorial-reference/home-hero.webp" fetchpriority="high">
     <link rel="stylesheet" href="css/home-editorial.css?v=<?php echo filemtime(__DIR__ . '/css/home-editorial.css'); ?>">
     <?php endif; ?>
     <link rel="stylesheet" href="css/global-chrome.css?v=<?php echo filemtime(__DIR__ . '/css/global-chrome.css'); ?>">
@@ -115,7 +120,7 @@ $headerProductImage = static function ($image): string {
             <!-- Wishlist Icon with Counter Badge -->
             <a href="wishlist.php" class="position-relative text-charcoal text-decoration-none d-flex align-items-center justify-content-center" aria-label="View wishlist">
               <i class="fa-regular fa-heart fs-5"></i>
-              <span id="wishlistCount" class="position-absolute badge rounded-pill bg-secondary-custom text-white badge-custom">0</span>
+              <span id="wishlistCount" class="position-absolute badge rounded-pill bg-secondary-custom text-dark badge-custom">0</span>
             </a>
             
             <!-- Cart Icon with Counter Badge -->
@@ -183,7 +188,7 @@ $headerProductImage = static function ($image): string {
           <div class="search-modal-title">SEARCH</div>
           <div class="search-modal-input-wrapper">
             <form action="shop.php" method="GET" class="w-100">
-              <input type="text" name="search" id="megaSearchInput" placeholder="What are you looking for?" class="search-modal-input" required autocomplete="off">
+              <input type="text" name="search" id="megaSearchInput" aria-label="What are you looking for?" placeholder="What are you looking for?" class="search-modal-input" required autocomplete="off">
             </form>
           </div>
           <div>

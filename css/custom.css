@@ -112,8 +112,8 @@
 [data-theme="dark"] .tilt-card { background-color: #2A2A2C !important; }
 [data-theme="dark"] .border-charcoal-10 { border-color: rgba(255,255,255,0.06) !important; }
 [data-theme="dark"] .text-charcoal { color: var(--color-charcoal) !important; }
-[data-theme="dark"] .text-charcoal-50 { color: rgba(240,236,232,0.5) !important; }
-[data-theme="dark"] .text-charcoal-70 { color: rgba(240,236,232,0.7) !important; }
+[data-theme="dark"] .text-charcoal-50 { color: rgba(240,236,232,0.65) !important; }
+[data-theme="dark"] .text-charcoal-70 { color: rgba(240,236,232,0.8) !important; }
 [data-theme="dark"] .bg-background { background-color: var(--color-background) !important; }
 [data-theme="dark"] .toast-custom { background: rgba(42,42,44,0.85); border-color: rgba(255,255,255,0.1); }
 [data-theme="dark"] .editorial-card { background-color: #2A2A2C; border-color: rgba(255,255,255,0.06); }
@@ -363,7 +363,7 @@ body::after {
 .mobile-menu.is-open { max-height: 100vh; }
 
 /* ==========================================================================
-   5. EYEBROW TAG Ã¢â‚¬â€ Editorial pill badges above headings
+   5. EYEBROW TAG – Editorial pill badges above headings
    ========================================================================== */
 .eyebrow-tag {
   display: inline-block;
@@ -647,7 +647,7 @@ body::after {
 .hero-img-wrapper:hover img { transform: scale(1.03); }
 
 /* ==========================================================================
-   8. PREMIUM BUTTONS Ã¢â‚¬â€ Button-in-Button Island Architecture
+   8. PREMIUM BUTTONS – Button-in-Button Island Architecture
    ========================================================================== */
 .btn-editorial {
   display: inline-flex;
@@ -741,7 +741,7 @@ body::after {
 }
 
 /* ==========================================================================
-   9. TRUST BAR Ã¢â‚¬â€ Credential Strip
+   9. TRUST BAR – Credential Strip
    ========================================================================== */
 .trust-bar {
   padding: var(--space-block) 0;
@@ -833,7 +833,7 @@ body::after {
 }
 
 /* ==========================================================================
-   11. PRODUCT CARDS Ã¢â‚¬â€ Tilt Cards with hover add-to-cart
+   11. PRODUCT CARDS – Tilt Cards with hover add-to-cart
    ========================================================================== */
 .tilt-wrapper { perspective: 1000px; }
 .tilt-card {
@@ -1460,7 +1460,7 @@ body::after {
 }
 
 /* ==========================================================================
-   12. SHOP BY SKIN TYPE Ã¢â‚¬â€ Double-Bezel Dark Section
+   12. SHOP BY SKIN TYPE – Double-Bezel Dark Section
    ========================================================================== */
 .skin-type-section {
   background-color: var(--color-dark-surface);
@@ -1712,7 +1712,7 @@ body::after {
 }
 
 /* ==========================================================================
-   14. NEW ARRIVALS Ã¢â‚¬â€ Horizontal Scroll Carousel
+   14. NEW ARRIVALS – Horizontal Scroll Carousel
    ========================================================================== */
 .arrivals-carousel {
   display: flex;
@@ -1837,7 +1837,7 @@ body::after {
 }
 
 /* ==========================================================================
-   16. FOOTER Ã¢â‚¬â€ Editorial Dark
+   16. FOOTER – Editorial Dark
    ========================================================================== */
 .footer-editorial {
   /* footer-depth-glow */
@@ -1950,7 +1950,7 @@ body::after {
 .reveal-stagger > .reveal:nth-child(5) { transition-delay: 400ms; }
 .reveal-stagger > .reveal:nth-child(6) { transition-delay: 500ms; }
 
-/* Fade in up Ã¢â‚¬â€ hero entrance */
+/* Fade in up – hero entrance */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
@@ -2100,9 +2100,9 @@ body::after {
 .bg-secondary-custom { background-color: var(--color-secondary) !important; }
 .bg-charcoal { background-color: var(--color-charcoal) !important; }
 .text-charcoal { color: var(--color-charcoal) !important; }
-.text-charcoal-50 { color: rgba(28,26,23,0.5) !important; }
-.text-charcoal-60 { color: rgba(28,26,23,0.6) !important; }
-.text-charcoal-70 { color: rgba(28,26,23,0.7) !important; }
+.text-charcoal-50 { color: rgba(28,26,23,0.65) !important; }
+.text-charcoal-60 { color: rgba(28,26,23,0.7) !important; }
+.text-charcoal-70 { color: rgba(28,26,23,0.8) !important; }
 .text-primary-custom { color: var(--color-primary) !important; }
 .text-secondary-custom { color: var(--color-secondary) !important; }
 .border-charcoal-10 { border-color: rgba(28,26,23,0.08) !important; }

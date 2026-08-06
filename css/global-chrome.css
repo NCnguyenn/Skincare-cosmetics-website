@@ -238,3 +238,44 @@ body .global-chrome-footer.footer-editorial {
 @media (max-width: 479.98px) {
   .global-chrome-footer__grid { grid-template-columns: 1fr; }
 }
+
+/* Keep the shared header inside the viewport on narrow screens. */
+@media (max-width: 767.98px) {
+  .global-chrome-header__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .global-chrome-header__inner > div:first-child {
+    grid-column: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .global-chrome-header .brand-mark {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(1.5rem, 6.5vw, 2.3rem) !important;
+    letter-spacing: clamp(0.04em, 1vw, 0.12em) !important;
+  }
+
+  .global-chrome-header #mobileMenuBtn {
+    flex: 0 0 auto;
+  }
+
+  .global-chrome-actions {
+    grid-column: 2;
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 0 auto;
+    gap: 8px !important;
+  }
+
+  .global-chrome-actions > * {
+    flex: 0 0 auto;
+  }
+}

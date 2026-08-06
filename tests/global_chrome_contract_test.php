@@ -43,6 +43,10 @@ chromeAssert(!str_contains($footer, 'about.php#sustainability'), 'Footer links t
 chromeAssert(str_contains($header, 'site-header') && str_contains($header, 'global-chrome-header'), 'Shared header no longer retains the scroll initializer hook.');
 chromeAssert(str_contains($css, '.global-chrome-header.header-scrolled'), 'Scrolled global-header treatment is missing.');
 chromeAssert(str_contains($css, '.global-chrome-actions { grid-column: 3; justify-content: flex-end; gap: 12px !important; }') && str_contains($css, '.global-chrome-actions > * > i { font-size: 1rem !important; }'), 'Mobile action placement and compact sizing are missing.');
+chromeAssert(str_contains($css, 'grid-template-columns: minmax(0, 1fr) auto;'), 'Narrow header must collapse to content and actions columns.');
+chromeAssert(preg_match('/\.global-chrome-header__inner\s*> div:first-child\s*\{[^}]*min-width:\s*0;/s', $css) === 1, 'Narrow header logo group must be shrinkable.');
+chromeAssert(str_contains($css, 'font-size: clamp(1.5rem, 6.5vw, 2.3rem) !important;') && str_contains($css, 'letter-spacing: clamp(0.04em, 1vw, 0.12em) !important;'), 'Narrow header logo must scale down without excessive tracking.');
+chromeAssert(preg_match('/\.global-chrome-actions\s*\{[^}]*grid-column:\s*2;/s', $css) === 1 && preg_match('/\.global-chrome-actions\s*> \*\s*\{[^}]*flex:\s*0 0 auto;/s', $css) === 1, 'Narrow header actions must stay visible and contained.');
 chromeAssert(str_contains($css, '[data-theme="dark"] .global-chrome-header #mobileMenuBtn') && str_contains($css, '[data-theme="dark"] .global-chrome-header .mobile-menu') && str_contains($css, '[data-theme="dark"] .global-chrome-header .mobile-menu a'), 'Dark-mode mobile menu contrast overrides are missing.');
 chromeAssert(str_contains($css, 'body .global-chrome-footer.footer-editorial') && str_contains($css, 'background: var(--chrome-oxblood) !important;'), 'Footer background cannot override legacy page styles.');
 chromeAssert(str_contains($footer, 'Terms of Service') && str_contains($footer, 'Privacy Policy'), 'Footer legal links are missing.');

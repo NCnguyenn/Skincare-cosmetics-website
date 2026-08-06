@@ -48,7 +48,7 @@
             <p class="footer-tagline mb-3">Thoughtful notes, new rituals, and early access.</p>
             <form action="subscribe.php" method="POST" class="global-chrome-footer__newsletter">
               <label class="visually-hidden" for="footerNewsletterEmail">Email address</label>
-              <input id="footerNewsletterEmail" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+              <input id="footerNewsletterEmail" type="email" name="email" aria-label="Your email address" placeholder="Your email address" autocomplete="email" required>
               <button type="submit">JOIN</button>
             </form>
           </div>
@@ -78,7 +78,7 @@
     <?php endif; ?>
 
     <!-- Bootstrap 5 JS Bundle (includes Popper.js) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
 
     <!-- Mobile Menu Toggle Handler -->
     <script>
@@ -130,11 +130,11 @@
     </script>
 
     <!-- Shared browser storage normalization must load before page/global handlers. -->
-    <script src="js/storage.js"></script>
-    <script src="js/product-tags.js"></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/product-tags.js" defer></script>
 
     <!-- Global Client JS -->
-    <script src="js/main.js"></script>
+    <script src="js/main.js" defer></script>
 
     <?php if (isset($_GET['subscribed'])): ?>
       <script>

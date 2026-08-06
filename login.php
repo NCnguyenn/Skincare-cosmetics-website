@@ -48,7 +48,7 @@ require __DIR__ . '/partials/breadcrumb.php';
 <div class="auth-page auth-page-login container-fluid p-0 bg-white">
   <div class="row g-0 min-vh-100">
     <!-- Left: Image & Branding (desktop / large tablet) -->
-    <div class="auth-split-visual col-12 col-lg-6 d-none d-lg-flex position-relative align-items-center justify-content-center" style="background: url('images/login_bg.png') center/cover no-repeat;">
+    <div class="auth-split-visual col-12 col-lg-6 d-none d-lg-flex position-relative align-items-center justify-content-center" style="background: url('images/home/lumenora-hero-pexels-7690307.jpg') center/cover no-repeat;">
       <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25"></div>
       <div class="position-relative z-1 text-center text-white p-4 p-xl-5">
         <h1 class="font-serif display-3 fw-bold mb-3 shadow-sm" style="letter-spacing: 0.15em;">LUMENORA</h1>

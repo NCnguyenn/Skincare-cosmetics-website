@@ -216,7 +216,7 @@ $ritualTiles = [
     <div class="ec-home-ritual__grid">
       <?php foreach ($ritualTiles as $tile): ?>
         <article class="ec-home-ritual__tile">
-          <a href="<?php echo ecHomeEsc($tile['href']); ?>">
+          <a href="<?php echo ecHomeEsc($tile['href']); ?>" aria-hidden="true" tabindex="-1">
             <img src="<?php echo ecHomeEsc($tile['image']); ?>" alt="" width="900" height="600" loading="lazy" decoding="async">
           </a>
           <p class="ec-home-kicker"><?php echo ecHomeEsc($tile['eyebrow']); ?></p>
